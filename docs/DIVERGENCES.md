@@ -26,6 +26,10 @@
 | `FUN_0081c850` | Waits forever for the end of a movie that cannot be opened | Skips it | Only without the movies |
 | `FUN_008588a1`, `FUN_00859a68`, `FUN_00859b76` | Use the MIDI driver without a test whether it was opened, and crash without a MIDI device | Go on without these sounds | Only without a MIDI device |
 | `rand` | One state for the whole program | The same (`src/platform/Random.cpp`), not the one of the system's library, which has a state for each thread | No |
+| All files | `fopen` and `_findfirst` | `src/platform/sdl/File.cpp`. Outside Windows it accepts `\` and any case. Searches give the names sorted | No |
+| `unk00403e10.c` | If the settings cannot be written beside the game, they go to `c:\windows\temp` | They go to the user's folder for `island2-pc-sdl`. Not tried | Only where the folder of the game is read-only |
+| `unk00402940.c` | Takes the folder of the game from the command line | Asks SDL for the folder of the program | No |
+| Times in saves and in `SDMem2.cpp` | `time_t` and `long` of 4 bytes | `int`, so that a save has the same form everywhere | No |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |
 

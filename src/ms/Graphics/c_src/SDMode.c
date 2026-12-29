@@ -148,10 +148,10 @@ int FUN_004083d0()
 		return 6;
 	sprintf(g_unk0x009764d4, "%sfmv\\", g_unk0x00975d38);
 	sprintf(path, "%sLegoSoftware.mpg", g_unk0x009764d4);
-	if (access(path, 0) != 0) {
+	if (!PlatformExists(path)) {
 		// As on the disc: beside the folder _data.
 		sprintf(path, "%s..\\Movies\\LegoSoftware.mpg", g_unk0x00975d38);
-		if (access(path, 0) == 0)
+		if (PlatformExists(path))
 			sprintf(g_unk0x009764d4, "%s..\\Movies\\", g_unk0x00975d38);
 	}
 	return 1;

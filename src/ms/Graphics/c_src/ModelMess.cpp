@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "Platform.h"
 #include "ModelIni.h"
 #include "ModelMess.h"
 #include "SDMem2.h"
@@ -16,7 +17,7 @@ int g_unk0x00892a20 = 'BIMC';
 // FUNCTION: ISLAND2 0x008651f0
 void cUnk8620c0::FUN_008651f0(char* a)
 {
-	FILE* fp = fopen(a, "wb");
+	FILE* fp = PlatformOpen(a, "wb");
 	void* buffer;
 	int i;
 

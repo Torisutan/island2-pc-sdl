@@ -3,6 +3,7 @@
 // 0x004109e0 calls for each difference and product of vectors; 0x00410db0 and 0x00410de0 are SquareMagnitude and DotProduct of d3dvec.inl.
 #define D3D_OVERLOADS
 
+#include "Platform.h"
 #include "unk0040f790.h"
 
 #include "Material2.h"
@@ -398,7 +399,7 @@ struct sUnk0097a300 g_unk0x0097a300[NUM_PLANES];
 // FUNCTION: ISLAND2 0x0040ff40
 void FUN_0040ff40(struct Vector3* a, struct Vector3* b, struct Vector3* c)
 {
-	FILE* fp = fopen("c:\\Debug.obj", "wt");
+	FILE* fp = PlatformOpen("c:\\Debug.obj", "wt");
 	int i;
 
 	fprintf(fp, "v %f %f %f\n", a->x, a->y, a->z);

@@ -55,6 +55,8 @@ static int numEvents;
 static FILE* trace;
 static int traceRandom;
 
+static void FindRandomEvent();
+
 int IsTestMode()
 {
 	return testing;
@@ -68,14 +70,25 @@ static long long TestCounter()
 	return ((long long) zone * ZONE_FRAMES + frame) * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra;
 }
 
+// A zone asks for the frequency, and then for the time from which its first frame counts. That is a frame ago: after a load, a first frame that
+// takes no time would stop the game for good, as FUN_0042aa40 only lets the length of a frame grow by a factor.
+static int startsClock;
+
 long long PlatformCounterFrequency()
 {
+	startsClock = 1;
 	return testing ? TEST_FREQUENCY : SystemCounterFrequency();
 }
 
 long long PlatformCounter()
 {
-	return testing ? TestCounter() : SystemCounter();
+	if (!testing)
+		return SystemCounter();
+	if (startsClock) {
+		startsClock = 0;
+		return TestCounter() - TEST_FREQUENCY / 30;
+	}
+	return TestCounter();
 }
 
 unsigned long PlatformTicks()
@@ -165,6 +178,7 @@ void StartTestMode(const char* commandLine)
 	if (!trace)
 		exit(2);
 	testing = 1;
+	FindRandomEvent();
 }
 
 // Precision and rounding of the x87 FPU, on which the results of the original depend.
@@ -334,6 +348,17 @@ void TestModeRandom(void* const* frame)
 		fprintf(trace, "  random %08x for %p %p\n", g_randomState, frame[1], ((void* const*) frame[0])[1]);
 }
 
+static void FindRandomEvent()
+{
+	int i;
+
+	traceRandom = 0;
+	for (i = 0; i < numEvents; i++) {
+		if (!strcmp(events[i].what, "random") && events[i].zone == zone && events[i].frame == frame)
+			traceRandom = 1;
+	}
+}
+
 // What the parts of the program before took from the random numbers does not matter for this zone.
 void TestModeZone()
 {
@@ -343,6 +368,7 @@ void TestModeZone()
 	frame = 0;
 	extra = 0;
 	srand(zone);
+	FindRandomEvent();
 }
 
 int TestModeFrame()
@@ -386,10 +412,6 @@ int TestModeFrame()
 	}
 	frame++;
 	waits = 0;
-	traceRandom = 0;
-	for (i = 0; i < numEvents; i++) {
-		if (!strcmp(events[i].what, "random") && events[i].zone == zone && events[i].frame == frame)
-			traceRandom = 1;
-	}
+	FindRandomEvent();
 	return show;
 }

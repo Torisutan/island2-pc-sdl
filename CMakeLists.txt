@@ -11,7 +11,7 @@ endif()
 include(cmake/Sources.cmake)
 include(cmake/SDL3.cmake)
 
-add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/Input.cpp
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Input.cpp
     src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp src/platform/windows/Start.cpp)
 # The original compiles its .c files as C++ too.
 set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)

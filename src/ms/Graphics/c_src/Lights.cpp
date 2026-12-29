@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Platform.h"
 #include "Lights.h"
 #include "Material2.h"
 #include "PCDBG_File.h"
@@ -55,7 +56,7 @@ cUnk865de0::~cUnk865de0()
 // FUNCTION: ISLAND2 0x00865e00
 void FUN_00865e00()
 {
-	FILE* fp = fopen("c:\\falloff.c", "wt");
+	FILE* fp = PlatformOpen("c:\\falloff.c", "wt");
 	int i;
 	double y;
 	double x;

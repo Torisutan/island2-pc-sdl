@@ -1,6 +1,8 @@
 #ifndef PLATFORM_H
 #define PLATFORM_H
 
+#include <stdio.h>
+
 // What the game takes from outside: the time, the seed of its random numbers, the window, the keys; and the end of its frames.
 // In test mode (/test:<script>, see docs/TESTING.md) all of it is fixed, so that two runs are the same.
 
@@ -16,6 +18,19 @@ unsigned long SystemTicks();
 long long SystemCounter();
 long long SystemCounterFrequency();
 void SystemSleep(int milliseconds);
+
+// Files, named as on Windows: \ or / between the folders, no difference between upper and lower case. Names are relative to the folder of the game.
+FILE* PlatformOpen(const char* name, const char* mode);
+int PlatformExists(const char* name);
+// In a folder for this user, if the one of the game cannot be written to.
+FILE* PlatformOpenUserFile(const char* name, const char* mode);
+// The names of all files in a folder with an extension, sorted. PlatformNextFile returns NULL after the last one.
+struct PlatformSearch;
+struct PlatformSearch* PlatformStartSearch(const char* folder, const char* extension);
+const char* PlatformNextFile(struct PlatformSearch* search);
+void PlatformEndSearch(struct PlatformSearch* search);
+// Makes the folder of the program the current one.
+void PlatformEnterGameFolder();
 
 // The window. It has no border until PlatformShowInWindow, because DirectDraw fills the screen with it.
 void PlatformOpenWindow(const char* title, int width, int height);

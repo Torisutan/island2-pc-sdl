@@ -4,6 +4,7 @@
 #include "Material2.h"
 #include "NewFont.h"
 #include "PCDBG_File.h"
+#include "SD2d.h"
 #include "SDAnim.h"
 #include "SDError.h"
 #include "SDMem2.h"
@@ -315,15 +316,26 @@ void cUnk40a960::FUN_0040aa70()
 		FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, D3DCULL_NONE));
 		FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
 		FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, cull));
-		FUN_0040ed70(0xffffff00, -1.0f, 1);
-		FUN_0040f5e0(&g_unk0x00979db8, &g_unk0x00979db4, 1, unk0x04);
-		FUN_0040ee10(g_unk0x00979cac - g_unk0x00979db8 / 2, g_unk0x00976090.y2 - 40, unk0x04);
+		if (IsEnglishEdition()) {
+			FUN_0040ed70(0xffffff00, -1.0f, 1);
+			FUN_0040f5e0(&g_unk0x00979db8, &g_unk0x00979db4, 1, unk0x04);
+			FUN_0040ee10(g_unk0x00979cac - g_unk0x00979db8 / 2, g_unk0x00976090.y2 - 40, unk0x04);
+		}
+		else {
+			// The German program (0x40b47d) gives pixels to a function that takes them for those of a picture 640 wide.
+			char text[128];
+
+			strcpy(text, unk0x04);
+			FUN_00421cc4(0, 1, text, 1, 0, g_unk0x00979cac, g_unk0x00976090.y2 - 100, 30);
+		}
 		g_unk0x0097a0f0++;
 		step = (time - g_unk0x00979d30) * (1.0f / 30.0f);
 		g_unk0x00979d30 = time;
 		unk0x248 += step * 0.05f;
 		unk0x24c += step * 0.01f;
 	}
+	if (!IsEnglishEdition())
+		FUN_004248a1();
 	FUN_00407db0(on);
 	FUN_0040a640(old);
 }
@@ -909,7 +921,7 @@ char* FUN_0040c2d0(struct sUnk0040c0c0* a, char* b, int* c)
 	*c = p - out;
 	sprintf(name, "c:\\testdata\\%d.tga", g_unk0x0097a1fc);
 	g_unk0x0097a1fc++;
-	fp = fopen(name, "wb");
+	fp = PlatformOpen(name, "wb");
 	fwrite(&a->unk0x00, 1, sizeof(a->unk0x00), fp);
 	fwrite(&a->unk0x01, 1, sizeof(a->unk0x01), fp);
 	fwrite(&a->unk0x02, 1, sizeof(a->unk0x02), fp);
@@ -986,7 +998,7 @@ char FUN_0040c760(char* a, class cUnk887040* b)
 	int i;
 	int j;
 
-	fp = fopen(a, "rb");
+	fp = PlatformOpen(a, "rb");
 	if (!fp)
 		return 0;
 	fread(&b->unk0x04.unk0x00, 1, sizeof(b->unk0x04.unk0x00), fp);

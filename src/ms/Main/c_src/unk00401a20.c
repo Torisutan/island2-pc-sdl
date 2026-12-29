@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Platform.h"
 #include "unk00401a20.h"
 #include "unk00404210.h"
 #include "unk00404d20.h"
@@ -49,7 +50,7 @@ void FUN_00401a20()
 {
 	FILE* fp;
 
-	fp = fopen(CLIP_FILE, "wt");
+	fp = PlatformOpen(CLIP_FILE, "wt");
 	if (!fp)
 		return;
 	fprintf(fp, "%f\n%f\n%f\n", g_unk0x009754c8.x, g_unk0x009754c8.y, g_unk0x009754c8.z);
@@ -61,7 +62,7 @@ void FUN_00401a97()
 {
 	FILE* fp;
 
-	fp = fopen(CLIP_FILE, "rt");
+	fp = PlatformOpen(CLIP_FILE, "rt");
 	if (!fp)
 		return;
 	fscanf(fp, "%f\n%f\n%f\n", &g_unk0x009754c8.x, &g_unk0x009754c8.y, &g_unk0x009754c8.z);

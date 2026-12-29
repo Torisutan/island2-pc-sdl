@@ -1,4 +1,5 @@
 // Lies next to ms\Graphics\c_src\TextureManager.cpp or ms\Graphics\c_src\NewFont.c. Can hold parts of that, or files without a name.
+#include "Platform.h"
 #include "unk0040e1c0.h"
 
 #include "SDMode.h"
@@ -111,7 +112,7 @@ void FUN_0040e2d0()
 
 	sprintf(name, "%s\\Lego0000.bmp", FUN_00421888(g_unk0x00976054, "PHOTOS"));
 	last = strlen(name) - 5;
-	while (access(name, 0) == 0) {
+	while (PlatformExists(name)) {
 		name[last]++;
 		if (name[last] > '9') {
 			name[last] = '0';
@@ -128,7 +129,7 @@ void FUN_0040e2d0()
 			}
 		}
 	}
-	fp = fopen(name, "wb");
+	fp = PlatformOpen(name, "wb");
 	if (!fp)
 		return;
 	memset(&surface, 0, sizeof(surface));

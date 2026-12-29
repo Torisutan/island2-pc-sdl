@@ -48,6 +48,7 @@ The decompiled program is another one than that of the German edition, against w
 | Title of the window | `Lego Island (c)2001 LEGO Company` | The name comes from the texts | The same, a moment later |
 | `FUN_007e6941` (`0x7fc8e1`, `Z01BPK/GameLoop.c`) | | Stops the sound of the board when the score is shown | The same. Read from the machine code, not seen in the game |
 | `FUN_0042e8c0` (`0x444110`, `BrickFX_Manager.c`) | Builds the bricks anew if their step has changed | Also if `unk0x1724` is set | The same. Read from the machine code, not seen in the game |
+| `FUN_0040aa70` (`0x40adbe`, `TextureManager.cpp`) | Writes the text for loading itself, centred, 40 pixels above the edge | Uses `FUN_00421cc4`, 100 above the edge, and then writes all waiting texts | The same |
 | `FUN_004061e0` (`0x406260`) | | Frees four objects more when the mode of the screen changes | As in the decompiled program; the renderer is to be replaced |
 | `FUN_0041cbef`, `FUN_0041cec4`, `FUN_0085999e` | Folder `English` | Folder `Data` | The one that is there |
 | `FUN_004217a0` | Text `OPTIONS` | Text `FEOPTION` | The one that is there |

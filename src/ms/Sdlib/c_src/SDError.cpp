@@ -4,6 +4,7 @@
 #include <string.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "SDError.h"
 #include "SDMem2.h"
 #include "unk0041df20.h"
@@ -118,7 +119,7 @@ void FUN_00420ca4(int a, char* b)
 	if (g_unk0x008a0690)
 		return;
 	if (!g_unk0x009cdda0) {
-		g_unk0x009cdda0 = fopen("Game.log", "w");
+		g_unk0x009cdda0 = PlatformOpen("Game.log", "w");
 		if (!g_unk0x009cdda0) {
 			g_unk0x008a0690 = 1;
 			return;

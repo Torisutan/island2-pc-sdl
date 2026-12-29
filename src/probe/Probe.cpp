@@ -49,6 +49,7 @@ void SystemSleep(int milliseconds) { Sleep(milliseconds); }
 #define LOADING_PICTURE 0x43e1a0 // FUN_0042a870
 #define ZONE_START 0x4301b1	   // FUN_0041df51
 #define RANDOM 0x857ed0	   // rand
+#define SEED 0x432e8b
 #define IS_WINDOW 0x892958	   // g_unk0x0089285c, read at PRESENT
 #define TICKS 0x9cd4a4		   // g_unk0x009ccc3c
 #define IMPORT_TICKS 0x5de44bc
@@ -107,6 +108,12 @@ static void WINAPI StartStream(void* stream)
 static int WINAPI StreamStatus(void* stream)
 {
 	return TestModeStreamStatus(stream);
+}
+
+// The program takes the time as the seed. What is made for the main menu gets its random numbers before ZoneStart.
+static void __cdecl Seed()
+{
+	g_randomState = PlatformSeed();
 }
 
 static void __cdecl ZoneStart()
@@ -291,6 +298,8 @@ extern "C" __declspec(dllexport) HRESULT WINAPI DirectInput8Create(HINSTANCE, DW
 	WritePointer(IMPORT_STREAM_STATUS, (void*) StreamStatus);
 	Write(LOADING_PICTURE, &ret, 1);
 	WriteJump(RANDOM, 0xe9, (void*) Random);
+	WriteJump(SEED, 0xe9, (void*) Seed);
+	Seed();
 	WriteJump(ZONE_START, 0xe9, (void*) ZoneStart);
 	WriteJump(PRESENT, 0xe8, (void*) PresentHook);
 	if (startZone < 0)

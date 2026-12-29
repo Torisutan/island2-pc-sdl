@@ -1,12 +1,14 @@
 // No assert names this file.
 #include <stdio.h>
 
+#include "Platform.h"
 #include "unk00403e10.h"
 
 // The game's settings.
 
 #define SETTINGS_FILE "_data\\Settings.set"
-#define SETTINGS_FILE2 "c:\\windows\\temp\\Settings.set"
+// The original has c:\windows\temp for it.
+#define SETTINGS_FILE2 "Settings.set"
 
 // GLOBAL: ISLAND2 0x00975a30
 int g_unk0x00975a30[23];
@@ -17,7 +19,7 @@ void FUN_00403e10()
 	FILE* f;
 	int* setting;
 
-	f = fopen(SETTINGS_FILE, "rb");
+	f = PlatformOpen(SETTINGS_FILE, "rb");
 	if (!f) {
 		setting = FUN_004040cc(0);
 		*setting = 80;
@@ -70,9 +72,9 @@ void FUN_00403e10()
 	else {
 		fread(g_unk0x00975a30, sizeof(int), 23, f);
 		fclose(f);
-		f = fopen(SETTINGS_FILE, "ab");
+		f = PlatformOpen(SETTINGS_FILE, "ab");
 		if (!f) {
-			f = fopen(SETTINGS_FILE2, "rb");
+			f = PlatformOpenUserFile(SETTINGS_FILE2, "rb");
 			if (!f)
 				return;
 			fread(g_unk0x00975a30, sizeof(int), 23, f);
@@ -96,9 +98,9 @@ void FUN_004040ef()
 {
 	FILE* f;
 
-	f = fopen(SETTINGS_FILE, "wb");
+	f = PlatformOpen(SETTINGS_FILE, "wb");
 	if (!f)
-		f = fopen(SETTINGS_FILE2, "wb");
+		f = PlatformOpenUserFile(SETTINGS_FILE2, "wb");
 	if (!f)
 		return;
 	fwrite(g_unk0x00975a30, sizeof(int), 23, f);

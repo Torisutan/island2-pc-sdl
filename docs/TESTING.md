@@ -24,7 +24,7 @@ A script has lines `<zone>.<frame> <command>`. Zones are counted as they are ent
 | `button <number> <frames>` | holds a button of the mouse: 0 left, 1 right, 2 middle |
 | `picture` | saves `test<zone>.<frame>.bmp` |
 | `dump` | writes all objects to the log |
-| `random` | writes who asks for random numbers in this frame |
+| `random` | writes who asks for random numbers in this frame; frame 0 begins with the loading of the zone |
 | `scene` | writes the commands of the cutscene that plays |
 | `quit` | ends the program |
 
@@ -35,6 +35,11 @@ position of the player, and the state of the random numbers.
 
 `ISLAND2_GAME=<folder> tools/zones.sh [numbers]` starts each zone with `/zone:<number>`, presses some keys there and reports which crash. It shows nothing
 about whether a zone is right; the pictures in `build/tests/zones` are for looking at.
+
+## Names of files
+
+`tools/filetest.sh` builds `src/platform/sdl/File.cpp` for Linux with the address and undefined sanitizers and tries names in the wrong case, `\`, searches and
+the folder of the user. It needs no game.
 
 ## Comparing with the retail program
 
@@ -54,3 +59,6 @@ Speech lasts as many frames as its file is long in test mode, because the story 
 State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
 and in 1608 of 1802 frames on the island. What is left are a last digit and a -0; see `DIVERGENCES.md`.
 With `tests/menu.txt` and `tests/mouse.txt` everything is the same in all frames. In the pictures of all three at most 0.13 % of the pixels differ, nearly all by 1 of 255.
+
+State on 2026-12-30 for saves: each program loaded a save that the other one had made on the island. In the 371 frames after it all variables, random numbers
+and positions are the same. For 21 frames the flag 0x4000 of two objects (`BML1`, `BML3`) differs. Open.

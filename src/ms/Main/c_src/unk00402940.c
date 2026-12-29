@@ -41,7 +41,6 @@ void FUN_00402940()
 	for (i = 0; i < 9; i++)
 		FUN_0041c84a(g_unk0x009754e0[i]);
 	FUN_00405630();
-	_fcloseall();
 }
 
 // FUNCTION: ISLAND2 0x00402990
@@ -96,21 +95,10 @@ void FUN_00402990(char* cmdLine)
 // FUNCTION: ISLAND2 0x00402bac
 int FUN_00402bac(char* cmdLine)
 {
-	char* p;
-
 	FUN_00404170();
 	FUN_00403e10();
 	FUN_004041c5(FUN_00402940);
-	p = GetCommandLine();
-	if (*p == '"')
-		sscanf(p + 1, "%[^\"]", g_unk0x00975d38);
-	else
-		sscanf(p, "%[^\"]", g_unk0x00975d38);
-	p = strrchr(g_unk0x00975d38, '\\');
-	if (p) {
-		p[1] = 0;
-		_chdir(g_unk0x00975d38);
-	}
+	PlatformEnterGameFolder();
 	// The original has the whole path here. It overflows buffers such as fullPath[80] in FUN_0044120a if the game's folder has a long name.
 	strcpy(g_unk0x00975d38, "_Data\\");
 	FUN_00420a5b();
