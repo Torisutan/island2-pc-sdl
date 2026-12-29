@@ -29,6 +29,7 @@
 #include "unk0042a870.h"
 #include "unk004335a0.h"
 #include "unk00881b60.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z27TRX\\c_src\\trex.c"
@@ -735,8 +736,8 @@ int FUN_006a813c(struct sUnk00401b8e* a, struct sUnk006a847b* b)
 // FUNCTION: ISLAND2 0x006a8274
 void FUN_006a8274(struct sUnk00401b8e* a, struct sUnk00401b8e* b)
 {
-	float frame;
-	int anim;
+	float frame = UNSET_FLOAT;
+	int anim = UNSET_INT;
 
 	if (a) {
 		switch (FUN_0042332b(b->unk0x08)) {

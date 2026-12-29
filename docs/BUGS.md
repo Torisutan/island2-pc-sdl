@@ -8,7 +8,10 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_006fd1b0` (`Z40APO/Brickbot.c`) | Sets the entries 8 and 9 of an array of 8 | Fixed |
 | `SGwalk.c`, `skate.c` | `&normal.y > 0` tests the address, not the value, and is always true. Probably only slopes that face up were meant | Kept, the test is gone |
 | `Collision.c`, `length = ... + radius` | `radius` is not set yet | Kept: undefined, has to get the value the original sees |
-| `Human1.c`, `apex` and `downTime` | Not set if no jump is high enough | Kept: undefined |
-| `Z21FSH/unk0081b930.c`, `dist` | Not set in one branch | Kept: undefined |
+| `Human1.c`, `apex` and `downTime` | Not set if no jump is high enough | Kept, with the value of the original (`include/unset.h`) |
+| `Z21FSH/unk0081b930.c`, `dist` | Not set in one branch | Kept, with the value of the original |
+| 24 more files that include `unset.h` | Read local variables that were never set | Kept, with the value of the original |
+| `trex.c:389`, `zonebrp.c:201` | Read values behind a pointer that may not be set | Open |
+| `cUnk85a160::FUN_0085aefb` (`DirectMusic.cpp`) | Uses a collection of instruments without a test whether it was loaded | Fixed |
 | `Z22BIP/csplane.c`, `sprintf(text, "%6.3f", from)` | Passes a whole vector for one number. The text is not used | Kept |
 | `CSM/Convert.c` | `sscanf` with `%i` writes four bytes into variables of one and two | Kept: harmless only on little-endian computers and if the bytes behind them are set later |

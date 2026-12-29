@@ -13,6 +13,7 @@
 #include "unk0041aa00.h"
 #include "unk00421f40.h"
 #include "unk0042a870.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Turn2Pep.c"
@@ -216,7 +217,7 @@ int FUN_004ca6db(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float rate;
 	float angle;
 	float dist;
-	int moved;
+	int moved = UNSET_INT;
 	float speed;
 
 	found = 0;

@@ -26,6 +26,7 @@
 #include "unk0042b6c0.h"
 #include "unk00881810.h"
 #include "unk008819f0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z01BPK\\c_src\\skate.c"
@@ -1087,7 +1088,7 @@ void FUN_007eaf41(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk007eb09d* pThis;
-	int kind;
+	int kind = UNSET_INT;
 	struct Vector3 rayDown;
 	struct Vector3 start;
 	struct Vector3 dir;
@@ -1104,7 +1105,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	unsigned char enabled;
 	struct Vector3 nextPos;
 	struct sUnk00401b8e* hitFront;
-	float hFloor;
+	float hFloor = UNSET_FLOAT;
 	struct Vector3 norm;
 	struct Vector3 forward;
 	struct Vector3 curPos;

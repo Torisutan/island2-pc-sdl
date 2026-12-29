@@ -32,6 +32,7 @@
 #include "Common/Z03PPH/c_hdrs/PeppComp.h"
 #include "Common/Z03PPH/c_hdrs/PeppHse.h"
 #include "Common/Z03PPH/c_hdrs/unk005b8000.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z03PPH\\c_src\\GameLoop.c"
@@ -84,7 +85,7 @@ int FUN_005b71fa(int* a)
 	__int64 freq;
 	char text[32];
 	__int64 prevCount;
-	int prevFrame;
+	int prevFrame = UNSET_INT;
 	double fps1;
 
 	FUN_00429d30(4.0f, 100.0f, 800.0f, 500.0f, 0xffff, 1);

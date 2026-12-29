@@ -22,6 +22,7 @@
 #include "unk004335a0.h"
 #include "unk008765e0.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\BrickBot.c"
@@ -111,12 +112,12 @@ int FUN_004cb510(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 int FUN_004cb916(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
 	struct sUnk004cb510* pThis = (struct sUnk004cb510*) b;
-	int found;
+	int found = UNSET_INT;
 	float rnd;
 	float length;
 	int current;
 	int bDone;
-	int anim;
+	int anim = UNSET_INT;
 	float turn;
 	float time;
 

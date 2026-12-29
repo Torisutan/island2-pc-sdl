@@ -37,6 +37,7 @@
 #include "unk00881af0.h"
 #include "unk00881b60.h"
 #include "unk008825b0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z20DSP\\c_src\\GameLoop.c"
@@ -342,7 +343,7 @@ int FUN_0066ddd4(int* a)
 	int messageIndex;
 	int zoneHandle;
 	int action = 1;
-	int nextExit;
+	int nextExit = UNSET_INT;
 	// Unused space: one word that is not used.
 	int unused;
 	int gameState = 0;

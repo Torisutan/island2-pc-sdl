@@ -8,6 +8,7 @@
 #include "unk00404210.h"
 #include "unk00404d20.h"
 #include "vector.h"
+#include "unset.h"
 
 // A dialog that shows and moves the actors while the game runs.
 
@@ -254,7 +255,7 @@ void FUN_004024a1(HWND dialog)
 	HWND hList;
 	UINT i;
 	int wanted;
-	int pepIndex;
+	int pepIndex = UNSET_INT;
 	char* ai_text;
 	char* visible;
 	struct sUnk00401b8e* pActor;

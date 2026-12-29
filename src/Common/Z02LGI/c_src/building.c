@@ -18,6 +18,7 @@
 #include "unk004335a0.h"
 #include "unk00440fe0.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\building.c"
@@ -972,7 +973,7 @@ int FUN_004d08e6(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 {
 	struct sUnk004d08e6* pThis = (struct sUnk004d08e6*) b;
 	struct Vector3 pos;
-	int state;
+	int state = UNSET_INT;
 
 	COPY_POSITION(pos, a);
 	if (a->unk0x60 & 2) {

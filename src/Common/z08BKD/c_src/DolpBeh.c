@@ -11,6 +11,7 @@
 #include "SDMem2.h"
 #include "unk00421f40.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\DolpBeh.c"
@@ -34,7 +35,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct sUnk00521cd4* pMotion;
 	int falling;
 	float angle;
-	struct Vector3 oldPos;
+	struct Vector3 oldPos = UNSET_VECTOR;
 	struct Vector3 turned;
 	float ease;
 	float pitchDist;

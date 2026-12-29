@@ -6,6 +6,7 @@
 #include "unk0041aa00.h"
 #include "unk0041b4e0.h"
 #include "unk00421f40.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\CamBeh.c"
@@ -22,7 +23,7 @@ void FUN_00526390(struct Vector3* a)
 	float top;
 	float below;
 	float across;
-	float topBlend;
+	float topBlend = UNSET_FLOAT;
 	int i;
 	float shift;
 

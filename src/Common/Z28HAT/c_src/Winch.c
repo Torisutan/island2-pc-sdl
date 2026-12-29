@@ -15,6 +15,7 @@
 #include "unk00421f40.h"
 #include "unk004296d0.h"
 #include "unk0042a870.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\Winch.c"
@@ -43,7 +44,7 @@ int FUN_0055e4d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int bHit;
 	int joint;
 	struct Vector3 offset;
-	struct Vector3 where;
+	struct Vector3 where = UNSET_VECTOR;
 	struct Vector3 vec;
 	struct Vector3 hitPos;
 	struct Vector3 unused;

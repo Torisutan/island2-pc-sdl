@@ -33,6 +33,7 @@
 #include "unk00881810.h"
 #include "unk00881b60.h"
 #include "unk008825b0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z20DSP\\c_src\\SpeedStr.c"
@@ -352,7 +353,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	else {
 		// Evidence: more and playback are never set, so the call that read the recording is gone.
-		int more;
+		int more = UNSET_INT;
 
 		if (more == 0)
 			FUN_004114b7(255, 7);
@@ -1057,7 +1058,7 @@ int FUN_00675279(struct sUnk006725c7* a)
 {
 	int done = 0;
 	float time = a->unk0x7c;
-	float scale;
+	float scale = UNSET_FLOAT;
 	float ratio;
 	float base;
 

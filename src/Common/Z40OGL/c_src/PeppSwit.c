@@ -33,6 +33,7 @@
 #include "Common/Z40OGL/c_hdrs/PeppSwit.h"
 #include "Common/Z40OGL/c_hdrs/unk0077a510.h"
 #include "Common/Z40OGL/c_hdrs/unk007a8530.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z40OGL\\c_src\\PeppSwit.c"
 
@@ -462,7 +463,7 @@ int FUN_0077c588(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 offset;
 	struct Vector3 upward;
 	struct Vector3 probe;
-	struct sUnk00401b8e* res;
+	struct sUnk00401b8e* res = (struct sUnk00401b8e*) UNSET_INT;
 	int flag;
 	struct Vector3 end;
 	struct Vector3 towards;

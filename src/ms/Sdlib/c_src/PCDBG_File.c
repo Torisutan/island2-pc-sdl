@@ -247,6 +247,23 @@ struct sUnk0041caf4* FUN_0041cb33(struct sUnk0041c50d* arc, struct sUnk0041ca44*
 	return FUN_0041cb33(arc, entry + 1, args, argc, count - 1);
 }
 
+// The program names the folder of its texts "English". In editions for other languages that folder is "Data", and so it is in their programs.
+// Writes the other name and returns 1 if there is one.
+static int OtherLanguage(char* out, char* name)
+{
+	static const char english[] = "english";
+	const int length = sizeof(english) - 1;
+	char* p;
+
+	for (p = name; *p; p++) {
+		if ((*p == '/' || *p == '\\') && !strnicmp(p + 1, english, length) && (p[1 + length] == '/' || p[1 + length] == '\\')) {
+			sprintf(out, "%.*sData%s", (int) (p + 1 - name), name, p + 1 + length);
+			return 1;
+		}
+	}
+	return 0;
+}
+
 // FUNCTION: ISLAND2 0x0041cbef
 FILE* FUN_0041cbef(char* name, char* mode)
 {
@@ -301,6 +318,8 @@ FILE* FUN_0041cbef(char* name, char* mode)
 				return (FILE*) cur;
 		}
 	}
+	if (OtherLanguage(fullpath, name))
+		return FUN_0041cbef(fullpath, mode);
 	return 0;
 }
 
@@ -355,6 +374,8 @@ int FUN_0041cec4(char* name, int mode)
 				return res;
 		}
 	}
+	if (OtherLanguage(fullpath, name))
+		return FUN_0041cec4(fullpath, mode);
 	return access(name, mode);
 }
 

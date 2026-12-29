@@ -3,7 +3,7 @@
 | Step | State |
 |---|---|
 | 1. The whole game builds with CMake and a current compiler | done: 32-bit Windows, with Clang on Linux |
-| 2. Reference build: that program runs with the original's DirectX parts and reaches the first island | begun, needs the game's files |
+| 2. Reference build: that program runs with the original's DirectX parts and reaches the first island | the main menu runs with the files of the German edition; the island is next |
 | 3. Tests: fixed random numbers, scripted input, a hash of the game's state per frame, pictures; compared with the original | |
 | 4. Platform layer with SDL3: window, events, time, files, settings, input | |
 | 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | |

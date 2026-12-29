@@ -12,6 +12,7 @@
 #include "unk004296d0.h"
 #include "unk00881810.h"
 #include "maths.h"
+#include "unset.h"
 
 #define FAR_AWAY 99999.0f
 
@@ -93,7 +94,7 @@ void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk004
 	struct Vector3 side;
 	float wave;
 	struct Vector3 camera;
-	float dist;
+	float dist = UNSET_FLOAT;
 	float scale;
 
 	up.x = 0.0f;

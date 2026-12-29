@@ -19,6 +19,7 @@
 #include "unk00420990.h"
 #include "unk00421f40.h"
 #include "unk004296d0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\Topping.c"
@@ -44,7 +45,7 @@ void FUN_00710c3e(struct sUnk00710c3e* a, struct Vector3* b)
 {
 	float height;
 	float age;
-	float toX;
+	float toX = UNSET_FLOAT;
 	float fraction;
 	float endTime;
 

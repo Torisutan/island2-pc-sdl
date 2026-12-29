@@ -24,6 +24,7 @@
 #include "unk0041dcc0.h"
 #include "unk0041df20.h"
 #include "unk00420990.h"
+#include "CrashLog.h"
 
 // Starts the game.
 
@@ -58,6 +59,9 @@ void FUN_00402990(char* cmdLine)
 		if (argv[i][0] == '/' || argv[i][0] == '-') {
 			if (!stricmp(argv[i] + 1, "safe"))
 				safe = 1;
+			// The original has the variable but no option for it.
+			if (!stricmp(argv[i] + 1, "nomovies"))
+				nomovie = 1;
 		}
 	}
 	g_unk0x00975d28 = 1;
@@ -134,6 +138,7 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	int i;
 	SECURITY_ATTRIBUTES saAttr;
 
+	StartCrashLog();
 	strcpy(line, lpCmdLine);
 	FUN_00420722(line, argv, &argc);
 	for (i = 0; i < argc; i++) {

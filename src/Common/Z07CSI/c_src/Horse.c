@@ -25,6 +25,7 @@
 #include "unk00881810.h"
 #include "unk008819f0.h"
 #include "maths.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z07CSI\\c_src\\Horse.c"
@@ -99,7 +100,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 vNewPos;
 	struct sUnk00401b8e* hitActor;
 	char bEnded;
-	unsigned char noGround;
+	unsigned char noGround = UNSET_CHAR;
 	short curAnim;
 	short frontSurf;
 	short moveType;
