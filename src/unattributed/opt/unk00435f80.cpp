@@ -3,6 +3,7 @@
 #include <string.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "AIT2BFile.h"
 #include "CParticleSwirl.h"
 #include "PCDBG_File.h"
@@ -53,28 +54,24 @@ void FUN_00435ff0(struct sUnk008613f8* a, class cUnk436260* b)
 // FUNCTION: ISLAND2 0x00436150
 int FUN_00436150(char* extension, char* path)
 {
-	WIN32_FIND_DATA data;
-	char pattern[260];
+	struct PlatformSearch* search;
+	const char* found;
 	char file[260];
 	char name[32];
-	HANDLE find;
 	struct sUnk008613f8* lines;
 	int next;
 	int count = 0;
 
-	sprintf(pattern, "%s*.%s", path, extension);
-	find = FindFirstFile(pattern, &data);
-	if (find != INVALID_HANDLE_VALUE) {
-		do {
-			sprintf(file, "%s%s", path, data.cFileName);
-			lines = FUN_008613f8(file, 1);
-			if (lines) {
-				FUN_0086184b(lines);
-				count++;
-			}
-		} while (FindNextFile(find, &data));
+	search = PlatformStartSearch(path, extension);
+	while ((found = PlatformNextFile(search))) {
+		sprintf(file, "%s%s", path, found);
+		lines = FUN_008613f8(file, 1);
+		if (lines) {
+			FUN_0086184b(lines);
+			count++;
+		}
 	}
-	FindClose(find);
+	PlatformEndSearch(search);
 	if (!count) {
 		next = FUN_0041d281(path, extension, name);
 		while (next) {

@@ -78,6 +78,11 @@ void FUN_0040ed70(unsigned int a, float b, int c);
 int FUN_0040ee10(int a, int b, char* c, ...);
 void FUN_0040f5e0(int* a, int* b, int c, char* d, ...);
 int FUN_0040f6d0(int a);
+
+// Only in the German program (0x40f340): the large font is smaller there, and its lines hold more letters.
+extern float g_fontScale[NUM_FONTS];	// 0x895654
+extern float g_lineScale;				// 0x89565c
+void MakeLargeFontSmaller(void);
 void FUN_0040f720();
 
 #endif

@@ -26,6 +26,7 @@
 #include "unk0041df20.h"
 #include "unk00420990.h"
 #include "CrashLog.h"
+#include "SDText.h"
 
 // Starts the game.
 
@@ -40,7 +41,6 @@ void FUN_00402940()
 	for (i = 0; i < 9; i++)
 		FUN_0041c84a(g_unk0x009754e0[i]);
 	FUN_00405630();
-	_fcloseall();
 }
 
 // FUNCTION: ISLAND2 0x00402990
@@ -95,21 +95,10 @@ void FUN_00402990(char* cmdLine)
 // FUNCTION: ISLAND2 0x00402bac
 int FUN_00402bac(char* cmdLine)
 {
-	char* p;
-
 	FUN_00404170();
 	FUN_00403e10();
 	FUN_004041c5(FUN_00402940);
-	p = GetCommandLine();
-	if (*p == '"')
-		sscanf(p + 1, "%[^\"]", g_unk0x00975d38);
-	else
-		sscanf(p, "%[^\"]", g_unk0x00975d38);
-	p = strrchr(g_unk0x00975d38, '\\');
-	if (p) {
-		p[1] = 0;
-		_chdir(g_unk0x00975d38);
-	}
+	PlatformEnterGameFolder();
 	// The original has the whole path here. It overflows buffers such as fullPath[80] in FUN_0044120a if the game's folder has a long name.
 	strcpy(g_unk0x00975d38, "_Data\\");
 	FUN_00420a5b();
@@ -124,6 +113,15 @@ int FUN_00402bac(char* cmdLine)
 	g_unk0x009754e0[7] = FUN_0041c50d("_data\\SwapText.bob");
 	g_unk0x009754e0[8] = FUN_0041c50d("_data\\GENERICBITS.bob");
 	FUN_0041c500(1);
+	// The German program takes the name in the title from its texts.
+	if (!IsEnglishEdition()) {
+		struct sUnk00421226* texts = FUN_00421226("_data/messages/FE/English/IFC.str");
+		char title[260];
+
+		sprintf(title, "%s (c)2001 LEGO Company", FUN_00421888(texts, "LEVLGI"));
+		PlatformWindowTitle(title);
+		FUN_004216f7(texts);
+	}
 	FUN_00402990(cmdLine);
 	FUN_00404d43();
 	return 1;

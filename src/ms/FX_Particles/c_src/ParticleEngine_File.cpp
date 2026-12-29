@@ -2,6 +2,7 @@
 #include <string.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "AIT2BFile.h"
 #include "CParticleActionManager.h"
 #include "CParticleSwirl.h"
@@ -177,22 +178,18 @@ void FUN_00434c40()
 // FUNCTION: ISLAND2 0x00434df0
 void FUN_00434df0(char* path)
 {
-	WIN32_FIND_DATA data;
-	char pattern[260];
+	struct PlatformSearch* search;
+	const char* found;
 	char name[32];
-	HANDLE find;
 	int file;
 	int i = 0;
 
-	sprintf(pattern, "%s*.app", path);
-	find = FindFirstFile(pattern, &data);
-	if (find != INVALID_HANDLE_VALUE) {
-		do {
-			FUN_00434eb0(path, data.cFileName, i);
-			i++;
-		} while (FindNextFile(find, &data));
+	search = PlatformStartSearch(path, "app");
+	while ((found = PlatformNextFile(search))) {
+		FUN_00434eb0(path, (char*) found, i);
+		i++;
 	}
-	FindClose(find);
+	PlatformEndSearch(search);
 	if (!i) {
 		file = FUN_0041d281(path, "app", name);
 		while (file) {
@@ -300,22 +297,18 @@ void FUN_00434f20(struct sUnk008613f8* a, class cUnk436970* b)
 // FUNCTION: ISLAND2 0x004351e0
 void FUN_004351e0(char* path)
 {
-	WIN32_FIND_DATA data;
-	char pattern[260];
+	struct PlatformSearch* search;
+	const char* found;
 	char name[32];
-	HANDLE find;
 	int file;
 	int i = 0;
 
-	sprintf(pattern, "%s*.mov", path);
-	find = FindFirstFile(pattern, &data);
-	if (find != INVALID_HANDLE_VALUE) {
-		do {
-			FUN_004352a0(path, data.cFileName, i);
-			i++;
-		} while (FindNextFile(find, &data));
+	search = PlatformStartSearch(path, "mov");
+	while ((found = PlatformNextFile(search))) {
+		FUN_004352a0(path, (char*) found, i);
+		i++;
 	}
-	FindClose(find);
+	PlatformEndSearch(search);
 	if (!i) {
 		file = FUN_0041d281(path, "mov", name);
 		while (file) {
@@ -400,22 +393,18 @@ void FUN_00435310(struct sUnk008613f8* a, class cUnk43b800* b)
 // FUNCTION: ISLAND2 0x00435550
 void FUN_00435550(char* path)
 {
-	WIN32_FIND_DATA data;
-	char pattern[260];
+	struct PlatformSearch* search;
+	const char* found;
 	char name[32];
-	HANDLE find;
 	int file;
 	int i = 0;
 
-	sprintf(pattern, "%s*.emi", path);
-	find = FindFirstFile(pattern, &data);
-	if (find != INVALID_HANDLE_VALUE) {
-		do {
-			FUN_00435610(path, data.cFileName, i);
-			i++;
-		} while (FindNextFile(find, &data));
+	search = PlatformStartSearch(path, "emi");
+	while ((found = PlatformNextFile(search))) {
+		FUN_00435610(path, (char*) found, i);
+		i++;
 	}
-	FindClose(find);
+	PlatformEndSearch(search);
 	if (!i) {
 		file = FUN_0041d281(path, "emi", name);
 		while (file) {
@@ -490,21 +479,18 @@ void FUN_00435680(struct sUnk008613f8* a, struct sUnk0043bab0* b)
 // FUNCTION: ISLAND2 0x004357f0
 void FUN_004357f0(char* path)
 {
-	WIN32_FIND_DATA data;
-	char pattern[260];
+	struct PlatformSearch* search;
+	const char* found;
 	char name[32];
-	HANDLE find;
 	int file;
 	int i = 0;
 
-	sprintf(pattern, "%s*.par", path);
-	find = FindFirstFile(pattern, &data);
-	if (find != INVALID_HANDLE_VALUE) {
-		do {
-			FUN_004358b0(path, data.cFileName, i);
-			i++;
-		} while (FindNextFile(find, &data));
+	search = PlatformStartSearch(path, "par");
+	while ((found = PlatformNextFile(search))) {
+		FUN_004358b0(path, (char*) found, i);
+		i++;
 	}
+	PlatformEndSearch(search);
 	if (!i) {
 		file = FUN_0041d281(path, "par", name);
 		while (file) {
@@ -514,7 +500,6 @@ void FUN_004357f0(char* path)
 		}
 	}
 	FUN_00435920();
-	FindClose(find);
 }
 
 // FUNCTION: ISLAND2 0x004358b0
@@ -647,22 +632,18 @@ void FUN_00435af0(class cUnk43b4e0* a)
 // FUNCTION: ISLAND2 0x00435ec0
 void FUN_00435ec0(char* path)
 {
-	WIN32_FIND_DATA data;
-	char pattern[260];
+	struct PlatformSearch* search;
+	const char* found;
 	char name[32];
-	HANDLE find;
 	int file;
 	int i = 0;
 
-	sprintf(pattern, "%s*.swl", path);
-	find = FindFirstFile(pattern, &data);
-	if (find != INVALID_HANDLE_VALUE) {
-		do {
-			FUN_00435f80(path, data.cFileName, i);
-			i++;
-		} while (FindNextFile(find, &data));
+	search = PlatformStartSearch(path, "swl");
+	while ((found = PlatformNextFile(search))) {
+		FUN_00435f80(path, (char*) found, i);
+		i++;
 	}
-	FindClose(find);
+	PlatformEndSearch(search);
 	if (!i) {
 		file = FUN_0041d281(path, "swl", name);
 		while (file) {

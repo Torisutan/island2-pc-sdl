@@ -19,3 +19,12 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_008588a1` (`SoundClass.cpp`) | Uses a MIDI driver that could not be opened | Fixed |
 | `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept |
 | German program only, `0x42ff8e` | The first speech after the start waits for six frames, but the cutscene takes that for its end: the mouth does not move during the first line | Kept with the files of that edition |
+| `FUN_004d5453` (`SupaStat.c`) | What carries the player up overshoots its height by up to 0.8 | As in the edition: the German program has it fixed |
+| `cUnk8620c0::FUN_0086a900` (`unk0086a6b0.cpp`) | Reads `kinds[2]` of an array of 2. The original finds a pointer there, which is never equal; another compiler can draw parts of a model twice, and the shadow of the skateboard was too dark | Fixed |
+| German program only, `FUN_004205c1` | Takes the first character off every name of a button for the hints, for the `!` before it. `MOUSE1` and `JOY:1` have none and lose a letter | Kept with the files of that edition |
+| German program only, `0x432742` | Takes the names of the French keyboard if it does not know the language | Kept with the files of that edition |
+| `FUN_007a87f3` (`z60FRE/GameLoop.c`), `nextLevel` and `prevStatus` | Not set if a save made in the main menu itself (zone 0) is loaded: the port ends, the German program goes to zone 1. The game writes such a file only as `SaveDef.lgo`, not into a slot | Open, does not happen in play |
+| `FUN_0041487e` (`unk00412d60.c`) | Is meant to delete a save, but calls `_rmdir` on a file | Kept |
+| `FUN_0042aa40` (`unk0042a870.cpp`) | The length of a frame may only grow by a factor, so after a frame of length 0 the game stands still for good. After a load there is no protection from it | Kept: no real frame takes no time |
+| German program only, `0x40b47d` | Gives the place of the text for loading in pixels to a function that wants it for a width of 640, so the text is below the picture at high resolutions | Kept with the files of that edition |
+| `FUN_0041eabf`, `FUN_0041e534`, `FUN_0041f155` (`SDPad.cpp`) | Clear the states of the frame before, so `FUN_0041f4ba`, which asks whether a key was just pressed, is true as long as it is held | Kept |

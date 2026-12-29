@@ -1,0 +1,10 @@
+# The arrow in the main menu: beside the panel, over it, on a line of it; a click; and out of the screen.
+1.15 mouse 10,4 10
+1.27 picture
+1.28 mouse 14,18 10
+1.40 picture
+1.41 button 0 2
+1.50 picture
+1.51 mouse 400,-300 10
+1.63 picture
+1.64 quit

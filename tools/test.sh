@@ -16,7 +16,7 @@ run() {
 	mkdir -p "$output/$name"
 	[ -d "$folder" ] || cp -r --reflink=auto "$ISLAND2_GAME" "$folder"
 	find "$folder" -maxdepth 1 \( -name 'test*.bmp' -o -name test.log -o -name crash.log \) -delete
-	cp "$program" "tests/$name.txt" "$folder/"
+	cp "$program" "$(dirname "$program")/SDL3.dll" "tests/$name.txt" "$folder/"
 	SCREEN=640x480 PICTURES=30 tools/winerun.sh "$folder" "$output/$name" "${SECONDS_LIMIT:-80}" island2.exe /nomutex /nomovies "/test:$name.txt" > /dev/null
 	if [ -f "$folder/crash.log" ]; then
 		echo "$name: CRASHED"

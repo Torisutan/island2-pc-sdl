@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <d3d.h>
 
+#include "Platform.h"
 #include "ModelIni.h"
 #include "SDMode.h"
 #include "unk0040a640.h"
@@ -41,7 +42,7 @@ void cUnk8620c0::FUN_00864e60()
 		class cUnk8620c0* mesh;
 
 		sprintf(name, "c:\\DData\\Zone%d.obj", i);
-		fp = fopen(name, "wt");
+		fp = PlatformOpen(name, "wt");
 		mesh = unk0x74[i];
 		for (j = 0; j < mesh->unk0x24; j++) {
 			for (k = 0; k < mesh->unk0x28[j].unk0x0c; k++)
@@ -103,7 +104,7 @@ void cUnk8620c0::FUN_00865050(char* a, int b)
 	if (!FUN_0040a830(folder))
 		_mkdir(folder);
 	_chdir(folder);
-	fp = fopen("Info.dat", "wb");
+	fp = PlatformOpen("Info.dat", "wb");
 	fwrite(unk0x44, 1, 12, fp);
 	fwrite(&b, 1, 4, fp);
 	fclose(fp);

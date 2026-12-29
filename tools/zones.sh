@@ -19,7 +19,7 @@ work() {
 	[ -d "$folder" ] || cp -r --reflink=auto "$ISLAND2_GAME" "$folder"
 	mkdir -p "$output/wine$worker"
 	[ -z "${WINEPREFIX_TEMPLATE:-}" ] || [ -d "$output/wine$worker/prefix" ] || cp -r "$WINEPREFIX_TEMPLATE" "$output/wine$worker/prefix"
-	cp "$program" tools/zones.txt "$folder/"
+	cp "$program" "$(dirname "$program")/SDL3.dll" tools/zones.txt "$folder/"
 	for zone; do
 		find "$folder" -maxdepth 1 \( -name 'test*.bmp' -o -name test.log -o -name crash.log \) -delete
 		log=$folder/test.log

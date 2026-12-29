@@ -1,3 +1,4 @@
+#include "Platform.h"
 #include "Material2.h"
 
 #include "SDMem2.h"
@@ -10,6 +11,9 @@
 #include "NewFont.h"
 #include "unk00414d00.h"
 #include "unk004296d0.h"
+#include "PCDBG_File.h"
+#include "SDText.h"
+#include "SGPauseM.h"
 
 #include <stdio.h>
 
@@ -550,7 +554,12 @@ int FUN_004060b0(int a, char* b, int c)
 	OutputDebugString(text);
 	for (i = 0; i < g_unk0x00976058.unk0x04[c].unk0x114.unk0x00; i++) {
 		if (g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x10) {
-			if (count == a)
+			if (count == a && !IsEnglishEdition()) {
+				// The German program takes the words from its texts.
+				sprintf(text, "%dx%d", g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x00, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x04);
+				sprintf(b, "%s %s", text, FUN_00421888(g_unk0x00974450.unk0x70, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? (char*) "FEHIGH" : (char*) "FELOW"));
+			}
+			else if (count == a)
 				sprintf(b, "%dx%d Res=%s", g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x00, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x04, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? "Hi" : "Low");
 			count++;
 		}
@@ -670,7 +679,7 @@ void FUN_004065a0()
 	FILE* fp;
 	int i, j;
 
-	fp = fopen(g_unk0x0088fb6c, "wb");
+	fp = PlatformOpen(g_unk0x0088fb6c, "wb");
 	if (fp) {
 		fwrite(&g_unk0x00976058.unk0x00, 1, sizeof(int), fp);
 		for (i = 0; i < g_unk0x00976058.unk0x00; i++) {
@@ -692,7 +701,7 @@ void FUN_004065a0()
 // FUNCTION: ISLAND2 0x00406710
 int FUN_00406710(struct sUnk004050f0* a)
 {
-	fopen(g_unk0x0088fb6c, "rb");
+	PlatformOpen(g_unk0x0088fb6c, "rb");
 	return 0;
 }
 
@@ -734,7 +743,7 @@ void cUnk406760::FUN_004067f0(char* name)
 	DWORD value;
 	int i;
 
-	fp = fopen(name, "wt");
+	fp = PlatformOpen(name, "wt");
 	if (fp) {
 		for (i = 0; i < NUM_RENDER_STATES; i++) {
 			FUN_0040a8f0(g_unk0x00976078->GetRenderState(g_unk0x0088fcb8[i], &value));
@@ -751,7 +760,7 @@ void cUnk406760::FUN_00406860(char* name, int stage)
 	DWORD value;
 	int i;
 
-	fp = fopen(name, "wt");
+	fp = PlatformOpen(name, "wt");
 	if (fp) {
 		for (i = 0; i < NUM_STAGE_STATES; i++) {
 			FUN_0040a8f0(g_unk0x00976078->GetTextureStageState(stage, g_unk0x0088fd58[i], &value));

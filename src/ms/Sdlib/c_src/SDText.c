@@ -4,6 +4,8 @@
 #include <string.h>
 
 #include "SD2d.h"
+#include "NewFont.h"
+#include "PCDBG_File.h"
 #include "SDFile.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -285,6 +287,12 @@ char* FUN_00421888(struct sUnk00421226* a, char* b, ...)
 	return str;
 }
 
+// In the German program there is one more character between the sign and the number of the value, which is not used.
+static char* SkipSize(char* p, unsigned char sign)
+{
+	return !IsEnglishEdition() && (unsigned char) *p != sign ? p + 1 : p;
+}
+
 // FUNCTION: ISLAND2 0x004218b9
 char* FUN_004218b9(struct sUnk00421226* a, char* b, va_list c)
 {
@@ -302,12 +310,15 @@ char* FUN_004218b9(struct sUnk00421226* a, char* b, va_list c)
 				ch -= 0x20;
 			switch (ch) {
 			case '%':
+				pStr = SkipSize(pStr, ch);
 				FUN_00421ad5(c, "%d", &dest, ch, *pStr++);
 				break;
 			case '$':
+				pStr = SkipSize(pStr, ch);
 				FUN_00421ad5(c, "%s", &dest, ch, *pStr++);
 				break;
 			case '&':
+				pStr = SkipSize(pStr, ch);
 				FUN_00421ad5(c, "%x", &dest, ch, *pStr++);
 				break;
 			case '\\': {
@@ -414,6 +425,8 @@ void FUN_00421cc4(struct sUnk00421226* a, int b, char* c, unsigned char d, unsig
 	unsigned short height;
 	unsigned short left;
 
+	if (b == 1)
+		h = (unsigned char) (int) (h * g_lineScale);
 	if (!a)
 		str = c;
 	else

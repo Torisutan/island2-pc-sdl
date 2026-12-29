@@ -1,0 +1,21 @@
+# The pause menu on the island: options, controls and the names of the keys, switches, picture, save slots.
+1.30 key RETURN 3
+1.60 key RETURN 3
+2.150 key ESCAPE 3
+2.180 key DOWN 3
+2.190 key DOWN 3
+2.200 key DOWN 3
+2.205 picture
+2.210 key RETURN 3
+2.240 key RETURN 3
+2.265 picture
+2.270 key RETURN 3
+2.300 picture
+2.310 key DOWN 3
+2.320 key DOWN 3
+2.330 key DOWN 3
+2.340 key DOWN 3
+2.350 key DOWN 3
+2.360 key DOWN 3
+2.390 picture
+2.391 quit

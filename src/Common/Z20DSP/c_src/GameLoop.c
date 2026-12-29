@@ -2,6 +2,8 @@
 #include <math.h>
 #include <stdio.h>
 
+#include "Platform.h"
+#include "unk00404210.h"
 #include "Common/Z20DSP/c_hdrs/GameLoop.h"
 #include "Common/Z20DSP/c_hdrs/Init.h"
 #include "Common/Z20DSP/c_hdrs/unk0066e6a0.h"
@@ -373,14 +375,9 @@ restart:
 	said = 0;
 	while (action == 1) {
 		if (g_unk0x009765d4 == 0) {
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 543, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+			PlatformWaitEvent();
+			if (FUN_00404560())
+				SDERROR_ASSERT(4, FILE_NAME, 543, ("Windows Shutdown"));
 			continue;
 		}
 		FUN_0041f6e1();
@@ -560,16 +557,11 @@ restart:
 		FUN_0041dfdd();
 		{
 			// Unused space: two words that are not used.
-			MSG msg;
 			int j;
 			int i;
 
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 772, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+			if (FUN_00404560())
+				SDERROR_ASSERT(4, FILE_NAME, 772, ("Windows Shutdown"));
 		}
 	}
 	if (action == 3) {

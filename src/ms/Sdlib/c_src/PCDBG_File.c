@@ -1,8 +1,8 @@
-#include <io.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#include "Platform.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "SDSplit.h"
@@ -95,7 +95,7 @@ int FUN_0041c50d(char* a)
 	}
 	if (!arc)
 		return 0xbabababa;
-	arc->unk0x10 = fopen(a, "rb");
+	arc->unk0x10 = PlatformOpen(a, "rb");
 	if (!arc->unk0x10) {
 		FUN_0041c050(arc);
 		return 0xbabababa;
@@ -103,7 +103,7 @@ int FUN_0041c50d(char* a)
 	strcpy(name, a);
 	i = strlen(name);
 	name[i - 1] = 'd';
-	f = fopen(name, "rb");
+	f = PlatformOpen(name, "rb");
 	if (!f) {
 		fclose(arc->unk0x10);
 		FUN_0041c050(arc);
@@ -269,7 +269,7 @@ void UseLanguageFolder(char* name)
 {
 	char other[256];
 
-	if (access(name, 0) && OtherLanguage(other, name) && !access(other, 0))
+	if (!PlatformExists(name) && OtherLanguage(other, name) && PlatformExists(other))
 		strcpy(name, other);
 }
 
@@ -281,7 +281,7 @@ int IsEnglishEdition()
 
 	if (english < 0) {
 		sprintf(name, "%ssounds/speech/English", g_unk0x00975d38);
-		english = !access(name, 0);
+		english = PlatformExists(name);
 	}
 	return english;
 }
@@ -307,7 +307,7 @@ FILE* FUN_0041cbef(char* name, char* mode)
 		memcpy(&g_unk0x009ccc10, "BOBF", 4);
 		g_unk0x009ccc1c = 1;
 	}
-	fp = fopen(name, mode);
+	fp = PlatformOpen(name, mode);
 	if (fp)
 		return fp;
 	if (mode[0] != 'r' && mode[0] != 'R')
@@ -365,9 +365,8 @@ int FUN_0041cec4(char* name, int mode)
 		memcpy(&g_unk0x009ccc10, "BOBF", 4);
 		g_unk0x009ccc1c = 1;
 	}
-	res = access(name, mode);
-	if (!res)
-		return res;
+	if (PlatformExists(name))
+		return 0;
 	strcpy(buffer, g_unk0x00975d38);
 	FUN_00420620(buffer, cwdparts, &ndirs, "\\/");
 	ndirs--;
@@ -398,7 +397,7 @@ int FUN_0041cec4(char* name, int mode)
 	}
 	if (OtherLanguage(fullpath, name))
 		return FUN_0041cec4(fullpath, mode);
-	return access(name, mode);
+	return -1;
 }
 
 // FUNCTION: ISLAND2 0x0041d19a

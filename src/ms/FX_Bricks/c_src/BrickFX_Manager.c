@@ -4,6 +4,7 @@
 #include "Common/CSM/c_hdrs/Loader.h"
 #include "Common/CSM/c_hdrs/TDict.h"
 #include "notset.h"
+#include "PCDBG_File.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "TBrickModel.h"
@@ -170,7 +171,8 @@ void FUN_0042e8c0(void* a, int b)
 			}
 			step = FUN_00411495(morph->unk0x170c);
 			step %= morph->unk0x1723;
-			if (step != morph->unk0x1727) {
+			// The German program also does this if unk0x1724 is set.
+			if (step != morph->unk0x1727 || (!IsEnglishEdition() && morph->unk0x1724)) {
 				int frames;
 
 				g_unk0x008a0850 = 1.0f / g_unk0x008a4b48;

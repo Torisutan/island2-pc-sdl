@@ -81,7 +81,6 @@ int FUN_0081c6d3(char* name, HWND window, int a)
 	int i;
 	int j;
 	int k;
-	MSG msg;
 
 	if (g_unk0x05d516e8)
 		return 0;
@@ -104,10 +103,8 @@ int FUN_0081c6d3(char* name, HWND window, int a)
 	count = 0;
 	FUN_0042002b(0);
 	while (!FUN_0081cea0() && !quit) {
-		if (PeekMessage(&msg, g_unk0x05d516ec, 0, 0, PM_REMOVE)) {
-			TranslateMessage(&msg);
-			DispatchMessage(&msg);
-		}
+		if (FUN_00404560())
+			quit = 1;
 		PlatformSleep(0);
 	}
 	FUN_0081cd16();
@@ -127,7 +124,12 @@ int FUN_0081c850(char* name)
 	MultiByteToWideChar(CP_ACP, 0, name, -1, wFile, MAX_PATH);
 	FUN_0081d1ce(hr = CoCreateInstance(CLSID_FilterGraph, NULL, CLSCTX_INPROC_SERVER, IID_IGraphBuilder, (void**) &g_unk0x05d516f4), FILE_NAME, 87);
 	if (SUCCEEDED(hr)) {
-		FUN_0081d1ce(hr = g_unk0x05d516f4->RenderFile(wFile, NULL), FILE_NAME, 92);
+		// The original waits forever for the end of a movie that is not there. It never lacks one, because it asks for its disc.
+		if (FAILED(g_unk0x05d516f4->RenderFile(wFile, NULL))) {
+			g_unk0x05d516f4->Release();
+			g_unk0x05d516f4 = NULL;
+			return 1;
+		}
 		FUN_0081d1ce(hr = g_unk0x05d516f4->QueryInterface(IID_IMediaControl, (void**) &g_unk0x05d516f8), FILE_NAME, 95);
 		FUN_0081d1ce(hr = g_unk0x05d516f4->QueryInterface(IID_IMediaEventEx, (void**) &g_unk0x05d516fc), FILE_NAME, 96);
 		FUN_0081d1ce(hr = g_unk0x05d516f4->QueryInterface(IID_IMediaSeeking, (void**) &g_unk0x05d5170c), FILE_NAME, 97);

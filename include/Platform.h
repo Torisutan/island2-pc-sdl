@@ -1,7 +1,9 @@
 #ifndef PLATFORM_H
 #define PLATFORM_H
 
-// What the game takes from outside: the time, the seed of its random numbers, the keys; and the end of its frames.
+#include <stdio.h>
+
+// What the game takes from outside: the time, the seed of its random numbers, the window, the keys; and the end of its frames.
 // In test mode (/test:<script>, see docs/TESTING.md) all of it is fixed, so that two runs are the same.
 
 // Milliseconds, like GetTickCount.
@@ -11,6 +13,60 @@ long long PlatformCounter();
 long long PlatformCounterFrequency();
 int PlatformSeed();
 void PlatformSleep(int milliseconds);
+// The same without test mode (src/platform/sdl/Time.cpp).
+unsigned long SystemTicks();
+long long SystemCounter();
+long long SystemCounterFrequency();
+void SystemSleep(int milliseconds);
+
+// Files, named as on Windows: \ or / between the folders, no difference between upper and lower case. Names are relative to the folder of the game.
+FILE* PlatformOpen(const char* name, const char* mode);
+int PlatformExists(const char* name);
+// In a folder for this user, if the one of the game cannot be written to.
+FILE* PlatformOpenUserFile(const char* name, const char* mode);
+// The names of all files in a folder with an extension, sorted. PlatformNextFile returns NULL after the last one.
+struct PlatformSearch;
+struct PlatformSearch* PlatformStartSearch(const char* folder, const char* extension);
+const char* PlatformNextFile(struct PlatformSearch* search);
+void PlatformEndSearch(struct PlatformSearch* search);
+// Makes the folder of the program the current one.
+void PlatformEnterGameFolder();
+
+// The window. It has no border until PlatformShowInWindow, because DirectDraw fills the screen with it.
+void PlatformOpenWindow(const char* title, int width, int height);
+void PlatformWindowTitle(const char* title);
+void PlatformShowInWindow(int width, int height);
+void PlatformMinimize();
+void PlatformRestore();
+// The HWND on Windows, for DirectX.
+void* PlatformNativeWindow();
+// Hides the mouse pointer and keeps it in the window; only its movement counts then.
+void PlatformCaptureMouse(int capture);
+
+enum {
+	PLATFORM_NOTHING,
+	PLATFORM_QUIT,
+	// The window has become the one that gets the keys, or another one has.
+	PLATFORM_ACTIVE,
+	PLATFORM_INACTIVE
+};
+// Takes the next event. After PLATFORM_QUIT it always returns that.
+int PlatformNextEvent();
+// Waits for an event, at most a tenth of a second.
+void PlatformWaitEvent();
+
+#define PLATFORM_KEYS 256
+#define PLATFORM_MOUSE_BUTTONS 8
+#define PLATFORM_AXES 6
+#define PLATFORM_JOYSTICK_BUTTONS 128
+// What is down has 0x80. The keys are numbered as in keynames.h.
+void PlatformKeys(unsigned char* keys);
+// How far the mouse has moved since the last call: right, down, and the wheel. Buttons: left, right, middle, two more.
+void PlatformMouse(int* move, unsigned char* buttons);
+void PlatformStartJoystick();
+void PlatformStopJoystick();
+// Axes from -65536 to 65536. Returns 0 if there is none.
+int PlatformJoystick(int* axes, unsigned char* buttons);
 
 // The zone given with /zone:<number>, to start there and not in the main menu; or -1.
 int PlatformStartZone();
@@ -20,6 +76,8 @@ void StartTestMode(const char* commandLine);
 int IsTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.
 void TestModeKeys(unsigned char* keys);
+// The same for the mouse, as PlatformMouse gives it.
+void TestModeMouse(int* move, unsigned char* buttons);
 // Speech, for which the story waits, lasts as many frames as its length says (in milliseconds). The status is one of Miles: 4 plays, 2 is at the end.
 void TestModeStartStream(void* stream, int length);
 int TestModeStreamStatus(void* stream);

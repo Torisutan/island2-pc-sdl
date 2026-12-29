@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <d3d.h>
 
+#include "Platform.h"
 #include "assembly.h"
 #include "Lights.h"
 #include "Material2.h"
@@ -288,7 +289,7 @@ void FUN_008627f0(struct Vector3* a, struct Vector3* b, struct Vector3* c, struc
 // FUNCTION: ISLAND2 0x00862880
 void FUN_00862880(struct Vector3* a, struct Vector3* b, struct Vector3* c, struct Vector3* d)
 {
-	FILE* fp = fopen("c:\\Debug.obj", "wt");
+	FILE* fp = PlatformOpen("c:\\Debug.obj", "wt");
 	int i;
 
 	fprintf(fp, "v %f %f %f\n", a->x, a->y, a->z);

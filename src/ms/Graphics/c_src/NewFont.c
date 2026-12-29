@@ -36,6 +36,22 @@ float g_unk0x008954d0 = 786432.0f;
 float g_unk0x008954d4 = 1.0f;
 float g_unk0x008954d8 = 1.0f;
 
+float g_fontScale[NUM_FONTS] = {1.0f, 1.0f};
+float g_lineScale = 1.0f;
+
+void MakeLargeFontSmaller(void)
+{
+	g_fontScale[1] = 0.9f;
+	g_lineScale = 1.1111112f;
+}
+
+// The German program sets the size of the letters for the font, wherever it chooses one.
+static void SetLetterSize(int font)
+{
+	g_unk0x008954d4 = g_unk0x00976738 * g_fontScale[font] * (1.0f / 640.0f);
+	g_unk0x008954d8 = g_unk0x0097673c * g_fontScale[font] * (1.0f / 480.0f);
+}
+
 struct sUnk0097a208 g_unk0x0097a208;
 int g_unk0x0097a218;
 int g_unk0x0097a21c;
@@ -171,6 +187,8 @@ void FUN_0040ed70(unsigned int a, float b, int c)
 	g_unk0x0097a22c = b;
 	g_unk0x0097a234 = g_unk0x0097a248[c];
 	g_unk0x0097a238 = 1;
+	if (!IsEnglishEdition())
+		SetLetterSize(c);
 }
 
 // FUNCTION: ISLAND2 0x0040f2d0
@@ -255,8 +273,10 @@ int FUN_0040ee10(int a, int b, char* c, ...)
 		FUN_0040ed70(0, -1.0f, 0);
 	font = g_unk0x0097a234;
 	old = FUN_00407df0();
-	g_unk0x008954d4 = g_unk0x00976738 * (1.0f / 640.0f);
-	g_unk0x008954d8 = g_unk0x0097673c * (1.0f / 480.0f);
+	if (IsEnglishEdition()) {
+		g_unk0x008954d4 = g_unk0x00976738 * (1.0f / 640.0f);
+		g_unk0x008954d8 = g_unk0x0097673c * (1.0f / 480.0f);
+	}
 	if (FUN_00407df0())
 		FUN_00407db0(0);
 	va_start(args, c);
@@ -271,6 +291,12 @@ int FUN_0040ee10(int a, int b, char* c, ...)
 		if (letter == 0xa9) {
 			FUN_0040f2d0(font, 'O', (float) a, (float) b, 0.0001f, 3.0f);
 			FUN_0040f2d0(font, 'c', (float) a, (float) b, 0.0001f, -3.0f);
+		} else if (letter == 0x9c && !IsEnglishEdition()) {
+			// The German program writes O and E for this letter.
+			FUN_0040f2d0(font, 'O', (float) a, (float) b, 0.0001f, 0.0f);
+			a = (int) (font->unk0x10[font->unk0x14['O'] * font->unk0x0c + font->unk0x14[letter]] * g_unk0x008954d4 * 0.5f + a);
+			letter = 'E';
+			FUN_0040f2d0(font, letter, (float) a, (float) b, 0.0001f, 0.0f);
 		} else {
 			FUN_0040f2d0(font, letter, (float) a, (float) b, 0.0001f, 0.0f);
 		}
@@ -292,6 +318,8 @@ void FUN_0040f5e0(int* a, int* b, int c, char* d, ...)
 	int i;
 	va_list list;
 
+	if (!IsEnglishEdition())
+		SetLetterSize(c);
 	if (FUN_0040e8c0())
 		font = g_unk0x0097a248[0];
 	else
@@ -309,6 +337,8 @@ int FUN_0040f6d0(int a)
 {
 	struct sUnk0040e990* font;
 
+	if (!IsEnglishEdition())
+		SetLetterSize(a);
 	if (FUN_0040e8c0())
 		font = g_unk0x0097a248[0];
 	else

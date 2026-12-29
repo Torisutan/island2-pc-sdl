@@ -4,6 +4,7 @@
 #include <string.h>
 #include <time.h>
 
+#include "Platform.h"
 #include "Common/HUD/c_hdrs/DrawHUD.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -17,6 +18,7 @@
 #include "unk00421f40.h"
 #include "unk0042b6c0.h"
 #include "unk00440fe0.h"
+#include "PCDBG_File.h"
 
 // Saves and loads games. A save is a row of values, with a mark after each part:
 //   its size, 13, the zone, the time, the state of the story, the game's variables, the HUD, the camera, the animation of each
@@ -46,7 +48,7 @@
 // What the menu shows of a save.
 struct sUnk0097a36c {
 	int unk0x00; // the zone, -1 if there is no save
-	long unk0x04; // the time
+	int unk0x04; // the time
 	int unk0x08; // the state of the story
 };
 
@@ -121,7 +123,7 @@ int FUN_00412de7(int a)
 	char* pos;
 	void* start;
 	int chunk;
-	time_t now;
+	int now; // 4 bytes in the file
 	unsigned int i;
 	int curAnim;
 	struct sUnk0044406e* pInfo;
@@ -147,7 +149,7 @@ int FUN_00412de7(int a)
 	numBytes = sizeof(mark);
 	memcpy(pos, &mark, numBytes);
 	ADVANCE(pos, offset);
-	time(&now);
+	now = (int) time(0);
 	numBytes = sizeof(now);
 	memcpy(pos, &now, numBytes);
 	ADVANCE(pos, offset);
@@ -308,7 +310,7 @@ int FUN_00412de7(int a)
 	ADVANCE(pos, offset);
 
 	memcpy(g_unk0x0097a3c8, &offset, sizeof(offset));
-	fp = fopen(FUN_00412d60(a), "wb");
+	fp = PlatformOpen(FUN_00412d60(a), "wb");
 	if (!fp)
 		return 0;
 	fwrite(g_unk0x0097a3c8, SAVE_SIZE, 1, fp);
@@ -377,7 +379,7 @@ int FUN_00413aba(int a)
 int FUN_00413ad9(int a)
 {
 	int zone;
-	long stamp;
+	int stamp;
 	int state;
 
 	if (FUN_00413aba(a) == -1)
@@ -396,7 +398,7 @@ int FUN_00413ad9(int a)
 
 // Reads a save and its first values.
 // FUNCTION: ISLAND2 0x00413b65
-int FUN_00413b65(int a, int* b, long* c, int* d)
+int FUN_00413b65(int a, int* b, int* c, int* d)
 {
 	FILE* fp;
 	char tag[4];
@@ -407,7 +409,7 @@ int FUN_00413b65(int a, int* b, long* c, int* d)
 	if (FUN_00441102())
 		return 0;
 	g_unk0x009cc054 = g_unk0x0097a3c8;
-	fp = fopen(FUN_00412d60(a), "rb");
+	fp = PlatformOpen(FUN_00412d60(a), "rb");
 	if (!fp)
 		return 0;
 	fread(g_unk0x0097a3c8, SAVE_SIZE, 1, fp);
@@ -654,7 +656,7 @@ void FUN_004148d5()
 
 // Like FUN_00413b65, but does not keep the place.
 // FUNCTION: ISLAND2 0x00414944
-int FUN_00414944(int a, int* b, long* c, int* d)
+int FUN_00414944(int a, int* b, int* c, int* d)
 {
 	FILE* fp;
 	char* pos;
@@ -668,7 +670,7 @@ int FUN_00414944(int a, int* b, long* c, int* d)
 	if (FUN_00441102())
 		return 0;
 	pos = g_unk0x0097a3c8;
-	fp = fopen(FUN_00412d60(a), "rb");
+	fp = PlatformOpen(FUN_00412d60(a), "rb");
 	if (!fp)
 		return 0;
 	fread(g_unk0x0097a3c8, SAVE_SIZE, 1, fp);
@@ -713,7 +715,7 @@ char* FUN_00414b24(int a, struct sUnk00421226* b)
 	if (!g_unk0x009cc162)
 		FUN_004148d5();
 	if (g_unk0x0097a36c[a].unk0x00 == -1)
-		return "<unused>";
+		return (char*) (IsEnglishEdition() ? "<unused>" : "<-------->");
 	sprintf(g_unk0x009cc058, g_unk0x008993ac[g_unk0x0097a36c[a].unk0x08]);
 	str = FUN_00421888(b, g_unk0x009cc058);
 	sprintf(g_unk0x009cc058, "%s", str);

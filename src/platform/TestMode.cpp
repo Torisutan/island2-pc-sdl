@@ -28,6 +28,8 @@ struct TestEvent {
 	char what[16];
 	int key;
 	int length;
+	int right;
+	int down;
 };
 
 // The names of the keys in SDPad.cpp.
@@ -53,6 +55,8 @@ static int numEvents;
 static FILE* trace;
 static int traceRandom;
 
+static void FindRandomEvent();
+
 int IsTestMode()
 {
 	return testing;
@@ -66,31 +70,32 @@ static long long TestCounter()
 	return ((long long) zone * ZONE_FRAMES + frame) * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra;
 }
 
+// A zone asks for the frequency, and then for the time from which its first frame counts. That is a frame ago: after a load, a first frame that
+// takes no time would stop the game for good, as FUN_0042aa40 only lets the length of a frame grow by a factor.
+static int startsClock;
+
 long long PlatformCounterFrequency()
 {
-	LARGE_INTEGER frequency;
-
-	if (testing)
-		return TEST_FREQUENCY;
-	QueryPerformanceFrequency(&frequency);
-	return frequency.QuadPart;
+	startsClock = 1;
+	return testing ? TEST_FREQUENCY : SystemCounterFrequency();
 }
 
 long long PlatformCounter()
 {
-	LARGE_INTEGER now;
-
-	if (testing)
-		return TestCounter();
-	QueryPerformanceCounter(&now);
-	return now.QuadPart;
+	if (!testing)
+		return SystemCounter();
+	if (startsClock) {
+		startsClock = 0;
+		return TestCounter() - TEST_FREQUENCY / 30;
+	}
+	return TestCounter();
 }
 
 unsigned long PlatformTicks()
 {
 	if (testing)
 		return (unsigned long) (TestCounter() / (TEST_FREQUENCY / 1000));
-	return GetTickCount();
+	return SystemTicks();
 }
 
 int PlatformSeed()
@@ -103,7 +108,7 @@ void PlatformSleep(int milliseconds)
 	if (testing)
 		extra += (long long) milliseconds * (TEST_FREQUENCY / 1000);
 	else
-		Sleep(milliseconds);
+		SystemSleep(milliseconds);
 }
 
 static void Fail(const char* message, const char* detail)
@@ -158,6 +163,11 @@ void StartTestMode(const char* commandLine)
 			continue;
 		if (!strcmp(event->what, "key"))
 			event->key = KeyNamed(key);
+		else if (!strcmp(event->what, "mouse")) {
+			if (sscanf(key, "%d,%d", &event->right, &event->down) != 2)
+				Fail("mouse needs two numbers", line);
+		} else if (!strcmp(event->what, "button"))
+			event->key = atoi(key) & 7;
 		else if (strcmp(event->what, "picture") && strcmp(event->what, "dump") && strcmp(event->what, "random") && strcmp(event->what, "scene") && strcmp(event->what, "quit"))
 			Fail("unknown command", line);
 		if (++numEvents == sizeof(events) / sizeof(events[0]))
@@ -168,6 +178,7 @@ void StartTestMode(const char* commandLine)
 	if (!trace)
 		exit(2);
 	testing = 1;
+	FindRandomEvent();
 }
 
 // Precision and rounding of the x87 FPU, on which the results of the original depend.
@@ -186,6 +197,21 @@ void TestModeKeys(unsigned char* keys)
 	for (i = 0; i < numEvents; i++) {
 		if (!strcmp(events[i].what, "key") && zone == events[i].zone && frame >= events[i].frame && frame < events[i].frame + events[i].length)
 			keys[events[i].key] = 0x80;
+	}
+}
+
+void TestModeMouse(int* move, unsigned char* buttons)
+{
+	int i;
+
+	for (i = 0; i < numEvents; i++) {
+		if (zone != events[i].zone || frame < events[i].frame || frame >= events[i].frame + events[i].length)
+			continue;
+		if (!strcmp(events[i].what, "mouse")) {
+			move[0] += events[i].right;
+			move[1] += events[i].down;
+		} else if (!strcmp(events[i].what, "button"))
+			buttons[events[i].key] = 0x80;
 	}
 }
 
@@ -322,6 +348,17 @@ void TestModeRandom(void* const* frame)
 		fprintf(trace, "  random %08x for %p %p\n", g_randomState, frame[1], ((void* const*) frame[0])[1]);
 }
 
+static void FindRandomEvent()
+{
+	int i;
+
+	traceRandom = 0;
+	for (i = 0; i < numEvents; i++) {
+		if (!strcmp(events[i].what, "random") && events[i].zone == zone && events[i].frame == frame)
+			traceRandom = 1;
+	}
+}
+
 // What the parts of the program before took from the random numbers does not matter for this zone.
 void TestModeZone()
 {
@@ -331,6 +368,7 @@ void TestModeZone()
 	frame = 0;
 	extra = 0;
 	srand(zone);
+	FindRandomEvent();
 }
 
 int TestModeFrame()
@@ -374,10 +412,6 @@ int TestModeFrame()
 	}
 	frame++;
 	waits = 0;
-	traceRandom = 0;
-	for (i = 0; i < numEvents; i++) {
-		if (!strcmp(events[i].what, "random") && events[i].zone == zone && events[i].frame == frame)
-			traceRandom = 1;
-	}
+	FindRandomEvent();
 	return show;
 }

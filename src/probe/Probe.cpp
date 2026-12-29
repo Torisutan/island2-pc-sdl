@@ -36,6 +36,12 @@
 
 #include "../platform/TestMode.cpp"
 
+// The retail program is only for tests, whose clock counts frames.
+unsigned long SystemTicks() { return 0; }
+long long SystemCounter() { return 0; }
+long long SystemCounterFrequency() { return 1; }
+void SystemSleep(int milliseconds) { Sleep(milliseconds); }
+
 #undef srand
 
 #define PRESENT 0x40a825	   // in FUN_0040a510, after EndScene
@@ -43,6 +49,7 @@
 #define LOADING_PICTURE 0x43e1a0 // FUN_0042a870
 #define ZONE_START 0x4301b1	   // FUN_0041df51
 #define RANDOM 0x857ed0	   // rand
+#define SEED 0x432e8b
 #define IS_WINDOW 0x892958	   // g_unk0x0089285c, read at PRESENT
 #define TICKS 0x9cd4a4		   // g_unk0x009ccc3c
 #define IMPORT_TICKS 0x5de44bc
@@ -101,6 +108,12 @@ static void WINAPI StartStream(void* stream)
 static int WINAPI StreamStatus(void* stream)
 {
 	return TestModeStreamStatus(stream);
+}
+
+// The program takes the time as the seed. What is made for the main menu gets its random numbers before ZoneStart.
+static void __cdecl Seed()
+{
+	g_randomState = PlatformSeed();
 }
 
 static void __cdecl ZoneStart()
@@ -187,10 +200,10 @@ static DWORD WINAPI SkipMovies(void*)
 	return 0;
 }
 
-// Keyboard, mouse and joystick: only the keys of the script.
+// Keyboard, mouse and joystick: only what the script does.
 class Device : public IDirectInputDevice8A {
 public:
-	Device(int isKeyboard) : isKeyboard(isKeyboard) {}
+	Device(int isKeyboard, int isMouse) : isKeyboard(isKeyboard), isMouse(isMouse) {}
 	STDMETHOD(QueryInterface)(REFIID, void**) { return E_NOINTERFACE; }
 	STDMETHOD_(ULONG, AddRef)() { return 1; }
 	STDMETHOD_(ULONG, Release)() { return 0; }
@@ -205,6 +218,8 @@ public:
 		memset(data, 0, size);
 		if (isKeyboard)
 			TestModeKeys((unsigned char*) data);
+		if (isMouse)
+			TestModeMouse((int*) data, ((DIMOUSESTATE2*) data)->rgbButtons);
 		return DI_OK;
 	}
 	STDMETHOD(GetDeviceData)(DWORD, LPDIDEVICEOBJECTDATA, LPDWORD count, DWORD)
@@ -236,6 +251,7 @@ public:
 
 private:
 	int isKeyboard;
+	int isMouse;
 };
 
 class Input : public IDirectInput8A {
@@ -245,10 +261,11 @@ public:
 	STDMETHOD_(ULONG, Release)() { return 0; }
 	STDMETHOD(CreateDevice)(REFGUID id, LPDIRECTINPUTDEVICE8A* device, LPUNKNOWN)
 	{
-		static Device keyboard(1);
-		static Device other(0);
+		static Device keyboard(1, 0);
+		static Device mouse(0, 1);
+		static Device other(0, 0);
 
-		*device = IsEqualGUID(id, GUID_SysKeyboard) ? &keyboard : &other;
+		*device = IsEqualGUID(id, GUID_SysKeyboard) ? &keyboard : IsEqualGUID(id, GUID_SysMouse) ? &mouse : &other;
 		return DI_OK;
 	}
 	STDMETHOD(EnumDevices)(DWORD, LPDIENUMDEVICESCALLBACKA, LPVOID, DWORD) { return DI_OK; }
@@ -281,6 +298,8 @@ extern "C" __declspec(dllexport) HRESULT WINAPI DirectInput8Create(HINSTANCE, DW
 	WritePointer(IMPORT_STREAM_STATUS, (void*) StreamStatus);
 	Write(LOADING_PICTURE, &ret, 1);
 	WriteJump(RANDOM, 0xe9, (void*) Random);
+	WriteJump(SEED, 0xe9, (void*) Seed);
+	Seed();
 	WriteJump(ZONE_START, 0xe9, (void*) ZoneStart);
 	WriteJump(PRESENT, 0xe8, (void*) PresentHook);
 	if (startZone < 0)

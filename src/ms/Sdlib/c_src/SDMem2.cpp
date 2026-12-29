@@ -24,7 +24,7 @@ struct sUnk0041bc25 {
 	int unk0x14;
 	char unk0x18[124];
 	struct sUnk0041bc25* unk0x94;
-	time_t unk0x98;
+	int unk0x98; // the time, as time_t of Visual C++ 6: 4 bytes, also behind the memory
 };
 
 // GLOBAL: ISLAND2 0x0089da8c
@@ -125,8 +125,8 @@ void FUN_0041bc25(char* a, int size, int heap, char* name, int line)
 	p->unk0x10 = line;
 	p->unk0x14 = FUN_00411495(89);
 	strcpy(p->unk0x18, name);
-	time(&p->unk0x98);
-	*(time_t*) (a + size) = p->unk0x98;
+	p->unk0x98 = (int) time(0);
+	*(int*) (a + size) = p->unk0x98;
 	if (g_unk0x009ccbb4[heap] == 1) {
 		g_unk0x009ccbc4[heap] = g_unk0x009ccbd4[heap];
 		g_unk0x009ccbb4[heap] = 0;
@@ -300,7 +300,7 @@ void FUN_0041c0fd(struct sUnk0041bc25* a, int b, int heap)
 	while (a != g_unk0x009ccbc4[heap]) {
 		if (a->unk0x0c != -1) {
 			_CrtIsValidPointer(a->unk0x00, a->unk0x04, TRUE);
-			if (*(unsigned int*) (a->unk0x00 + a->unk0x04) != GUARD && *(time_t*) (a->unk0x00 + a->unk0x04) != a->unk0x98)
+			if (*(unsigned int*) (a->unk0x00 + a->unk0x04) != GUARD && *(int*) (a->unk0x00 + a->unk0x04) != a->unk0x98)
 				g_unk0x0089da90 = 0;
 			if (a->unk0x08 != heap) {
 			}

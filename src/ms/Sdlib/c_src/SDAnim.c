@@ -110,11 +110,9 @@ void* FUN_00422dff(char* name)
 	struct sUnk00422dff* res;
 	int total;
 	int dataSize;
-	char dir[128];
 	int n;
 	FILE* fp;
 
-	_getcwd(dir, sizeof(dir));
 	res = 0;
 	fp = FUN_0041db33(name, "rb", FILE_NAME, 121);
 	if (fp) {

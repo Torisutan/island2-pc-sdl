@@ -6,6 +6,7 @@
 #include "Common/z08BKD/c_hdrs/CBallBeh.h"
 #include "Common/z08BKD/c_hdrs/unk00533070.h"
 #include "Manager.h"
+#include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "unk00421f40.h"
 #include "unk004296d0.h"
@@ -62,10 +63,13 @@ int FUN_00522eaf(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	toTarget.y = pHero->y - pPosition->y;
 	toTarget.z = pHero->z - pPosition->z;
 	distance = toTarget.x * toTarget.x + toTarget.y * toTarget.y + toTarget.z * toTarget.z;
-	if (distance < 1600.0f) {
+	// The German program does not fire at a target on the left, and turns angles above 0 round.
+	if (distance < 1600.0f && (IsEnglishEdition() || !(pHero->x < here.x))) {
 		FUN_00881810(&toTarget);
-		yaw = -(float) atan2(toTarget.x, toTarget.y);
-		yaw = FUN_00521134(yaw + DEGREES(5));
+		yaw = (float) (-atan2(toTarget.x, toTarget.y) + DEGREES(5));
+		if (!IsEnglishEdition() && yaw > 0.0f)
+			yaw = -yaw;
+		yaw = FUN_00521134(yaw);
 		if (yaw > DEGREES(315))
 			yaw = DEGREES(315);
 		if (yaw < DEGREES(230))

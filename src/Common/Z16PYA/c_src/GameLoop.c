@@ -1,5 +1,7 @@
 #include <windows.h>
 
+#include "Platform.h"
+#include "unk00404210.h"
 #include "Common/Z16PYA/c_hdrs/GameLoop.h"
 #include "Common/Z16PYA/c_hdrs/PeppSw.h"
 #include "Common/Z16PYA/c_hdrs/unk0062f350.h"
@@ -90,14 +92,9 @@ int FUN_0062ec00()
 	FUN_0041abfe(&g_unk0x00975e44[0], g_unk0x00975e40);
 	while (exitCode == 1) {
 		if (!g_unk0x009765d4) {
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 92, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+			PlatformWaitEvent();
+			if (FUN_00404560())
+				SDERROR_ASSERT(4, FILE_NAME, 92, ("Windows Shutdown"));
 			continue;
 		}
 		FUN_0041f6e1();
@@ -241,16 +238,8 @@ int FUN_0062ec00()
 			won = 1;
 			zoneState = 8;
 		}
-		{
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 343, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
-		}
+		if (FUN_00404560())
+			SDERROR_ASSERT(4, FILE_NAME, 343, ("Windows Shutdown"));
 	}
 	return exitCode;
 }
