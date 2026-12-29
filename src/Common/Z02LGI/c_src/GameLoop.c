@@ -1,5 +1,7 @@
 #include <windows.h>
 
+#include "Platform.h"
+#include "unk00404210.h"
 #include "Common/Z02LGI/c_hdrs/GameLoop.h"
 #include "Common/Z02LGI/c_hdrs/LGI_FSM.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
@@ -123,14 +125,9 @@ int FUN_0044a247(int* a)
 	exitCode = 1;
 	while (exitCode == 1) {
 		if (!g_unk0x009765d4) {
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 133, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+			PlatformWaitEvent();
+			if (FUN_00404560())
+				SDERROR_ASSERT(4, FILE_NAME, 133, ("Windows Shutdown"));
 			continue;
 		}
 		FUN_0041f6e1();
@@ -275,16 +272,8 @@ int FUN_0044a247(int* a)
 			won = 1;
 			zoneState = 8;
 		}
-		{
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 359, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
-		}
+		if (FUN_00404560())
+			SDERROR_ASSERT(4, FILE_NAME, 359, ("Windows Shutdown"));
 	}
 	if (!exitCode)
 		nextLevel = -1;

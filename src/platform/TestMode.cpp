@@ -28,6 +28,8 @@ struct TestEvent {
 	char what[16];
 	int key;
 	int length;
+	int right;
+	int down;
 };
 
 // The names of the keys in SDPad.cpp.
@@ -68,29 +70,19 @@ static long long TestCounter()
 
 long long PlatformCounterFrequency()
 {
-	LARGE_INTEGER frequency;
-
-	if (testing)
-		return TEST_FREQUENCY;
-	QueryPerformanceFrequency(&frequency);
-	return frequency.QuadPart;
+	return testing ? TEST_FREQUENCY : SystemCounterFrequency();
 }
 
 long long PlatformCounter()
 {
-	LARGE_INTEGER now;
-
-	if (testing)
-		return TestCounter();
-	QueryPerformanceCounter(&now);
-	return now.QuadPart;
+	return testing ? TestCounter() : SystemCounter();
 }
 
 unsigned long PlatformTicks()
 {
 	if (testing)
 		return (unsigned long) (TestCounter() / (TEST_FREQUENCY / 1000));
-	return GetTickCount();
+	return SystemTicks();
 }
 
 int PlatformSeed()
@@ -103,7 +95,7 @@ void PlatformSleep(int milliseconds)
 	if (testing)
 		extra += (long long) milliseconds * (TEST_FREQUENCY / 1000);
 	else
-		Sleep(milliseconds);
+		SystemSleep(milliseconds);
 }
 
 static void Fail(const char* message, const char* detail)
@@ -158,6 +150,11 @@ void StartTestMode(const char* commandLine)
 			continue;
 		if (!strcmp(event->what, "key"))
 			event->key = KeyNamed(key);
+		else if (!strcmp(event->what, "mouse")) {
+			if (sscanf(key, "%d,%d", &event->right, &event->down) != 2)
+				Fail("mouse needs two numbers", line);
+		} else if (!strcmp(event->what, "button"))
+			event->key = atoi(key) & 7;
 		else if (strcmp(event->what, "picture") && strcmp(event->what, "dump") && strcmp(event->what, "random") && strcmp(event->what, "scene") && strcmp(event->what, "quit"))
 			Fail("unknown command", line);
 		if (++numEvents == sizeof(events) / sizeof(events[0]))
@@ -186,6 +183,21 @@ void TestModeKeys(unsigned char* keys)
 	for (i = 0; i < numEvents; i++) {
 		if (!strcmp(events[i].what, "key") && zone == events[i].zone && frame >= events[i].frame && frame < events[i].frame + events[i].length)
 			keys[events[i].key] = 0x80;
+	}
+}
+
+void TestModeMouse(int* move, unsigned char* buttons)
+{
+	int i;
+
+	for (i = 0; i < numEvents; i++) {
+		if (zone != events[i].zone || frame < events[i].frame || frame >= events[i].frame + events[i].length)
+			continue;
+		if (!strcmp(events[i].what, "mouse")) {
+			move[0] += events[i].right;
+			move[1] += events[i].down;
+		} else if (!strcmp(events[i].what, "button"))
+			buttons[events[i].key] = 0x80;
 	}
 }
 

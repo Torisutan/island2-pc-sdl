@@ -25,19 +25,8 @@ extern int g_unk0x0089e18c;
 // GLOBAL: ISLAND2 0x009ccc48
 extern int g_unk0x009ccc48;
 
-char* FUN_0041e050(HRESULT result);
-void FUN_0041e2e7(HWND window);
-void FUN_0041e4db();
 void FUN_0041e534();
-void FUN_0041e636();
-void FUN_0041e912(HWND window);
-void FUN_0041ea85();
 void FUN_0041eabf();
-void FUN_0041ebc1();
-void FUN_0041ed2f(int a, int b);
-void FUN_0041ee0a();
-void FUN_0041f0b2(HWND window);
-void FUN_0041f11b();
 void FUN_0041f155();
 int FUN_0041f24d(int a);
 void FUN_0041f3cd();
@@ -51,7 +40,6 @@ int FUN_0041f717();
 void FUN_0041f7e5(int a);
 void FUN_0041f878();
 int FUN_0041f9c9(int a, struct sUnk0041f9c9* b);
-int FUN_0041fde6(int a, int* b);
 int FUN_0041ff75(struct sUnk0041f9c9* a);
 void FUN_0042002b(int a);
 int FUN_00420138();

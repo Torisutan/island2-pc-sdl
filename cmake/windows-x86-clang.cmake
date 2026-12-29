@@ -13,7 +13,7 @@ set(CMAKE_RANLIB llvm-ranlib CACHE FILEPATH "")
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 execute_process(COMMAND clang -print-resource-dir OUTPUT_VARIABLE resources OUTPUT_STRIP_TRAILING_WHITESPACE)
-set(CMAKE_CXX_FLAGS_INIT "-nostdinc -isystem ${resources}/include -isystem ${ISLAND2_WINE_HEADERS}/msvcrt -isystem ${ISLAND2_WINE_HEADERS}/windows")
+set(CMAKE_CXX_FLAGS_INIT "-nostdinc -isystem ${resources}/include -isystem ${ISLAND2_WINE_HEADERS}/msvcrt -isystem ${ISLAND2_WINE_HEADERS}/windows -isystem ${CMAKE_CURRENT_LIST_DIR}/wine")
 set(CMAKE_EXE_LINKER_FLAGS_INIT "-fuse-ld=lld -nostdlib -L${ISLAND2_WINE_LIBRARIES}")
 set(CMAKE_SHARED_LINKER_FLAGS_INIT "-fuse-ld=lld -nostdlib -L${ISLAND2_WINE_LIBRARIES}")
 set(CMAKE_CXX_STANDARD_LIBRARIES "" CACHE STRING "")

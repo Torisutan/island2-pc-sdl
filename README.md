@@ -10,8 +10,8 @@ You need your own copy of the game. This repository contains no game data and no
 
 ## Status
 
-**Not playable yet.** The whole game compiles and links as a 32-bit Windows program that still uses the original's DirectX 7, DirectInput, DirectMusic
-and Miles. With the files of the German edition it runs in Wine: menu, new game and the first scenes on the island work, and all 30 zones start. None has been
+**Not playable yet.** The whole game compiles and links as a 32-bit Windows program that still uses the original's DirectX 7, DirectMusic, DirectShow
+and Miles. Window, time and input come from SDL 3. With the files of the German edition it runs in Wine: menu, new game and the first scenes on the island work, and all 30 zones start. None has been
 played through. In a scripted test the game does the same as the retail program, to the last bit, for the menu and nearly all of a minute on the island. Other
 editions have not been tried. What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -25,7 +25,7 @@ cmake --preset windows-x86-clang
 cmake --build --preset windows-x86-clang
 ```
 
-`build/windows-x86-clang/island2.exe` belongs in the folder of the game, whose `mss32.dll` it needs.
+CMake downloads SDL 3. `island2.exe` and `SDL3.dll` in `build/windows-x86-clang` belong in the folder of the game, whose `mss32.dll` they need.
 
 ## Documents
 

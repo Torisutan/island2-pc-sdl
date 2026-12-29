@@ -131,7 +131,7 @@ int FUN_00402bac(char* cmdLine)
 		char title[260];
 
 		sprintf(title, "%s (c)2001 LEGO Company", FUN_00421888(texts, "LEVLGI"));
-		SetWindowText(g_unk0x00975b90, title);
+		PlatformWindowTitle(title);
 		FUN_004216f7(texts);
 	}
 	FUN_00402990(cmdLine);

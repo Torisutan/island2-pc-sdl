@@ -12,7 +12,7 @@ They show that the port still behaves as it did, not that it behaves like the or
 
 - The clock advances by 1/30 of a second per frame, however long the frame takes.
 - The random numbers start anew, with the same seed, in each zone.
-- Keyboard, mouse and joystick are ignored, the script presses the keys.
+- Keyboard, mouse and joystick are ignored, the script presses the keys and moves the mouse.
 - The turning picture while loading is left out, and only frames with a picture are shown.
 
 A script has lines `<zone>.<frame> <command>`. Zones are counted as they are entered: 1 is the main menu. The commands:
@@ -20,6 +20,8 @@ A script has lines `<zone>.<frame> <command>`. Zones are counted as they are ent
 | Command | |
 |---|---|
 | `key <name> <frames>` | holds a key; the names are those in `SDPad.cpp` |
+| `mouse <right>,<down> <frames>` | moves the mouse by that much in each frame |
+| `button <number> <frames>` | holds a button of the mouse: 0 left, 1 right, 2 middle |
 | `picture` | saves `test<zone>.<frame>.bmp` |
 | `dump` | writes all objects to the log |
 | `random` | writes who asks for random numbers in this frame |
@@ -51,4 +53,4 @@ Speech lasts as many frames as its file is long in test mode, because the story 
 
 State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
 and in 1608 of 1802 frames on the island. What is left are a last digit and a -0; see `DIVERGENCES.md`.
-With `tests/menu.txt` everything is the same in all frames. In the pictures of both at most 0.13 % of the pixels differ, nearly all by 1 of 255.
+With `tests/menu.txt` and `tests/mouse.txt` everything is the same in all frames. In the pictures of all three at most 0.13 % of the pixels differ, nearly all by 1 of 255.

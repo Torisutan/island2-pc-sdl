@@ -23,3 +23,4 @@ Found while porting. "Kept" means that the port still has the bug.
 | `cUnk8620c0::FUN_0086a900` (`unk0086a6b0.cpp`) | Reads `kinds[2]` of an array of 2. The original finds a pointer there, which is never equal; another compiler can draw parts of a model twice, and the shadow of the skateboard was too dark | Fixed |
 | German program only, `FUN_004205c1` | Takes the first character off every name of a button for the hints, for the `!` before it. `MOUSE1` and `JOY:1` have none and lose a letter | Kept with the files of that edition |
 | German program only, `0x432742` | Takes the names of the French keyboard if it does not know the language | Kept with the files of that edition |
+| `FUN_0041eabf`, `FUN_0041e534`, `FUN_0041f155` (`SDPad.cpp`) | Clear the states of the frame before, so `FUN_0041f4ba`, which asks whether a key was just pressed, is true as long as it is held | Kept |

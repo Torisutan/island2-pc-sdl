@@ -9,8 +9,10 @@ if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
 endif()
 
 include(cmake/Sources.cmake)
+include(cmake/SDL3.cmake)
 
-add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/Random.cpp src/platform/TestMode.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Runtime.cpp src/platform/windows/Start.cpp)
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/Input.cpp
+    src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp src/platform/windows/Start.cpp)
 # The original compiles its .c files as C++ too.
 set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -18,7 +20,7 @@ set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
 # folder comes first in this order.
 file(GLOB header_folders CONFIGURE_DEPENDS LIST_DIRECTORIES true src/*/*/c_hdrs)
 list(SORT header_folders)
-target_include_directories(island2 PRIVATE include src ${header_folders})
+target_include_directories(island2 PRIVATE include src src/platform ${header_folders})
 
 # -fasm-blocks and -fdeclspec: extensions of Visual C++ in the sources. 24-bit x87 arithmetic, which the original has, is float arithmetic with SSE;
 # a * b + c must not become one operation. -fwritable-strings: some functions write into texts of the program, such as FUN_00414d00.
@@ -37,7 +39,10 @@ set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${mss32})
 # Always at the same address, as the original: then two runs can be compared, and crash logs read.
 target_link_options(island2 PRIVATE -Wl,-e,_mainCRTStartup -Wl,--error-limit=0 -Wl,--image-base=0x400000 -Wl,--disable-dynamicbase
     -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand)
-target_link_libraries(island2 PRIVATE ${mss32} winecrt0 ddraw dinput8 comctl32 ole32 gdi32 user32 ucrtbase kernel32 compiler-rt)
+target_link_libraries(island2 PRIVATE SDL3::SDL3 ${mss32} winecrt0 ddraw comctl32 ole32 gdi32 user32 ucrtbase kernel32 compiler-rt)
+
+# The program needs it beside itself.
+add_custom_command(TARGET island2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SDL3_LIBRARY_FILE} $<TARGET_FILE_DIR:island2> VERBATIM)
 
 # For comparisons with the retail program, see docs/TESTING.md: cmake --build --preset windows-x86-clang --target probe
 add_library(probe SHARED EXCLUDE_FROM_ALL src/probe/Probe.cpp src/platform/windows/Start.cpp)

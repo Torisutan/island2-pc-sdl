@@ -13,7 +13,17 @@
 | `FUN_00402990` | No option to skip the movies | `/nomovies`. It also selects a window, as the original's variable does | Only with the option |
 | `cUnk85a160::FUN_0085aefb` | Crashes if a collection of instruments does not load | Goes on without | With Wine, which cannot read the one of the main menu |
 | `g_unk0x00975d38` | The whole path of `_Data` | `_Data\`, relative to the folder of the game | Only where the path was too long |
-| `FUN_0041df20` and others | Ask Windows for the time and the seed | Ask `src/platform`, which asks Windows, or gives fixed values in test mode | No |
+| `FUN_0041df20` and others | Ask Windows for the time and the seed | Ask `src/platform`, which asks SDL, or gives fixed values in test mode | No |
+| `unk00404210.c`, `FUN_004087f0` | One window for the messages and a second one over it for full screen | One window, from SDL. With `/nomovies` it has a border and is in the middle of the screen | Yes, in a window |
+| The loops of the zones | A copy of the Windows message loop in each | All call `FUN_00404560` | No |
+| While the game is not the active program | The zone asks for messages without a pause | It waits for events | Only by the load of the processor |
+| The end of the program (Alt+F4 and the like) | A zone notices it, but it is lost if other code takes the message | It stays until a zone notices it | No |
+| `SDPad.cpp` | DirectInput | SDL, with the same numbers of keys, buttons and axes | No |
+| Mouse | The pointer is put back to one place in each frame in full screen, and is free in a window | SDL keeps the pointer in the window in both, until another program gets the keys | In a window |
+| Alt+Tab | The game looks for the keys itself, because it blocks those of Windows | The system does it | No |
+| Joystick | Only one that is there at the start | One that is plugged in later is used too | Yes |
+| `FUN_0041e050`, `FUN_0041e636`, `FUN_0041ebc1`, `FUN_0041fde6`, `FUN_00404210`, `FUN_0040425b` | For errors and buffers of DirectInput and for messages; nothing calls the last five | Gone | No |
+| `FUN_0081c850` | Waits forever for the end of a movie that cannot be opened | Skips it | Only without the movies |
 | `FUN_008588a1`, `FUN_00859a68`, `FUN_00859b76` | Use the MIDI driver without a test whether it was opened, and crash without a MIDI device | Go on without these sounds | Only without a MIDI device |
 | `rand` | One state for the whole program | The same (`src/platform/Random.cpp`), not the one of the system's library, which has a state for each thread | No |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |

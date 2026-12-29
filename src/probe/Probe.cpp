@@ -36,6 +36,12 @@
 
 #include "../platform/TestMode.cpp"
 
+// The retail program is only for tests, whose clock counts frames.
+unsigned long SystemTicks() { return 0; }
+long long SystemCounter() { return 0; }
+long long SystemCounterFrequency() { return 1; }
+void SystemSleep(int milliseconds) { Sleep(milliseconds); }
+
 #undef srand
 
 #define PRESENT 0x40a825	   // in FUN_0040a510, after EndScene
@@ -187,10 +193,10 @@ static DWORD WINAPI SkipMovies(void*)
 	return 0;
 }
 
-// Keyboard, mouse and joystick: only the keys of the script.
+// Keyboard, mouse and joystick: only what the script does.
 class Device : public IDirectInputDevice8A {
 public:
-	Device(int isKeyboard) : isKeyboard(isKeyboard) {}
+	Device(int isKeyboard, int isMouse) : isKeyboard(isKeyboard), isMouse(isMouse) {}
 	STDMETHOD(QueryInterface)(REFIID, void**) { return E_NOINTERFACE; }
 	STDMETHOD_(ULONG, AddRef)() { return 1; }
 	STDMETHOD_(ULONG, Release)() { return 0; }
@@ -205,6 +211,8 @@ public:
 		memset(data, 0, size);
 		if (isKeyboard)
 			TestModeKeys((unsigned char*) data);
+		if (isMouse)
+			TestModeMouse((int*) data, ((DIMOUSESTATE2*) data)->rgbButtons);
 		return DI_OK;
 	}
 	STDMETHOD(GetDeviceData)(DWORD, LPDIDEVICEOBJECTDATA, LPDWORD count, DWORD)
@@ -236,6 +244,7 @@ public:
 
 private:
 	int isKeyboard;
+	int isMouse;
 };
 
 class Input : public IDirectInput8A {
@@ -245,10 +254,11 @@ public:
 	STDMETHOD_(ULONG, Release)() { return 0; }
 	STDMETHOD(CreateDevice)(REFGUID id, LPDIRECTINPUTDEVICE8A* device, LPUNKNOWN)
 	{
-		static Device keyboard(1);
-		static Device other(0);
+		static Device keyboard(1, 0);
+		static Device mouse(0, 1);
+		static Device other(0, 0);
 
-		*device = IsEqualGUID(id, GUID_SysKeyboard) ? &keyboard : &other;
+		*device = IsEqualGUID(id, GUID_SysKeyboard) ? &keyboard : IsEqualGUID(id, GUID_SysMouse) ? &mouse : &other;
 		return DI_OK;
 	}
 	STDMETHOD(EnumDevices)(DWORD, LPDIENUMDEVICESCALLBACKA, LPVOID, DWORD) { return DI_OK; }

@@ -1,6 +1,8 @@
 #include <string.h>
 #include <windows.h>
 
+#include "Platform.h"
+#include "unk00404210.h"
 #include "Collision.h"
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
@@ -121,14 +123,9 @@ int FUN_0081d2c1()
 	FUN_004114b7(5, 27);
 	while (exitCode == 1) {
 		if (!g_unk0x009765d4) {
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 80, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+			PlatformWaitEvent();
+			if (FUN_00404560())
+				SDERROR_ASSERT(4, FILE_NAME, 80, ("Windows Shutdown"));
 			continue;
 		}
 		FUN_0041f6e1();
@@ -283,16 +280,8 @@ int FUN_0081d2c1()
 			won = 1;
 			zoneState = 8;
 		}
-		{
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 363, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
-		}
+		if (FUN_00404560())
+			SDERROR_ASSERT(4, FILE_NAME, 363, ("Windows Shutdown"));
 	}
 	return exitCode;
 }

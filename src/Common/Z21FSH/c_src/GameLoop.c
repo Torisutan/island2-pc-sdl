@@ -1,5 +1,7 @@
 #include <windows.h>
 
+#include "Platform.h"
+#include "unk00404210.h"
 #include "Common/Z21FSH/c_hdrs/Bertha.h"
 #include "Common/Z21FSH/c_hdrs/FSwitch.h"
 #include "Common/Z21FSH/c_hdrs/GameLoop.h"
@@ -111,14 +113,9 @@ restart:
 	g_unk0x008929ac = 4.0f;
 	while (exitCode == 1) {
 		if (!g_unk0x009765d4) {
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 106, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+			PlatformWaitEvent();
+			if (FUN_00404560())
+				SDERROR_ASSERT(4, FILE_NAME, 106, ("Windows Shutdown"));
 			continue;
 		}
 		FUN_0041f6e1();
@@ -300,16 +297,8 @@ restart:
 			won = 1;
 			zoneState = 8;
 		}
-		{
-			MSG msg;
-
-			while (PeekMessage(&msg, NULL, 0, 0, PM_REMOVE) == TRUE) {
-				if (msg.message == WM_QUIT)
-					SDERROR_ASSERT(4, FILE_NAME, 327, ("Windows Shutdown"));
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
-		}
+		if (FUN_00404560())
+			SDERROR_ASSERT(4, FILE_NAME, 327, ("Windows Shutdown"));
 	}
 	FUN_0041dccf(0);
 	if (exitCode == 3) {

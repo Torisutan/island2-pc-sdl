@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-#include <dinput.h>
 #include "Platform.h"
 #include "keynames.h"
 
@@ -25,9 +24,6 @@
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Sdlib\\c_src\\SDPad.cpp"
 
-// How often a lost device is acquired again before giving up.
-#define MAX_TRIES 20
-
 #define NUM_KEYS 13
 
 // The devices, and the number of one of their keys or buttons: the device is in the high word.
@@ -35,14 +31,6 @@
 #define KEYBOARD 1
 #define JOYSTICK 2
 #define KEY(device, code) ((code) | (device) << 16)
-
-// The size of the state of the mouse, the keyboard and the joystick.
-// GLOBAL: ISLAND2 0x0089e180
-int g_unk0x0089e180 = sizeof(DIMOUSESTATE2);
-// GLOBAL: ISLAND2 0x0089e184
-int g_unk0x0089e184 = 256;
-// GLOBAL: ISLAND2 0x0089e188
-int g_unk0x0089e188 = sizeof(DIJOYSTATE2);
 
 int g_unk0x0089e18c = 1;
 
@@ -237,44 +225,41 @@ struct sUnk0089e5a8 g_unk0x0089e5a8[] = {
 };
 
 int g_unk0x009ccc48;
+// The states of the devices, in the order of DirectInput.
+struct MouseState {
+	int move[3];
+	BYTE rgbButtons[PLATFORM_MOUSE_BUTTONS];
+};
+struct JoystickState {
+	int axes[PLATFORM_AXES];
+	BYTE rgbButtons[PLATFORM_JOYSTICK_BUTTONS];
+};
+
 // GLOBAL: ISLAND2 0x009ccc50
-DIMOUSESTATE2 g_unk0x009ccc50;
+struct MouseState g_unk0x009ccc50;
 // GLOBAL: ISLAND2 0x009ccc64
 char g_unk0x009ccc64[32];
+// The states before those: always empty, see BUGS.md.
 // GLOBAL: ISLAND2 0x009ccc84
-BYTE g_unk0x009ccc84[256];
-// GLOBAL: ISLAND2 0x009ccd84
-HANDLE g_unk0x009ccd84;
+BYTE g_unk0x009ccc84[PLATFORM_KEYS];
 // GLOBAL: ISLAND2 0x009ccd88
-BYTE g_unk0x009ccd88[256];
+BYTE g_unk0x009ccd88[PLATFORM_KEYS];
 // GLOBAL: ISLAND2 0x009cce88
-DIJOYSTATE2 g_unk0x009cce88;
+struct JoystickState g_unk0x009cce88;
 // GLOBAL: ISLAND2 0x009ccf98
-DIMOUSESTATE2 g_unk0x009ccf98;
-// GLOBAL: ISLAND2 0x009ccfac
-LPDIRECTINPUT8 g_unk0x009ccfac;
+struct MouseState g_unk0x009ccf98;
 // GLOBAL: ISLAND2 0x009ccfb0
-DIJOYSTATE2 g_unk0x009ccfb0;
+struct JoystickState g_unk0x009ccfb0;
 // GLOBAL: ISLAND2 0x009cd0c0
 bool g_unk0x009cd0c0;
-// GLOBAL: ISLAND2 0x009cd0c4
-LPDIRECTINPUTDEVICE8 g_unk0x009cd0c4;
-// GLOBAL: ISLAND2 0x009cd0c8
-LPDIRECTINPUTDEVICE8 g_unk0x009cd0c8;
-// GLOBAL: ISLAND2 0x009cd0cc
-LPDIRECTINPUTDEVICE8 g_unk0x009cd0cc;
 // GLOBAL: ISLAND2 0x009cd0d0
 int g_unk0x009cd0d0;
 // GLOBAL: ISLAND2 0x009cd0d4
 int g_unk0x009cd0d4;
-// GLOBAL: ISLAND2 0x009cd0d8
-int g_unk0x009cd0d8;
 // GLOBAL: ISLAND2 0x009cd0dc
 int g_unk0x009cd0dc;
 // GLOBAL: ISLAND2 0x009cd0e0
 int g_unk0x009cd0e0;
-// GLOBAL: ISLAND2 0x009cd0e4
-int g_unk0x009cd0e4;
 // GLOBAL: ISLAND2 0x009cd0e8
 int g_unk0x009cd0e8;
 // GLOBAL: ISLAND2 0x009cd0f0
@@ -282,408 +267,47 @@ struct sUnk0089e190 g_unk0x009cd0f0[NUM_KEYS];
 // GLOBAL: ISLAND2 0x009cd360
 int g_unk0x009cd360;
 
-// FUNCTION: ISLAND2 0x0041e050
-char* FUN_0041e050(HRESULT result)
-{
-	switch (result) {
-	case DI_BUFFEROVERFLOW:
-		return "DI_BUFFEROVERFLOW: The device buffer overflowed and some input was lost. This value is equal to the S_FALSE standard COM return value.";
-	case DI_DOWNLOADSKIPPED:
-		return "DI_DOWNLOADSKIPPED: The parameters of the effect were successfully updated, but the effect could not be downloaded because the associated device was not acquired in exclusive mode.";
-	case DI_EFFECTRESTARTED:
-		return "DI_EFFECTRESTARTED: The effect was stopped, the parameters were updated, and the effect was restarted.";
-	case DI_OK:
-		return "DI_OK: The operation completed successfully. This value is equal to the S_OK standard COM return value.";
-	case DI_POLLEDDEVICE:
-		return "DI_POLLEDDEVICE: The device is a polled device. As a result, device buffering will not collect any data and event notifications will not be signaled until the IDirectInputDevice2::Poll method is called.";
-	case DI_TRUNCATED:
-		return "DI_TRUNCATED: The parameters of the effect were successfully updated, but some of them were beyond the capabilities of the device and were truncated to the nearest supported value.";
-	case DI_TRUNCATEDANDRESTARTED:
-		return "DI_TRUNCATEDANDRESTARTED: Equal to DI_EFFECTRESTARTED | DI_TRUNCATED";
-	case DIERR_ACQUIRED:
-		return "DIERR_ACQUIRED: The operation cannot be performed while the device is acquired.";
-	case DIERR_ALREADYINITIALIZED:
-		return "DIERR_ALREADYINITIALIZED: This object is already initialized";
-	case DIERR_BADDRIVERVER:
-		return "DIERR_BADDRIVERVER: The object could not be created due to an incompatible driver version or mismatched or incomplete driver components.";
-	case DIERR_BETADIRECTINPUTVERSION:
-		return "DIERR_BETADIRECTINPUTVERSION: The application was written for an unsupported prerelease version of DirectInput.";
-	case DIERR_DEVICEFULL:
-		return "DIERR_DEVICEFULL: The device is full.";
-	case DIERR_DEVICENOTREG:
-		return "DIERR_DEVICENOTREG: The device or device instance is not registered with DirectInput. This value is equal to the REGDB_E_CLASSNOTREG standard COM return value.";
-	case DIERR_GENERIC:
-		return "DIERR_GENERIC: An undetermined error occurred inside the DirectInput subsystem. This value is equal to the E_FAIL standard COM return value.";
-	case DIERR_HANDLEEXISTS:
-		return "DIERR_HANDLEEXISTS: The device already has an event notification associated with it. This value is equal to the E_ACCESSDENIED standard COM return value.";
-	case DIERR_INPUTLOST:
-		return "DIERR_INPUTLOST: Access to the input device has been lost. It must be reacquired.";
-	case DIERR_INVALIDPARAM:
-		return "DIERR_INVALIDPARAM: An invalid parameter was passed to the returning function, or the object was not in a state that permitted the function to be called. This value is equal to the E_INVALIDARG standard COM return value.";
-	case DIERR_NOAGGREGATION:
-		return "DIERR_NOAGGREGATION: This object does not support aggregation.";
-	case DIERR_NOINTERFACE:
-		return "DIERR_NOINTERFACE: The specified interface is not supported by the object. This value is equal to the E_NOINTERFACE standard COM return value.";
-	case DIERR_NOTACQUIRED:
-		return "DIERR_NOTACQUIRED: The operation cannot be performed unless the device is acquired.";
-	case DIERR_NOTEXCLUSIVEACQUIRED:
-		return "DIERR_NOTEXCLUSIVEACQUIRED: The operation cannot be performed unless the device is acquired in DISCL_EXCLUSIVE mode.";
-	case DIERR_NOTFOUND:
-		return "DIERR_NOTFOUND: The requested object does not exist.";
-	case DIERR_NOTINITIALIZED:
-		return "DIERR_NOTINITIALIZED: This object has not been initialized.";
-	case DIERR_OLDDIRECTINPUTVERSION:
-		return "DIERR_OLDDIRECTINPUTVERSION: The application requires a newer version of DirectInput.";
-	case DIERR_OUTOFMEMORY:
-		return "DIERR_OUTOFMEMORY: The DirectInput subsystem couldn't allocate sufficient memory to complete the call. This value is equal to the E_OUTOFMEMORY standard COM return value.";
-	case DIERR_UNSUPPORTED:
-		return "DIERR_UNSUPPORTED: The function called is not supported at this time. This value is equal to the E_NOTIMPL standard COM return value.";
-	case E_PENDING:
-		return "E_PENDING: Data is not yet available";
-	default:
-		return "DIERROR: Cannot resolve";
-	}
-}
-
-// FUNCTION: ISLAND2 0x0041e2e7
-void FUN_0041e2e7(HWND window)
-{
-	HRESULT hr;
-	DIPROPDWORD dipdw;
-
-	hr = g_unk0x009ccfac->CreateDevice(GUID_SysMouse, &g_unk0x009cd0c4, NULL);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 145, ("DInput Not Create Mouse %s", FUN_0041e050(hr)));
-	hr = g_unk0x009cd0c4->SetDataFormat(&c_dfDIMouse2);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 148, ("DInput SetDataFormat Failed %s", FUN_0041e050(hr)));
-	hr = g_unk0x009cd0c4->SetCooperativeLevel(window, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 151, ("DInput SetCooperativeLevel Failed %s", FUN_0041e050(hr)));
-	g_unk0x009ccd84 = CreateEvent(NULL, FALSE, FALSE, NULL);
-	if (g_unk0x009ccd84 == NULL)
-		SDERROR_ASSERT(0, FILE_NAME, 154, ("DInput CreateEvent Failed %s", FUN_0041e050(hr)));
-	hr = g_unk0x009cd0c4->SetEventNotification(g_unk0x009ccd84);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 157, ("DInput SetEventNotification Failed %s", FUN_0041e050(hr)));
-	dipdw.diph.dwSize = sizeof(DIPROPDWORD);
-	dipdw.diph.dwHeaderSize = sizeof(DIPROPHEADER);
-	dipdw.diph.dwObj = 0;
-	dipdw.diph.dwHow = DIPH_DEVICE;
-	dipdw.dwData = 32;
-	hr = g_unk0x009cd0c4->SetProperty(DIPROP_BUFFERSIZE, &dipdw.diph);
-}
-
-// FUNCTION: ISLAND2 0x0041e4db
-void FUN_0041e4db()
-{
-	if (g_unk0x009cd0c4) {
-		g_unk0x009cd0c4->Unacquire();
-		g_unk0x009cd0c4->Release();
-		g_unk0x009cd0c4 = NULL;
-	}
-	if (g_unk0x009ccd84) {
-		CloseHandle(g_unk0x009ccd84);
-		g_unk0x009ccd84 = NULL;
-	}
-}
-
 // FUNCTION: ISLAND2 0x0041e534
 void FUN_0041e534()
 {
-	HRESULT hr;
-	int iter = 0;
-
-	memset(&g_unk0x009ccc50, 0, g_unk0x0089e180);
-	memset(&g_unk0x009ccf98, 0, g_unk0x0089e180);
+	memset(&g_unk0x009ccc50, 0, sizeof(g_unk0x009ccc50));
+	memset(&g_unk0x009ccf98, 0, sizeof(g_unk0x009ccf98));
 	if (IsTestMode())
-		return;
-	do {
-		hr = g_unk0x009cd0c4->GetDeviceState(g_unk0x0089e180, &g_unk0x009ccc50);
-		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
-			g_unk0x009cd0c4->Acquire();
-		else if (FAILED(hr))
-			SDERROR_ASSERT(0, FILE_NAME, 199, ("DInput GetDeviceState Failed %s", FUN_0041e050(hr)));
-	} while ((hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) && ++iter < MAX_TRIES);
-	if (iter >= MAX_TRIES)
-		memset(&g_unk0x009ccc50, 0, g_unk0x0089e180);
-}
-
-// FUNCTION: ISLAND2 0x0041e636
-void FUN_0041e636()
-{
-	DIDEVICEOBJECTDATA data[32];
-	DWORD count = 32;
-	HRESULT hr;
-	DWORD i;
-	int iter = 0;
-
-	do {
-		hr = g_unk0x009cd0c4->GetDeviceData(sizeof(DIDEVICEOBJECTDATA), data, &count, 0);
-		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
-			g_unk0x009cd0c4->Acquire();
-		else if (FAILED(hr))
-			SDERROR_ASSERT(0, FILE_NAME, 223, ("DInput GetDeviceState Failed %s", FUN_0041e050(hr)));
-	} while ((hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) && ++iter < MAX_TRIES);
-	if (iter >= MAX_TRIES)
-		count = 0;
-	memcpy(&g_unk0x009ccf98, &g_unk0x009ccc50, g_unk0x0089e180);
-	for (i = 0; i < count; i++) {
-		switch (data[i].dwOfs) {
-		case DIMOFS_X:
-			g_unk0x009ccc50.lX = data[i].dwData;
-			break;
-		case DIMOFS_Y:
-			g_unk0x009ccc50.lY = data[i].dwData;
-			break;
-		case DIMOFS_Z:
-			g_unk0x009ccc50.lZ = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON0:
-			g_unk0x009ccc50.rgbButtons[0] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON1:
-			g_unk0x009ccc50.rgbButtons[1] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON2:
-			g_unk0x009ccc50.rgbButtons[2] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON3:
-			g_unk0x009ccc50.rgbButtons[3] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON4:
-			g_unk0x009ccc50.rgbButtons[4] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON5:
-			g_unk0x009ccc50.rgbButtons[5] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON6:
-			g_unk0x009ccc50.rgbButtons[6] = data[i].dwData;
-			break;
-		case DIMOFS_BUTTON7:
-			g_unk0x009ccc50.rgbButtons[7] = data[i].dwData;
-			break;
-		}
-	}
-}
-
-// FUNCTION: ISLAND2 0x0041e912
-void FUN_0041e912(HWND window)
-{
-	HRESULT hr;
-	DIPROPDWORD dipdw;
-
-	hr = g_unk0x009ccfac->CreateDevice(GUID_SysKeyboard, &g_unk0x009cd0c8, NULL);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 281, ("DInput Not Create Mouse %s", FUN_0041e050(hr)));
-	hr = g_unk0x009cd0c8->SetDataFormat(&c_dfDIKeyboard);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 284, ("DInput SetDataFormat Failed %s", FUN_0041e050(hr)));
-	if (g_unk0x009ccc48)
-		hr = g_unk0x009cd0c8->SetCooperativeLevel(window, DISCL_EXCLUSIVE | DISCL_FOREGROUND);
+		TestModeMouse(g_unk0x009ccc50.move, g_unk0x009ccc50.rgbButtons);
 	else
-		hr = g_unk0x009cd0c8->SetCooperativeLevel(window, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 291, ("DInput SetCooperativeLevel Failed %s", FUN_0041e050(hr)));
-	dipdw.diph.dwSize = sizeof(DIPROPDWORD);
-	dipdw.diph.dwHeaderSize = sizeof(DIPROPHEADER);
-	dipdw.diph.dwObj = 0;
-	dipdw.diph.dwHow = DIPH_DEVICE;
-	dipdw.dwData = 64;
-	hr = g_unk0x009cd0c8->SetProperty(DIPROP_BUFFERSIZE, &dipdw.diph);
-}
-
-// FUNCTION: ISLAND2 0x0041ea85
-void FUN_0041ea85()
-{
-	if (g_unk0x009cd0c8) {
-		g_unk0x009cd0c8->Unacquire();
-		g_unk0x009cd0c8->Release();
-		g_unk0x009cd0c8 = NULL;
-	}
+		PlatformMouse(g_unk0x009ccc50.move, g_unk0x009ccc50.rgbButtons);
 }
 
 // FUNCTION: ISLAND2 0x0041eabf
 void FUN_0041eabf()
 {
-	HRESULT hr;
-	int iter = 0;
-
-	memset(&g_unk0x009ccd88, 0, g_unk0x0089e184);
-	memset(&g_unk0x009ccc84, 0, g_unk0x0089e184);
-	if (IsTestMode()) {
+	memset(g_unk0x009ccd88, 0, sizeof(g_unk0x009ccd88));
+	memset(g_unk0x009ccc84, 0, sizeof(g_unk0x009ccc84));
+	if (IsTestMode())
 		TestModeKeys(g_unk0x009ccd88);
-		return;
-	}
-	do {
-		hr = g_unk0x009cd0c8->GetDeviceState(g_unk0x0089e184, &g_unk0x009ccd88);
-		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
-			g_unk0x009cd0c8->Acquire();
-		else if (FAILED(hr))
-			SDERROR_ASSERT(0, FILE_NAME, 326, ("DInput GetDeviceState Failed %s", FUN_0041e050(hr)));
-	} while ((hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) && ++iter < MAX_TRIES);
-	if (iter >= MAX_TRIES)
-		memset(&g_unk0x009ccd88, 0, g_unk0x0089e184);
-}
-
-// FUNCTION: ISLAND2 0x0041ebc1
-void FUN_0041ebc1()
-{
-	DIDEVICEOBJECTDATA data[32];
-	DWORD count = 32;
-	HRESULT hr;
-	DWORD i;
-	int iter = 0;
-
-	do {
-		hr = g_unk0x009cd0c8->GetDeviceData(sizeof(DIDEVICEOBJECTDATA), data, &count, 0);
-		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
-			g_unk0x009cd0c8->Acquire();
-		else if (FAILED(hr))
-			SDERROR_ASSERT(0, FILE_NAME, 351, ("DInput GetDeviceData Failed %s", FUN_0041e050(hr)));
-	} while ((hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) && ++iter < MAX_TRIES);
-	if (iter >= MAX_TRIES)
-		count = 0;
-	memcpy(&g_unk0x009ccc84, &g_unk0x009ccd88, g_unk0x0089e184);
-	for (i = 0; i < count; i++) {
-		g_unk0x009ccd88[data[i].dwOfs] = data[i].dwData;
-	}
-}
-
-// FUNCTION: ISLAND2 0x0041ed2f
-void FUN_0041ed2f(int a, int b)
-{
-	DIPROPRANGE diprg;
-	HRESULT hr;
-
-	diprg.diph.dwSize = sizeof(DIPROPRANGE);
-	diprg.diph.dwHeaderSize = sizeof(DIPROPHEADER);
-	diprg.diph.dwObj = a;
-	diprg.diph.dwHow = DIPH_BYOFFSET;
-	diprg.lMin = -65536;
-	diprg.lMax = 65536;
-	hr = g_unk0x009cd0cc->SetProperty(DIPROP_RANGE, &diprg.diph);
-	if (hr != DIERR_OBJECTNOTFOUND && hr != DI_OK && hr != DI_PROPNOEFFECT) {
-		if (FAILED(hr))
-			SDERROR_ASSERT(0, FILE_NAME, 381, (FUN_0041e050(hr)));
-	} else if (hr == DI_PROPNOEFFECT) {
-		if (FAILED(hr))
-			SDERROR_ASSERT(0, FILE_NAME, 385, (FUN_0041e050(hr)));
-	}
-}
-
-// FUNCTION: ISLAND2 0x0041ee0a
-void FUN_0041ee0a()
-{
-	HRESULT hr;
-	DIPROPDWORD dipdw;
-
-	dipdw.diph.dwSize = sizeof(DIPROPDWORD);
-	dipdw.diph.dwHeaderSize = sizeof(DIPROPHEADER);
-	dipdw.diph.dwObj = 0;
-	dipdw.diph.dwHow = DIPH_DEVICE;
-	dipdw.dwData = 500;
-	hr = g_unk0x009cd0cc->SetProperty(DIPROP_DEADZONE, &dipdw.diph);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 401, (FUN_0041e050(hr)));
-	dipdw.dwData = 9500;
-	hr = g_unk0x009cd0cc->SetProperty(DIPROP_SATURATION, &dipdw.diph);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 406, (FUN_0041e050(hr)));
-	FUN_0041ed2f(DIJOFS_X, 0);
-	FUN_0041ed2f(DIJOFS_Y, 1);
-	FUN_0041ed2f(DIJOFS_Z, 2);
-	FUN_0041ed2f(DIJOFS_RX, 3);
-	FUN_0041ed2f(DIJOFS_RY, 4);
-	FUN_0041ed2f(DIJOFS_RZ, 5);
-}
-
-// FUNCTION: ISLAND2 0x0041ef2a
-BOOL CALLBACK FUN_0041ef2a(LPCDIDEVICEINSTANCE instance, LPVOID ref)
-{
-	HWND hwnd = (HWND) ref;
-	HRESULT hr;
-	DIDEVCAPS diDevCaps;
-
-	hr = g_unk0x009ccfac->CreateDevice(instance->guidInstance, &g_unk0x009cd0cc, NULL);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 427, ("DInput CreateDevice Failed %s", FUN_0041e050(hr)));
-	hr = g_unk0x009cd0cc->SetDataFormat(&c_dfDIJoystick2);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 430, ("DInput SetDataFormat Failed %s", FUN_0041e050(hr)));
-	hr = g_unk0x009cd0cc->SetCooperativeLevel(hwnd, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 433, ("DInput SetCooperativeLevel Failed %s", FUN_0041e050(hr)));
-	diDevCaps.dwSize = sizeof(DIDEVCAPS);
-	hr = g_unk0x009cd0cc->GetCapabilities(&diDevCaps);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 439, (FUN_0041e050(hr)));
-	if (diDevCaps.dwAxes > 0)
-		FUN_0041ee0a();
-	g_unk0x009cd0d4 = 1;
-	return DIENUM_STOP;
-}
-
-// FUNCTION: ISLAND2 0x0041f0b2
-void FUN_0041f0b2(HWND window)
-{
-	HRESULT hr;
-
-	hr = g_unk0x009ccfac->EnumDevices(DI8DEVCLASS_GAMECTRL, FUN_0041ef2a, window, DIEDFL_ATTACHEDONLY);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 457, ("DInput EnumDevices Failed %s", FUN_0041e050(hr)));
-}
-
-// FUNCTION: ISLAND2 0x0041f11b
-void FUN_0041f11b()
-{
-	if (g_unk0x009cd0cc) {
-		g_unk0x009cd0cc->Unacquire();
-		g_unk0x009cd0cc->Release();
-		g_unk0x009cd0cc = NULL;
-	}
+	else
+		PlatformKeys(g_unk0x009ccd88);
 }
 
 // FUNCTION: ISLAND2 0x0041f155
 void FUN_0041f155()
 {
-	HRESULT hr;
-	int iter = 0;
-
-	memset(&g_unk0x009cce88, 0, g_unk0x0089e188);
-	if (!g_unk0x009cd0cc || IsTestMode())
-		return;
-	memset(&g_unk0x009ccfb0, 0, g_unk0x0089e188);
-	do {
-		hr = g_unk0x009cd0cc->Poll();
-		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
-			g_unk0x009cd0cc->Acquire();
-		else
-			hr = g_unk0x009cd0cc->GetDeviceState(g_unk0x0089e188, &g_unk0x009cce88);
-	} while ((hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) && ++iter < MAX_TRIES);
-	if (iter >= MAX_TRIES) {
-		memset(&g_unk0x009cce88, 0, g_unk0x0089e188);
-		g_unk0x009cd0d4 = 0;
-	} else
-		g_unk0x009cd0d4 = 1;
+	memset(&g_unk0x009cce88, 0, sizeof(g_unk0x009cce88));
+	memset(&g_unk0x009ccfb0, 0, sizeof(g_unk0x009ccfb0));
+	if (!IsTestMode())
+		g_unk0x009cd0d4 = PlatformJoystick(g_unk0x009cce88.axes, g_unk0x009cce88.rgbButtons);
 }
 
 // FUNCTION: ISLAND2 0x0041f24d
 int FUN_0041f24d(int a)
 {
 	int* setting;
-	HRESULT hr;
 	int sw, sh;
 	int i, j;
 	int colours;
 
 	FUN_0041df20(&sw, &sh, &colours, &g_unk0x009ccc48);
-	hr = DirectInput8Create(g_unk0x00975b98, DIRECTINPUT_VERSION, IID_IDirectInput8, (void**) &g_unk0x009ccfac, NULL);
-	if (FAILED(hr))
-		SDERROR_ASSERT(0, FILE_NAME, 531, ("DInput Not Initialized %s", FUN_0041e050(hr)));
-	FUN_0041e2e7(g_unk0x00975b90);
-	FUN_0041e912(g_unk0x00975b90);
-	FUN_0041f0b2(g_unk0x00975b90);
+	PlatformStartJoystick();
 	g_unk0x009cd0d0 = 1;
 	g_unk0x009cd0c0 = true;
 	for (j = 0; j < NUM_KEYS; j++) {
@@ -705,9 +329,7 @@ int FUN_0041f24d(int a)
 // FUNCTION: ISLAND2 0x0041f3cd
 void FUN_0041f3cd()
 {
-	FUN_0041f11b();
-	FUN_0041ea85();
-	FUN_0041e4db();
+	PlatformStopJoystick();
 }
 
 // FUNCTION: ISLAND2 0x0041f3e1
@@ -776,27 +398,27 @@ int FUN_0041f5a2(int device, int axis)
 	case MOUSE:
 		switch (axis) {
 		case 0:
-			return g_unk0x009ccc50.lX * sensitivity;
+			return g_unk0x009ccc50.move[0] * sensitivity;
 		case 1:
-			return g_unk0x009ccc50.lY * sensitivity;
+			return g_unk0x009ccc50.move[1] * sensitivity;
 		case 2:
-			return g_unk0x009ccc50.lZ * sensitivity;
+			return g_unk0x009ccc50.move[2] * sensitivity;
 		}
 		break;
 	case JOYSTICK:
 		switch (axis) {
 		case 0:
-			return g_unk0x009cce88.lX / 512;
+			return g_unk0x009cce88.axes[0] / 512;
 		case 1:
-			return g_unk0x009cce88.lY / 512;
+			return g_unk0x009cce88.axes[1] / 512;
 		case 2:
-			return g_unk0x009cce88.lZ / 512;
+			return g_unk0x009cce88.axes[2] / 512;
 		case 3:
-			return g_unk0x009cce88.lRx / 512;
+			return g_unk0x009cce88.axes[3] / 512;
 		case 4:
-			return g_unk0x009cce88.lRy / 512;
+			return g_unk0x009cce88.axes[4] / 512;
 		case 5:
-			return g_unk0x009cce88.lRz / 512;
+			return g_unk0x009cce88.axes[5] / 512;
 		}
 		break;
 	}
@@ -893,20 +515,11 @@ void FUN_0041f878()
 // FUNCTION: ISLAND2 0x0041f9c9
 int FUN_0041f9c9(int a, struct sUnk0041f9c9* b)
 {
-	POINT p = {200, 100};
 	int pad;
 	int i;
 
 	if (!g_unk0x009cd0c0)
 		return 0;
-	if (!g_unk0x00975d28 && g_unk0x009ccc48 && !g_unk0x009cd0d8) {
-		ClientToScreen(g_unk0x00975b90, &p);
-		SetCursorPos(p.x, p.y);
-		if (!g_unk0x009cd0e4 && g_unk0x009ccc48) {
-			ShowCursor(FALSE);
-			g_unk0x009cd0e4 = 1;
-		}
-	}
 	pad = 0;
 	for (i = 0; i < NUM_KEYS; i++) {
 		if (FUN_0041f418(g_unk0x0089e190[i].unk0x24 >> 16, g_unk0x0089e190[i].unk0x24 & 0xffff))
@@ -952,8 +565,6 @@ int FUN_0041f9c9(int a, struct sUnk0041f9c9* b)
 	}
 	if (FUN_0041f4ba(KEYBOARD, DIK_ESCAPE))
 		pad = 0x40000000;
-	if (FUN_0041f4ba(KEYBOARD, DIK_TAB) && (FUN_0041f418(KEYBOARD, DIK_LMENU) || FUN_0041f418(KEYBOARD, DIK_RMENU)))
-		PostMessage(g_unk0x00975b90, WM_ACTIVATE, WA_INACTIVE, 0);
 	if (!g_unk0x009ccc48) {
 		if (FUN_0041f4ba(KEYBOARD, DIK_F8)) {
 			if (!g_unk0x009cd0e8) {
@@ -979,48 +590,6 @@ int FUN_0041f9c9(int a, struct sUnk0041f9c9* b)
 		pad |= 0x80000000;
 	b->unk0x00 = pad;
 	return pad;
-}
-
-// Reads the next keys pressed, at most a of them, and gives their bits. Returns their number.
-// FUNCTION: ISLAND2 0x0041fde6
-int FUN_0041fde6(int a, int* b)
-{
-	DIDEVICEOBJECTDATA data;
-	DWORD count;
-	HRESULT hr;
-	int i;
-	int iter;
-	int n = 0;
-
-	while (n < a) {
-		iter = 0;
-		count = 1;
-		do {
-			hr = g_unk0x009cd0c8->GetDeviceData(sizeof(DIDEVICEOBJECTDATA), &data, &count, 0);
-			if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
-				g_unk0x009cd0c8->Acquire();
-			else if (FAILED(hr))
-				SDERROR_ASSERT(0, FILE_NAME, 1043, ("DInput GetDeviceData Failed %s", FUN_0041e050(hr)));
-		} while ((hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED) && ++iter < MAX_TRIES);
-		if (iter >= MAX_TRIES)
-			return n;
-		if (!count)
-			return n;
-		if (data.dwData != 0x80)
-			continue;
-		for (i = 0; i < NUM_KEYS; i++) {
-			if (g_unk0x0089e190[i].unk0x24 == KEY(KEYBOARD, data.dwOfs)) {
-				b[n] = g_unk0x0089e190[i].unk0x28;
-				n++;
-				break;
-			} else if (g_unk0x0089e190[i].unk0x20 == KEY(KEYBOARD, data.dwOfs)) {
-				b[n] = g_unk0x0089e190[i].unk0x28;
-				n++;
-				break;
-			}
-		}
-	}
-	return n;
 }
 
 // FUNCTION: ISLAND2 0x0041ff75
@@ -1049,32 +618,9 @@ void FUN_0042002b(int a)
 {
 	if (!g_unk0x009cd0c0)
 		return;
-	if (a) {
+	if (a)
 		g_unk0x009cd0d0 = 2;
-		g_unk0x009cd0d8 = 0;
-		if (g_unk0x009ccc48) {
-			ShowCursor(FALSE);
-			g_unk0x009cd0e4 = 1;
-		}
-		if (g_unk0x009cd0c4)
-			g_unk0x009cd0c4->Acquire();
-		if (g_unk0x009cd0c8)
-			g_unk0x009cd0c8->Acquire();
-		if (g_unk0x009cd0cc)
-			g_unk0x009cd0cc->Acquire();
-	} else {
-		g_unk0x009cd0d8 = 1;
-		if (g_unk0x009ccc48) {
-			ShowCursor(TRUE);
-			g_unk0x009cd0e4 = 0;
-		}
-		if (g_unk0x009cd0c4)
-			g_unk0x009cd0c4->Unacquire();
-		if (g_unk0x009cd0c8)
-			g_unk0x009cd0c8->Unacquire();
-		if (g_unk0x009cd0cc)
-			g_unk0x009cd0cc->Unacquire();
-	}
+	PlatformCaptureMouse(a);
 }
 
 // FUNCTION: ISLAND2 0x00420138

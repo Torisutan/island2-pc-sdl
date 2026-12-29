@@ -107,7 +107,7 @@ void FUN_004081d0()
 		SAFE_RELEASE(g_unk0x0097607c);
 		g_unk0x0097608c = NULL;
 		SAFE_RELEASE(g_unk0x00976070);
-		ShowWindow(g_unk0x0097675c, SW_MINIMIZE);
+		PlatformMinimize();
 	}
 }
 
@@ -116,7 +116,7 @@ void FUN_00408310()
 {
 	if (g_unk0x0089285c == 1 && !g_unk0x009765d4) {
 		g_unk0x009765d4 = 1;
-		ShowWindow(g_unk0x0097675c, SW_MAXIMIZE);
+		PlatformRestore();
 		OutputDebugString("STARTUP Message\n");
 		FUN_00408ef0(g_unk0x00976730);
 		g_unk0x0097a0f8.FUN_0040e0b0();
@@ -216,37 +216,11 @@ void FUN_00408770()
 		FUN_0040a8f0(g_unk0x00976070->SetDisplayMode(g_unk0x00976738, g_unk0x0097673c, g_unk0x00976740, 0, 0));
 }
 
-// FUNCTION: ISLAND2 0x004087b0
-LRESULT CALLBACK FUN_004087b0(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
-{
-	if (FUN_0081ceb2(window, message, wParam, lParam))
-		return 1;
-	return DefWindowProc(window, message, wParam, lParam);
-}
-
+// The original opens a second window here, over the first one, for the picture in full screen.
 // FUNCTION: ISLAND2 0x004087f0
 void FUN_004087f0()
 {
-	WNDCLASS windowClass;
-	HBRUSH brush;
-
-	brush = CreateSolidBrush(0);
-	if (!g_unk0x0097675c) {
-		windowClass.style = 0;
-		windowClass.lpfnWndProc = FUN_004087b0;
-		windowClass.cbClsExtra = 0;
-		windowClass.cbWndExtra = 0;
-		windowClass.hInstance = NULL;
-		windowClass.hIcon = NULL;
-		windowClass.hCursor = NULL;
-		windowClass.hbrBackground = brush;
-		windowClass.lpszMenuName = NULL;
-		windowClass.lpszClassName = "GRAPHWINDOW";
-		RegisterClass(&windowClass);
-		g_unk0x0097675c = CreateWindowEx(WS_EX_APPWINDOW, "GRAPHWINDOW", NULL, WS_POPUP, 0, 0, 640, 480, NULL, NULL, NULL, NULL);
-		ShowWindow(g_unk0x0097675c, SW_MAXIMIZE);
-		SetCursor(NULL);
-	}
+	g_unk0x0097675c = g_unk0x00975b90;
 }
 
 // FUNCTION: ISLAND2 0x00408880
@@ -357,13 +331,11 @@ void FUN_004088c0(HWND window)
 	g_unk0x009766d8.right = width;
 	g_unk0x009766d8.bottom = height;
 	g_unk0x00976720 = g_unk0x009766d8;
-	rect = g_unk0x009766d8;
 	g_unk0x00976090.x1 = 0;
 	g_unk0x00976090.y1 = 0;
 	g_unk0x00976090.x2 = width;
 	g_unk0x00976090.y2 = height;
-	AdjustWindowRect(&rect, WS_CAPTION, TRUE);
-	SetWindowPos(window, NULL, 0, 0, rect.right, rect.bottom, SWP_NOOWNERZORDER);
+	PlatformShowInWindow(width, height);
 	ClientToScreen(window, (LPPOINT) &g_unk0x009766d8.left);
 	ClientToScreen(window, (LPPOINT) &g_unk0x009766d8.right);
 	FUN_0040a8f0(g_unk0x00976078->EnumTextureFormats(FUN_00405420, &g_unk0x00976318));
