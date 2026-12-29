@@ -13,6 +13,8 @@
 | `cUnk85a160::FUN_0085aefb` | Crashes if a collection of instruments does not load | Goes on without | With Wine, which cannot read the one of the main menu |
 | `g_unk0x00975d38` | The whole path of `_Data` | `_Data\`, relative to the folder of the game | Only where the path was too long |
 | `FUN_0041df20` and others | Ask Windows for the time and the seed | Ask `src/platform`, which asks Windows, or gives fixed values in test mode | No |
+| `FUN_008588a1`, `FUN_00859a68`, `FUN_00859b76` | Use the MIDI driver without a test whether it was opened, and crash without a MIDI device | Go on without these sounds | Only without a MIDI device |
+| Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |
 
 ## Arithmetic

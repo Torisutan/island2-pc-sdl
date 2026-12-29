@@ -34,6 +34,7 @@ struct sUnk0089e5a8 {
 extern struct sUnk0089e5a8 g_unk0x0089e5a8[];
 extern int g_unk0x00896c90[NUM_VARIABLES];
 
+static int startZone = -1;
 static int testing;
 // The number of zones entered so far, the frame in this one, and all frames.
 static int zone;
@@ -121,6 +122,11 @@ static int KeyNamed(const char* name)
 	return 0;
 }
 
+int PlatformStartZone()
+{
+	return startZone;
+}
+
 void StartTestMode(const char* commandLine)
 {
 	const char* option = strstr(commandLine, "/test:");
@@ -130,6 +136,8 @@ void StartTestMode(const char* commandLine)
 	FILE* script;
 	struct TestEvent* event;
 
+	if (strstr(commandLine, "/zone:"))
+		startZone = atoi(strstr(commandLine, "/zone:") + 6);
 	if (!option || sscanf(option + 6, "%255s", name) != 1)
 		return;
 	script = fopen(name, "r");

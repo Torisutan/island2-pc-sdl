@@ -16,3 +16,5 @@ Found while porting. "Kept" means that the port still has the bug.
 | `Z22BIP/csplane.c`, `sprintf(text, "%6.3f", from)` | Passes a whole vector for one number. The text is not used | Kept |
 | `CSM/Convert.c` | `sscanf` with `%i` writes four bytes into variables of one and two | Kept: harmless only on little-endian computers and if the bytes behind them are set later |
 | `FUN_0044120a` (`CSM/Loader.c`), `fullPath[80]` | Has no room for the path of a spline if the folder of the game has a long name | Fixed: paths are relative to that folder |
+| `FUN_008588a1` (`SoundClass.cpp`) | Uses a MIDI driver that could not be opened | Fixed |
+| `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept |

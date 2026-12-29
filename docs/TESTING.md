@@ -26,3 +26,8 @@ A script has lines `<zone>.<frame> <command>`. Zones are counted as they are ent
 
 `test.log` gets a line for each frame: a hash of the game's variables, the number of objects, a hash of their names, positions and flags, and the
 position of the player.
+
+## All zones
+
+`ISLAND2_GAME=<folder> tools/zones.sh [numbers]` starts each zone with `/zone:<number>`, presses some keys there and reports which crash. It shows nothing
+about whether a zone is right; the pictures in `build/tests/zones` are for looking at.

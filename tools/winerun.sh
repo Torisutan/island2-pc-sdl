@@ -19,7 +19,7 @@ trap 'wineserver -k 2> /dev/null; kill $screen 2> /dev/null' EXIT
 until [ -s "$out/display" ]; do sleep 0.1; kill -0 $screen || exit 1; done
 export DISPLAY=:$(cat "$out/display") XDG_RUNTIME_DIR="$out" LIBGL_ALWAYS_SOFTWARE=${SOFTWARE:-1}
 # No sound on the real sound card.
-printf 'pcm.!default { type null }\nctl.!default { type null }\n' > "$out/asound.conf"
+printf 'pcm.!default { type null }\nctl.!default { type null }\nseq.default { type hw }\n' > "$out/asound.conf"
 export ALSA_CONFIG_PATH="$out/asound.conf" PULSE_SERVER=none
 [ -d "$WINEPREFIX" ] || wineboot -i > /dev/null 2>&1
 # A crash ends the program and leaves the calls in run.log.

@@ -5,6 +5,7 @@
 #include "Convert.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
+#include "Platform.h"
 #include "SDError.h"
 #include "SDMem2.h"
 #include "SDMode.h"
@@ -58,6 +59,8 @@ void FUN_00404d69()
 	FUN_00411740();
 	FUN_0041178a();
 	zone = FUN_00404b87();
+	if (PlatformStartZone() >= 0)
+		zone = PlatformStartZone();
 	FUN_004114b7(0x59, zone);
 	FUN_00429650();
 	g_unk0x00976054 = FUN_00421226("_DATA/messages/FE/English/STD.str");

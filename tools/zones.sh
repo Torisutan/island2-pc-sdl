@@ -1,0 +1,53 @@
+#!/bin/bash
+# Starts each zone on its own, presses the keys of tools/zones.txt there, and reports which crash or do not end.
+# usage: ISLAND2_GAME=<folder of the installed game> tools/zones.sh [numbers of zones...]
+# WORKERS=4 run at the same time, each with a copy of the game and of WINEPREFIX_TEMPLATE (optional), in ${TEST_OUTPUT:-build/tests}/zones.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+: "${ISLAND2_GAME:?set it to the folder of the installed game}"
+output=$(realpath -m "${TEST_OUTPUT:-build/tests}")/zones
+program=build/windows-x86-clang/island2.exe
+workers=${WORKERS:-4}
+# 22 and 23 are empty; 31 to 33 are the same as 2.
+[ $# -gt 0 ] || set -- $(seq 0 21) $(seq 24 30) 34
+mkdir -p "$output"
+rm -f "$output"/zone*
+
+work() {
+	local worker=$1 folder=$output/game$1 zone log
+	shift
+	[ -d "$folder" ] || cp -r --reflink=auto "$ISLAND2_GAME" "$folder"
+	mkdir -p "$output/wine$worker"
+	[ -z "${WINEPREFIX_TEMPLATE:-}" ] || [ -d "$output/wine$worker/prefix" ] || cp -r "$WINEPREFIX_TEMPLATE" "$output/wine$worker/prefix"
+	cp "$program" tools/zones.txt "$folder/"
+	for zone; do
+		find "$folder" -maxdepth 1 \( -name 'test*.bmp' -o -name test.log -o -name crash.log \) -delete
+		log=$folder/test.log
+		SCREEN=640x480 PICTURES=30 tools/winerun.sh "$folder" "$output/wine$worker" "${SECONDS_LIMIT:-60}" island2.exe /nomutex /nomovies "/zone:$zone" /test:zones.txt > /dev/null 2>&1
+		{
+			if [ -f "$folder/crash.log" ]; then
+				echo "zone $zone: CRASHED after $(tail -n 1 "$log" | cut -d' ' -f1)"
+				tools/crashlog.sh "$folder/crash.log" "$program" | head -9
+			elif [ "$(tail -n 1 "$log" | tr -d '\r')" = end ]; then
+				echo "zone $zone: ok$(grep -q "^2\." "$log" && echo ", went on to another zone")"
+			else
+				echo "zone $zone: DID NOT END, last frame: $(tail -n 1 "$log" | cut -c1-90)"
+			fi
+		} > "$output/zone$(printf %02d "$zone").txt"
+		for picture in "$folder"/test*.bmp; do
+			[ -f "$picture" ] && mv "$picture" "$output/zone$(printf %02d "$zone").$(basename "$picture")"
+		done
+	done
+}
+
+for ((worker = 0; worker < workers; worker++)); do
+	mine=()
+	for ((i = worker + 1; i <= $#; i += workers)); do
+		mine+=("${!i}")
+	done
+	work $worker "${mine[@]}" &
+done
+wait
+cat "$output"/zone??.txt
+# Fails if a zone did.
+! grep -qE "^zone [0-9]+: (CRASHED|DID NOT END)" "$output"/zone??.txt

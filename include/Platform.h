@@ -12,7 +12,10 @@ long long PlatformCounterFrequency();
 int PlatformSeed();
 void PlatformSleep(int milliseconds);
 
-// Reads /test:<script> from the command line. The other functions work without it.
+// The zone given with /zone:<number>, to start there and not in the main menu; or -1.
+int PlatformStartZone();
+
+// Reads /test:<script> and /zone:<number> from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.

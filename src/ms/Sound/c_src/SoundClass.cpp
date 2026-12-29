@@ -287,8 +287,12 @@ void cUnk857f76::FUN_008588a1()
 	AIL_3D_provider_attribute(unk0x1a48, "Maximum supported samples", &maximum);
 	g_unk0x009d0d20.FUN_0085a223();
 	FUN_008585c7();
-	AIL_midiOutOpen(&unk0x1a5c, NULL, -1);
-	unk0x1a58 = AIL_DLS_open(unk0x1a5c, unk0x1a30, NULL, 0, 22050, 16, 2);
+	// The original does not expect a failure here, and crashes later without a MIDI device.
+	if (AIL_midiOutOpen(&unk0x1a5c, NULL, -1))
+		unk0x1a5c = NULL;
+	unk0x1a58 = NULL;
+	if (unk0x1a5c)
+		unk0x1a58 = AIL_DLS_open(unk0x1a5c, unk0x1a30, NULL, 0, 22050, 16, 2);
 }
 
 // Closes the sound hardware.
@@ -301,8 +305,10 @@ void cUnk857f76::FUN_00858a83()
 	}
 	g_unk0x009d0d20.FUN_0085abb6();
 	FUN_00858761();
-	AIL_DLS_close(unk0x1a58, 0);
-	AIL_midiOutClose(unk0x1a5c);
+	if (unk0x1a58)
+		AIL_DLS_close(unk0x1a58, 0);
+	if (unk0x1a5c)
+		AIL_midiOutClose(unk0x1a5c);
 	AIL_waveOutClose(unk0x1a30);
 	while (unk0x1a4c.FUN_00859e40())
 		unk0x1a4c.FUN_00859fb0(unk0x1a4c.FUN_00859e40());
@@ -702,6 +708,8 @@ void cUnk857f76::FUN_00859a68(char* a)
 	int size;
 	int i;
 
+	if (!unk0x1a5c)
+		return;
 	for (i = 0; i < 6; i++) {
 		if (stricmp(a, g_unk0x0096eff8[i].unk0x00) == 0) {
 			unk0x1a60 = AIL_file_read(g_unk0x0096eff8[i].unk0x04, NULL);
@@ -724,6 +732,8 @@ void cUnk857f76::FUN_00859b76(char* a)
 	int size;
 	int i;
 
+	if (!unk0x1a5c)
+		return;
 	for (i = 0; i < 6; i++) {
 		if (stricmp(a, g_unk0x0096eff8[i].unk0x00) == 0) {
 			unk0x1a60 = AIL_file_read(g_unk0x0096eff8[i].unk0x04, NULL);
