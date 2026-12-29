@@ -61,6 +61,9 @@ void FUN_007e6941()
 	char text[12];
 	int score;
 
+	// Only in the German program: the sound of the board stops.
+	if (!IsEnglishEdition())
+		FUN_0042a0b0(g_unk0x05d50e14);
 	score = g_unk0x05d50ec8;
 	FUN_0044472d(22, 20, 0);
 	if (g_unk0x05d50ec8 > 0) {

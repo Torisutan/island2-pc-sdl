@@ -10,6 +10,9 @@
 #include "NewFont.h"
 #include "unk00414d00.h"
 #include "unk004296d0.h"
+#include "PCDBG_File.h"
+#include "SDText.h"
+#include "SGPauseM.h"
 
 #include <stdio.h>
 
@@ -550,7 +553,12 @@ int FUN_004060b0(int a, char* b, int c)
 	OutputDebugString(text);
 	for (i = 0; i < g_unk0x00976058.unk0x04[c].unk0x114.unk0x00; i++) {
 		if (g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x10) {
-			if (count == a)
+			if (count == a && !IsEnglishEdition()) {
+				// The German program takes the words from its texts.
+				sprintf(text, "%dx%d", g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x00, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x04);
+				sprintf(b, "%s %s", text, FUN_00421888(g_unk0x00974450.unk0x70, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? (char*) "FEHIGH" : (char*) "FELOW"));
+			}
+			else if (count == a)
 				sprintf(b, "%dx%d Res=%s", g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x00, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x04, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? "Hi" : "Low");
 			count++;
 		}

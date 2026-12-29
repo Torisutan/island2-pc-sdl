@@ -274,6 +274,8 @@ void cUnk40a960::FUN_0040aa70()
 		g_unk0x00979dbc = FUN_00421226("_data/messages/FE/English/FRONTEND.str");
 		strcpy(g_unk0x00979cb0, FUN_00421888(g_unk0x00979dbc, "INSERTCD"));
 		strcpy(g_unk0x00979d34, FUN_00421888(g_unk0x00979dbc, "LOADING"));
+		if (!IsEnglishEdition())
+			MakeLargeFontSmaller();
 		FUN_004216f7(g_unk0x00979dbc);
 		strcpy(g_unk0x0097a0ec, g_unk0x00979d34);
 		FUN_0040b0a0(unk0x00);

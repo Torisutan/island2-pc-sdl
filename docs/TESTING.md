@@ -42,6 +42,7 @@ German edition (`LEGO Insel 2.exe`, 6406196 bytes); it refuses other programs.
 
     WINEPREFIX=<prefix> tools/original.sh <folder> 'I:\LEGO Insel 2.exe' tests/island.txt <output>
     tools/states.py <output>/original.log <log of the port>
+    tools/pictures.py <folder of the retail game> <folder of the port> [<folder for the differences>]
 
 The Wine prefix needs Microsoft's DirectMusic (from the DirectX of the disc) in place of Wine's, the disc as a drive of the type cdrom, and the folder of the
 game as a drive of its own, because the program has too little room for long paths.
@@ -50,3 +51,4 @@ Speech lasts as many frames as its file is long in test mode, because the story 
 
 State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
 and in 1608 of 1802 frames on the island. What is left are a last digit and a -0; see `DIVERGENCES.md`.
+With `tests/menu.txt` everything is the same in all frames. In the pictures of both at most 0.13 % of the pixels differ, nearly all by 1 of 255.

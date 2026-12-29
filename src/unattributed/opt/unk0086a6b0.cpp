@@ -205,7 +205,8 @@ void cUnk8620c0::FUN_0086a900(void* a, int b)
 			if (part->unk0x0c > 0) {
 				if (part->unk0x0c == 1)
 					DEBUG_BREAK();
-				if ((pass == 2 && !unk0x68[i]) || (part->unk0x00 & 0x7f) == kinds[pass]) {
+				// The original also compares with kinds[2] in the last pass. A pointer lies there, so that is never true.
+				if (pass == 2 ? !unk0x68[i] : (part->unk0x00 & 0x7f) == kinds[pass]) {
 					unk0x68[i] = 1;
 					if ((part->unk0x00 & 0x7f) == 0)
 						current = 0;

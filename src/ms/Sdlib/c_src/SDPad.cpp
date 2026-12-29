@@ -19,6 +19,8 @@
 #include "unk00411490.h"
 #include "unk00418c80.h"
 #include "unk0041df20.h"
+#include "PCDBG_File.h"
+#include "SDText.h"
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Sdlib\\c_src\\SDPad.cpp"
@@ -1196,11 +1198,74 @@ int FUN_00420369()
 }
 
 // The name of a key or button.
+// The keys with another name on the keyboards of other countries, from the German program (0x8a3488 to 0x8a3667).
+static struct sUnk0089e5a8 frenchKeys[] = {
+	{DIK_MINUS, ")"}, {DIK_Q, "A"}, {DIK_W, "Z"}, {DIK_LBRACKET, "^"}, {DIK_RBRACKET, "$$"}, {DIK_A, "Q"}, {DIK_SEMICOLON, "M"},
+	{DIK_APOSTROPHE, "\xd9"}, {DIK_BACKSLASH, "*"}, {DIK_OEM_102, "<"}, {DIK_Z, "W"}, {DIK_M, ","}, {DIK_COMMA, ";"}, {DIK_PERIOD, ":"},
+	{DIK_SLASH, "!"}, {-1, "---"}
+};
+static struct sUnk0089e5a8 germanKeys[] = {
+	{DIK_GRAVE, "^"}, {DIK_MINUS, "\\\\"}, {DIK_EQUALS, "'"}, {DIK_Y, "Z"}, {DIK_Z, "Y"}, {DIK_LBRACKET, "\xdc"}, {DIK_RBRACKET, "+"},
+	{DIK_SEMICOLON, "\xd6"}, {DIK_APOSTROPHE, "\xc4"}, {DIK_BACKSLASH, "#"}, {DIK_OEM_102, "<"}, {DIK_SLASH, "-"}, {-1, "---"}
+};
+static struct sUnk0089e5a8 dutchKeys[] = {
+	{DIK_GRAVE, "@"}, {DIK_MINUS, "/"}, {DIK_EQUALS, "\xb0"}, {DIK_LBRACKET, "\""}, {DIK_RBRACKET, "*"}, {DIK_SEMICOLON, "+"},
+	{DIK_APOSTROPHE, "'"}, {DIK_BACKSLASH, "<"}, {DIK_OEM_102, "]"}, {DIK_SLASH, "-"}, {-1, "---"}
+};
+static struct sUnk0089e5a8 spanishKeys[] = {
+	{DIK_GRAVE, "\\\\"}, {DIK_MINUS, "'"}, {DIK_EQUALS, "\xa1"}, {DIK_SEMICOLON, "\xd1"}, {DIK_APOSTROPHE, "{"}, {DIK_BACKSLASH, "}"},
+	{DIK_OEM_102, "<"}, {DIK_SLASH, "-"}, {-1, "---"}
+};
+static struct sUnk0089e5a8 italianKeys[] = {
+	{DIK_GRAVE, "\\\\"}, {DIK_MINUS, "'"}, {DIK_EQUALS, "\xcc"}, {DIK_LBRACKET, "\xc8"}, {DIK_RBRACKET, "+"}, {DIK_SEMICOLON, "\xd2"},
+	{DIK_APOSTROPHE, "\xc0"}, {DIK_BACKSLASH, "\xd9"}, {DIK_OEM_102, "<"}, {DIK_SLASH, "-"}, {-1, "---"}
+};
+
+// Only in the German program (0x432742): finds the language by the word for erasing, and gives the keys their names in it.
+static void NameKeys()
+{
+	struct sUnk0089e5a8* names = frenchKeys;
+	char* word = FUN_00421888(g_unk0x00974450.unk0x70, "FEERASE");
+	int i, j;
+
+	if (!stricmp(word, "SLET") || !stricmp(word, "SLETT") || !stricmp(word, "APAGAR") || !stricmp(word, "RADERA"))
+		return;
+	if (!stricmp(word, "WISSEN"))
+		names = dutchKeys;
+	if (!stricmp(word, "L\xd6" "SCHEN"))
+		names = germanKeys;
+	if (!stricmp(word, "ELIMINA"))
+		names = italianKeys;
+	if (!stricmp(word, "BORRAR"))
+		names = spanishKeys;
+	for (i = 0; names[i].unk0x00 != -1; i++) {
+		for (j = 0; g_unk0x0089e5a8[j].unk0x00 != -1; j++) {
+			if (g_unk0x0089e5a8[j].unk0x00 == names[i].unk0x00)
+				g_unk0x0089e5a8[j].unk0x04 = names[i].unk0x04;
+		}
+	}
+}
+
+// The name as the German program returns it: with a sign that has it looked up in the texts.
+static char* KeyName(char* name)
+{
+	if (IsEnglishEdition())
+		return name;
+	sprintf(g_unk0x009ccc64, "!%s", name);
+	return g_unk0x009ccc64;
+}
+
 // FUNCTION: ISLAND2 0x004204e2
 char* FUN_004204e2(int a)
 {
+	static int named;
 	int kind = a >> 16;
 	int i;
+
+	if (!named && !IsEnglishEdition()) {
+		NameKeys();
+		named = 1;
+	}
 
 	a &= 0xffff;
 	switch (kind) {
@@ -1210,7 +1275,7 @@ char* FUN_004204e2(int a)
 	case KEYBOARD:
 		for (i = 0; g_unk0x0089e5a8[i].unk0x00 != -1; i++) {
 			if (g_unk0x0089e5a8[i].unk0x00 == a)
-				return g_unk0x0089e5a8[i].unk0x04;
+				return KeyName(g_unk0x0089e5a8[i].unk0x04);
 		}
 		break;
 	case JOYSTICK:
@@ -1219,7 +1284,7 @@ char* FUN_004204e2(int a)
 	}
 	for (i = 0; g_unk0x0089e5a8[i].unk0x00 != -1; i++) {
 	}
-	return g_unk0x0089e5a8[i].unk0x04;
+	return KeyName(g_unk0x0089e5a8[i].unk0x04);
 }
 
 // The name of the key for a button.

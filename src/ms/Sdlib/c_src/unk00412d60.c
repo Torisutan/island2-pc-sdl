@@ -17,6 +17,7 @@
 #include "unk00421f40.h"
 #include "unk0042b6c0.h"
 #include "unk00440fe0.h"
+#include "PCDBG_File.h"
 
 // Saves and loads games. A save is a row of values, with a mark after each part:
 //   its size, 13, the zone, the time, the state of the story, the game's variables, the HUD, the camera, the animation of each
@@ -713,7 +714,7 @@ char* FUN_00414b24(int a, struct sUnk00421226* b)
 	if (!g_unk0x009cc162)
 		FUN_004148d5();
 	if (g_unk0x0097a36c[a].unk0x00 == -1)
-		return "<unused>";
+		return (char*) (IsEnglishEdition() ? "<unused>" : "<-------->");
 	sprintf(g_unk0x009cc058, g_unk0x008993ac[g_unk0x0097a36c[a].unk0x08]);
 	str = FUN_00421888(b, g_unk0x009cc058);
 	sprintf(g_unk0x009cc058, "%s", str);

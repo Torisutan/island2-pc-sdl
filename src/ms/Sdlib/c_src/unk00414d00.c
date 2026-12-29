@@ -16,6 +16,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "unk004296d0.h"
 #include "vector.h"
+#include "PCDBG_File.h"
 
 // The menus. Their tiles are counted from the middle of the screen, x = 0.
 #define TILE_X(x) SCREEN_X((x) * TILE + 320)
@@ -70,6 +71,10 @@ int g_unk0x009cc4f0;
 int g_unk0x009cc4f4;
 // GLOBAL: ISLAND2 0x009cc4f8
 int g_unk0x009cc4f8;
+
+// The German program has other names for the texts of a switch.
+#define ON_TEXT ((char*) (IsEnglishEdition() ? "!ON" : "!FEON"))
+#define OFF_TEXT ((char*) (IsEnglishEdition() ? "!OFF" : "!FEOFF"))
 
 // The text a name stands for: "!NAME", or "@prefix!NAME" for a text with something before it. Other texts stay as they are.
 // FUNCTION: ISLAND2 0x00414d00
@@ -407,7 +412,7 @@ int FUN_0041563c(struct sUnk0086ce26* a, int b)
 			switch (sLine->unk0x40) {
 			case 5:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + 1, i, yTop);
-				FUN_0041525d(a, 1, font, (char*) (sLine->unk0x44 ? "!ON" : "!OFF"), limit - 1, i, yTop);
+				FUN_0041525d(a, 1, font, (sLine->unk0x44 ? ON_TEXT : OFF_TEXT), limit - 1, i, yTop);
 				break;
 			case 6:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit - 1, i, yTop);
@@ -517,9 +522,9 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 				len = TEXT_WIDTH(g_unk0x009cc168[i].unk0x00, a->unk0x6c);
 				len += 2 * TILE;
 				if (g_unk0x009cc168[i].unk0x44)
-					len += TEXT_WIDTH("!ON", a->unk0x6c);
+					len += TEXT_WIDTH(ON_TEXT, a->unk0x6c);
 				else
-					len += TEXT_WIDTH("!OFF", a->unk0x6c);
+					len += TEXT_WIDTH(OFF_TEXT, a->unk0x6c);
 				break;
 			case 6:
 				len = TEXT_WIDTH(g_unk0x009cc168[i].unk0x00, a->unk0x6c);
@@ -545,9 +550,9 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 			len = TEXT_WIDTH(page->unk0x08[i].unk0x00, a->unk0x6c);
 			len += 2 * TILE;
 			if (page->unk0x08[i].unk0x44)
-				len += TEXT_WIDTH("!ON", a->unk0x6c);
+				len += TEXT_WIDTH(ON_TEXT, a->unk0x6c);
 			else
-				len += TEXT_WIDTH("!OFF", a->unk0x6c);
+				len += TEXT_WIDTH(OFF_TEXT, a->unk0x6c);
 			break;
 		case 6:
 			len = TEXT_WIDTH(page->unk0x08[i].unk0x00, a->unk0x6c);
@@ -740,7 +745,7 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 				break;
 			case 5:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + 1, i, yTop);
-				FUN_0041525d(a, 1, font, (char*) (sLine->unk0x44 ? "!ON" : "!OFF"), limit - 3, i, yTop);
+				FUN_0041525d(a, 1, font, (sLine->unk0x44 ? ON_TEXT : OFF_TEXT), limit - 3, i, yTop);
 				break;
 			case 6:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + 1, i, yTop);
@@ -790,7 +795,7 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 			switch (sLine->unk0x40) {
 			case 5:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + adj + 1, i, yTop);
-				FUN_0041525d(a, 1, font, (char*) (sLine->unk0x44 ? "!ON" : "!OFF"), limit + adj - 1, i, yTop);
+				FUN_0041525d(a, 1, font, (sLine->unk0x44 ? ON_TEXT : OFF_TEXT), limit + adj - 1, i, yTop);
 				break;
 			case 6:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + adj + 1, i, yTop);

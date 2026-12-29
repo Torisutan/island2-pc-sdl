@@ -26,6 +26,7 @@
 #include "unk0041df20.h"
 #include "unk00420990.h"
 #include "CrashLog.h"
+#include "SDText.h"
 
 // Starts the game.
 
@@ -124,6 +125,15 @@ int FUN_00402bac(char* cmdLine)
 	g_unk0x009754e0[7] = FUN_0041c50d("_data\\SwapText.bob");
 	g_unk0x009754e0[8] = FUN_0041c50d("_data\\GENERICBITS.bob");
 	FUN_0041c500(1);
+	// The German program takes the name in the title from its texts.
+	if (!IsEnglishEdition()) {
+		struct sUnk00421226* texts = FUN_00421226("_data/messages/FE/English/IFC.str");
+		char title[260];
+
+		sprintf(title, "%s (c)2001 LEGO Company", FUN_00421888(texts, "LEVLGI"));
+		SetWindowText(g_unk0x00975b90, title);
+		FUN_004216f7(texts);
+	}
 	FUN_00402990(cmdLine);
 	FUN_00404d43();
 	return 1;

@@ -26,6 +26,7 @@
 #include "unk008764c0.h"
 #include "Common/CSM/c_hdrs/unk00440fe0.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "PCDBG_File.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGPauseM.c"
 
@@ -475,7 +476,7 @@ int FUN_0086bb2e(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 	if (c > 7)
 		return -1;
 	if (FUN_00441102()) {
-		sprintf(b->unk0x00, "<Disabled>");
+		sprintf(b->unk0x00, IsEnglishEdition() ? "<Disabled>" : "<-------->");
 		b->unk0x40 = 0;
 		b->unk0x48 = 32;
 	}
@@ -495,7 +496,7 @@ int FUN_0086bbb3(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 	if (c > 7)
 		return -1;
 	if (FUN_00441102()) {
-		sprintf(b->unk0x00, "<Disabled>");
+		sprintf(b->unk0x00, IsEnglishEdition() ? "<Disabled>" : "<-------->");
 		b->unk0x40 = 0;
 		b->unk0x48 = 32;
 	}

@@ -26,6 +26,8 @@ The source gives the original's bytes with Visual C++ 6, but another result with
 | The other files compiled with `/O2` (`src/unattributed/opt`, `Collision.c`) | The same | Open: looked at where the comparison shows a difference |
 | About 40 files with `(float) sin(x) * y` and the like | Goes on with the result of `sin`, `cos`, `atan2`, `acos` and `pow` before it is rounded to a float, in spite of the cast | Fixed where the machine code shows it |
 | Calculations with `double` | Rounds each step to 24 bits, because Direct3D sets the FPU so | Fixed with casts |
+| Texts in quotes | Lets the program write into them: `FUN_00414d00` does, and opening the list of the keys crashed | Fixed: `-fwritable-strings` |
+| `FUN_0086a900` (`unk0086a6b0.cpp`) | Has a pointer behind the array `kinds`, see [BUGS.md](BUGS.md) | Fixed |
 | 26 files that include `unset.h`, and those in `BUGS.md` | Fills local variables with 0xcc (`/GZ`), and the game reads some of them | Fixed for those that Clang's analyzer finds |
 
 ## Differences between the editions
@@ -38,16 +40,25 @@ The decompiled program is another one than that of the German edition, against w
 | `FUN_004d5453` (`0x4eb403`), states 8, 11 and 12 (`SupaStat.c`) | What carries the player up moves in steps of 0.8 and stops above the height it aims at | Ends at that height | The same |
 | `FUN_00522eaf` (`0x538d8f`, `CannBeh.c`) | The cannon fires at a target on both sides | Only if the target is not on its left, and angles above 0 are turned round | The same. Read from the machine code, not seen in the game |
 | `FUN_005ba6d0` (`0x5d05e0`, `Trophy.c`) | Writes `HiScore: ` and the number | Writes the text `HISCORE` of its language, and the number in the next line | The same. Read from the machine code, not seen in the game |
+| `NewFont.c` (`0x40f270` to `0x40fcf0`) | Both fonts in their full size | The large font has 0.9 of its size, `FUN_00421cc4` puts more letters in a line for it. The letter 0x9c is written as O and E | The same |
+| `FUN_004218b9` (`0x433ce9`) | `%0` in a text stands for the first value | One more character, which is not used, before the number | The same. No text of the German edition has one |
+| `FUN_004204e2` (`0x4328c4`), `FUN_004205c1` | Names of the keys of an American keyboard | Names by the language, which it knows by the word for erasing, and translated by the texts | The same |
+| `FUN_004060b0` (`0x4060f0`) | `640x480 Res=Hi` | `640x480` and the text `FEHIGH` or `FELOW` | The same |
+| Menus (`SGPauseM.c`, `unk00414d00.c`, `FUN_00414b24`) | `!ON`, `!OFF`, `<Disabled>`, `<unused>` | `!FEON`, `!FEOFF`, `<-------->` | The same |
+| Title of the window | `Lego Island (c)2001 LEGO Company` | The name comes from the texts | The same, a moment later |
+| `FUN_007e6941` (`0x7fc8e1`, `Z01BPK/GameLoop.c`) | | Stops the sound of the board when the score is shown | The same. Read from the machine code, not seen in the game |
+| `FUN_0042e8c0` (`0x444110`, `BrickFX_Manager.c`) | Builds the bricks anew if their step has changed | Also if `unk0x1724` is set | The same. Read from the machine code, not seen in the game |
+| `FUN_004061e0` (`0x406260`) | | Frees four objects more when the mode of the screen changes | As in the decompiled program; the renderer is to be replaced |
 | `FUN_0041cbef`, `FUN_0041cec4`, `FUN_0085999e` | Folder `English` | Folder `Data` | The one that is there |
 | `FUN_004217a0` | Text `OPTIONS` | Text `FEOPTION` | The one that is there |
+
+All texts in the source were compared with those in the German program: apart from the ones above and the paths of the movies they are the same.
 
 The sizes of the functions of both programs were compared: 3939 of 4620 are the same in the same order, so they are most likely the same functions. A
 change that keeps the size does not show. These have another size and are still to be read (addresses of the decompiled program):
 
-- Pictures and window: `0x402bac`, `0x4042b3`, `0x405640`, `0x4060b0`, `0x4061e0`, `0x408120`, `0x4083d0`, `0x4085f0`, `0x4087b0`, `0x40a930`, `0x42e8c0`
-- Letters and texts: `0x40ed70`, `0x40f5e0`, `0x4218b9`, `0x421cc4`
-- Input: `0x4204e2`, `0x420610`
+- Pictures and window: `0x405640`, `0x408120`, `0x4083d0` (finds the movies), `0x4085f0`, `0x4087b0`, the rest of `0x40a930`
 - Files, objects: `0x414819`, `0x414ccb`, `0x41a64e`, `0x41a928`
-- Zones: `0x44da05` (`unk0044b7b0.c`), `0x453987` (`Music.c`), `0x51e218` (`z08BKD/GameLoop.c`), `0x77ad91` (`Z40OGL`), `0x7e6941` (`Z01BPK/GameLoop.c`)
+- Zones: `0x44da05` (`unk0044b7b0.c`), `0x453987` (`Music.c`), `0x51e218` (`z08BKD/GameLoop.c`), `0x77ad91` (`Z40OGL`)
 - Sound: `0x429e30` to `0x42a230`, `0x85abb6`, `0x85b470`
-- In another order in the German program, so not compared yet: `SGGen`, `skate.c`, `0x4431f0` to `0x444410`, `unk0042b6c0.cpp` and the splines
+- In another order in the German program, so not compared yet: `SGGen`, `skate.c`, `0x4431f0` to `0x444410`, most of `unk0042b6c0.cpp` and the splines

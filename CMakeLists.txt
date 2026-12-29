@@ -21,10 +21,10 @@ list(SORT header_folders)
 target_include_directories(island2 PRIVATE include src ${header_folders})
 
 # -fasm-blocks and -fdeclspec: extensions of Visual C++ in the sources. 24-bit x87 arithmetic, which the original has, is float arithmetic with SSE;
-# a * b + c must not become one operation.
+# a * b + c must not become one operation. -fwritable-strings: some functions write into texts of the program, such as FUN_00414d00.
 target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ffp-contract=off -fsigned-char -fno-strict-aliasing
     -fno-delete-null-pointer-checks -fwrapv -fno-exceptions -fno-rtti
-    -Wno-everything -Werror=return-type -Werror=array-bounds)
+    "SHELL:-Xclang -fwritable-strings" -Wno-everything -Werror=return-type -Werror=array-bounds)
 
 # The Miles Sound System is a file of the game; only what is needed to link against it is made here.
 set(mss32 ${CMAKE_CURRENT_BINARY_DIR}/libmss32.a)

@@ -15,6 +15,7 @@
 #include "unk004296d0.h"
 #include "unk00440fe0.h"
 #include "unk00444330.h"
+#include "PCDBG_File.h"
 
 // Two more commands of the cut-scenes, and a window with a frame made of tiles.
 
@@ -239,7 +240,8 @@ char* FUN_00444c21(struct sUnk00421226* a, int b, char** c, unsigned char* d)
 		return 0;
 	}
 	*c = next;
-	return FUN_004205c1(key);
+	// Without the "!" that the German program puts before the name. It also takes the first letter of MOUSE and JOY.
+	return IsEnglishEdition() ? FUN_004205c1(key) : FUN_004205c1(key) + 1;
 }
 
 // FUNCTION: ISLAND2 0x00444e42
