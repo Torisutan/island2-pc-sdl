@@ -263,8 +263,7 @@ int FUN_004d349b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		light.x = light.z = 0.0f;
 		light.y = -40.0f;
 		delta.x = delta.z = 0.0f;
-		delta.y = (float) sin(pThis->unk0x2c);
-		delta.y = (float) fabs(delta.y) * pThis->unk0x30;
+		delta.y = (float) (fabs(sin(pThis->unk0x2c)) * pThis->unk0x30);
 		FUN_00876719(c, &start, &light, &delta, 0x2043, 0.08f, 0.4f, 22);
 	}
 	return 1;

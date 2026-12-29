@@ -283,8 +283,8 @@ int FUN_0086e0e3(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 		farthest = farFog;
 	g_unk0x05de1ca8 += DEGREES(1.0f) * g_unk0x008a0850;
 	g_unk0x05de1cac += DEGREES(0.67f) * g_unk0x008a0850;
-	offsetX = (FSIN(g_unk0x05de1ca8) + FCOS(g_unk0x05de1cac)) * 4.0f;
-	offsetZ = (FCOS(g_unk0x05de1ca8) + FSIN(g_unk0x05de1cac)) * 4.0f;
+	offsetX = (float) (FSIN(g_unk0x05de1ca8) + cos(g_unk0x05de1cac)) * 4.0f;
+	offsetZ = (float) (FCOS(g_unk0x05de1ca8) + sin(g_unk0x05de1cac)) * 4.0f;
 	do {
 		moved = 0;
 		count++;

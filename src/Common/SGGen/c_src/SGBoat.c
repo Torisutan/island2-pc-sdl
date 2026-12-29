@@ -74,8 +74,8 @@ float FUN_00879ab0(float a, struct sUnk0041abfe* b)
 	float amount;
 
 	amount = a * 0.05;
-	res = FSIN(pThis->unk0x38.unk0x08) * amount + a;
-	pThis->unk0x38.unk0x08 += PER_FRAME(0.05);
+	res = (float) (sin(pThis->unk0x38.unk0x08) * amount) + a;
+	pThis->unk0x38.unk0x08 += (float) PER_FRAME(0.05);
 	if (pThis->unk0x38.unk0x08 >= 360.0f)
 		pThis->unk0x38.unk0x08 = 0.0f;
 	return res;
@@ -220,7 +220,7 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	COPY_POSITION(posVec, a);
 	COPY_ROW(forward, a->unk0x0c, 2);
 	COPY_ROW(right, a->unk0x0c, 0);
-	posVec.y -= FSIN(-a->unk0x4c) * pThis->unk0x38.unk0x14;
+	posVec.y -= (float) (sin(-a->unk0x4c) * pThis->unk0x38.unk0x14);
 	forward.y = 0.0f;
 	ang = a->unk0x50;
 	if (pThis->unk0x38.unk0x00 == 1) {
@@ -338,12 +338,12 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	pThis->unk0x38.unk0x10 += PER_FRAME((curTurn - pThis->unk0x38.unk0x10) * 0.125f);
 	curTurn = pThis->unk0x38.unk0x10;
-	ang += PER_FRAME((pThis->unk0x38.unk0x04 * (1.0 / 2.56) + (pThis->unk0x38.unk0x04 >= 0.0f ? 0.5f : 0.0f)) * (curTurn * (PI * 0.02)));
+	ang += PER_FRAME(((float) (pThis->unk0x38.unk0x04 * (1.0 / 2.56)) + (pThis->unk0x38.unk0x04 >= 0.0f ? 0.5f : 0.0f)) * (float) (curTurn * (PI * 0.02)));
 	if (pThis->unk0x38.unk0x04 > 0.0f)
 		a->unk0x4c = -(pThis->unk0x38.unk0x04 * (PI * 0.056 / 2.56));
 	else
 		a->unk0x4c = 0.0f;
-	a->unk0x54 = -(pThis->unk0x38.unk0x04 * (1.0 / 2.56) * (curTurn * (PI * 0.14)));
+	a->unk0x54 = -((float) (pThis->unk0x38.unk0x04 * (1.0 / 2.56)) * (float) (curTurn * (PI * 0.14)));
 	if (thrust >= 0.0f)
 		pThis->unk0x38.unk0x04 += PER_FRAME(thrust * 0.12f);
 	else
@@ -394,7 +394,7 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		struct Matrix4 roll;
 
 		FUN_00421f40(&roll, 0.0f, 0.0f, a->unk0x54);
-		FUN_004221e4(&mat, a->unk0x4c, a->unk0x50, 0.0f, posVec.x, posVec.y + FSIN(-a->unk0x4c) * pThis->unk0x38.unk0x14, posVec.z);
+		FUN_004221e4(&mat, a->unk0x4c, a->unk0x50, 0.0f, posVec.x, posVec.y + (float) (sin(-a->unk0x4c) * pThis->unk0x38.unk0x14), posVec.z);
 		FUN_004225e5(&a->unk0x0c, &mat, &roll);
 	}
 	{

@@ -12,6 +12,7 @@
 #include <string.h>
 #include <time.h>
 
+#include "Manager.h"
 #include "Platform.h"
 #include "SDMode.h"
 #include "unk00401a20.h"
@@ -26,10 +27,12 @@
 #define g_unk0x00975e44 AT(struct sUnk00401b8e*, 0x976144)
 #define g_unk0x009ccb00 AT(struct sUnk00401b8e*, 0x9ccf10)
 #define g_unk0x00896c90 ((int*) 0x896e14)
+#define g_unk0x05d39bd8 AT(struct sUnk0043d589*, 0x5d3a458)
 #define g_unk0x00976078 AT(LPDIRECT3DDEVICE7, 0x976378)
 #define g_unk0x0089e5a8 ((struct sUnk0089e5a8*) 0x8a3000)
-// The seed of the random numbers is a variable of the program, which has its own runtime library.
-#define srand(seed) (AT(int, 0x958950) = (seed))
+// The state of the random numbers is a variable of the program, which has its own runtime library.
+#define g_randomState AT(unsigned int, 0x958950)
+#define srand(seed) (g_randomState = (seed))
 
 #include "../platform/TestMode.cpp"
 
@@ -39,6 +42,7 @@
 #define PRESENTED 0x40a8b5	   // the same, after Flip or Blt
 #define LOADING_PICTURE 0x43e1a0 // FUN_0042a870
 #define ZONE_START 0x4301b1	   // FUN_0041df51
+#define RANDOM 0x857ed0	   // rand
 #define IS_WINDOW 0x892958	   // g_unk0x0089285c, read at PRESENT
 #define TICKS 0x9cd4a4		   // g_unk0x009ccc3c
 #define IMPORT_TICKS 0x5de44bc
@@ -130,6 +134,13 @@ static void __declspec(naked) PresentHook()
 		push 0x40a8b5
 		ret
 	}
+}
+
+static int __cdecl Random()
+{
+	TestModeRandom((void* const*) __builtin_frame_address(0));
+	g_randomState = g_randomState * 214013 + 2531011;
+	return (g_randomState >> 16) & 0x7fff;
 }
 
 static void Write(DWORD address, const void* data, int size)
@@ -269,6 +280,7 @@ extern "C" __declspec(dllexport) HRESULT WINAPI DirectInput8Create(HINSTANCE, DW
 	WritePointer(IMPORT_START_STREAM, (void*) StartStream);
 	WritePointer(IMPORT_STREAM_STATUS, (void*) StreamStatus);
 	Write(LOADING_PICTURE, &ret, 1);
+	WriteJump(RANDOM, 0xe9, (void*) Random);
 	WriteJump(ZONE_START, 0xe9, (void*) ZoneStart);
 	WriteJump(PRESENT, 0xe8, (void*) PresentHook);
 	if (startZone < 0)

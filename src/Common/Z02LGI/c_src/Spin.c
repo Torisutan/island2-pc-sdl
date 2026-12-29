@@ -45,7 +45,7 @@ int FUN_00457f90(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		diff.x = a->unk0x0c.x - g_unk0x009ccb18.unk0x00.x;
 		diff.y = a->unk0x0c.y - g_unk0x009ccb18.unk0x00.y;
 		diff.z = a->unk0x0c.z - g_unk0x009ccb18.unk0x00.z;
-		a->unk0x50 = (float) atan2(diff.x, diff.z) + PI / 2;
+		a->unk0x50 = (float) (atan2(diff.x, diff.z) + PI / 2);
 	}
 	FUN_004220a1(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54);
 	return 1;

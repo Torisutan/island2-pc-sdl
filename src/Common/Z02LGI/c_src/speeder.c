@@ -99,7 +99,7 @@ float FUN_004d187b(float a, struct sUnk004d1d19* b)
 
 	pThis = b;
 	size = a * 0.05f;
-	ret = (float) sin(pThis->unk0x18) * size + a;
+	ret = (float) (sin(pThis->unk0x18) * size) + a;
 	pThis->unk0x18 += PER_FRAME(0.02f);
 	if (pThis->unk0x18 >= 360.0f)
 		pThis->unk0x18 = 0.0f;
@@ -413,7 +413,7 @@ int FUN_004d2539(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	move.y = from.y - pThis->unk0x28.y;
 	move.z = from.z - pThis->unk0x28.z;
 	distSq = sqrt(move.x * move.x + move.y * move.y + move.z * move.z);
-	angle = (float) atan2(distSq * 0.25f, 1.0f) * 2.0f;
+	angle = (float) (atan2(distSq * 0.25f, 1.0f) * 2.0f);
 	pThis->unk0x34 += angle;
 	if (pThis->unk0x34 < -PI)
 		pThis->unk0x34 += 2 * PI;

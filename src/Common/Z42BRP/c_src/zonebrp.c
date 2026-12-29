@@ -148,7 +148,7 @@ int FUN_007d3380(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 			COPY_VECTOR(pos, pThis->unk0xe0[n]->unk0x0c);
 		}
-		height = (float) sin(offs * 0.02617994f) * 7.8125f;
+		height = (float) (sin(offs * 0.02617994f) * 7.8125f);
 		pThis->unk0xe0[n]->unk0x0c.y = height + pThis->unk0xf0[n];
 	}
 	return 1;

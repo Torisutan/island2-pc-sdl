@@ -18,7 +18,7 @@
 #define ATAN2(x, y) ((float) atan2((double) (x), (double) (y)))
 
 // Evidence: the first value is loaded on its own, which shows its parentheses, in FUN_004488fe, FUN_00448a17, FUN_00448e18 and FUN_0044947a.
-#define ARC_SPEED(speed, b, c) ((speed) * FCOS(b) * FCOS(c))
+#define ARC_SPEED(speed, b, c) ((float) ((float) ((speed) * cos(b)) * cos(c)))
 #define SPEED_PER_FRAME(a, speed) ((speed) * (a)->unk0x80 * g_unk0x008a0850)
 
 // Evidence: a block stands between the values and the call of atan2 after them; without one, the last value stays in the FPU.
@@ -489,7 +489,7 @@ void FUN_0044947a(struct sUnk05d40270* a, struct sUnk00449a5e* b)
 			s = SPEED_PER_FRAME(a, a->unk0x48);
 		else
 			s = SPEED_PER_FRAME(a, a->unk0x44);
-		SET_PLACE(delta, FSIN(b->unk0x00) * s, FCOS(b->unk0x00) * s);
+		SET_PLACE(delta, (float) (sin(b->unk0x00) * s), (float) (cos(b->unk0x00) * s));
 		b->unk0x18 += s;
 		b->unk0x04.unk0x00 += delta.unk0x00;
 		b->unk0x04.unk0x04 += delta.unk0x04;

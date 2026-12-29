@@ -279,15 +279,15 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		wobble /= 1.4;
 		random = wobble - FUN_004209ae(wobble * 2.0f);
 		if (random > 0.0f && g_unk0x05d4d840->unk0xec > 20.0f)
-			random -= g_unk0x05d4d840->unk0xec / 10.0;
+			random -= (float) (g_unk0x05d4d840->unk0xec / 10.0);
 		if (random < 0.0f && g_unk0x05d4d840->unk0xec < 20.0f)
-			random -= g_unk0x05d4d840->unk0xec / 10.0;
+			random -= (float) (g_unk0x05d4d840->unk0xec / 10.0);
 		g_unk0x05d4d840->unk0xec += random;
 		random = wobble - FUN_004209ae(wobble * 2.0f);
 		if (random > 0.0f && g_unk0x05d4d840->unk0xf0 > 20.0f)
-			random -= g_unk0x05d4d840->unk0xf0 / 10.0;
+			random -= (float) (g_unk0x05d4d840->unk0xf0 / 10.0);
 		if (random < 0.0f && g_unk0x05d4d840->unk0xf0 < 20.0f)
-			random -= g_unk0x05d4d840->unk0xf0 / 10.0;
+			random -= (float) (g_unk0x05d4d840->unk0xf0 / 10.0);
 		g_unk0x05d4d840->unk0xf0 += random;
 		wobble = savedRange;
 		if (input) {

@@ -160,10 +160,10 @@ int FUN_0055fb74(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	COPY_VECTOR(winch, g_unk0x00975e44[65].unk0x0c);
 	if (g_unk0x05d4d24d) {
 		if (pThis->unk0x80 <= 1.0f)
-			pThis->unk0x80 += g_unk0x008a0850 * 0.01;
+			pThis->unk0x80 += (float) (g_unk0x008a0850 * 0.01);
 	}
 	else if (g_unk0x05d4d230 > 0 && pThis->unk0x80 >= 0.0f)
-		pThis->unk0x80 -= g_unk0x008a0850 * 0.01;
+		pThis->unk0x80 -= (float) (g_unk0x008a0850 * 0.01);
 	FUN_00857f63(pThis->unk0x80);
 	if (FUN_00411495(252)) {
 		if (g_unk0x00975e7c & 1) {

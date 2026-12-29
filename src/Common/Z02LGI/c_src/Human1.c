@@ -279,7 +279,7 @@ int FUN_0045889f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		else
 			pThis->unk0x30 = 0;
-		offset.y = (float) sin(pThis->unk0x2c) * 6.0f;
+		offset.y = (float) (sin(pThis->unk0x2c) * 6.0f);
 		FUN_008765f4(c, &offset, &dir, 0x41, 0x110);
 	}
 	else if (pThis->unk0x2c > 0.0f) {
@@ -293,7 +293,7 @@ int FUN_0045889f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x2c = 0.0f;
 			FUN_004232a3(a->unk0x08, pThis->unk0x1a, 0.0f);
 		}
-		offset.y = (float) sin(pThis->unk0x2c) * 6.0f;
+		offset.y = (float) (sin(pThis->unk0x2c) * 6.0f);
 		FUN_008765f4(c, &offset, &dir, 0x41, 0x110);
 	}
 	if (current == -1 && pThis->unk0x18 == 1) {

@@ -106,7 +106,7 @@ void FUN_004251b2(struct sUnk00424d80* a, struct Matrix4* b)
 
 	tr = b->m[0][0] + b->m[1][1] + b->m[2][2];
 	if (tr > 0.0) {
-		s = sqrt(tr + 1.0);
+		s = sqrt((float) (tr + 1.0));
 		a->unk0x0c = s / 2.0;
 		s = 0.5f / s;
 		a->unk0x00 = (b->m[2][1] - b->m[1][2]) * s;
@@ -121,7 +121,7 @@ void FUN_004251b2(struct sUnk00424d80* a, struct Matrix4* b)
 			i = 2;
 		j = nxt[i];
 		k = nxt[j];
-		s = sqrt((b->m[i][i] - (b->m[j][j] + b->m[k][k])) + 1.0);
+		s = sqrt((float) ((b->m[i][i] - (b->m[j][j] + b->m[k][k])) + 1.0));
 		q[i] = s * 0.5;
 		if (s != 0.0)
 			s = 0.5 / s;
@@ -191,35 +191,35 @@ void FUN_0042553e(struct sUnk00424d80* a, struct sUnk00424d80* b, struct sUnk004
 	}
 	else
 		pTo = c;
-	if (1.0 + cosom > 0.00001) {
-		if (1.0 - cosom > 0.00001) {
+	if ((float) (1.0 + cosom) > 0.00001) {
+		if ((float) (1.0 - cosom) > 0.00001) {
 			float time = d;
 
 			omega = acos(cosom);
 			sinom = sin(omega);
-			scale0 = sin((1.0 - d) * omega) / sinom;
-			scale1 = sin(d * omega) / sinom;
+			scale0 = (float) (sin((float) ((float) (1.0 - d) * omega)) / sinom);
+			scale1 = (float) (sin((float) (d * omega)) / sinom);
 		}
 		else {
-			scale0 = 1.0 - d;
+			scale0 = (float) (1.0 - d);
 			scale1 = d;
 		}
-		a->unk0x00 = b->unk0x00 * scale0 + pTo->unk0x00 * scale1;
-		a->unk0x04 = b->unk0x04 * scale0 + pTo->unk0x04 * scale1;
-		a->unk0x08 = b->unk0x08 * scale0 + pTo->unk0x08 * scale1;
-		a->unk0x0c = b->unk0x0c * scale0 + pTo->unk0x0c * scale1;
+		a->unk0x00 = (float) (b->unk0x00 * scale0) + (float) (pTo->unk0x00 * scale1);
+		a->unk0x04 = (float) (b->unk0x04 * scale0) + (float) (pTo->unk0x04 * scale1);
+		a->unk0x08 = (float) (b->unk0x08 * scale0) + (float) (pTo->unk0x08 * scale1);
+		a->unk0x0c = (float) (b->unk0x0c * scale0) + (float) (pTo->unk0x0c * scale1);
 	}
 	else {
 		a->unk0x00 = -pTo->unk0x04;
 		a->unk0x04 = pTo->unk0x00;
 		a->unk0x08 = -pTo->unk0x0c;
 		a->unk0x0c = pTo->unk0x08;
-		scale0 = sin((1.0 - d) * HALF_PI);
+		scale0 = sin((float) ((float) (1.0 - d) * HALF_PI));
 		scale1 = sin(d * HALF_PI);
-		a->unk0x00 = b->unk0x00 * scale0 + a->unk0x00 * scale1;
-		a->unk0x04 = b->unk0x04 * scale0 + a->unk0x04 * scale1;
-		a->unk0x08 = b->unk0x08 * scale0 + a->unk0x08 * scale1;
-		a->unk0x0c = b->unk0x0c * scale0 + a->unk0x0c * scale1;
+		a->unk0x00 = (float) (b->unk0x00 * scale0) + (float) (a->unk0x00 * scale1);
+		a->unk0x04 = (float) (b->unk0x04 * scale0) + (float) (a->unk0x04 * scale1);
+		a->unk0x08 = (float) (b->unk0x08 * scale0) + (float) (a->unk0x08 * scale1);
+		a->unk0x0c = (float) (b->unk0x0c * scale0) + (float) (a->unk0x0c * scale1);
 	}
 }
 

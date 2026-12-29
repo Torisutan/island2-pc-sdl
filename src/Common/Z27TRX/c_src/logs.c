@@ -28,7 +28,7 @@ int FUN_006a55a0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	if (distance > -160.0f && distance < 160.0f) {
 		FUN_00429ff0(g_unk0x05d4e0e4, &a->unk0x0c.x);
 		time = pThis->unk0x40;
-		swing = (float) cos(time) * DEGREES(20);
+		swing = (float) (cos(time) * DEGREES(20));
 		time += PER_FRAME(DEGREES(6));
 		if (time > PI)
 			time -= 2 * PI;

@@ -28,8 +28,8 @@ int FUN_006715d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float dist;
 	float zz;
 
-	a->unk0x0c.x = (float) cos(angle + pThis->unk0x30) * pThis->unk0x20.x + pThis->unk0x14.x;
-	a->unk0x0c.z = (float) sin(angle + pThis->unk0x30) * pThis->unk0x20.z + pThis->unk0x14.z;
+	a->unk0x0c.x = (float) (cos(angle + pThis->unk0x30) * pThis->unk0x20.x) + pThis->unk0x14.x;
+	a->unk0x0c.z = (float) (sin(angle + pThis->unk0x30) * pThis->unk0x20.z) + pThis->unk0x14.z;
 	FUN_00881b65(&a->unk0x0c.position, 4.0f, &a->unk0x64);
 	a->unk0x0c.y = pThis->unk0x14.y;
 	FUN_004221e4(&a->unk0x0c, pThis->unk0x38, pThis->unk0x3c, 0.0f, a->unk0x0c.x, a->unk0x0c.y, a->unk0x0c.z);

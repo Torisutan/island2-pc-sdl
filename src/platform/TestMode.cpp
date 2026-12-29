@@ -6,6 +6,7 @@
 #include <string.h>
 #include <time.h>
 
+#include "Manager.h"
 #include "Platform.h"
 #include "SDMode.h"
 #include "unk00401a20.h"
@@ -50,6 +51,7 @@ static long long extra;
 static struct TestEvent events[1024];
 static int numEvents;
 static FILE* trace;
+static int traceRandom;
 
 int IsTestMode()
 {
@@ -156,7 +158,7 @@ void StartTestMode(const char* commandLine)
 			continue;
 		if (!strcmp(event->what, "key"))
 			event->key = KeyNamed(key);
-		else if (strcmp(event->what, "picture") && strcmp(event->what, "dump") && strcmp(event->what, "quit"))
+		else if (strcmp(event->what, "picture") && strcmp(event->what, "dump") && strcmp(event->what, "random") && strcmp(event->what, "scene") && strcmp(event->what, "quit"))
 			Fail("unknown command", line);
 		if (++numEvents == sizeof(events) / sizeof(events[0]))
 			Fail("too many lines in", name);
@@ -257,6 +259,19 @@ static void DumpObjects()
 	}
 }
 
+// Writes the commands of the cutscene that are at work: what they are, how long they wait and how long they last.
+static void DumpScene()
+{
+	int i;
+
+	for (i = 0; g_unk0x05d39bd8 && i < g_unk0x05d39bd8->unk0x00; i++) {
+		struct sUnk0043e267* command = &g_unk0x05d39bd8->unk0x58[i];
+
+		fprintf(trace, "  command %d kind %d %.4s state %d waits %.9g lasts %.9g %d\n", i, command->unk0x00,
+			command->unk0x14 ? command->unk0x14->unk0x00 : "-", command->unk0x04, command->unk0x0c, command->unk0x10, command->unk0x18);
+	}
+}
+
 // Writes the picture that is about to be shown as a BMP file.
 static void SavePicture()
 {
@@ -300,6 +315,13 @@ static void SavePicture()
 	target->Release();
 }
 
+// Writes the places that led to the number: most come through one helper. Both programs keep the frame pointers.
+void TestModeRandom(void* const* frame)
+{
+	if (traceRandom)
+		fprintf(trace, "  random %08x for %p %p\n", g_randomState, frame[1], ((void* const*) frame[0])[1]);
+}
+
 // What the parts of the program before took from the random numbers does not matter for this zone.
 void TestModeZone()
 {
@@ -326,7 +348,7 @@ int TestModeFrame()
 	if (g_unk0x009ccb00)
 		fprintf(trace, " player %.4s %.3f %.3f %.3f", g_unk0x009ccb00->unk0x00, g_unk0x009ccb00->unk0x0c.x, g_unk0x009ccb00->unk0x0c.y,
 			g_unk0x009ccb00->unk0x0c.z);
-	fprintf(trace, "\n");
+	fprintf(trace, " random %08x\n", g_randomState);
 	for (i = 0; i < NUM_VARIABLES; i++) {
 		if (g_unk0x00896c90[i] != before[i])
 			fprintf(trace, "  variable %d: %d\n", i, g_unk0x00896c90[i]);
@@ -341,6 +363,8 @@ int TestModeFrame()
 			show = 1;
 		} else if (!strcmp(events[i].what, "dump"))
 			DumpObjects();
+		else if (!strcmp(events[i].what, "scene"))
+			DumpScene();
 		else if (!strcmp(events[i].what, "quit")) {
 			fprintf(trace, "end\n");
 			fclose(trace);
@@ -350,5 +374,10 @@ int TestModeFrame()
 	}
 	frame++;
 	waits = 0;
+	traceRandom = 0;
+	for (i = 0; i < numEvents; i++) {
+		if (!strcmp(events[i].what, "random") && events[i].zone == zone && events[i].frame == frame)
+			traceRandom = 1;
+	}
 	return show;
 }

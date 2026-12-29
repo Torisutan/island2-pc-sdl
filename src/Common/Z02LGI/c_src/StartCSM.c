@@ -303,7 +303,7 @@ int FUN_004b8c3b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			a->unk0x50 += 2 * PI;
 		else if (a->unk0x50 > PI)
 			a->unk0x50 -= 2 * PI;
-		a->unk0x50 = (float) atan2(vec.x, vec.z) + PI / 2;
+		a->unk0x50 = (float) (atan2(vec.x, vec.z) + PI / 2);
 	}
 	if (pThis->unk0x30 | pThis->unk0x31)
 		FUN_004220a1(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54);

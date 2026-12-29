@@ -1,4 +1,5 @@
 // No assert names this file.
+#include "PCDBG_File.h"
 #include "SoundClass.h"
 #include "unk0041dcc0.h"
 #include "unk004296d0.h"
@@ -63,7 +64,12 @@ int FUN_0041dd01(int a, int b)
 // FUNCTION: ISLAND2 0x0041dd4e
 void FUN_0041dd4e()
 {
-	if (g_unk0x009ccc30 || g_unk0x009ccc34) {
+	// Only in the German program (0x42ff8e): the first speech after the start waits for six frames.
+	static float waited;
+
+	if ((g_unk0x009ccc30 || g_unk0x009ccc34) && !IsEnglishEdition() && waited <= 5.0f)
+		waited += 1.0f;
+	else if (g_unk0x009ccc30 || g_unk0x009ccc34) {
 		g_unk0x009ccc38 = FUN_0042a2d0(g_unk0x009ccc30, g_unk0x009ccc34);
 		if (!g_unk0x009ccc38)
 			FUN_0041ddd0(0);

@@ -159,11 +159,11 @@ int FUN_004572ab(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	else
 		fHeight = g_unk0x05de1ca0;
 	if (info->unk0x18 & 1) {
-		a->unk0x4c = (float) sin(pThis->unk0x30) * DEGREES(20);
-		a->unk0x0c.y += (float) fabs((float) sin(a->unk0x4c)) * 1.6f;
+		a->unk0x4c = (float) (sin(pThis->unk0x30) * DEGREES(20));
+		a->unk0x0c.y += (float) (fabs(sin(a->unk0x4c)) * 1.6f);
 	}
 	if (pThis->unk0x30 >= 0.0f || info->unk0x14 < 0.0f)
-		a->unk0x0c.y += (float) sin(pThis->unk0x30) * info->unk0x0c;
+		a->unk0x0c.y += (float) (sin(pThis->unk0x30) * info->unk0x0c);
 	FUN_004220a1(&a->unk0x0c, 0.0f, a->unk0x50, 0.0f);
 	FUN_004220a1(&pThis->unk0x3c, a->unk0x4c, a->unk0x50, a->unk0x54);
 	COPY_ROW(pos, a->unk0x0c, 0);
@@ -186,9 +186,9 @@ int FUN_004572ab(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				float bank;
 
 				if (!pThis->unk0x38)
-					bank = (float) sin(pThis->unk0x30) * DEGREES(10);
+					bank = (float) (sin(pThis->unk0x30) * DEGREES(10));
 				else
-					bank = -(float) sin(pThis->unk0x30) * DEGREES(10);
+					bank = -(float) (sin(pThis->unk0x30) * DEGREES(10));
 				FUN_00421f40(&tilt, 0.0f, 0.0f, bank);
 				old = pThis->unk0x3c;
 				FUN_004225e5(&pThis->unk0x3c, &old, &tilt);

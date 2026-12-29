@@ -23,6 +23,9 @@ void TestModeKeys(unsigned char* keys);
 // Speech, for which the story waits, lasts as many frames as its length says (in milliseconds). The status is one of Miles: 4 plays, 2 is at the end.
 void TestModeStartStream(void* stream, int length);
 int TestModeStreamStatus(void* stream);
+// What the next random number comes from (src/platform/Random.cpp), and to call for each number, with the frame pointer of the caller.
+extern unsigned int g_randomState;
+void TestModeRandom(void* const* frame);
 // To call when a zone starts.
 void TestModeZone();
 // To call before a finished frame is shown. Returns whether it has to be shown.

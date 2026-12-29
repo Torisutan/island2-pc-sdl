@@ -61,7 +61,7 @@ float FUN_00876db0(float a, struct sUnk0041abfe* b)
 	float amount;
 
 	amount = a * 0.05;
-	res = FSIN(pThis->unk0x18.unk0x1c) * amount + a;
+	res = (float) (sin(pThis->unk0x18.unk0x1c) * amount) + a;
 	pThis->unk0x18.unk0x1c += 0.02;
 	if (pThis->unk0x18.unk0x1c >= 360.0f)
 		pThis->unk0x18.unk0x1c = 0.0f;
@@ -342,24 +342,24 @@ int FUN_00876f45(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		else
 			info->unk0x18.unk0x00 = 1;
 	}
-	a->unk0x50 += curTurn * (PI * 0.02);
+	a->unk0x50 += (float) (curTurn * (PI * 0.02));
 	lean = thrust * (PI * 0.166);
-	if (lean > a->unk0x4c + PI * 0.01)
+	if (lean > (float) (a->unk0x4c + PI * 0.01))
 		a->unk0x4c += PI * 0.01;
-	else if (lean < a->unk0x4c - PI * 0.01)
+	else if (lean < (float) (a->unk0x4c - PI * 0.01))
 		a->unk0x4c -= PI * 0.01;
 	else
 		a->unk0x4c = lean;
 	lean = -curTurn * (PI * 0.084);
-	if (lean > a->unk0x54 + PI * 0.01)
+	if (lean > (float) (a->unk0x54 + PI * 0.01))
 		a->unk0x54 += PI * 0.01;
-	else if (lean < a->unk0x54 - PI * 0.01)
+	else if (lean < (float) (a->unk0x54 - PI * 0.01))
 		a->unk0x54 -= PI * 0.01;
 	else
 		a->unk0x54 = lean;
-	accel1.x = forward.x * (a->unk0x4c * (0.4 * 6.0 / PI));
-	accel1.y = forward.y * (a->unk0x4c * (0.4 * 6.0 / PI));
-	accel1.z = forward.z * (a->unk0x4c * (0.4 * 6.0 / PI));
+	accel1.x = forward.x * (float) (a->unk0x4c * (0.4 * 6.0 / PI));
+	accel1.y = forward.y * (float) (a->unk0x4c * (0.4 * 6.0 / PI));
+	accel1.z = forward.z * (float) (a->unk0x4c * (0.4 * 6.0 / PI));
 	accel1.y += theLift * 0.16f;
 	{
 		struct Vector3 drag;

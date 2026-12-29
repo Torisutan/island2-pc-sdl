@@ -358,7 +358,7 @@ int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 2:
-		a->unk0x4c -= g_unk0x008a0850 * 0.05;
+		a->unk0x4c -= (float) (g_unk0x008a0850 * 0.05);
 		if (a->unk0x4c <= -0.5f) {
 			a->unk0x4c = -0.5f;
 			COPY_POSITION(loc, a);

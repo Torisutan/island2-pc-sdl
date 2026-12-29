@@ -9,6 +9,7 @@ void FUN_0041c84a(int a);
 FILE* FUN_0041cbef(char* name, char* mode);
 int FUN_0041cec4(char* name, int mode);
 void UseLanguageFolder(char* name);
+int IsEnglishEdition();
 int FUN_0041d19a(int a, char* name);
 int FUN_0041d281(char* name, char* extension, char* c);
 void FUN_0041d544(FILE* fp);

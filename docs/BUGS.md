@@ -18,3 +18,4 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_0044120a` (`CSM/Loader.c`), `fullPath[80]` | Has no room for the path of a spline if the folder of the game has a long name | Fixed: paths are relative to that folder |
 | `FUN_008588a1` (`SoundClass.cpp`) | Uses a MIDI driver that could not be opened | Fixed |
 | `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept |
+| German program only, `0x42ff8e` | The first speech after the start waits for six frames, but the cutscene takes that for its end: the mouth does not move during the first line | Kept with the files of that edition |

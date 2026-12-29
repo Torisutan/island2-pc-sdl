@@ -99,7 +99,7 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 2:
-		pThis->unk0x30 = (float) sin(pThis->unk0x34) * 3.0f;
+		pThis->unk0x30 = (float) (sin(pThis->unk0x34) * 3.0f);
 		angle = pThis->unk0x8c;
 		nextAngle = PER_FRAME(angle) + pThis->unk0x34;
 		if (nextAngle < -PI)
@@ -118,7 +118,7 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x05d3fde0.unk0x3a8.unk0x80 = pThis->unk0xc8;
 		break;
 	case 3:
-		pThis->unk0x30 = (float) sin(pThis->unk0x34) * 0.75f;
+		pThis->unk0x30 = (float) (sin(pThis->unk0x34) * 0.75f);
 		angle = pThis->unk0x8c;
 		nextAngle = pThis->unk0x34;
 		for (j = 0; j < 4; j++) {

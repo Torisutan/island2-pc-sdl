@@ -95,7 +95,7 @@ void cUnk88da78::FUN_008841d0(int a)
 	unk0x14--;
 }
 
-#define PLANE_DISTANCE(plane, v) ((plane).unk0x00.x * (v)->x + (plane).unk0x00.y * (v)->y + (plane).unk0x00.z * (v)->z - (plane).unk0x0c)
+#define PLANE_DISTANCE(plane, v) ((((plane).unk0x00.y * (v)->y + (plane).unk0x00.z * (v)->z) + (plane).unk0x00.x * (v)->x) - (plane).unk0x0c)
 
 // Returns where on the curve, from 0 to 1, a position is.
 // FUNCTION: ISLAND2 0x00884240
@@ -116,7 +116,7 @@ float cUnk88da78::FUN_00884240(struct Vector3* a)
 		x = unk0x18[i].x - a->x;
 		y = unk0x18[i].y - a->y;
 		z = unk0x18[i].z - a->z;
-		distance = x * x + y * y + z * z;
+		distance = (z * z + y * y) + x * x;
 		if (distance < nearest) {
 			second = nearest;
 			nearest = distance;

@@ -146,7 +146,7 @@ int FUN_0055e936(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	top.y = balloon.y - 14.4f;
 	FUN_0042b1e0(&top, &curPos, -1, -1);
 	if (balloon.y - g_unk0x008ce484 < curPos.y)
-		curPos.y = balloon.y - g_unk0x008ce484 - 0.1;
+		curPos.y = (float) (balloon.y - g_unk0x008ce484) - 0.1;
 	return 1;
 }
 

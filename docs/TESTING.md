@@ -22,10 +22,12 @@ A script has lines `<zone>.<frame> <command>`. Zones are counted as they are ent
 | `key <name> <frames>` | holds a key; the names are those in `SDPad.cpp` |
 | `picture` | saves `test<zone>.<frame>.bmp` |
 | `dump` | writes all objects to the log |
+| `random` | writes who asks for random numbers in this frame |
+| `scene` | writes the commands of the cutscene that plays |
 | `quit` | ends the program |
 
-`test.log` gets a line for each frame: a hash of the game's variables, the number of objects, a hash of their names, positions and flags, and the
-position of the player.
+`test.log` gets a line for each frame: a hash of the game's variables, the number of objects, a hash of their names, positions and flags, the
+position of the player, and the state of the random numbers.
 
 ## All zones
 
@@ -46,5 +48,5 @@ game as a drive of its own, because the program has too little room for long pat
 
 Speech lasts as many frames as its file is long in test mode, because the story waits for its end. Two runs of the original are the same then.
 
-State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames, and so are all objects in the menu. On the island
-some objects differ in the last digits, see `DIVERGENCES.md`; some drift apart from there, the player by 0.3 at most.
+State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
+and in the first 1556 of 1802 frames on the island. Then the player hits something 0.3 lower than in the port; see `DIVERGENCES.md`.

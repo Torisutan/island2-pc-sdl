@@ -37,11 +37,11 @@ void FUN_007103d0(struct Matrix4* a, float b, float c, struct Vector3* d)
 	point.x = 0.0f;
 	point.y = 0.0f;
 	point.z = -0.8f;
-	pos.x = (float) sin(b) * g_unk0x0090a07c;
-	pos.z = (float) sin(c) * g_unk0x0090a080;
+	pos.x = (float) (sin(b) * g_unk0x0090a07c);
+	pos.z = (float) (sin(c) * g_unk0x0090a080);
 	pos.y = 0.0f;
-	end.x = (float) sin(b + DEGREES(0.5f)) * g_unk0x0090a07c;
-	end.z = (float) sin(c + DEGREES(1)) * g_unk0x0090a080;
+	end.x = (float) (sin(b + DEGREES(0.5f)) * g_unk0x0090a07c);
+	end.z = (float) (sin(c + DEGREES(1)) * g_unk0x0090a080);
 	end.y = 0.0f;
 	direction.x = end.x - pos.x;
 	direction.y = end.y - pos.y;

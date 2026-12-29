@@ -620,9 +620,9 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x34 += PER_FRAME(pThis->unk0x38);
 	}
 	else if (stick.unk0x04 < -20)
-		pThis->unk0x34 = stick.unk0x04 / 128.0f * (pThis->unk0x3c * 1.5);
+		pThis->unk0x34 = stick.unk0x04 / 128.0f * (float) (pThis->unk0x3c * 1.5);
 	else if (stick.unk0x04 > 20)
-		pThis->unk0x34 = stick.unk0x04 / 128.0f * (pThis->unk0x3c * 1.5);
+		pThis->unk0x34 = stick.unk0x04 / 128.0f * (float) (pThis->unk0x3c * 1.5);
 	else if (pThis->unk0x34 < 0.0f) {
 		pThis->unk0x34 += pThis->unk0x38;
 		if (pThis->unk0x34 > 0.0f)
@@ -644,9 +644,9 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x40 = -pThis->unk0x48;
 	}
 	else if (stick.unk0x08 < -20)
-		pThis->unk0x40 = (-stick.unk0x08) / 128.0f * (pThis->unk0x48 * 1.5);
+		pThis->unk0x40 = (-stick.unk0x08) / 128.0f * (float) (pThis->unk0x48 * 1.5);
 	else if (stick.unk0x08 > 20)
-		pThis->unk0x40 = (-stick.unk0x08) / 128.0f * (pThis->unk0x48 * 1.5);
+		pThis->unk0x40 = (-stick.unk0x08) / 128.0f * (float) (pThis->unk0x48 * 1.5);
 	else if (pThis->unk0x40 < 0.0f) {
 		pThis->unk0x40 += pThis->unk0x44;
 		if (pThis->unk0x40 > 0.0f)
@@ -704,7 +704,7 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 		FUN_0042a1b0(g_unk0x05d5050c);
 		FUN_0042a1b0(g_unk0x05d50550);
-		freq = pThis->unk0x40 * -65.5 + 56750.0;
+		freq = (float) (pThis->unk0x40 * -65.5) + 56750.0;
 		FUN_0042a200(g_unk0x05d50564, (int) freq);
 		FUN_0042a1a0(g_unk0x05d50564);
 	}
@@ -734,9 +734,9 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	if (pThis->unk0x64 > 0.0f)
 		pThis->unk0x64 = 0.0f;
 	pThis->unk0x7c += pThis->unk0x60 * 0.00390625f * pThis->unk0x34 / 128.0f;
-	vMove.x = PER_FRAME((float) sin(pThis->unk0x7c) * (pThis->unk0x60 * 0.00390625f));
+	vMove.x = PER_FRAME((float) (sin(pThis->unk0x7c) * (pThis->unk0x60 * 0.00390625f)));
 	vMove.y = 0.0f;
-	vMove.z = PER_FRAME((float) cos(pThis->unk0x7c) * (pThis->unk0x60 * 0.00390625f));
+	vMove.z = PER_FRAME((float) (cos(pThis->unk0x7c) * (pThis->unk0x60 * 0.00390625f)));
 	a->unk0x50 = pThis->unk0x7c;
 	from.x = vMove.x + a->unk0x0c.x;
 	from.z = vMove.z + a->unk0x0c.z;
@@ -828,7 +828,7 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		a->unk0x0c.z = from.z;
 		a->unk0x64 = gridRef;
 		if (!pThis->unk0x80) {
-			yaw = (float) atan2(way.x, way.z) + pThis->unk0xa4;
+			yaw = (float) (atan2(way.x, way.z) + pThis->unk0xa4);
 			if (fabs(yaw - pThis->unk0xa0) > PI) {
 				if (yaw < pThis->unk0xa0) {
 					pThis->unk0xa4 += 2 * PI;
@@ -863,7 +863,7 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 		wheel = pThis->unk0xa8;
 		for (i = 0; i < 4; i++) {
-			wheel->unk0x08 = pThis->unk0x60 * 0.00390625f * (float) cos(wheel->unk0x00);
+			wheel->unk0x08 = (float) (pThis->unk0x60 * 0.00390625f * cos(wheel->unk0x00));
 			wheel->unk0x04 += SCALED(wheel->unk0x10, wheel->unk0x08);
 			FUN_004221e4(wheel->unk0x18, wheel->unk0x04, wheel->unk0x00, 0.0f, wheel->unk0x18->x, wheel->unk0x18->y, wheel->unk0x18->z);
 			wheel++;

@@ -238,18 +238,18 @@ int FUN_00429a10(struct sUnk00401b8e* a, struct sUnk00401b8e* b, float c, float 
 		angle2 = angle + 0.785f;
 		angle3 = angle - 0.785f;
 		angle4 = angle - 2.356f;
-		e[0].x = (float) sin(angle0) * size + hit.x;
+		e[0].x = (float) (sin(angle0) * size) + hit.x;
 		e[0].y = hit.y + 250.0f;
-		e[0].z = (float) cos(angle0) * size + hit.z;
-		e[2].x = (float) sin(angle2) * size + hit.x;
+		e[0].z = (float) (cos(angle0) * size) + hit.z;
+		e[2].x = (float) (sin(angle2) * size) + hit.x;
 		e[2].y = hit.y + 250.0f;
-		e[2].z = (float) cos(angle2) * size + hit.z;
-		e[3].x = (float) sin(angle3) * size + hit.x;
+		e[2].z = (float) (cos(angle2) * size) + hit.z;
+		e[3].x = (float) (sin(angle3) * size) + hit.x;
 		e[3].y = hit.y + 250.0f;
-		e[3].z = (float) cos(angle3) * size + hit.z;
-		e[4].x = (float) sin(angle4) * size + hit.x;
+		e[3].z = (float) (cos(angle3) * size) + hit.z;
+		e[4].x = (float) (sin(angle4) * size) + hit.x;
 		e[4].y = hit.y + 250.0f;
-		e[4].z = (float) cos(angle4) * size + hit.z;
+		e[4].z = (float) (cos(angle4) * size) + hit.z;
 		g_unk0x008a0c48.unk0x00 = g_unk0x008a0c48.unk0x0c = &e[0];
 		if (!FUN_00428ab0(b, &g_unk0x008a0c48, 0))
 			g_unk0x008a0c48.unk0x00->y = hit.y;

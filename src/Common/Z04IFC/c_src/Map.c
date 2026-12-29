@@ -517,7 +517,7 @@ int FUN_0073c872(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				}
 			}
 		}
-		a->unk0x0c.y += (float) sin(pThis->unk0x24) * pThis->unk0x14;
+		a->unk0x0c.y += (float) (sin(pThis->unk0x24) * pThis->unk0x14);
 		pThis->unk0x24 += DEGREES(10);
 		if (pThis->unk0x24 > 2 * PI)
 			pThis->unk0x24 = 0.0f;

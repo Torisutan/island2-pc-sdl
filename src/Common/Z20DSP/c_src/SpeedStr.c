@@ -1075,7 +1075,7 @@ int FUN_00675279(struct sUnk006725c7* a)
 			else {
 				ratio = (a->unk0x80 - time) / a->unk0x80;
 				scale = (1.0f - base) * ratio;
-				scale += (float) sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f);
+				scale += (float) (sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f));
 				scale += base;
 			}
 			break;
@@ -1098,7 +1098,7 @@ int FUN_00675279(struct sUnk006725c7* a)
 			else {
 				ratio = time / (a->unk0x80);
 				scale = (1.0f - base) * ratio;
-				scale += (float) sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f);
+				scale += (float) (sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f));
 				scale += base;
 			}
 			break;
@@ -1232,9 +1232,9 @@ void FUN_006757de(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 		yaw = a->unk0x50;
 		for (pWheel = b->unk0x288, i = 0; i < 4; i++, pWheel++) {
 			spin = b->unk0x284 * 0.0625f;
-			point.x = (pWheel->unk0x2c.x) * (float) cos(yaw) + (pWheel->unk0x2c.z) * (float) sin(yaw);
+			point.x = (float) ((pWheel->unk0x2c.x) * cos(yaw)) + (float) ((pWheel->unk0x2c.z) * sin(yaw));
 			point.y = 0.0f;
-			point.z = (pWheel->unk0x2c.x) * -(float) sin(yaw) + (pWheel->unk0x2c.z) * (float) cos(yaw);
+			point.z = (float) ((pWheel->unk0x2c.x) * -sin(yaw)) + (float) ((pWheel->unk0x2c.z) * cos(yaw));
 			along.x = -(point.z * 0.125f * spin);
 			along.z = point.x * 0.125f * spin;
 			along.x += b->unk0x278.x;

@@ -282,8 +282,8 @@ void FUN_005f1e8b(int a)
 		pCam->unk0x00.z = -82.0f;
 		COPY_VECTOR(pCam->unk0x0c, g_unk0x00975e44[19].unk0x0c);
 		pCam->unk0x0c.y -= 16.0f;
-		pCam->unk0x0c.x += (float) sin(g_unk0x05d4d840->unk0x40) * pCam->unk0x0c.x;
-		pCam->unk0x0c.z -= (float) cos(g_unk0x05d4d840->unk0x40) * pCam->unk0x0c.z;
+		pCam->unk0x0c.x += (float) (sin(g_unk0x05d4d840->unk0x40) * pCam->unk0x0c.x);
+		pCam->unk0x0c.z -= (float) (cos(g_unk0x05d4d840->unk0x40) * pCam->unk0x0c.z);
 		break;
 	case 15:
 		COPY_VECTOR(pCam->unk0x0c, g_unk0x00975e44[22].unk0x0c);

@@ -39,7 +39,7 @@ int FUN_006d7940(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	dir.x = newPos.x - oldPos.x;
 	dir.y = newPos.y - oldPos.y;
 	dir.z = newPos.z - oldPos.z;
-	pThis->unk0x18 = (float) atan2(dir.x, dir.z) - PI / 20;
+	pThis->unk0x18 = (float) (atan2(dir.x, dir.z) - PI / 20);
 	FUN_00421f40(&g_unk0x00975e44[9].unk0x0c, 0.0f, pThis->unk0x18, 0.0f);
 	COPY_VECTOR(g_unk0x00975e44[9].unk0x0c, newPos);
 	FUN_0042336a(g_unk0x00975e44[9].unk0x08, 2.0f);

@@ -15,6 +15,7 @@
 | `g_unk0x00975d38` | The whole path of `_Data` | `_Data\`, relative to the folder of the game | Only where the path was too long |
 | `FUN_0041df20` and others | Ask Windows for the time and the seed | Ask `src/platform`, which asks Windows, or gives fixed values in test mode | No |
 | `FUN_008588a1`, `FUN_00859a68`, `FUN_00859b76` | Use the MIDI driver without a test whether it was opened, and crash without a MIDI device | Go on without these sounds | Only without a MIDI device |
+| `rand` | One state for the whole program | The same (`src/platform/Random.cpp`), not the one of the system's library, which has a state for each thread | No |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |
 
@@ -26,8 +27,10 @@ The game sets no FPU mode and does not pass `DDSCL_FPUPRESERVE` to `SetCooperati
 24 bits, so that every step is rounded to a float. SSE with floats does the same. Under Wine the FPU stays at 53 bits (measured, control word 027f), so
 `src/probe` sets the 24 bits for comparisons. Real Windows has not been measured.
 
-- With that, the menu is the same in all frames of `tests/island.txt`, and the island in the first 18.
-- The optimizer of Visual C++ changed the order of sums, and the last digit depends on it. Where the original's order is known, the source has it
-  (`FUN_004277b0`). Other optimized functions are still to be checked: the objects `SFT0` to `SFT9` differ from frame 19 on.
-- Calculations with `double` are rounded to 24 bits in the original as well, here they are exact. Open.
+- With that, all variables, all random numbers and all objects of `tests/island.txt` are the same as in the retail program, to the last bit, from the menu
+  up to frame 1555 of the island. In frame 1558 the player hits something and stops 0.3 lower in the original. Open.
+- The functions `sin`, `cos`, `atan2`, `acos` and `pow` of the original's library give more digits than a float has, and the original goes on with all of
+  them. So a cast to `float` belongs round the next operation: `(float) (sin(x) * y)`. `sqrt` is rounded to 24 bits.
+- In a calculation with `double` each step has a cast to `float`, because the original's FPU rounds each step.
+- The optimizer of Visual C++ changed the order of sums, and the last digit depends on it. [DECOMPILATION.md](DECOMPILATION.md) lists the places.
 - Before Direct3D starts, the FPU has 53 bits. Open.

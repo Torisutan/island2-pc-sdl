@@ -45,7 +45,7 @@ int FUN_004d0d40(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x24 += 2 * PI;
 	else if (pThis->unk0x24 > PI)
 		pThis->unk0x24 -= 2 * PI;
-	pThis->unk0x1c = (float) sin(pThis->unk0x24) * 0.2f + 0.8f;
+	pThis->unk0x1c = (float) (sin(pThis->unk0x24) * 0.2f) + 0.8f;
 	return 1;
 }
 
@@ -180,7 +180,7 @@ int FUN_004d10d4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	vol = pThis->unk0x18 / 610.0f;
 	FUN_004338a0(pThis->unk0x14, 8, &vol);
 	FUN_004338a0(pThis->unk0x14, 9, &vol);
-	vol = vol * 0.3 + 0.1;
+	vol = (float) (vol * 0.3) + 0.1;
 	FUN_004338a0(pThis->unk0x14, 0, &vol);
 	pace = loop;
 	if (loop >= 6) {

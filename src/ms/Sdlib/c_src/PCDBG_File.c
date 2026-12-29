@@ -273,6 +273,19 @@ void UseLanguageFolder(char* name)
 		strcpy(name, other);
 }
 
+// Whether the game files are those of the edition that was decompiled. The programs of the editions differ in a few places.
+int IsEnglishEdition()
+{
+	static int english = -1;
+	char name[256];
+
+	if (english < 0) {
+		sprintf(name, "%ssounds/speech/English", g_unk0x00975d38);
+		english = !access(name, 0);
+	}
+	return english;
+}
+
 // FUNCTION: ISLAND2 0x0041cbef
 FILE* FUN_0041cbef(char* name, char* mode)
 {

@@ -137,8 +137,8 @@ void cUnk436260::FUN_00436bc0(struct sUnk00436bc0* a, struct Matrix4* b)
 {
 	struct Vector3 v;
 
-	v.x = (float) sin(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54;
-	v.y = (float) cos(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54;
+	v.x = (float) (sin(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54);
+	v.y = (float) (cos(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54);
 	v.z = 0.0f;
 	FUN_00422772(&a->unk0xf8.unk0xac.position, b, &v);
 	a->unk0xf8.unk0x5c += PER_FRAME(a->unk0xf8.unk0x60);
@@ -165,7 +165,7 @@ void cUnk436260::FUN_00436c70()
 		ring->unk0x24.x = ring->unk0x30.x + ring->unk0x3c.x;
 		ring->unk0x24.y = ring->unk0x30.y + ring->unk0x3c.y;
 		ring->unk0x24.z = ring->unk0x30.z + ring->unk0x3c.z;
-		ring->unk0x3c.x = (float) sin(ring->unk0x20) * ring->unk0x18;
+		ring->unk0x3c.x = (float) (sin(ring->unk0x20) * ring->unk0x18);
 		ring->unk0x20 += ring->unk0x1c;
 		FUN_004221e4(&ring->unk0x6c, ring->unk0x24.x, ring->unk0x24.y, ring->unk0x24.z, ring->unk0x6c.x, ring->unk0x6c.y,
 			ring->unk0x6c.z);

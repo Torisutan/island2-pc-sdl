@@ -52,7 +52,7 @@ int FUN_007d27b0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	for (loop = 0; loop < 4; loop++)
 		pThis->unk0x708[loop]->unk0x60 = 0;
 	if (!g_unk0x05d50d48 && pThis->unk0x71c < 5) {
-		pThis->unk0x720 += PER_FRAME(1.0);
+		pThis->unk0x720 += (float) PER_FRAME(1.0);
 		if (pThis->unk0x720 >= pThis->unk0x6b8) {
 			for (loop = 0; loop < 5; loop++) {
 				if (pThis->unk0x14[pThis->unk0x71c][loop])

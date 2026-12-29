@@ -182,14 +182,14 @@ int FUN_004cea99(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	if (pThis->unk0x14 & 0xf) {
 		needed = 1;
 		if (pThis->unk0x14 & 0x100) {
-			scale = 1.0f - (float) sin(pThis->unk0x4c);
+			scale = (float) (1.0f - sin(pThis->unk0x4c));
 			rest = scale;
 		}
 		else {
 			scale = sin(pThis->unk0x4c);
 			rest = 1.0f - scale;
 		}
-		distSq = (float) sin(pThis->unk0x24) * rest + scale;
+		distSq = (float) (sin(pThis->unk0x24) * rest) + scale;
 		pThis->unk0x24 += PER_FRAME(0.333f);
 		pThis->unk0x20 += PER_FRAME(1.0f);
 		if (pThis->unk0x20 >= 10.0f) {
@@ -212,7 +212,7 @@ int FUN_004cea99(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 			float wave;
 			float rise;
 
-			wave = (float) sin(pThis->unk0x24) * rest;
+			wave = (float) (sin(pThis->unk0x24) * rest);
 			rise = wave * 10.0f;
 			pThis->unk0x5c = (float) (double) (float) fabs(rise);
 		}

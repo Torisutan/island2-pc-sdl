@@ -466,8 +466,8 @@ void FUN_00862c60(float a)
 				sea[i].unk0x14 = hit[i].z * 0.01f;
 				sea[i].unk0x18 = hit[i].x * 0.01f;
 				sea[i].unk0x1c = hit[i].z * 0.01f;
-				sea[i].unk0x10 += (float) sin(g_unk0x05d51ba4) * 0.2f;
-				sea[i].unk0x14 += (float) cos(g_unk0x05d51ba8) * 0.15f;
+				sea[i].unk0x10 += (float) (sin(g_unk0x05d51ba4) * 0.2f);
+				sea[i].unk0x14 += (float) (cos(g_unk0x05d51ba8) * 0.15f);
 				FUN_004111d0(&screen, &hit[i], &depth);
 			}
 			g_unk0x0097a0f8.FUN_0040def0(0, g_unk0x05d51b90[0]);
@@ -590,8 +590,8 @@ void FUN_008631b0(float a, float b)
 				sea[i].unk0x14 = hit[i].z * 0.01f;
 				sea[i].unk0x18 = hit[i].x * 0.01f;
 				sea[i].unk0x1c = hit[i].z * 0.01f;
-				sea[i].unk0x10 += (float) sin(g_unk0x05d51bac) * 0.2f;
-				sea[i].unk0x14 += (float) cos(g_unk0x05d51bb0) * 0.15f;
+				sea[i].unk0x10 += (float) (sin(g_unk0x05d51bac) * 0.2f);
+				sea[i].unk0x14 += (float) (cos(g_unk0x05d51bb0) * 0.15f);
 				FUN_004111d0(&screen, &hit[i], &depth);
 			}
 			g_unk0x0097a0f8.FUN_0040def0(0, g_unk0x05d51b90[0]);

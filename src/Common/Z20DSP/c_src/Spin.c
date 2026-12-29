@@ -32,7 +32,7 @@ int FUN_00670cf0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	pThis->unk0x30.x = c1 * radius + pActor->unk0x0c.x;
 	pThis->unk0x30.y = pActor->unk0x0c.y + pThis->unk0x20;
 	pThis->unk0x30.z = s1 * radius + pActor->unk0x0c.z;
-	pThis->unk0x20 = (float) cos(pThis->unk0x1c * 0.25f) * 8.0f + 24.0f;
+	pThis->unk0x20 = (float) (cos(pThis->unk0x1c * 0.25f) * 8.0f) + 24.0f;
 	angle = pThis->unk0x20 * 0.125f * DEGREES(4);
 	if (pThis->unk0x20 > 40.0f)
 		pThis->unk0x20 = 40.0f;

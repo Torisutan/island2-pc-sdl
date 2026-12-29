@@ -62,7 +62,7 @@ int FUN_006701f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			break;
 		}
 		case 1:
-			swing = (pThis->unk0x44) * (float) sin(pThis->unk0x5c);
+			swing = (float) ((pThis->unk0x44) * sin(pThis->unk0x5c));
 			pThis->unk0x64 = swing;
 			pThis->unk0x60 = (swing - pThis->unk0x44) * pThis->unk0x24;
 			pThis->unk0x5c += PER_FRAME(DEGREES(3));
