@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Platform.h"
 #include "GSMS_MI.h"
 #include "MSFMV.h"
 #include "Material2.h"
@@ -24,6 +25,7 @@
 #include "unk0041dcc0.h"
 #include "unk0041df20.h"
 #include "unk00420990.h"
+#include "CrashLog.h"
 
 // Starts the game.
 
@@ -58,6 +60,9 @@ void FUN_00402990(char* cmdLine)
 		if (argv[i][0] == '/' || argv[i][0] == '-') {
 			if (!stricmp(argv[i] + 1, "safe"))
 				safe = 1;
+			// The original has the variable but no option for it.
+			if (!stricmp(argv[i] + 1, "nomovies"))
+				nomovie = 1;
 		}
 	}
 	g_unk0x00975d28 = 1;
@@ -101,10 +106,12 @@ int FUN_00402bac(char* cmdLine)
 	else
 		sscanf(p, "%[^\"]", g_unk0x00975d38);
 	p = strrchr(g_unk0x00975d38, '\\');
-	if (p)
+	if (p) {
 		p[1] = 0;
-	_chdir(g_unk0x00975d38);
-	strcat(g_unk0x00975d38, "_Data\\");
+		_chdir(g_unk0x00975d38);
+	}
+	// The original has the whole path here. It overflows buffers such as fullPath[80] in FUN_0044120a if the game's folder has a long name.
+	strcpy(g_unk0x00975d38, "_Data\\");
 	FUN_00420a5b();
 	FUN_0041c500(0);
 	g_unk0x009754e0[0] = FUN_0041c50d("_data\\BrickMorph.bob");
@@ -134,6 +141,8 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	int i;
 	SECURITY_ATTRIBUTES saAttr;
 
+	StartCrashLog();
+	StartTestMode(lpCmdLine);
 	strcpy(line, lpCmdLine);
 	FUN_00420722(line, argv, &argc);
 	for (i = 0; i < argc; i++) {

@@ -16,6 +16,7 @@
 #include "unk00421f40.h"
 #include "unk0042a870.h"
 #include "unk008765e0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Human1.c"
@@ -172,7 +173,7 @@ int FUN_0045889f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int finished;
 	int result;
 	int meetAnim = 0;
-	float speed;
+	float speed = UNSET_FLOAT;
 	float time;
 	int dest;
 	float angle;
@@ -278,7 +279,7 @@ int FUN_0045889f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		else
 			pThis->unk0x30 = 0;
-		offset.y = (float) sin(pThis->unk0x2c) * 6.0f;
+		offset.y = (float) (sin(pThis->unk0x2c) * 6.0f);
 		FUN_008765f4(c, &offset, &dir, 0x41, 0x110);
 	}
 	else if (pThis->unk0x2c > 0.0f) {
@@ -292,7 +293,7 @@ int FUN_0045889f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x2c = 0.0f;
 			FUN_004232a3(a->unk0x08, pThis->unk0x1a, 0.0f);
 		}
-		offset.y = (float) sin(pThis->unk0x2c) * 6.0f;
+		offset.y = (float) (sin(pThis->unk0x2c) * 6.0f);
 		FUN_008765f4(c, &offset, &dir, 0x41, 0x110);
 	}
 	if (current == -1 && pThis->unk0x18 == 1) {
@@ -630,8 +631,8 @@ struct sUnk0041abfe* FUN_004599b9(struct sUnk00401b8e* a, void* b, struct sUnk00
 	float frame;
 	float climb;
 	float sum;
-	float downTime;
-	float apex;
+	float downTime = UNSET_FLOAT;
+	float apex = UNSET_FLOAT;
 
 	if (!c) {
 		pThis = (struct sUnk00459555*) FUN_0041c028(sizeof(struct sUnk00459555), 1, FILE_NAME, 1321);

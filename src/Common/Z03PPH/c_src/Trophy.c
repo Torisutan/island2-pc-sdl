@@ -18,6 +18,7 @@
 #include "Common/Z03PPH/c_hdrs/PeppComp.h"
 #include "Common/Z03PPH/c_hdrs/Trophy.h"
 #include "Common/Z03PPH/c_hdrs/unk005b8000.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z03PPH\\c_src\\Trophy.c"
@@ -50,7 +51,7 @@ int FUN_005ba23a(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 // FUNCTION: ISLAND2 0x005ba254
 int FUN_005ba254(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
-	int level;
+	int level = UNSET_INT;
 	struct Matrix4 tempMat;
 	void* geom;
 	void* mats;
@@ -147,7 +148,7 @@ int FUN_005ba492(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 // FUNCTION: ISLAND2 0x005ba4ac
 int FUN_005ba4ac(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
-	int level;
+	int level = UNSET_INT;
 	struct Matrix4 tempMat;
 	void* geom;
 	void* mats;

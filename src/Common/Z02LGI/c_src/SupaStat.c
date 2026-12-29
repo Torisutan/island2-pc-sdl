@@ -31,6 +31,7 @@
 #include "unk00881810.h"
 #include "unk008819f0.h"
 #include "vectormaths.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\SupaStat.c"
@@ -928,7 +929,7 @@ int FUN_004d6d30(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Matrix4 mat;
 	float speed;
 	float lean;
-	int nextPoint;
+	int nextPoint = UNSET_INT;
 	struct Vector3 ground;
 	float angleY;
 	struct Matrix4 m;

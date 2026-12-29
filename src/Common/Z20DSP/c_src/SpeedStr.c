@@ -33,6 +33,7 @@
 #include "unk00881810.h"
 #include "unk00881b60.h"
 #include "unk008825b0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z20DSP\\c_src\\SpeedStr.c"
@@ -352,7 +353,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	else {
 		// Evidence: more and playback are never set, so the call that read the recording is gone.
-		int more;
+		int more = UNSET_INT;
 
 		if (more == 0)
 			FUN_004114b7(255, 7);
@@ -1057,7 +1058,7 @@ int FUN_00675279(struct sUnk006725c7* a)
 {
 	int done = 0;
 	float time = a->unk0x7c;
-	float scale;
+	float scale = UNSET_FLOAT;
 	float ratio;
 	float base;
 
@@ -1074,7 +1075,7 @@ int FUN_00675279(struct sUnk006725c7* a)
 			else {
 				ratio = (a->unk0x80 - time) / a->unk0x80;
 				scale = (1.0f - base) * ratio;
-				scale += (float) sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f);
+				scale += (float) (sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f));
 				scale += base;
 			}
 			break;
@@ -1097,7 +1098,7 @@ int FUN_00675279(struct sUnk006725c7* a)
 			else {
 				ratio = time / (a->unk0x80);
 				scale = (1.0f - base) * ratio;
-				scale += (float) sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f);
+				scale += (float) (sin(ratio * 2.0f * (PI * 2)) * (scale * 0.5f));
 				scale += base;
 			}
 			break;
@@ -1231,9 +1232,9 @@ void FUN_006757de(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 		yaw = a->unk0x50;
 		for (pWheel = b->unk0x288, i = 0; i < 4; i++, pWheel++) {
 			spin = b->unk0x284 * 0.0625f;
-			point.x = (pWheel->unk0x2c.x) * (float) cos(yaw) + (pWheel->unk0x2c.z) * (float) sin(yaw);
+			point.x = (float) ((pWheel->unk0x2c.x) * cos(yaw)) + (float) ((pWheel->unk0x2c.z) * sin(yaw));
 			point.y = 0.0f;
-			point.z = (pWheel->unk0x2c.x) * -(float) sin(yaw) + (pWheel->unk0x2c.z) * (float) cos(yaw);
+			point.z = (float) ((pWheel->unk0x2c.x) * -sin(yaw)) + (float) ((pWheel->unk0x2c.z) * cos(yaw));
 			along.x = -(point.z * 0.125f * spin);
 			along.z = point.x * 0.125f * spin;
 			along.x += b->unk0x278.x;

@@ -17,6 +17,7 @@
 
 #include "Common/Z14OSD/c_hdrs/scorpion.h"
 #include "Common/Z14OSD/c_hdrs/unk006011e0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z14OSD\\c_src\\scorpion.c"
 
@@ -34,7 +35,7 @@ int FUN_00602d20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 above;
 	int done;
 	int res;
-	struct Vector3 v;
+	struct Vector3 v = UNSET_VECTOR;
 	float angleDiff;
 	float face;
 	float frames;

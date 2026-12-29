@@ -1,3 +1,4 @@
+#include "Platform.h"
 #include "SDMode.h"
 
 #include "Material2.h"
@@ -137,43 +138,23 @@ void FUN_00408370()
 	}
 }
 
+// Finds the folder of the movies. The original looks for its disc in all drives and waits until it is there; the port needs none.
 // FUNCTION: ISLAND2 0x004083d0
 int FUN_004083d0()
 {
-	char root[16];
-	char path[128];
-	int found = 0;
-	int i;
+	char path[512];
 
 	if (!g_unk0x008927a8)
 		return 6;
-	for (i = 2; i < NUM_DRIVES; i++) {
-		if (found)
-			break;
-		sprintf(root, "%c:\\", i + 'A');
-		g_unk0x0097646c[i] = GetDriveType(root);
-		if (g_unk0x0097646c[i] == DRIVE_CDROM) {
-			sprintf(path, "%sLEGOMEDIA", root);
-			sprintf(g_unk0x00976554, "%sLego Island 2\\", root);
-			if (access(path, 0) == 0) {
-				found = i;
-				if (found) {
-					sprintf(path, "%sfmv\\LegoSoftware.mpg", g_unk0x00975d38);
-					if (access(path, 0) == 0)
-						sprintf(g_unk0x009764d4, "%sfmv\\", g_unk0x00975d38);
-					else {
-						sprintf(path, "%sLego Island 2\\Movies\\LegoSoftware.mpg", root);
-						if (access(path, 0) == 0)
-							sprintf(g_unk0x009764d4, "%sLego Island 2\\Movies\\", root);
-						else
-							found = 0;
-					}
-				}
-			}
-		}
+	sprintf(g_unk0x009764d4, "%sfmv\\", g_unk0x00975d38);
+	sprintf(path, "%sLegoSoftware.mpg", g_unk0x009764d4);
+	if (access(path, 0) != 0) {
+		// As on the disc: beside the folder _data.
+		sprintf(path, "%s..\\Movies\\LegoSoftware.mpg", g_unk0x00975d38);
+		if (access(path, 0) == 0)
+			sprintf(g_unk0x009764d4, "%s..\\Movies\\", g_unk0x00975d38);
 	}
-	OutputDebugString(g_unk0x009764d4);
-	return found;
+	return 1;
 }
 
 // FUNCTION: ISLAND2 0x00408530
@@ -935,6 +916,7 @@ void FUN_0040a500()
 void FUN_0040a510()
 {
 	HRESULT result;
+	int show;
 
 	if (!g_unk0x009765d4)
 		return;
@@ -942,6 +924,7 @@ void FUN_0040a510()
 	FUN_0040e220();
 	result = g_unk0x00976078->EndScene();
 	g_unk0x00976310 = 0;
+	show = TestModeFrame();
 	if (result != D3D_OK) {
 		if (result != DDERR_SURFACELOST)
 			FUN_0040a8f0(result);
@@ -950,7 +933,9 @@ void FUN_0040a510()
 			return;
 		}
 	}
-	if (g_unk0x0089285c) {
+	if (!show)
+		;
+	else if (g_unk0x0089285c) {
 		while (g_unk0x0097607c->Flip(NULL, DDFLIP_WAIT) == DDERR_WASSTILLDRAWING)
 			;
 	}

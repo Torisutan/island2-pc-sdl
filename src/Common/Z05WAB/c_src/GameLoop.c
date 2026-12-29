@@ -35,6 +35,7 @@
 #include "Common/Z05WAB/c_hdrs/botwab.h"
 #include "Common/Z05WAB/c_hdrs/unk005c36c0.h"
 #include "Common/Z05WAB/c_hdrs/unk005c3910.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z05WAB\\c_src\\GameLoop.c"
 
@@ -83,7 +84,7 @@ int FUN_005c2b9a(int* a)
 	float fadeTime = 0.0f;
 	int nextLevel;
 	unsigned char won = 0;
-	int points;
+	int points = UNSET_INT;
 	int soundId;
 	char strScore[12];
 	int sound;

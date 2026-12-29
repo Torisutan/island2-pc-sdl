@@ -1,50 +1,41 @@
-# LEGO Island 2 decompilation
+# island2-pc-sdl
 
-A matching decompilation of the PC version of *LEGO Island 2: The Brickster's Revenge* (Silicon Dreams, 2001): C++ source
-that Visual C++ 6.0 SP3 compiles to the original instructions, checked per function.
+The beginning of a platform independent port of *LEGO Island 2: The Brickster's Revenge* (PC, Silicon Dreams, 2001) for modern compilers, with SDL in
+place of the Windows and DirectX parts.
+
+It is a fork of [Island-2](https://github.com/Shank-Mods/Island-2), a byte-matching decompilation by Shank-Mods. That project keeps the code
+identical with the original; this one is free to change it. The commit it is based on is in `UPSTREAM`.
+
+You need your own copy of the game. This repository contains no game data and no executables.
 
 ## Status
 
-<!-- status -->
-| | Matched | Of | Percent |
-| --- | --- | --- | --- |
-| Functions | 4,561 | 4,627 | **98.57%** |
-| Code (bytes) | 4,504,662 | 4,604,288 | **97.83%** |
-<!-- /status -->
+**Not playable yet.** The whole game compiles and links as a 32-bit Windows program that still uses the original's DirectX 7, DirectInput, DirectMusic
+and Miles. With the files of the German edition it runs in Wine: menu, new game and the first scenes on the island work, and all 30 zones start. None has been
+played through. In a scripted test the game does the same as the retail program, to the last bit, for the menu and the first 1556 frames on the island. Other
+editions have not been tried. What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-A function counts when [reccmp](https://github.com/isledecomp/reccmp) finds it identical to the original. `tools/compare.py` writes this table.
-What is left, and why, is in [docs/open.md](docs/open.md).
+## Building
 
-No game files are included. You need your own `LEGO Island 2.exe`,
-SHA-256 `117c111d8de6ce6179c70b2ff88f74766a3417b9997e83b186e1c56fca873198`.
-
-## Setup (Windows)
-
-1. Copy the exe to `original/`.
-2. Put Visual C++ 6.0 with Service Pack 3 in `.tools/msvc6-sp3/` (`VC98/Bin`, `VC98/Include`, `VC98/Lib` and
-   `Common/MSDev98/Bin/MSPDB60.DLL`). `docs/compiler.md` says which files the service pack replaces; `python tools/toolchain.py` checks them.
-3. Python 3.12 with `capstone` and `pefile`.
-
-## Use
+On Linux, for 32-bit Windows. Needed: Clang, LLD and the other LLVM tools, CMake, Ninja, and Wine with its headers and 32-bit import libraries (on Arch Linux
+the packages `clang lld llvm cmake ninja wine`).
 
 ```
-python tools/inventory.py                      # regenerate the function list
-python tools/object_map.py && python tools/source_map.py   # regenerate the maps
-python tools/func.py 0x00401000                # show an original function
-python tools/match.py src/ms/Main/c_src/x.c    # compile one file and compare its functions
-python tools/match.py --all                    # everything, with totals
-python tools/match.py --draft calibration/gz.c calibration/od.cpp calibration/o2.cpp
-python tools/build.py                          # link the whole tree
-python tools/compare.py                        # the official count, with reccmp (needs a Python with reccmp 0.1.12)
-python tools/audit_source.py                   # check the source rules
+cmake --preset windows-x86-clang
+cmake --build --preset windows-x86-clang
 ```
 
-- [docs/compiler.md](docs/compiler.md): compiler, settings and evidence
-- [docs/inventory.md](docs/inventory.md): functions, libraries and object files
-- [docs/attribution.md](docs/attribution.md): which source file each function belongs to
-- [docs/source-tree.md](docs/source-tree.md): how `src/` is laid out, linked and compared
-- [docs/matching.md](docs/matching.md): what the compiler reveals about the source
-- [docs/open.md](docs/open.md): what is not matched, and why
-- [docs/source-rules.md](docs/source-rules.md): what may be written
+`build/windows-x86-clang/island2.exe` belongs in the folder of the game, whose `mss32.dll` it needs.
 
-Several tools come from [racers2](https://github.com/Shank-Mods/racers2). LGPL-3.0.
+## Documents
+
+- [docs/ROADMAP.md](docs/ROADMAP.md): the steps and their state
+- [docs/DIVERGENCES.md](docs/DIVERGENCES.md): every difference from the retail game
+- [docs/BUGS.md](docs/BUGS.md): bugs of the original
+- [docs/DECOMPILATION.md](docs/DECOMPILATION.md): errors of the decompilation, and differences between the editions
+- [CONTRIBUTING.md](CONTRIBUTING.md): rules for the code
+
+The other files in `docs/`, and `tools/`, `reccmp/`, `research/` and `calibration/`, are those of the decompilation. They stay so that its changes can be merged, but
+they describe the matching code and not this port.
+
+LGPL-3.0, like the decompilation.

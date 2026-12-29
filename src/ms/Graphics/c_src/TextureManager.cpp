@@ -1,3 +1,4 @@
+#include "Platform.h"
 #include "TextureManager.h"
 
 #include "Material2.h"
@@ -238,7 +239,7 @@ void cUnk40a960::FUN_0040aa00()
 // FUNCTION: ISLAND2 0x0040aa70
 void cUnk40a960::FUN_0040aa70()
 {
-	int time = GetTickCount();
+	int time = PlatformTicks();
 	struct Matrix4 turnZ;
 	struct Matrix4 turnY;
 	struct Matrix4 turn;

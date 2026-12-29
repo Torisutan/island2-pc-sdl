@@ -40,8 +40,8 @@ int FUN_00671930(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 	turn = angle + angle;
 	turn += turn;
-	pos.x = (pThis->unk0x20) * (float) cos(turn) + pThis->unk0x28.x;
-	pos.z = (pThis->unk0x20) * (float) sin(angle) + pThis->unk0x28.z;
+	pos.x = (float) ((pThis->unk0x20) * cos(turn)) + pThis->unk0x28.x;
+	pos.z = (float) ((pThis->unk0x20) * sin(angle)) + pThis->unk0x28.z;
 	FUN_00429580(&g_unk0x00975e44[3]);
 	COPY_POSITION(vector, a);
 	pos.y = vector.y;

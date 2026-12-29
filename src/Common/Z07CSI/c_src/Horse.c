@@ -25,6 +25,7 @@
 #include "unk00881810.h"
 #include "unk008819f0.h"
 #include "maths.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z07CSI\\c_src\\Horse.c"
@@ -99,7 +100,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 vNewPos;
 	struct sUnk00401b8e* hitActor;
 	char bEnded;
-	unsigned char noGround;
+	unsigned char noGround = UNSET_CHAR;
 	short curAnim;
 	short frontSurf;
 	short moveType;
@@ -290,14 +291,14 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	turnBy = 0.0f;
 	if (pad & 1) {
-		turnBy = -PER_FRAME((float) sin(pThis->unk0x2c) * DEGREES(3));
+		turnBy = -PER_FRAME((float) (sin(pThis->unk0x2c) * DEGREES(3)));
 		moveType |= 0x10;
 	}
 	if (pad & 2) {
 		if (moveType & 0x10) {
 		}
 		else {
-			turnBy = PER_FRAME((float) sin(pThis->unk0x2c) * DEGREES(3));
+			turnBy = PER_FRAME((float) (sin(pThis->unk0x2c) * DEGREES(3)));
 			moveType |= 0x10;
 		}
 	}
@@ -473,11 +474,11 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 							yaw -= 2 * PI;
 						if ((float) fabs(yaw) < DEGREES(150)) {
 							if (yaw < 0.0f) {
-								turnBy = -PER_FRAME((float) sin(pThis->unk0x2c) * DEGREES(3));
+								turnBy = -PER_FRAME((float) (sin(pThis->unk0x2c) * DEGREES(3)));
 								moveType |= 0x10;
 							}
 							else {
-								turnBy = PER_FRAME((float) sin(pThis->unk0x2c) * DEGREES(3));
+								turnBy = PER_FRAME((float) (sin(pThis->unk0x2c) * DEGREES(3)));
 								moveType |= 0x10;
 							}
 						}

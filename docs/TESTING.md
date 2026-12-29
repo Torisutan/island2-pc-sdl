@@ -1,0 +1,52 @@
+# Tests
+
+`ISLAND2_GAME=<folder of the installed game> tools/test.sh` plays the scripts in `tests/` with Wine on a virtual screen and compares the states of the game
+with the references beside them. `--update` writes new references: do that only if a change of the behaviour is meant. The references belong to the files
+of the German edition; whether other editions give the same states is not known.
+
+They show that the port still behaves as it did, not that it behaves like the original. That needs a run of the retail program for comparison.
+
+## Test mode
+
+`island2.exe /nomutex /nomovies /test:<script>`:
+
+- The clock advances by 1/30 of a second per frame, however long the frame takes.
+- The random numbers start anew, with the same seed, in each zone.
+- Keyboard, mouse and joystick are ignored, the script presses the keys.
+- The turning picture while loading is left out, and only frames with a picture are shown.
+
+A script has lines `<zone>.<frame> <command>`. Zones are counted as they are entered: 1 is the main menu. The commands:
+
+| Command | |
+|---|---|
+| `key <name> <frames>` | holds a key; the names are those in `SDPad.cpp` |
+| `picture` | saves `test<zone>.<frame>.bmp` |
+| `dump` | writes all objects to the log |
+| `random` | writes who asks for random numbers in this frame |
+| `scene` | writes the commands of the cutscene that plays |
+| `quit` | ends the program |
+
+`test.log` gets a line for each frame: a hash of the game's variables, the number of objects, a hash of their names, positions and flags, the
+position of the player, and the state of the random numbers.
+
+## All zones
+
+`ISLAND2_GAME=<folder> tools/zones.sh [numbers]` starts each zone with `/zone:<number>`, presses some keys there and reports which crash. It shows nothing
+about whether a zone is right; the pictures in `build/tests/zones` are for looking at.
+
+## Comparing with the retail program
+
+`cmake --build --preset windows-x86-clang --target probe` makes a `dinput8.dll`. Beside the retail program it gives that the clock, the random numbers and
+the keys of the test mode, and writes the same log and pictures. It changes the running program in memory, not its file. The addresses in it are those of the
+German edition (`LEGO Insel 2.exe`, 6406196 bytes); it refuses other programs.
+
+    WINEPREFIX=<prefix> tools/original.sh <folder> 'I:\LEGO Insel 2.exe' tests/island.txt <output>
+    tools/states.py <output>/original.log <log of the port>
+
+The Wine prefix needs Microsoft's DirectMusic (from the DirectX of the disc) in place of Wine's, the disc as a drive of the type cdrom, and the folder of the
+game as a drive of its own, because the program has too little room for long paths.
+
+Speech lasts as many frames as its file is long in test mode, because the story waits for its end. Two runs of the original are the same then.
+
+State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
+and in the first 1556 of 1802 frames on the island. Then the player hits something 0.3 lower than in the port; see `DIVERGENCES.md`.

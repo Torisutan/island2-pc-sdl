@@ -15,6 +15,7 @@
 #include "unk004296d0.h"
 #include "unk0042a870.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\Fireball.c"
@@ -32,7 +33,7 @@ int FUN_0055c0d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 balloon;
 	struct Matrix4* pBone;
 	struct sUnk00401b8e* pHit;
-	int animFrame;
+	int animFrame = UNSET_INT;
 	unsigned char mouth;
 	struct Vector3 position;
 	struct Vector3 contact;

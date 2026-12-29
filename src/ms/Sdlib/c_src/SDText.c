@@ -217,6 +217,17 @@ int FUN_00421758(struct sUnk00421226* a, int b, char* c, ...)
 	return 0;
 }
 
+// Editions for other languages have another name for one of the messages. Returns 0 if the texts do not have that either.
+static char* OtherName(struct sUnk00421226* a, char* b)
+{
+	char* text;
+
+	if (strcmp(b, "OPTIONS"))
+		return 0;
+	text = FUN_004217a0(a, "FEOPTION");
+	return strcmp(text, "FEOPTION") ? text : 0;
+}
+
 // Finds the text of the message b, or b itself if there is none.
 // FUNCTION: ISLAND2 0x004217a0
 char* FUN_004217a0(struct sUnk00421226* a, char* b)
@@ -234,6 +245,8 @@ char* FUN_004217a0(struct sUnk00421226* a, char* b)
 		do {
 			middle = count / 2;
 			if (!list[middle]) {
+				if (OtherName(a, b))
+					return OtherName(a, b);
 				g_unk0x009ce1a4 = (char*) p;
 				return (char*) p;
 			}
@@ -253,6 +266,8 @@ char* FUN_004217a0(struct sUnk00421226* a, char* b)
 				return (char*) p + 4;
 			}
 		} while (count >= 0);
+		if (OtherName(a, b))
+			return OtherName(a, b);
 	}
 	g_unk0x009ce1a4 = (char*) p;
 	return (char*) p;

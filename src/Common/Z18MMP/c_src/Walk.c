@@ -20,6 +20,7 @@
 #include "unk004296d0.h"
 #include "unk0042a870.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z18MMP\\c_src\\Walk.c"
@@ -42,7 +43,7 @@ int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 vPos;
 	int soundId;
 	struct Vector3 dirMove;
-	float moveSpeed;
+	float moveSpeed = UNSET_FLOAT;
 	struct sUnk00401b8e* bHit;
 	struct sUnk0041f9c9 stick;
 	struct Vector3 side;
@@ -50,7 +51,7 @@ int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float rate;
 	struct Vector3 view;
 	struct Vector3 front;
-	struct Vector3 look;
+	struct Vector3 look = UNSET_VECTOR;
 	unsigned char flags;
 
 	point.x = 0.0f;

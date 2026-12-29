@@ -472,9 +472,12 @@ cUnk860c80* cUnk85a160::FUN_0085aefb(char* a, char* b)
 	}
 	if (b) {
 		g_unk0x05d51b44[g_unk0x05d51b18] = FUN_0085a8a9(b);
-		unk0x18 = g_unk0x05d51b44[g_unk0x05d51b18]->FUN_0085b4c0();
-		segment->FUN_00860d70(unk0x18);
-		g_unk0x05d51b18++;
+		// The original does not expect a failure here. Wine cannot read all of the game's collections.
+		if (g_unk0x05d51b44[g_unk0x05d51b18]) {
+			unk0x18 = g_unk0x05d51b44[g_unk0x05d51b18]->FUN_0085b4c0();
+			segment->FUN_00860d70(unk0x18);
+			g_unk0x05d51b18++;
+		}
 	}
 	return segment;
 }

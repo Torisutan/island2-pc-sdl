@@ -22,6 +22,7 @@
 #include "unk0087ea40.h"
 #include "unk008819f0.h"
 #include "vectormaths.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Bunny.c"
@@ -205,8 +206,8 @@ int FUN_0045469b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int hole;
 	float h;
 	struct Vector3 ahead;
-	struct Vector3 from;
-	int bEnded;
+	struct Vector3 from = UNSET_VECTOR;
+	int bEnded = UNSET_INT;
 
 	if (c->unk0x18 < 256.0f)
 		pThis->unk0x40 = 0;

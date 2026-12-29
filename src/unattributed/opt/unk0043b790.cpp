@@ -233,8 +233,8 @@ void cUnk43ba20::FUN_0043bf60(struct sUnk0043bab0* a, class cUnk43b800* b)
 
 	angle = FUN_004209ae(6.283f);
 	radius = FUN_004209ae(a->unk0x78.circle.unk0x1c);
-	v.x = (float) sin(angle) * radius;
-	v.y = (float) cos(angle) * radius;
+	v.x = (float) (sin(angle) * radius);
+	v.y = (float) (cos(angle) * radius);
 	v.z = 0;
 	*&b->unk0xac.position = v;
 	FUN_00422878(&m);

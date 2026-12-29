@@ -26,13 +26,13 @@ int FUN_0055b840(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 	COPY_VECTOR(newPos, g_unk0x00975e44[16].unk0x0c);
 	COPY_VECTOR(oldPos, g_unk0x00975e44[16].unk0x0c);
-	newPos.x = sin(pThis->unk0x1c * 2.0f) * 60.0 + 35.784;
-	newPos.z = cos(pThis->unk0x1c) * 60.0 + 29.474f;
+	newPos.x = (float) (sin(pThis->unk0x1c * 2.0f) * 60.0) + 35.784;
+	newPos.z = (float) (cos(pThis->unk0x1c) * 60.0) + 29.474f;
 	pThis->unk0x1c += PER_FRAME(0.016f);
 	dir.x = newPos.x - oldPos.x;
 	dir.y = newPos.y - oldPos.y;
 	dir.z = newPos.z - oldPos.z;
-	pThis->unk0x18 = (float) atan2(dir.x, dir.z) - 0.15707964f;
+	pThis->unk0x18 = (float) (atan2(dir.x, dir.z) - 0.15707964f);
 	FUN_00421f40(&g_unk0x00975e44[16].unk0x0c, 0.0f, 2 * PI - pThis->unk0x18, 0.0f);
 	COPY_VECTOR(g_unk0x00975e44[16].unk0x0c, newPos);
 	FUN_00429ff0(g_unk0x05d4d294, &newPos.x);

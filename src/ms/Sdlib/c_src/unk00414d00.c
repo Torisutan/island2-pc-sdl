@@ -407,7 +407,7 @@ int FUN_0041563c(struct sUnk0086ce26* a, int b)
 			switch (sLine->unk0x40) {
 			case 5:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + 1, i, yTop);
-				FUN_0041525d(a, 1, font, sLine->unk0x44 ? "!ON" : "!OFF", limit - 1, i, yTop);
+				FUN_0041525d(a, 1, font, (char*) (sLine->unk0x44 ? "!ON" : "!OFF"), limit - 1, i, yTop);
 				break;
 			case 6:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit - 1, i, yTop);
@@ -740,7 +740,7 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 				break;
 			case 5:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + 1, i, yTop);
-				FUN_0041525d(a, 1, font, sLine->unk0x44 ? "!ON" : "!OFF", limit - 3, i, yTop);
+				FUN_0041525d(a, 1, font, (char*) (sLine->unk0x44 ? "!ON" : "!OFF"), limit - 3, i, yTop);
 				break;
 			case 6:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + 1, i, yTop);
@@ -790,7 +790,7 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 			switch (sLine->unk0x40) {
 			case 5:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + adj + 1, i, yTop);
-				FUN_0041525d(a, 1, font, sLine->unk0x44 ? "!ON" : "!OFF", limit + adj - 1, i, yTop);
+				FUN_0041525d(a, 1, font, (char*) (sLine->unk0x44 ? "!ON" : "!OFF"), limit + adj - 1, i, yTop);
 				break;
 			case 6:
 				FUN_0041525d(a, -1, font, sLine->unk0x00, -limit + adj + 1, i, yTop);

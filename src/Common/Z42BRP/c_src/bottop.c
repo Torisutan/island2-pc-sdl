@@ -15,6 +15,7 @@
 #include "unk004296d0.h"
 #include "unk0042a870.h"
 #include "unk00440fe0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\bottop.c"
@@ -62,9 +63,9 @@ int FUN_007d1f15(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 place;
 	struct Vector3 here;
 	struct Vector3 hitPos;
-	int second;
+	int second = UNSET_INT;
 	struct Vector3 front;
-	int sound1;
+	int sound1 = UNSET_INT;
 
 	if (g_unk0x05d50d48 > 0)
 		return 1;

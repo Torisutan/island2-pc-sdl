@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <dshow.h>
+#include "Platform.h"
 #include "MSFMV.h"
 #include "SDMode.h"
 #include "SDPad.h"
@@ -107,7 +108,7 @@ int FUN_0081c6d3(char* name, HWND window, int a)
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
-		Sleep(0);
+		PlatformSleep(0);
 	}
 	FUN_0081cd16();
 	FUN_0042002b(1);
@@ -154,7 +155,7 @@ int FUN_0081cb45()
 
 	if (g_unk0x05d516f8->Run() == S_FALSE) {
 		g_unk0x05d516f8->Pause();
-		Sleep(100);
+		PlatformSleep(100);
 		g_unk0x05d516f8->Run();
 	}
 	g_unk0x05d51718 = 2;

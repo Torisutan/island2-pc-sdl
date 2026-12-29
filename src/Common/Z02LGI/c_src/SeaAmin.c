@@ -44,7 +44,7 @@ int FUN_00456ffe(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	void* geom;
 	void* pDevice;
 
-	addV = (float) sin(pNode->unk0x18) * 0.003f;
+	addV = (float) (sin(pNode->unk0x18) * 0.003f);
 	if (addV < 0.0f)
 		pNode->unk0x18 += DEGREES(1);
 	else
