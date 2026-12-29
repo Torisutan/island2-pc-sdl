@@ -4,6 +4,7 @@
 
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
+#include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "SDText.h"
 #include "unk00401a20.h"
@@ -290,7 +291,13 @@ int FUN_005ba6d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x05d4d418 = pThis->unk0x1c;
 		if (!pThis->unk0x4c) {
 			g_unk0x05d3fde0.unk0x68.unk0x00 = g_unk0x05d4d430;
-			sprintf(g_unk0x05d3fde0.unk0x68.unk0x04, "HiScore: %d", FUN_00411495(info->unk0x20));
+			if (IsEnglishEdition())
+				sprintf(g_unk0x05d3fde0.unk0x68.unk0x04, "HiScore: %d", FUN_00411495(info->unk0x20));
+			else {
+				// The German program takes the word from its texts.
+				sprintf(g_unk0x05d3fde0.unk0x68.unk0x04, "HISCORE");
+				sprintf(g_unk0x05d3fde0.unk0x138.unk0x04, "%d", FUN_00411495(info->unk0x20));
+			}
 			if (pThis->unk0x18->unk0x00[1] == 'S' && pThis->unk0x18->unk0x00[2] == 'K' && pThis->unk0x18->unk0x00[3] == 'P')
 				sprintf(g_unk0x05d3fde0.unk0x208.unk0x04, "LEVBPK");
 			else if (pThis->unk0x18->unk0x00[1] == 'A' && pThis->unk0x18->unk0x00[2] == 'D' && pThis->unk0x18->unk0x00[3] == 'V')

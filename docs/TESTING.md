@@ -49,4 +49,4 @@ game as a drive of its own, because the program has too little room for long pat
 Speech lasts as many frames as its file is long in test mode, because the story waits for its end. Two runs of the original are the same then.
 
 State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
-and in the first 1556 of 1802 frames on the island. Then the player hits something 0.3 lower than in the port; see `DIVERGENCES.md`.
+and in 1608 of 1802 frames on the island. What is left are a last digit and a -0; see `DIVERGENCES.md`.

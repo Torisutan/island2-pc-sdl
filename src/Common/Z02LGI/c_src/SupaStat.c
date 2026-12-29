@@ -11,6 +11,7 @@
 #include "GSMS_MI.h"
 #include "Material2.h"
 #include "maths.h"
+#include "PCDBG_File.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGBoat.h"
@@ -516,6 +517,9 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		loc.y += 12.0f;
 		if (a->unk0x0c.y < loc.y)
 			a->unk0x0c.y += PER_FRAME(0.8f);
+		// Only in the German program.
+		if (!IsEnglishEdition() && a->unk0x0c.y > loc.y)
+			a->unk0x0c.y = loc.y;
 		time = FUN_0042333f(a->unk0x08);
 		time -= PER_FRAME(1.0f);
 		g_unk0x05d4a3b8++;
@@ -585,6 +589,9 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		FUN_0042336a(g_unk0x009ccb00->unk0x08, 1.0f);
 		if (a->unk0x0c.y < loc.y)
 			a->unk0x0c.y += PER_FRAME(0.8f);
+		// Only in the German program.
+		if (!IsEnglishEdition() && a->unk0x0c.y > loc.y)
+			a->unk0x0c.y = loc.y;
 		FUN_004d5309(a);
 		FUN_004d5223(&g_unk0x009ccb18, a, &g_unk0x008ba448, 0.02f);
 		break;
@@ -598,6 +605,9 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		FUN_0042336a(g_unk0x009ccb00->unk0x08, 1.0f);
 		if (a->unk0x0c.y < loc.y)
 			a->unk0x0c.y += PER_FRAME(0.8f);
+		// Only in the German program.
+		if (!IsEnglishEdition() && a->unk0x0c.y > loc.y)
+			a->unk0x0c.y = loc.y;
 		FUN_004d5309(a);
 		FUN_004d5223(&g_unk0x009ccb18, a, &g_unk0x008ba438, 0.04f);
 		break;

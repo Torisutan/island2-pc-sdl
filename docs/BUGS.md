@@ -19,3 +19,4 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_008588a1` (`SoundClass.cpp`) | Uses a MIDI driver that could not be opened | Fixed |
 | `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept |
 | German program only, `0x42ff8e` | The first speech after the start waits for six frames, but the cutscene takes that for its end: the mouth does not move during the first line | Kept with the files of that edition |
+| `FUN_004d5453` (`SupaStat.c`) | What carries the player up overshoots its height by up to 0.8 | As in the edition: the German program has it fixed |
