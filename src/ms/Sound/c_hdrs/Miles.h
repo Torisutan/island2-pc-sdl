@@ -87,6 +87,7 @@ MILES(void) AIL_start_stream(HSTREAM stream);
 MILES(void) AIL_pause_stream(HSTREAM stream, int pause);
 MILES(void) AIL_auto_service_stream(HSTREAM stream, int on);
 MILES(DWORD) AIL_stream_status(HSTREAM stream);
+MILES(void) AIL_stream_ms_position(HSTREAM stream, long* length, long* position);
 MILES(void) AIL_set_stream_volume(HSTREAM stream, int volume);
 MILES(void) AIL_set_stream_pan(HSTREAM stream, int pan);
 MILES(void) AIL_set_stream_loop_count(HSTREAM stream, int count);

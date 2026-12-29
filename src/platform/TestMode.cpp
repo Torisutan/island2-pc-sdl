@@ -7,6 +7,7 @@
 #include <time.h>
 
 #include "Platform.h"
+#include "SDMode.h"
 #include "unk00401a20.h"
 #include "unk00404fb0.h"
 #include "unk00411490.h"
@@ -15,6 +16,8 @@
 // The clock of the test mode: a number that can be divided by 1000 and by the 30 frames per second of the game.
 #define TEST_FREQUENCY 3000000
 #define FRAMES_PER_SECOND 30
+// The clock of a zone starts at this multiple of its number, so that it does not depend on the frames before.
+#define ZONE_FRAMES (1000 * FRAMES_PER_SECOND)
 // The variables of the game, see FUN_00411495.
 #define NUM_VARIABLES 319
 
@@ -31,15 +34,17 @@ struct sUnk0089e5a8 {
 	int unk0x00;
 	char* unk0x04;
 };
+// src/probe has them at the addresses of the retail program.
+#ifndef PROBE
 extern struct sUnk0089e5a8 g_unk0x0089e5a8[];
 extern int g_unk0x00896c90[NUM_VARIABLES];
+#endif
 
 static int startZone = -1;
 static int testing;
-// The number of zones entered so far, the frame in this one, and all frames.
+// The number of zones entered so far, and the frame in this one.
 static int zone;
 static int frame;
-static int frames;
 static int waits;
 static long long extra;
 static struct TestEvent events[1024];
@@ -56,7 +61,7 @@ static long long TestCounter()
 {
 	if (++waits > 1000)
 		extra += TEST_FREQUENCY / 1000;
-	return (long long) frames * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra;
+	return ((long long) zone * ZONE_FRAMES + frame) * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra;
 }
 
 long long PlatformCounterFrequency()
@@ -163,6 +168,15 @@ void StartTestMode(const char* commandLine)
 	testing = 1;
 }
 
+// Precision and rounding of the x87 FPU, on which the results of the original depend.
+static unsigned int FpuControl()
+{
+	unsigned short control;
+
+	__asm__("fnstcw %0" : "=m"(control));
+	return control;
+}
+
 void TestModeKeys(unsigned char* keys)
 {
 	int i;
@@ -171,6 +185,37 @@ void TestModeKeys(unsigned char* keys)
 		if (!strcmp(events[i].what, "key") && zone == events[i].zone && frame >= events[i].frame && frame < events[i].frame + events[i].length)
 			keys[events[i].key] = 0x80;
 	}
+}
+
+static struct {
+	void* stream;
+	int zone;
+	int end;
+} streams[64];
+
+void TestModeStartStream(void* stream, int length)
+{
+	int i;
+
+	if (!stream)
+		return;
+	for (i = 0; i < 63 && streams[i].stream && streams[i].stream != stream; i++)
+		;
+	streams[i].stream = stream;
+	streams[i].zone = zone;
+	streams[i].end = frame + length * FRAMES_PER_SECOND / 1000;
+	fprintf(trace, "  stream of %d ms\n", length);
+}
+
+int TestModeStreamStatus(void* stream)
+{
+	int i;
+
+	for (i = 0; i < 64; i++) {
+		if (stream && streams[i].stream == stream)
+			return streams[i].zone == zone && frame < streams[i].end ? 4 : 2;
+	}
+	return 2;
 }
 
 static unsigned int Hash(unsigned int hash, const void* data, int size)
@@ -215,6 +260,7 @@ static void DumpObjects()
 // Writes the picture that is about to be shown as a BMP file.
 static void SavePicture()
 {
+	LPDIRECTDRAWSURFACE7 target;
 	DDSURFACEDESC2 surface;
 	BITMAPFILEHEADER file;
 	BITMAPINFOHEADER info;
@@ -224,8 +270,12 @@ static void SavePicture()
 
 	memset(&surface, 0, sizeof(surface));
 	surface.dwSize = sizeof(surface);
-	if (g_unk0x00976080->Lock(NULL, &surface, DDLOCK_WAIT | DDLOCK_READONLY, NULL) != DD_OK)
+	if (g_unk0x00976078->GetRenderTarget(&target) != D3D_OK)
 		return;
+	if (target->Lock(NULL, &surface, DDLOCK_WAIT | DDLOCK_READONLY, NULL) != DD_OK) {
+		target->Release();
+		return;
+	}
 	sprintf(name, "test%02d.%05d.bmp", zone, frame);
 	out = fopen(name, "wb");
 	if (out && surface.ddpfPixelFormat.dwRGBBitCount == 32) {
@@ -246,7 +296,8 @@ static void SavePicture()
 	}
 	if (out)
 		fclose(out);
-	g_unk0x00976080->Unlock(NULL);
+	target->Unlock(NULL);
+	target->Release();
 }
 
 // What the parts of the program before took from the random numbers does not matter for this zone.
@@ -256,21 +307,31 @@ void TestModeZone()
 		return;
 	zone++;
 	frame = 0;
+	extra = 0;
 	srand(zone);
 }
 
 int TestModeFrame()
 {
+	static int before[NUM_VARIABLES];
+	static unsigned int control;
 	int show = 0;
 	int i;
 
 	if (!testing)
 		return 1;
-	fprintf(trace, "%d.%d vars %08x objects %d %08x", zone, frame, Hash(2166136261u, g_unk0x00896c90, sizeof(g_unk0x00896c90)), g_unk0x00975e40, HashObjects());
+	if (FpuControl() != control)
+		fprintf(trace, "  FPU control %04x\n", control = FpuControl());
+	fprintf(trace, "%d.%d vars %08x objects %d %08x", zone, frame, Hash(2166136261u, g_unk0x00896c90, NUM_VARIABLES * sizeof(int)), g_unk0x00975e40, HashObjects());
 	if (g_unk0x009ccb00)
 		fprintf(trace, " player %.4s %.3f %.3f %.3f", g_unk0x009ccb00->unk0x00, g_unk0x009ccb00->unk0x0c.x, g_unk0x009ccb00->unk0x0c.y,
 			g_unk0x009ccb00->unk0x0c.z);
 	fprintf(trace, "\n");
+	for (i = 0; i < NUM_VARIABLES; i++) {
+		if (g_unk0x00896c90[i] != before[i])
+			fprintf(trace, "  variable %d: %d\n", i, g_unk0x00896c90[i]);
+		before[i] = g_unk0x00896c90[i];
+	}
 	fflush(trace);
 	for (i = 0; i < numEvents; i++) {
 		if (events[i].zone != zone || events[i].frame != frame)
@@ -288,7 +349,6 @@ int TestModeFrame()
 		}
 	}
 	frame++;
-	frames++;
 	waits = 0;
 	return show;
 }

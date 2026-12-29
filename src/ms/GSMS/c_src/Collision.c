@@ -504,7 +504,8 @@ int FUN_004277b0(struct Vector3* a, struct Vector3* b, struct sUnk004277b0* c, s
 	int n;
 	int i;
 
-	from = DOT_PRODUCT(*a, c->unk0x08.unk0x00) - c->unk0x08.unk0x0c;
+	// The order of these sums is that of the original's machine code: its compiler changed it, and the last digit depends on it.
+	from = a->z * c->unk0x08.unk0x00.z + a->y * c->unk0x08.unk0x00.y + a->x * c->unk0x08.unk0x00.x - c->unk0x08.unk0x0c;
 	to = DOT_PRODUCT(*b, c->unk0x08.unk0x00) - c->unk0x08.unk0x0c;
 	if (from < 0.0f) {
 		t = -from - d->unk0x04;
@@ -548,7 +549,7 @@ int FUN_004277b0(struct Vector3* a, struct Vector3* b, struct sUnk004277b0* c, s
 	}
 	n = c->unk0x00 & 4 ? 4 : 3;
 	for (i = 0; i < n; i++) {
-		if (hit.x * c->unk0x18[i].unk0x00.x + hit.y * c->unk0x18[i].unk0x00.y + hit.z * c->unk0x18[i].unk0x00.z - c->unk0x18[i].unk0x0c > d->unk0x00)
+		if (hit.z * c->unk0x18[i].unk0x00.z + hit.x * c->unk0x18[i].unk0x00.x + hit.y * c->unk0x18[i].unk0x00.y - c->unk0x18[i].unk0x0c > d->unk0x00)
 			return 0;
 	}
 	d->unk0x20 = t;

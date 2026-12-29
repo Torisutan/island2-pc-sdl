@@ -10,7 +10,7 @@ endif()
 
 include(cmake/Sources.cmake)
 
-add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/TestMode.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Runtime.cpp)
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/TestMode.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Runtime.cpp src/platform/windows/Start.cpp)
 # The original compiles its .c files as C++ too.
 set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -38,3 +38,11 @@ set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${mss32})
 target_link_options(island2 PRIVATE -Wl,-e,_mainCRTStartup -Wl,--error-limit=0 -Wl,--image-base=0x400000 -Wl,--disable-dynamicbase
     -Wl,--wrap=malloc -Wl,--wrap=realloc)
 target_link_libraries(island2 PRIVATE ${mss32} winecrt0 ddraw dinput8 comctl32 ole32 gdi32 user32 ucrtbase kernel32 compiler-rt)
+
+# For comparisons with the retail program, see docs/TESTING.md: cmake --build --preset windows-x86-clang --target probe
+add_library(probe SHARED EXCLUDE_FROM_ALL src/probe/Probe.cpp src/platform/windows/Start.cpp)
+set_target_properties(probe PROPERTIES OUTPUT_NAME dinput8 PREFIX "")
+target_include_directories(probe PRIVATE include src ${header_folders})
+target_compile_options(probe PRIVATE -fasm-blocks -fdeclspec -msse2 -fno-threadsafe-statics -fno-exceptions -fno-rtti -Wno-everything -Werror=return-type)
+target_link_options(probe PRIVATE -Wl,-e,_DllMainCRTStartup@12 -Wl,--kill-at)
+target_link_libraries(probe PRIVATE winecrt0 user32 ucrtbase kernel32 compiler-rt)

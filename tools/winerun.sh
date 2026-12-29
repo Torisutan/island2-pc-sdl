@@ -3,6 +3,7 @@
 # usage: tools/winerun.sh <folder of the game> <output folder> <seconds> [program] [arguments...]
 # The game's folder gets files from the game (settings, logs), so use a copy. PICTURES=5 is the seconds between two pictures.
 # SCREEN=640x480 is the size of the screen.
+# DLLS="dinput8=n" is added to WINEDLLOVERRIDES.
 # KEYS="20:Return 25:Up:3" presses keys: at second 20, and at 25 for 3 seconds (see xkeys.py).
 set -u
 tools=$(dirname "$(realpath "$0")")
@@ -10,7 +11,7 @@ game=$1 out=$(realpath -m "$2") seconds=$3 program=${4:-island2.exe}
 size=${SCREEN:-1024x768}
 shift $(($# < 4 ? $# : 4))
 mkdir -p "$out"
-export WINEPREFIX=${WINEPREFIX:-$out/prefix} WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d" WINEDEBUG=${WINEDEBUG:--all}
+export WINEPREFIX=${WINEPREFIX:-$out/prefix} WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d${DLLS:+;$DLLS}" WINEDEBUG=${WINEDEBUG:--all}
 unset WAYLAND_DISPLAY
 rm -f "$out/display"
 Xvfb -displayfd 3 -screen 0 ${size}x24 +extension GLX > "$out/xvfb.log" 2>&1 3> "$out/display" &

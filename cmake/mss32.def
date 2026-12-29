@@ -70,6 +70,7 @@ EXPORTS
   AIL_stop_3D_sample@4 == _AIL_stop_3D_sample@4
   AIL_stop_sample@4 == _AIL_stop_sample@4
   AIL_stop_sequence@4 == _AIL_stop_sequence@4
+  AIL_stream_ms_position@12 == _AIL_stream_ms_position@12
   AIL_stream_status@4 == _AIL_stream_status@4
   AIL_unlock@0 == _AIL_unlock@0
   AIL_waveOutClose@4 == _AIL_waveOutClose@4

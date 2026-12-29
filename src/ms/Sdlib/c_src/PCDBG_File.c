@@ -264,6 +264,15 @@ static int OtherLanguage(char* out, char* name)
 	return 0;
 }
 
+// For files that are not opened here: changes the name to the other folder if the file is only there.
+void UseLanguageFolder(char* name)
+{
+	char other[256];
+
+	if (access(name, 0) && OtherLanguage(other, name) && !access(other, 0))
+		strcpy(name, other);
+}
+
 // FUNCTION: ISLAND2 0x0041cbef
 FILE* FUN_0041cbef(char* name, char* mode)
 {

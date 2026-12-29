@@ -31,3 +31,20 @@ position of the player.
 
 `ISLAND2_GAME=<folder> tools/zones.sh [numbers]` starts each zone with `/zone:<number>`, presses some keys there and reports which crash. It shows nothing
 about whether a zone is right; the pictures in `build/tests/zones` are for looking at.
+
+## Comparing with the retail program
+
+`cmake --build --preset windows-x86-clang --target probe` makes a `dinput8.dll`. Beside the retail program it gives that the clock, the random numbers and
+the keys of the test mode, and writes the same log and pictures. It changes the running program in memory, not its file. The addresses in it are those of the
+German edition (`LEGO Insel 2.exe`, 6406196 bytes); it refuses other programs.
+
+    WINEPREFIX=<prefix> tools/original.sh <folder> 'I:\LEGO Insel 2.exe' tests/island.txt <output>
+    tools/states.py <output>/original.log <log of the port>
+
+The Wine prefix needs Microsoft's DirectMusic (from the DirectX of the disc) in place of Wine's, the disc as a drive of the type cdrom, and the folder of the
+game as a drive of its own, because the program has too little room for long paths.
+
+Speech lasts as many frames as its file is long in test mode, because the story waits for its end. Two runs of the original are the same then.
+
+State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames, and so are all objects in the menu. On the island
+some objects differ in the last digits, see `DIVERGENCES.md`; some drift apart from there, the player by 0.3 at most.

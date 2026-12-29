@@ -5,6 +5,7 @@
 #include "Common/CSM/c_hdrs/TDict.h"
 #include "DirectMusic.h"
 #include "Miles.h"
+#include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "SimpleLList.h"
 #include "unk00403e10.h"
@@ -694,6 +695,7 @@ class cUnk85b523*cUnk857f76::FUN_0085999e(int a)
 
 	if (a >= 0) {
 		FUN_00859975(a, name);
+		UseLanguageFolder(name);
 		unk0x1a38 = AIL_open_stream(unk0x1a30, name, 0);
 	} else
 		unk0x1a38 = NULL;
