@@ -215,8 +215,6 @@ struct sUnk0041abfe* FUN_006fd1b0(struct sUnk00401b8e* a, void* b, struct sUnk00
 		g_unk0x05d4fe58[5].unk0x00 = &g_unk0x00975e44[74];
 		g_unk0x05d4fe58[6].unk0x00 = &g_unk0x00975e44[75];
 		g_unk0x05d4fe58[7].unk0x00 = &g_unk0x00975e44[76];
-		g_unk0x05d4fe58[8].unk0x00 = &g_unk0x00975e44[77];
-		g_unk0x05d4fe58[9].unk0x00 = &g_unk0x00975e44[78];
 		for (i = 0; i < 8; i++) {
 			COPY_VECTOR(g_unk0x05d4fe58[i].unk0x00->unk0x0c, start);
 			COPY_POSITION(g_unk0x05d4fe58[i].unk0x04, &g_unk0x00975e44[6]);

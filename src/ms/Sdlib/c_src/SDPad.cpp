@@ -3,6 +3,7 @@
 #include <string.h>
 #include <windows.h>
 #include <dinput.h>
+#include "keynames.h"
 
 #include "SDError.h"
 #include "SDPad.h"

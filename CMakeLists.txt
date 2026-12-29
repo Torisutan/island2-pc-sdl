@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.24)
+project(island2 CXX)
+set(CMAKE_CXX_STANDARD 98)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+    message(FATAL_ERROR "Only 32-bit Windows works so far: cmake --preset windows-x86-clang (docs/ROADMAP.md)")
+endif()
+
+include(cmake/Sources.cmake)
+
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/windows/Runtime.cpp)
+# The original compiles its .c files as C++ too.
+set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
+
+# Several zones have headers of the same name; the sources include those by their path. The one exception is seabed.h, always that of SGGen, whose
+# folder comes first in this order.
+file(GLOB header_folders CONFIGURE_DEPENDS LIST_DIRECTORIES true src/*/*/c_hdrs)
+list(SORT header_folders)
+target_include_directories(island2 PRIVATE include src ${header_folders})
+
+# -fasm-blocks and -fdeclspec: extensions of Visual C++ in the sources. 24-bit x87 arithmetic, which the original has, is float arithmetic with SSE;
+# a * b + c must not become one operation.
+target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ffp-contract=off -fsigned-char -fno-strict-aliasing
+    -fno-delete-null-pointer-checks -fwrapv -fno-exceptions -fno-rtti
+    -Wno-everything -Werror=return-type -Werror=array-bounds)
+
+# The Miles Sound System is a file of the game; only what is needed to link against it is made here.
+set(mss32 ${CMAKE_CURRENT_BINARY_DIR}/libmss32.a)
+add_custom_command(OUTPUT ${mss32} COMMAND llvm-dlltool -m i386 -d ${CMAKE_CURRENT_SOURCE_DIR}/cmake/mss32.def -l ${mss32}
+    DEPENDS cmake/mss32.def VERBATIM)
+add_custom_target(mss32_library DEPENDS ${mss32})
+add_dependencies(island2 mss32_library)
+set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${mss32})
+
+target_link_options(island2 PRIVATE -Wl,--error-limit=0 -Wl,-e,_mainCRTStartup)
+target_link_libraries(island2 PRIVATE ${mss32} winecrt0 ddraw dinput8 comctl32 ole32 gdi32 user32 ucrtbase kernel32 compiler-rt)

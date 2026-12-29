@@ -22,7 +22,7 @@ struct sUnk00401b8e* g_unk0x05de213c;
 struct Vector3 g_unk0x00975228 = { 9.0f, 9.0f, 1.0f };
 struct Vector3 g_unk0x00975238 = { 0.14f, 0.83f, 0.0f };
 struct Matrix4 g_unk0x00975248 = {
-	{ { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } }, 0.0f, 50.0f, 0.0f, 1.0f
+	1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 50.0f, 0.0f, 1.0f
 };
 float g_unk0x00975288 = 2.5f;
 float g_unk0x0097528c = 0.8f;

@@ -1603,7 +1603,7 @@ int FUN_007ecb5d(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 				theRay.z = 0.0f;
 				theRay.x += pThis->unk0x18.unk0x74.x;
 				theRay.z += pThis->unk0x18.unk0x74.z;
-				if (FUN_00428210(a, &from, &theRay, &normalVec, &hitPos, mask, g_unk0x00942a30, g_unk0x00942a34) && &pThis->unk0x18.unk0x74.y > 0) { // Tests the address, not the value: always true.
+				if (FUN_00428210(a, &from, &theRay, &normalVec, &hitPos, mask, g_unk0x00942a30, g_unk0x00942a34)) {
 					COPY_ROW(up, a->unk0x0c, 1);
 					if (normalVec.y > -1.0f) {
 						pThis->unk0x18.unk0x74.x = 0.0f;

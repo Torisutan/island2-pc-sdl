@@ -168,24 +168,14 @@ struct Matrix4* FUN_00422541(struct Matrix4* a, float b, float c, float d)
 // FUNCTION: ISLAND2 0x004225e5
 struct Matrix4* FUN_004225e5(struct Matrix4* a, struct Matrix4* b, struct Matrix4* c)
 {
-	__asm {
-		mov esi, c
-		mov edi, a
-		mov edx, b
-		ASM_MULTIPLY(0, 4, 8)
-		mov dword ptr [edi + 12], 0
-		ASM_STORE(0, 4, 8)
-		ASM_MULTIPLY(16, 20, 24)
-		mov dword ptr [edi + 28], 0
-		ASM_STORE(16, 20, 24)
-		ASM_MULTIPLY(32, 36, 40)
-		mov dword ptr [edi + 44], 0
-		ASM_STORE(32, 36, 40)
-		ASM_MULTIPLY(48, 52, 56)
-		mov dword ptr [edi + 60], 0
-		ASM_ADD_AND_STORE(dword ptr [edx + 48], dword ptr [edx + 52], dword ptr [edx + 56], 48, 52, 56)
-		mov dword ptr [edi + 60], 0x3f800000
-	}
+	TRANSFORM_DIRECTION(a->m[0], b, c->m[0])
+	a->m[0][3] = 0.0f;
+	TRANSFORM_DIRECTION(a->m[1], b, c->m[1])
+	a->m[1][3] = 0.0f;
+	TRANSFORM_DIRECTION(a->m[2], b, c->m[2])
+	a->m[2][3] = 0.0f;
+	TRANSFORM_POINT(&a->position, b, &c->position)
+	a->w = 1.0f;
 	return a;
 }
 
@@ -199,15 +189,7 @@ struct Vector3* FUN_00422772(struct Vector3* a, struct Matrix4* b, struct Vector
 // FUNCTION: ISLAND2 0x004227e6
 struct Vector3* FUN_004227e6(struct Vector3* a, struct Matrix4* b, struct Vector3* c)
 {
-	float zero = 0.0f;
-
-	__asm {
-		mov esi, c
-		mov edi, a
-		mov edx, b
-		ASM_MULTIPLY(0, 4, 8)
-		ASM_ADD_AND_STORE(zero, zero, zero, 0, 4, 8)
-	}
+	MultiplyAndAdd(&a->x, b->m[0], &c->x, 0.0f, 0.0f, 0.0f);
 	return a;
 }
 

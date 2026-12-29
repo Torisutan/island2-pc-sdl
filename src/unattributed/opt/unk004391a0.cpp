@@ -4,9 +4,6 @@
 #include "CParticleSource.h"
 #include "unk004391a0.h"
 
-// How many names FUN_004392c0 and FUN_00439320 look at, whatever the table.
-#define NUM_NAMES 48
-
 struct sUnk004392c0 g_unk0x008a5fc8[45] = {
 	{"", 0},
 	{"fSSize", 5},
@@ -82,30 +79,23 @@ inline float LengthSquared(float x, float y, float z)
 }
 
 // Gives a vector the length 1 and returns the length it had, both only nearly.
-// Evidence: the length is loaded before the division and stays on the floating point stack, so the assembly leaves the result there.
 // FUNCTION: ISLAND2 0x004391a0
 float FUN_004391a0(struct Vector3* a)
 {
 	float square = LengthSquared(a->x, a->y, a->z);
-	float* p;
+	int bits;
 	float root;
 	float scale;
 
 	if (square != 0.0f) {
-		p = &square;
-		__asm {
-			mov ebx, p
-			mov eax, [ebx]
-			sub eax, 0x3f800000
-			sar eax, 1
-			add eax, 0x3f800000
-			mov root, eax
-			fld root
-		}
+		memcpy(&bits, &square, sizeof(bits));
+		bits = ((bits - 0x3f800000) >> 1) + 0x3f800000;
+		memcpy(&root, &bits, sizeof(root));
 		scale = 1.0f / root;
 		a->x *= scale;
 		a->y *= scale;
 		a->z *= scale;
+		return root;
 	}
 	else
 		return 0.0f;
@@ -133,11 +123,11 @@ void FUN_00439280(struct Matrix4* a, int b)
 
 // The number of a name.
 // FUNCTION: ISLAND2 0x004392c0
-int FUN_004392c0(struct sUnk004392c0* a, char* name)
+int FUN_004392c0(struct sUnk004392c0* a, int count, char* name)
 {
 	int i;
 
-	for (i = 0; i < NUM_NAMES; i++) {
+	for (i = 0; i < count; i++) {
 		if (!strnicmp(name, a[i].unk0x00, strlen(name)))
 			return a[i].unk0x50;
 	}
@@ -146,11 +136,11 @@ int FUN_004392c0(struct sUnk004392c0* a, char* name)
 
 // The name of a number.
 // FUNCTION: ISLAND2 0x00439320
-struct sUnk004392c0* FUN_00439320(struct sUnk004392c0* a, int b)
+struct sUnk004392c0* FUN_00439320(struct sUnk004392c0* a, int count, int b)
 {
 	int i;
 
-	for (i = 0; i < NUM_NAMES; i++) {
+	for (i = 0; i < count; i++) {
 		if (b == a[i].unk0x50)
 			return &a[i];
 	}

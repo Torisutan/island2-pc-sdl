@@ -1935,7 +1935,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x18.unk0x50.z -= tmpNorm.z * dot;
 			theMove.x = pThis->unk0x18.unk0x50.x;
 			theMove.z = pThis->unk0x18.unk0x50.z;
-			if (FUN_00428210(a, &tmpPos, &theMove, &tmpNorm, &contact, one1, g_unk0x00974998, g_unk0x0097499c) && &pThis->unk0x18.unk0x50.y > 0 && pThis->unk0x18.unk0x00 != 55) {
+			if (FUN_00428210(a, &tmpPos, &theMove, &tmpNorm, &contact, one1, g_unk0x00974998, g_unk0x0097499c) && pThis->unk0x18.unk0x00 != 55) {
 				struct Vector3 up;
 
 				COPY_ROW(up, a->unk0x0c, 1);

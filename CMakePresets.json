@@ -1,0 +1,16 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "windows-x86-clang", "displayName": "Windows, 32 bit, built on Linux with Clang and Wine (the original's DirectX)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/windows-x86-clang.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "windows-x86-clang", "configurePreset": "windows-x86-clang" }
+  ]
+}

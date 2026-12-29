@@ -25,7 +25,7 @@
 #define MAX_OTHERS 0x400
 
 // GLOBAL: ISLAND2 0x008a5db8
-struct Matrix4 g_unk0x008a5db8 = {{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}}, 0.0f, 0.0f, 0.0f, 1.0f};
+struct Matrix4 g_unk0x008a5db8 = {{{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}}};
 struct Matrix4 g_unk0x05d290f0;
 float g_unk0x05d29130;
 float g_unk0x05d29134;
