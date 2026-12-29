@@ -105,10 +105,12 @@ int FUN_00402bac(char* cmdLine)
 	else
 		sscanf(p, "%[^\"]", g_unk0x00975d38);
 	p = strrchr(g_unk0x00975d38, '\\');
-	if (p)
+	if (p) {
 		p[1] = 0;
-	_chdir(g_unk0x00975d38);
-	strcat(g_unk0x00975d38, "_Data\\");
+		_chdir(g_unk0x00975d38);
+	}
+	// The original has the whole path here. It overflows buffers such as fullPath[80] in FUN_0044120a if the game's folder has a long name.
+	strcpy(g_unk0x00975d38, "_Data\\");
 	FUN_00420a5b();
 	FUN_0041c500(0);
 	g_unk0x009754e0[0] = FUN_0041c50d("_data\\BrickMorph.bob");

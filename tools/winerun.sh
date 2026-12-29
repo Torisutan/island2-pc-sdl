@@ -2,7 +2,9 @@
 # Runs a Windows build of the game with Wine on a virtual screen and saves pictures of it. Nothing appears on the real screen.
 # usage: tools/winerun.sh <folder of the game> <output folder> <seconds> [program] [arguments...]
 # The game's folder gets files from the game (settings, logs), so use a copy. PICTURES=5 is the seconds between two pictures.
+# KEYS="20:Return 25:Up:3" presses keys: at second 20, and at 25 for 3 seconds (see xkeys.py).
 set -u
+tools=$(dirname "$(realpath "$0")")
 game=$1 out=$(realpath -m "$2") seconds=$3 program=${4:-island2.exe}
 shift $(($# < 4 ? $# : 4))
 mkdir -p "$out"
@@ -24,11 +26,14 @@ rm -f "$out"/picture*.png
 cd "$game" || exit 1
 timeout "$seconds" wine "$program" "$@" > "$out/run.log" 2>&1 &
 run=$!
+read -ra keys <<< "${KEYS:-}"
+[ ${#keys[@]} -eq 0 ] || python3 "$tools/xkeys.py" "${keys[@]}" 2> "$out/keys.log" &
 every=${PICTURES:-5}
 ffmpeg -loglevel error -f x11grab -framerate 5 -video_size 1024x768 -i "$DISPLAY" -t "$seconds" -vf "fps=1/$every" "$out/picture%03d.png" < /dev/null 2> "$out/ffmpeg.log" &
+recorder=$!
 wait $run
 echo "exit code $?"
 sleep 1
-kill -INT %3 2> /dev/null
-wait %3 2> /dev/null
+kill -INT $recorder 2> /dev/null
+wait $recorder 2> /dev/null
 exit 0

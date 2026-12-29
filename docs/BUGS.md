@@ -15,3 +15,4 @@ Found while porting. "Kept" means that the port still has the bug.
 | `cUnk85a160::FUN_0085aefb` (`DirectMusic.cpp`) | Uses a collection of instruments without a test whether it was loaded | Fixed |
 | `Z22BIP/csplane.c`, `sprintf(text, "%6.3f", from)` | Passes a whole vector for one number. The text is not used | Kept |
 | `CSM/Convert.c` | `sscanf` with `%i` writes four bytes into variables of one and two | Kept: harmless only on little-endian computers and if the bytes behind them are set later |
+| `FUN_0044120a` (`CSM/Loader.c`), `fullPath[80]` | Has no room for the path of a spline if the folder of the game has a long name | Fixed: paths are relative to that folder |

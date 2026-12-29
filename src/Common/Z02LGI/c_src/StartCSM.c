@@ -49,7 +49,7 @@ void FUN_004b82e0(struct sUnk00401b8e* a, short b, int c, short d)
 	}
 }
 
-// Unproven: the empty test. It leaves no code, but the registers after it need one, and this one fits.
+// The decompilation has an empty test of unk0x14[unk0x3c] here. The original has no code for it, and unk0x14 can be 0.
 // FUNCTION: ISLAND2 0x004b840e
 int FUN_004b840e(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -81,8 +81,6 @@ start:
 			FUN_0041158c(94, 0x1000);
 			if (pThis->unk0x38 >= 0)
 				FUN_004410dc(pThis->unk0x38);
-			if (pThis->unk0x14[pThis->unk0x3c]) {
-			}
 			if (pThis->unk0x2e) {
 				actor = g_unk0x009ccb00->unk0x5c;
 				FUN_00447297(actor->unk0x10, a, pThis->unk0x14[pThis->unk0x3c]);

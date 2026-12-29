@@ -12,6 +12,7 @@
 | `FUN_0041cbef`, `FUN_0041cec4` | Texts are in a folder `English`, in other editions in `Data` (the program differs) | `Data` is tried if there is no `English` | No |
 | `FUN_00402990` | No option to skip the movies | `/nomovies`. It also selects a window, as the original's variable does | Only with the option |
 | `cUnk85a160::FUN_0085aefb` | Crashes if a collection of instruments does not load | Goes on without | With Wine, which cannot read the one of the main menu |
+| `g_unk0x00975d38` | The whole path of `_Data` | `_Data\`, relative to the folder of the game | Only where the path was too long |
 | Start | | Writes `crash.log` if the program crashes | No |
 
 ## Arithmetic
