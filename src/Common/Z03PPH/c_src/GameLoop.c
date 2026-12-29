@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
@@ -93,12 +94,11 @@ int FUN_005b71fa(int* a)
 	handle = FUN_0041c50d("_data\\z03PPH.bob");
 	frames = 0;
 	tickRate = 0;
-	if (!QueryPerformanceFrequency((LARGE_INTEGER*) &freq))
-		DEBUG_BREAK();
+	freq = PlatformCounterFrequency();
 	limit = freq / 30.0;
-	QueryPerformanceCounter((LARGE_INTEGER*) &last);
+	last = PlatformCounter();
 	prevCount = last;
-	lastMs = GetTickCount();
+	lastMs = PlatformTicks();
 	FUN_0042c090();
 	FUN_0042c710(6);
 	FUN_00445342();
@@ -158,7 +158,7 @@ int FUN_005b71fa(int* a)
 		FUN_0041b0ab(g_unk0x00975e44, g_unk0x00975e40, &camMatrix, &g_unk0x009ccb18);
 		FUN_00881aff();
 		do {
-			QueryPerformanceCounter((LARGE_INTEGER*) &now);
+			now = PlatformCounter();
 			interval = now - prevCount;
 		} while (interval < limit);
 		prevCount = now;
@@ -166,7 +166,7 @@ int FUN_005b71fa(int* a)
 			fps1 = (double) freq / (double) (now - last);
 			frames = fps1 * 30.0;
 			last = now;
-			delta = GetTickCount();
+			delta = PlatformTicks();
 			fps1 = 30000.0 / (delta - lastMs);
 			tickRate = fps1;
 			lastMs = delta;

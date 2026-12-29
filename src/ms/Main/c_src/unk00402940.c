@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Platform.h"
 #include "GSMS_MI.h"
 #include "MSFMV.h"
 #include "Material2.h"
@@ -141,6 +142,7 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	SECURITY_ATTRIBUTES saAttr;
 
 	StartCrashLog();
+	StartTestMode(lpCmdLine);
 	strcpy(line, lpCmdLine);
 	FUN_00420722(line, argv, &argc);
 	for (i = 0; i < argc; i++) {

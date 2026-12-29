@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 
+#include "Platform.h"
 #include "SDError.h"
 #include "unk00420990.h"
 
@@ -53,6 +54,6 @@ float FUN_00420a36(float a, float b)
 // FUNCTION: ISLAND2 0x00420a5b
 void FUN_00420a5b()
 {
-	int seed = time(0);
+	int seed = PlatformSeed();
 	srand(seed);
 }

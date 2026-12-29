@@ -1,3 +1,4 @@
+#include "Platform.h"
 #include "SDMode.h"
 
 #include "Material2.h"
@@ -915,6 +916,7 @@ void FUN_0040a500()
 void FUN_0040a510()
 {
 	HRESULT result;
+	int show;
 
 	if (!g_unk0x009765d4)
 		return;
@@ -922,6 +924,7 @@ void FUN_0040a510()
 	FUN_0040e220();
 	result = g_unk0x00976078->EndScene();
 	g_unk0x00976310 = 0;
+	show = TestModeFrame();
 	if (result != D3D_OK) {
 		if (result != DDERR_SURFACELOST)
 			FUN_0040a8f0(result);
@@ -930,7 +933,9 @@ void FUN_0040a510()
 			return;
 		}
 	}
-	if (g_unk0x0089285c) {
+	if (!show)
+		;
+	else if (g_unk0x0089285c) {
 		while (g_unk0x0097607c->Flip(NULL, DDFLIP_WAIT) == DDERR_WASSTILLDRAWING)
 			;
 	}

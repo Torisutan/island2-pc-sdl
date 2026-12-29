@@ -39,3 +39,29 @@ extern "C" void __main()
 	for (i = 1; __CTOR_LIST__[i]; i++)
 		__CTOR_LIST__[i]();
 }
+
+// The original runs with the debug heap, which fills new memory with 0xcd, and it reads some of that memory without having set it.
+extern "C" {
+void* __real_malloc(size_t size);
+void* __real_realloc(void* p, size_t size);
+size_t __cdecl _msize(void* p);
+
+void* __wrap_malloc(size_t size)
+{
+	void* p = __real_malloc(size);
+
+	if (p)
+		memset(p, 0xcd, size);
+	return p;
+}
+
+void* __wrap_realloc(void* old, size_t size)
+{
+	size_t before = old ? _msize(old) : 0;
+	char* p = (char*) __real_realloc(old, size);
+
+	if (p && size > before)
+		memset(p + before, 0xcd, size - before);
+	return p;
+}
+}

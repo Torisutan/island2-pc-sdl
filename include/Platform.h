@@ -1,0 +1,25 @@
+#ifndef PLATFORM_H
+#define PLATFORM_H
+
+// What the game takes from outside: the time, the seed of its random numbers, the keys; and the end of its frames.
+// In test mode (/test:<script>, see docs/TESTING.md) all of it is fixed, so that two runs are the same.
+
+// Milliseconds, like GetTickCount.
+unsigned long PlatformTicks();
+// A fine clock and its steps per second, like QueryPerformanceCounter.
+long long PlatformCounter();
+long long PlatformCounterFrequency();
+int PlatformSeed();
+void PlatformSleep(int milliseconds);
+
+// Reads /test:<script> from the command line. The other functions work without it.
+void StartTestMode(const char* commandLine);
+int IsTestMode();
+// Sets the bytes of the keys that the script holds down, numbered as DirectInput does.
+void TestModeKeys(unsigned char* keys);
+// To call when a zone starts.
+void TestModeZone();
+// To call before a finished frame is shown. Returns whether it has to be shown.
+int TestModeFrame();
+
+#endif

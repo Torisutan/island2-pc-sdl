@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
@@ -94,12 +95,11 @@ int FUN_0073a85a(int* a)
 	FUN_0042c090();
 	frames = 0;
 	tickRate = 0;
-	if (!QueryPerformanceFrequency((LARGE_INTEGER*) &freq))
-		DEBUG_BREAK();
+	freq = PlatformCounterFrequency();
 	limit = freq / 30.0;
-	QueryPerformanceCounter((LARGE_INTEGER*) &last);
+	last = PlatformCounter();
 	prevCount = last;
-	lastMs = GetTickCount();
+	lastMs = PlatformTicks();
 	FUN_0041dcf7("silence", "ifc", 0);
 	FUN_00440fe0(0);
 	FUN_00445342();

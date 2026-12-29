@@ -2,6 +2,7 @@
 #include <string.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "Collision.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
@@ -71,7 +72,9 @@ int g_unk0x009d77b4;
 // FUNCTION: ISLAND2 0x0042a870
 void FUN_0042a870(int a)
 {
-	GetTickCount();
+	// The turning picture while loading. Without it a test does not depend on what is loaded, and is faster.
+	if (IsTestMode())
+		return;
 	FUN_0040a3a0(0);
 	FUN_0040a510();
 }
@@ -155,10 +158,9 @@ void FUN_0042a910(int a, int b)
 void FUN_0042a9e0(int a)
 {
 	g_unk0x009d6760 = a;
-	if (!QueryPerformanceFrequency(&g_unk0x009d6778))
-		g_unk0x008a4810 = 0;
+	g_unk0x009d6778.QuadPart = PlatformCounterFrequency();
 	g_unk0x009d28d0 = (__int64) (g_unk0x009d6778.QuadPart * (1.0 / 30.0));
-	QueryPerformanceCounter(&g_unk0x009d6768);
+	g_unk0x009d6768.QuadPart = PlatformCounter();
 	g_unk0x009d28d8 = g_unk0x009d6768;
 }
 
@@ -168,7 +170,7 @@ void FUN_0042aa40(int a)
 	float t;
 
 	if (g_unk0x008a4810) {
-		QueryPerformanceCounter(&g_unk0x009d7720);
+		g_unk0x009d7720.QuadPart = PlatformCounter();
 		g_unk0x009d7728 = g_unk0x009d7720.QuadPart - g_unk0x009d28d8.QuadPart;
 		if (g_unk0x009d7728 < g_unk0x009d28d0) {
 			if (g_unk0x009d7728 < g_unk0x009d28d0 - 10000)

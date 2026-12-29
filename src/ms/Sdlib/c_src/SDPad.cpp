@@ -3,6 +3,7 @@
 #include <string.h>
 #include <windows.h>
 #include <dinput.h>
+#include "Platform.h"
 #include "keynames.h"
 
 #include "SDError.h"
@@ -393,6 +394,8 @@ void FUN_0041e534()
 
 	memset(&g_unk0x009ccc50, 0, g_unk0x0089e180);
 	memset(&g_unk0x009ccf98, 0, g_unk0x0089e180);
+	if (IsTestMode())
+		return;
 	do {
 		hr = g_unk0x009cd0c4->GetDeviceState(g_unk0x0089e180, &g_unk0x009ccc50);
 		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
@@ -506,6 +509,10 @@ void FUN_0041eabf()
 
 	memset(&g_unk0x009ccd88, 0, g_unk0x0089e184);
 	memset(&g_unk0x009ccc84, 0, g_unk0x0089e184);
+	if (IsTestMode()) {
+		TestModeKeys(g_unk0x009ccd88);
+		return;
+	}
 	do {
 		hr = g_unk0x009cd0c8->GetDeviceState(g_unk0x0089e184, &g_unk0x009ccd88);
 		if (hr == DIERR_INPUTLOST || hr == DIERR_NOTACQUIRED)
@@ -642,7 +649,7 @@ void FUN_0041f155()
 	int iter = 0;
 
 	memset(&g_unk0x009cce88, 0, g_unk0x0089e188);
-	if (!g_unk0x009cd0cc)
+	if (!g_unk0x009cd0cc || IsTestMode())
 		return;
 	memset(&g_unk0x009ccfb0, 0, g_unk0x0089e188);
 	do {

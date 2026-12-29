@@ -3,8 +3,8 @@
 | Step | State |
 |---|---|
 | 1. The whole game builds with CMake and a current compiler | done: 32-bit Windows, with Clang on Linux |
-| 2. Reference build: that program runs with the original's DirectX parts and reaches the first island | done with Wine and the files of the German edition: menu, new game, first scenes on the island. Walking around and the other islands are not tried yet |
-| 3. Tests: fixed random numbers, scripted input, a hash of the game's state per frame, pictures; compared with the original | |
+| 2. Reference build: that program runs with the original's DirectX parts and reaches the first island | done with Wine and the files of the German edition: menu, new game, first scenes on the island. Walking and jumping work; the other islands are not tried yet |
+| 3. Tests: fixed random numbers, scripted input, a hash of the game's state per frame, pictures; compared with the original | works for the port, with one script ([TESTING.md](TESTING.md)); the comparison with the original is missing |
 | 4. Platform layer with SDL3: window, events, time, files, settings, input | |
 | 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | |
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | |

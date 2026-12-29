@@ -7,12 +7,12 @@
 | `FUN_004392c0`, `FUN_00439320` | Search 48 names in tables that have 5, 12 and 45 | Stop at the end of the table | Only if a name was "found" behind a table |
 | `FUN_006fd1b0` | Writes two entries behind an array of eight | Does not | No: they fall into the table of asteroids, which is filled afterwards |
 | Files compiled with `/GZ` | All local variables start as 0xcc | Only those that Clang's analyzer finds to be read unset, see `include/unset.h` | Only if it missed one |
-| Everything | New memory starts as 0xcd | Whatever is there | Wherever the original reads what it never set |
 | `FUN_004083d0` | Waits for the disc in a drive, and finds the movies there | No disc. Movies are in `_data/fmv`, or in `Movies` beside `_data` | Yes |
 | `FUN_0041cbef`, `FUN_0041cec4` | Texts are in a folder `English`, in other editions in `Data` (the program differs) | `Data` is tried if there is no `English` | No |
 | `FUN_00402990` | No option to skip the movies | `/nomovies`. It also selects a window, as the original's variable does | Only with the option |
 | `cUnk85a160::FUN_0085aefb` | Crashes if a collection of instruments does not load | Goes on without | With Wine, which cannot read the one of the main menu |
 | `g_unk0x00975d38` | The whole path of `_Data` | `_Data\`, relative to the folder of the game | Only where the path was too long |
+| `FUN_0041df20` and others | Ask Windows for the time and the seed | Ask `src/platform`, which asks Windows, or gives fixed values in test mode | No |
 | Start | | Writes `crash.log` if the program crashes | No |
 
 ## Arithmetic

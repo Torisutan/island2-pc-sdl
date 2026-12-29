@@ -1,6 +1,7 @@
 // No assert names this file.
 #include <windows.h>
 
+#include "Platform.h"
 #include "ms/Graphics/c_hdrs/SDMode.h"
 #include "unk0041df20.h"
 
@@ -34,13 +35,14 @@ void FUN_0041df4c()
 // FUNCTION: ISLAND2 0x0041df51
 void FUN_0041df51()
 {
-	g_unk0x009ccc3c = GetTickCount();
+	TestModeZone();
+	g_unk0x009ccc3c = PlatformTicks();
 }
 
 // FUNCTION: ISLAND2 0x0041df61
 DWORD FUN_0041df61()
 {
-	DWORD time = GetTickCount();
+	DWORD time = PlatformTicks();
 
 	return time - g_unk0x009ccc3c;
 }
@@ -48,13 +50,13 @@ DWORD FUN_0041df61()
 // FUNCTION: ISLAND2 0x0041df7b
 void FUN_0041df7b()
 {
-	g_unk0x009ccc40 = GetTickCount();
+	g_unk0x009ccc40 = PlatformTicks();
 }
 
 // FUNCTION: ISLAND2 0x0041df8b
 int FUN_0041df8b()
 {
-	DWORD time = GetTickCount();
+	DWORD time = PlatformTicks();
 
 	return (time - g_unk0x009ccc40) * 0.06f;
 }

@@ -10,7 +10,7 @@ endif()
 
 include(cmake/Sources.cmake)
 
-add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/windows/CrashLog.cpp src/platform/windows/Runtime.cpp)
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/TestMode.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Runtime.cpp)
 # The original compiles its .c files as C++ too.
 set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -35,5 +35,6 @@ add_dependencies(island2 mss32_library)
 set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${mss32})
 
 # Always at the same address, as the original: then two runs can be compared, and crash logs read.
-target_link_options(island2 PRIVATE -Wl,-e,_mainCRTStartup -Wl,--error-limit=0 -Wl,--image-base=0x400000 -Wl,--disable-dynamicbase)
+target_link_options(island2 PRIVATE -Wl,-e,_mainCRTStartup -Wl,--error-limit=0 -Wl,--image-base=0x400000 -Wl,--disable-dynamicbase
+    -Wl,--wrap=malloc -Wl,--wrap=realloc)
 target_link_libraries(island2 PRIVATE ${mss32} winecrt0 ddraw dinput8 comctl32 ole32 gdi32 user32 ucrtbase kernel32 compiler-rt)
