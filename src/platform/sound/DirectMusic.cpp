@@ -92,7 +92,7 @@ public:
 		Collection* collection;
 
 		for (collection = first; collection; collection = collection->next) {
-			if (!strcasecmp(collection->path, path))
+			if (!stricmp(collection->path, path))
 				return collection;
 		}
 		return NULL;

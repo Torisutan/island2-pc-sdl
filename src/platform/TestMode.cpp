@@ -232,10 +232,15 @@ void StartTestMode(const char* commandLine)
 // Precision and rounding of the x87 FPU, on which the results of the original depend.
 static unsigned int FpuControl()
 {
+#ifdef _MSC_VER
+	// For 64 bits it has no assembly, and does not use this FPU. This is what Windows starts it with.
+	return 0x37f;
+#else
 	unsigned short control;
 
 	__asm__("fnstcw %0" : "=m"(control));
 	return control;
+#endif
 }
 
 void TestModeKeys(unsigned char* keys)
