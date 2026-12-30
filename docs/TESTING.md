@@ -59,6 +59,12 @@ A test shows only the frames that it takes pictures of, and those are read befor
 That build looks for wrong uses of memory and undefined behaviour. It goes on after a report; the reports are in files `sanitizer.<number>` in the output
 folder, whatever the test itself says.
 
+## Sound
+
+In test mode nothing is heard, but the sounds take as long as they would by the clock of the test. On Linux `/recordsound` writes all of it to `test.wav`,
+44100 Hz: `ffmpeg -i test.wav -lavfi showspectrumpic picture.png` shows it. Without a test, `SDL_AUDIO_DRIVER=disk SDL_AUDIO_DISK_OUTPUT_FILE=<file>` makes SDL
+write what it would play.
+
 ## Names of files
 
 `tools/filetest.sh` builds `src/platform/sdl/File.cpp` for Linux with the address and undefined sanitizers and tries names in the wrong case, `\`, searches and

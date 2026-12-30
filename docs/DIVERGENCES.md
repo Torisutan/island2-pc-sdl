@@ -38,7 +38,12 @@
 | Linux | `D3DRENDERSTATE_WRAP0`: textures that go round an object the short way | Not there, as in Wine. The game switches it on only for a moment at the start | No |
 | Linux, full screen | The screen changes to the size of the game's picture | It keeps its size, and the picture is made larger, always 4:3 | Yes: a bit softer |
 | Start on Linux | | `/renderer opengl` (as without it), `vulkan` or `none`, `/opengles`, `/checkvulkan` for the messages of the validation layer, `/size:<width>x<height>` for one of the four sizes of the game | Only with the options |
-| Linux | | No sound, no movies and no music yet (`src/platform/null`). Speech lasts as long as with Miles, so the story goes on at the same time | Yes |
+| Linux | Miles, for sounds with a place in the world through DirectSound | `src/platform/sound`, with the volumes, the pan and the distances measured from Miles in Wine | Hardly, but see the next two |
+| Linux | Sounds without a place in the world and speech are mixed at 22050 Hz | All at 44100 Hz | Yes: they are clearer |
+| Linux | Asks DirectSound for its filter for headphones ("Full HRTF"), which lets the direction be heard, also behind and above | Only left and right, as DirectSound does it without the filter | With headphones |
+| Linux | | `AIL_open_stream` reads the whole file, not parts while it plays | No |
+| Linux | | No movies and no music yet (`src/platform/null`), and no background sounds that play as MIDI | Yes |
+| Start on Linux | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |

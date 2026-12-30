@@ -33,6 +33,7 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_00434190` (`unk00434190.cpp`) | The angle of a particle can be below 0, and then the sine and cosine are read in front of their tables | Fixed |
 | `FUN_0042367a`, `FUN_004239bd` (`SDAnim.c`) | An animation that does not repeat stops one behind its last frame, and the pose is read from what lies there | Fixed: the last frame |
 | `FUN_00859482`, `FUN_008594e9` (`SoundClass.cpp`) | Set the entry -1 of the voices if the sound does not play: a voice of the other kind counts as free | Fixed |
+| `FUN_00857f76` (`SoundClass.cpp`) | Frees the sound effects without stopping them, so Miles can go on reading them | Kept; on Linux they are stopped then (`VoiceForget`) |
 | `FUN_00859559` (`SoundClass.cpp`) | Asks for the state of the voice -1 | Kept, reads the voice in front by its name |
 | `FUN_00867bd0` (`Effects.c`) | Reads the colour -1 in front of the table. A part of a path of a file lies there, so a texture coordinate is 3e29 | Fixed: 0 |
 | `FUN_00863440` (`unk00862050.cpp`) | Copies 32 bytes for each corner from an array of 12 bytes for each, and so reads behind it | Fixed |

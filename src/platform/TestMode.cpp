@@ -46,6 +46,7 @@ extern int g_unk0x00896c90[NUM_VARIABLES];
 static int startZone = -1;
 static int renderer = PLATFORM_OPENGL;
 static int checkVulkan;
+static int recordSound;
 static int wantedWidth;
 static int wantedHeight;
 static int testing;
@@ -93,6 +94,17 @@ long long PlatformCounter()
 		return TestCounter() - TEST_FREQUENCY / 30;
 	}
 	return TestCounter();
+}
+
+// Asking for this does not count as waiting.
+unsigned long TestModeTicks()
+{
+	return (unsigned long) ((((long long) zone * ZONE_FRAMES + frame) * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra) / (TEST_FREQUENCY / 1000));
+}
+
+int TestModeRecordsSound()
+{
+	return recordSound;
 }
 
 unsigned long PlatformTicks()
@@ -176,6 +188,7 @@ void StartTestMode(const char* commandLine)
 	if (strstr(commandLine, "/renderer vulkan"))
 		renderer = PLATFORM_VULKAN;
 	checkVulkan = strstr(commandLine, "/checkvulkan") != NULL;
+	recordSound = strstr(commandLine, "/recordsound") != NULL;
 	if (strstr(commandLine, "/opengles"))
 		renderer = PLATFORM_OPENGLES;
 	if (strstr(commandLine, "/size:") && sscanf(strstr(commandLine, "/size:"), "/size:%dx%d", &wantedWidth, &wantedHeight) != 2)
