@@ -499,7 +499,7 @@ void AIL_DLS_close(HDLSDEVICE, DWORD) { ForgetInstruments(); }
 
 HDLSFILEID AIL_DLS_load_file(HDLSDEVICE, const char* name, DWORD)
 {
-	if (!instruments || strcasecmp(name, instrumentsName)) {
+	if (!instruments || stricmp(name, instrumentsName)) {
 		ForgetInstruments();
 		instruments = InstrumentsOpen(name);
 		snprintf(instrumentsName, sizeof(instrumentsName), "%s", name);
