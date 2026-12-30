@@ -72,7 +72,7 @@ static struct RendererState current;
 static struct RendererImage* currentTarget;
 static int knownState;
 
-static void Fail(const char* what)
+[[noreturn]] static void Fail(const char* what)
 {
 	fprintf(stderr, "OpenGL: %s\n", what);
 	exit(1);

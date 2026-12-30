@@ -46,10 +46,10 @@ void PlatformShowInWindow(int width, int height);
 void PlatformMinimize();
 void PlatformRestore();
 // Shows a message and ends the program, if the game cannot start.
-void PlatformFail(const char* text);
+[[noreturn]] void PlatformFail(const char* text);
 // recomplauncher.json has this number: RecompLauncher then shows a message of its own.
 #define PLATFORM_NO_GAME 20
-void PlatformFailWith(const char* text, int result);
+[[noreturn]] void PlatformFailWith(const char* text, int result);
 // The HWND in the 32-bit Windows program, for DirectX.
 void* PlatformNativeWindow();
 // From here to PlatformCheckVulkan: not in that program. A window over the whole screen, with the resolution the screen has.

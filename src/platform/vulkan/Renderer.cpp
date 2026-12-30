@@ -195,7 +195,7 @@ static struct {
 
 static char problem[256];
 
-static void Fail(const char* what, int result)
+[[noreturn]] static void Fail(const char* what, int result)
 {
 	fprintf(stderr, "Vulkan: %s (%d)\n", what, result);
 	exit(1);
@@ -508,7 +508,6 @@ static VkDescriptorSet MakeSet(VkDescriptorSetLayout layout, VkDescriptorPool* f
 		Check(vk.CreateDescriptorPool(device, &pool, NULL, &lastPool), "vkCreateDescriptorPool");
 	}
 	Fail("no descriptor sets", 0);
-	return 0;
 }
 
 static void WriteSet(VkDescriptorSet set, VkDescriptorType type, VkBuffer buffer, VkSampler sampler, VkImageView view)

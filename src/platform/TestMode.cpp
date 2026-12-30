@@ -132,7 +132,7 @@ void PlatformSleep(int milliseconds)
 		SystemSleep(milliseconds);
 }
 
-static void Fail(const char* message, const char* detail)
+[[noreturn]] static void Fail(const char* message, const char* detail)
 {
 	FILE* file = fopen("test.log", "w");
 
@@ -152,7 +152,6 @@ static int KeyNamed(const char* name)
 			return g_unk0x0089e5a8[i].unk0x00;
 	}
 	Fail("unknown key", name);
-	return 0;
 }
 
 int PlatformRenderer()

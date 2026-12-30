@@ -17,7 +17,7 @@ static SDL_GLContext context;
 static int isGLES;
 #endif
 
-void PlatformFailWith(const char* text, int result)
+[[noreturn]] void PlatformFailWith(const char* text, int result)
 {
 	fprintf(stderr, "%s\n", text);
 	// Nobody could close it in a test.
@@ -26,12 +26,12 @@ void PlatformFailWith(const char* text, int result)
 	exit(result);
 }
 
-void PlatformFail(const char* text)
+[[noreturn]] void PlatformFail(const char* text)
 {
 	PlatformFailWith(text, 1);
 }
 
-static void Fail(const char* what)
+[[noreturn]] static void Fail(const char* what)
 {
 	char text[512];
 

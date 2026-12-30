@@ -28,9 +28,9 @@ function(island2_strict target)
             -Wno-format-nonliteral -Wno-unused-result -Wno-non-virtual-dtor -Wdelete-non-virtual-dtor)
         if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
             # "conditional" also reports variables that only look as if they were not set.
-            list(APPEND all -Wsometimes-uninitialized -Wcomma -Wextra-semi -Wunreachable-code -Wconditional-uninitialized
+            list(APPEND all -Wsometimes-uninitialized -Wcomma -Wextra-semi -Wunreachable-code -Wunreachable-code-return -Wconditional-uninitialized
                 -Wno-gnu-anonymous-struct -Wno-nested-anon-types -Wno-gnu-include-next)
-            list(APPEND exceptions -Wno-unreachable-code -Wno-conditional-uninitialized -Wno-four-char-constants -Wno-enum-float-conversion
+            list(APPEND exceptions -Wno-unreachable-code -Wno-unreachable-code-return -Wno-conditional-uninitialized -Wno-four-char-constants -Wno-enum-float-conversion
                 -Wno-implicit-int-float-conversion -Wno-implicit-const-int-float-conversion -Wno-format-zero-length)
             # Mistakes of the original, which stay. docs/BUGS.md lists them.
             list(APPEND exceptions -Wno-tautological-bitwise-compare -Wno-tautological-overlap-compare
