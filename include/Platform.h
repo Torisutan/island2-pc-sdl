@@ -40,6 +40,18 @@ void PlatformMinimize();
 void PlatformRestore();
 // The HWND on Windows, for DirectX.
 void* PlatformNativeWindow();
+// Not on Windows, where DirectX draws. A window over the whole screen, with the resolution the screen has.
+void PlatformFillScreen();
+void PlatformWindowPixels(int* width, int* height);
+// What to draw with: /renderer opengl (which is used without the option) or none. /opengles is OpenGL too, but always ES.
+enum { PLATFORM_NO_RENDERER, PLATFORM_OPENGL, PLATFORM_OPENGLES };
+int PlatformRenderer();
+// Whether /size:<width>x<height> asks for one of the sizes of the game.
+int PlatformWantedSize(int* width, int* height);
+// OpenGL, for src/platform/gl. The window has 3.3, or ES 3.0 if there is no 3.3.
+void* PlatformGLFunction(const char* name);
+int PlatformIsGLES();
+void PlatformShowGL();
 // Hides the mouse pointer and keeps it in the window; only its movement counts then.
 void PlatformCaptureMouse(int capture);
 
@@ -71,7 +83,7 @@ int PlatformJoystick(int* axes, unsigned char* buttons);
 // The zone given with /zone:<number>, to start there and not in the main menu; or -1.
 int PlatformStartZone();
 
-// Reads /test:<script> and /zone:<number> from the command line. The other functions work without it.
+// Reads /test:<script>, /zone:<number>, /renderer, /opengles and /size from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.

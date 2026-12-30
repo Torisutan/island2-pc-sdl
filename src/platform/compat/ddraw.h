@@ -1,5 +1,5 @@
 // DirectDraw 7 as far as the game uses it. The interfaces have only the functions that are called, so they are not those of Windows in memory.
-// src/platform/null/Direct3D.cpp implements them without a picture.
+// src/platform/direct3d/Direct3D.cpp implements them.
 #ifndef COMPAT_DDRAW_H
 #define COMPAT_DDRAW_H
 

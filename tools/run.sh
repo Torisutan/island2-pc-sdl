@@ -13,5 +13,6 @@ fi
 cp "$build/island2" "$game/"
 cd "$game" || exit 1
 export ASAN_OPTIONS=${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=0:log_path=$out/sanitizer} UBSAN_OPTIONS=${UBSAN_OPTIONS:-print_stacktrace=1:log_path=$out/sanitizer}
-SDL_VIDEO_DRIVER=dummy timeout -k 3 "$seconds" ./island2 "$@" > "$out/run.log" 2>&1
+# The size is the one that the Windows builds have in Wine, so that the pictures can be compared.
+SDL_VIDEO_DRIVER=offscreen timeout -k 3 "$seconds" ./island2 "/size:${SIZE:-1280x1024}" "$@" > "$out/run.log" 2>&1
 echo "exit code $?"

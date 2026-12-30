@@ -17,10 +17,10 @@ if(WIN32)
     list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp
         src/platform/windows/Start.cpp)
 else()
-    # No picture and no sound so far: these take the place of DirectX and Miles.
+    # No sound so far: those in null take the place of Miles, DirectMusic and DirectShow.
     list(REMOVE_ITEM ISLAND2_SOURCES src/ms/Sound/c_src/DirectMusic.cpp src/ms/DX8Movie/c_src/MSFMV.cpp)
-    list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/null/Direct3D.cpp
-        src/platform/null/Miles.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp)
+    list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/direct3d/Direct3D.cpp
+        src/platform/gl/Renderer.cpp src/platform/null/Miles.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp src/platform/null/Renderer.cpp)
 endif()
 
 add_executable(island2 WIN32 ${ISLAND2_SOURCES} ${platform_sources})
@@ -48,7 +48,9 @@ if(NOT WIN32)
         target_compile_options(island2 PRIVATE -fsanitize=address,undefined -fsanitize-recover=address)
         target_link_options(island2 PRIVATE -fsanitize=address,undefined)
     endif()
-    target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand)
+    target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand
+        -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)
+    set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)
     target_link_libraries(island2 PRIVATE SDL3::SDL3 m)
     return()
 endif()
