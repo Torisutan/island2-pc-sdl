@@ -74,7 +74,7 @@ and then `tools/test.sh` and `tools/zones.sh` with both. Their logs have to be t
 ## Strict compilers
 
 Every build has the strict warnings of its compiler, as errors (`cmake/Strict.cmake`, off with `-DISLAND2_STRICT=OFF`): Clang and GCC on Linux
-(`linux-clang`, `linux-gcc`) and Clang for both Windows programs. Our own code in `src/platform` has all of them. The decompiled code goes without those that
+(`linux-clang`, `linux-gcc`) Clang for both Windows programs, and Visual C++ in the CI (`windows-msvc`). Our own code in `src/platform` has all of them. The decompiled code goes without those that
 would change its look for no gain:
 
 - Conversions between numbers, and variables that are not used: the original is full of them. The sanitizers look at the numbers while the game runs.

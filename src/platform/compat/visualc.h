@@ -38,6 +38,10 @@ inline void _assert(const char* text, const char* file, int line) { fprintf(stde
 #include <assert.h>
 #include <direct.h>
 #include <float.h>
+#ifdef _MSC_VER
+// Only the one for wide characters is there.
+inline void _assert(const char* text, const char* file, int line) { fprintf(stderr, "%s:%d: %s\n", file, line, text); abort(); }
+#endif
 #endif
 
 #ifdef _MSC_VER

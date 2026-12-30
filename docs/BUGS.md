@@ -50,6 +50,7 @@ Found while porting. "Kept" means that the port still has the bug.
 | `DrawHUD.c`, `unk0x00 \| 0x200000` and `\| 0x100000` | Always true: probably `&` was meant | Kept |
 | `skate.c`, `a < 30 \|\| a > -30` | Always true: probably `&&` was meant | Kept |
 | `ModelMess.cpp`, `unk0x03 == 0xff` | Never true, as the variable goes from -128 to 127. The test beside it is the right one | Kept |
+| `SGMFIG.c`, `bestWay >= 0` | Always true, as the variable has no sign: without a way in reach the number -1 is asked for | Kept |
 | `unk0040e1c0.cpp`, `memset(line, size, 0)` | The last two arguments are swapped, so nothing is cleared | Kept |
 | `FUN_00414d00` (`unk00414d00.c`) | Writes into a text of the program | Fixed, with the same result |
 | `cUnk887180`, `cUnk88da78` | Deletes objects by a class whose destructor is not virtual | Fixed. No other class of them has a destructor, so nothing changes |

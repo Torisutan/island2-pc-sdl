@@ -10,12 +10,14 @@ function(island2_strict target)
     endif()
 
     if(MSVC)
-        # 4100, 4189: unused parameters and variables. 4201: structs without a name.
-        set(all /W4 /WX /permissive- /sdl /w14062 /w14165 /w14242 /w14254 /w14263 /w14265 /w14287 /w14296 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555
-            /w14826 /w14905 /w14906 /w14928 /wd4201 /wd4100)
-        # 4244, 4242, 4267, 4305, 4309, 4245, 4365, 4254, 4838: conversions. 4310, 4127, 4702, 4706, 4296: what the original has written that way. 4263, 4265:
-        # functions and destructors that are not virtual.
-        set(exceptions /wd4189 /wd4244 /wd4242 /wd4267 /wd4305 /wd4309 /wd4245 /wd4254 /wd4838 /wd4310 /wd4127 /wd4702 /wd4706 /wd4296 /wd4263 /wd4265)
+        # 4100: unused parameters. 4201: structs without a name.
+        set(base /W4 /WX /permissive- /sdl /wd4201 /wd4100)
+        # Those that /W4 leaves out. MSBuild puts them behind all /wd, so the decompiled code must not get the ones it goes without.
+        set(more /w14062 /w14165 /w14287 /w14311 /w14545 /w14546 /w14547 /w14549 /w14555 /w14826 /w14905 /w14906 /w14928)
+        set(all ${base} ${more} /w14242 /w14254 /w14263 /w14265 /w14296)
+        # 4244, 4267, 4305, 4309, 4245, 4838, 4310: conversions. 4101, 4189: unused variables. 4127, 4702, 4706: constant conditions, code that is never
+        # reached, and assignments in conditions.
+        set(decompiled ${base} ${more} /wd4244 /wd4267 /wd4305 /wd4309 /wd4245 /wd4838 /wd4310 /wd4101 /wd4189 /wd4127 /wd4702 /wd4706)
     else()
         set(all -Wall -Wextra -Wpedantic -Werror -Wshadow -Wconversion -Wsign-conversion -Wcast-qual -Wcast-align -Wformat=2 -Wwrite-strings
             -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wnull-dereference -Wundef -Wmissing-declarations -Wimplicit-fallthrough -Wvla
@@ -23,7 +25,7 @@ function(island2_strict target)
         # Conversions, alignment (the sanitizer looks at it), and what is unused or left out: the original is full of them, and they are no mistakes.
         set(exceptions -Wno-conversion -Wno-sign-conversion -Wno-double-promotion -Wno-cast-align -Wno-char-subscripts -Wno-missing-declarations
             -Wno-missing-field-initializers -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-but-set-parameter -Wno-multichar
-            -Wno-format-nonliteral -Wno-non-virtual-dtor -Wdelete-non-virtual-dtor)
+            -Wno-format-nonliteral -Wno-unused-result -Wno-non-virtual-dtor -Wdelete-non-virtual-dtor)
         if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
             # "conditional" also reports variables that only look as if they were not set.
             list(APPEND all -Wsometimes-uninitialized -Wcomma -Wextra-semi -Wunreachable-code -Wconditional-uninitialized
@@ -45,9 +47,10 @@ function(island2_strict target)
             list(APPEND exceptions -Wno-duplicated-branches -Wno-duplicated-cond -Wno-logical-op -Wno-type-limits
                 -Wno-memset-transposed-args -Wno-format-zero-length)
         endif()
+        set(decompiled ${all} ${exceptions})
     endif()
     set_property(SOURCE ${of_OWN} APPEND PROPERTY COMPILE_OPTIONS ${all})
     if(of_DECOMPILED)
-        set_property(SOURCE ${of_DECOMPILED} APPEND PROPERTY COMPILE_OPTIONS ${all} ${exceptions})
+        set_property(SOURCE ${of_DECOMPILED} APPEND PROPERTY COMPILE_OPTIONS ${decompiled})
     endif()
 endfunction()

@@ -17,7 +17,7 @@
 // FUNCTION: ISLAND2 0x00865370
 void cUnk8620c0::FUN_00865370(int a, float* b, float* c)
 {
-	int x, y, z, color, u = UNSET_INT, v = UNSET_INT, size = UNSET_INT;
+	int x = UNSET_INT, y = UNSET_INT, z = UNSET_INT, color = UNSET_INT, u = UNSET_INT, v = UNSET_INT, size = UNSET_INT;
 	char* vertices;
 	char* vertex;
 	float value;
