@@ -8,7 +8,7 @@
 | 4. Platform layer with SDL3: window, events, time, files, settings, input | done; DirectX 7 draws into the window of SDL. Names of files are found whatever their case, also on Linux (`tools/filetest.sh`). A game saved in the port loads in the retail program and the other way round. Files that Miles, DirectMusic and DirectShow open themselves wait for step 7. Not tried: a joystick, switching to another program, and the movement of a real mouse (Wine passes none on from the virtual screen, neither to SDL nor to DirectInput) |
 | 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | done: the three tests give the same states as on Windows, and so do all 30 zones for 900 frames. A save made on either system goes on in the same way on both. The address and undefined sanitizers report nothing in any of these runs |
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux, see below. The Windows program still draws with DirectX 7, which the pictures are compared with |
-| 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | sound effects, speech and movies work on Linux, see below; music is missing |
+| 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | all three work on Linux, see below. The Windows program still uses Miles, DirectShow and DirectMusic |
 | 8. First playable release for Linux and Windows | |
 | 9. Widescreen, more than 30 frames per second, other systems | |
 
@@ -35,8 +35,10 @@ As in [racers2-pc-sdl](https://github.com/Torisutan/racers2-pc-sdl): no SDL_GPU,
 - [x] Sound effects, sounds with a place in the world, speech
 - [ ] Listened to on real speakers, and a movie watched in full screen
 - [x] Movies: `src/platform/movie`. pl_mpeg decodes the pictures, the mixer the sound
-- [ ] Music, and the background sounds that play as MIDI
-- [ ] The same for the Windows program, beside Miles
+- [x] Music: `src/ms/Sound/c_src/DirectMusic.cpp` runs unchanged with the objects of `src/platform/sound/DirectMusic.cpp`. `Performer.cpp` makes notes of the
+  segments and styles, `Synth.cpp` plays them with the DLS files. Both know only what the files of the game have ([TESTING.md](TESTING.md))
+- [x] The background sounds that play as MIDI: `Sequence.cpp`, with the same synthesizer
+- [ ] The same for the Windows program, beside Miles, DirectShow and DirectMusic
 
 ## Known obstacles
 

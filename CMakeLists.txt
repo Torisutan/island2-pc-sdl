@@ -17,11 +17,12 @@ if(WIN32)
     list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp
         src/platform/windows/Start.cpp)
 else()
-    # No music so far: null takes the place of DirectMusic. sound is for Miles, movie for DirectShow.
-    list(REMOVE_ITEM ISLAND2_SOURCES src/ms/Sound/c_src/DirectMusic.cpp src/ms/DX8Movie/c_src/MSFMV.cpp)
+    # sound is for Miles and DirectMusic, movie for DirectShow.
+    list(REMOVE_ITEM ISLAND2_SOURCES src/ms/DX8Movie/c_src/MSFMV.cpp)
     list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/direct3d/Direct3D.cpp
-        src/platform/gl/Renderer.cpp src/platform/movie/Movie.cpp src/platform/null/Music.cpp src/platform/null/Renderer.cpp
-        src/platform/Renderer.cpp src/platform/sound/Miles.cpp src/platform/sound/Voice.cpp src/platform/vulkan/Renderer.cpp)
+        src/platform/gl/Renderer.cpp src/platform/movie/Movie.cpp src/platform/null/Renderer.cpp
+        src/platform/Renderer.cpp src/platform/sound/DirectMusic.cpp src/platform/sound/Miles.cpp src/platform/sound/Performer.cpp
+        src/platform/sound/Sequence.cpp src/platform/sound/Synth.cpp src/platform/sound/Voice.cpp src/platform/vulkan/Renderer.cpp)
 
     # The compiled shaders for Vulkan are in the repository, so that building needs no Vulkan SDK. Do they belong to the text?
     set(shader_text "")

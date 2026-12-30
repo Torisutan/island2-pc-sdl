@@ -1,10 +1,12 @@
-// The functions of the Miles Sound System that the game calls, for systems that lack it. The mixer is in Voice.cpp. No MIDI yet.
+// The functions of the Miles Sound System that the game calls, for systems that lack it. The mixer is in Voice.cpp.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "Miles.h"
 #include "Platform.h"
+#include "sound/Sequence.h"
+#include "sound/Synth.h"
 #include "sound/Voice.h"
 
 struct _SAMPLE {
@@ -26,7 +28,11 @@ struct _STREAM {
 	int started;
 };
 
-// In front of the memory of AIL_file_read.
+struct _SEQUENCE {
+	struct Sequence sequence;
+};
+
+// In front of the memory of AIL_file_read and AIL_MIDI_to_XMI.
 struct FileHead {
 	unsigned int size;
 	unsigned int unused[3];
@@ -200,8 +206,10 @@ void AIL_waveOutClose(HDIGDRIVER) { VoicesStop(); }
 
 void AIL_get_DirectSound_info(HSAMPLE, void** directSound, void** buffer)
 {
-	*directSound = NULL;
-	*buffer = NULL;
+	if (directSound)
+		*directSound = NULL;
+	if (buffer)
+		*buffer = NULL;
 }
 
 HSAMPLE AIL_allocate_sample_handle(HDIGDRIVER)
@@ -464,20 +472,144 @@ void AIL_set_stream_loop_count(HSTREAM stream, int count)
 // The game only pauses the stream there, which does nothing at its end.
 void* AIL_register_stream_callback(HSTREAM, void(__stdcall*)(HSTREAM)) { return NULL; }
 
-// There is no MIDI device, so the game does not call the rest.
-int AIL_midiOutOpen(HMDIDRIVER*, LPHMIDIOUT*, int) { return 1; }
+// MIDI. The original has a synthesizer for DLS files in Miles.
+int AIL_midiOutOpen(HMDIDRIVER* out, LPHMIDIOUT*, int)
+{
+	*out = (HMDIDRIVER) &driver;
+	return 0;
+}
+
 void AIL_midiOutClose(HMDIDRIVER) {}
-HDLSDEVICE AIL_DLS_open(HMDIDRIVER, HDIGDRIVER, char*, DWORD, DWORD, int, int) { return NULL; }
-void AIL_DLS_close(HDLSDEVICE, DWORD) {}
-HDLSFILEID AIL_DLS_load_file(HDLSDEVICE, char*, DWORD) { return NULL; }
-int AIL_MIDI_to_XMI(void*, DWORD, void**, DWORD*, int) { return 0; }
-HSEQUENCE AIL_allocate_sequence_handle(HMDIDRIVER) { return NULL; }
-void AIL_release_sequence_handle(HSEQUENCE) {}
-int AIL_init_sequence(HSEQUENCE, void*, int) { return 0; }
-void AIL_start_sequence(HSEQUENCE) {}
-void AIL_stop_sequence(HSEQUENCE) {}
-void AIL_resume_sequence(HSEQUENCE) {}
-void AIL_end_sequence(HSEQUENCE) {}
-DWORD AIL_sequence_status(HSEQUENCE) { return SEQ_DONE; }
-int AIL_sequence_volume(HSEQUENCE) { return 0; }
-void AIL_set_sequence_volume(HSEQUENCE, int, int) {}
+HDLSDEVICE AIL_DLS_open(HMDIDRIVER, HDIGDRIVER, char*, DWORD, DWORD, int, int) { return (HDLSDEVICE) &driver; }
+
+// The game never frees a file. Miles keeps them all; the one that came last has the instruments that count.
+static struct Instruments* instruments;
+static char instrumentsName[256];
+
+static void ForgetInstruments()
+{
+	SequencesForget(instruments);
+	if (instruments)
+		InstrumentsFree(instruments);
+	instruments = NULL;
+	instrumentsName[0] = 0;
+}
+
+void AIL_DLS_close(HDLSDEVICE, DWORD) { ForgetInstruments(); }
+
+HDLSFILEID AIL_DLS_load_file(HDLSDEVICE, char* name, DWORD)
+{
+	if (!instruments || strcasecmp(name, instrumentsName)) {
+		ForgetInstruments();
+		instruments = InstrumentsOpen(name);
+		snprintf(instrumentsName, sizeof(instrumentsName), "%s", name);
+	}
+	return (HDLSFILEID) instruments;
+}
+
+// Gives the events of Sequence.h, for AIL_init_sequence. The size that the game tells is wrong, but Miles does not need it either.
+int AIL_MIDI_to_XMI(void* midi, DWORD, void** xmi, DWORD*, int)
+{
+	const unsigned char* file = (const unsigned char*) midi;
+	unsigned int size = file ? ((struct FileHead*) midi - 1)->size : 0;
+	int count = SequenceRead(file, size, NULL);
+	struct FileHead* head = NULL;
+
+	*xmi = NULL;
+	if (count)
+		head = (struct FileHead*) malloc(sizeof(struct FileHead) + count * sizeof(struct SequenceEvent));
+	if (!head)
+		return 0;
+	head->size = count * sizeof(struct SequenceEvent);
+	SequenceRead(file, size, (struct SequenceEvent*) (head + 1));
+	*xmi = head + 1;
+	return 1;
+}
+
+HSEQUENCE AIL_allocate_sequence_handle(HMDIDRIVER)
+{
+	HSEQUENCE handle = New<_SEQUENCE>();
+
+	if (handle) {
+		SynthInit(&handle->sequence.synth);
+		handle->sequence.state = VOICE_DONE;
+		handle->sequence.volume = 127;
+		SequenceAdd(&handle->sequence);
+	}
+	return handle;
+}
+
+void AIL_release_sequence_handle(HSEQUENCE handle)
+{
+	if (!handle)
+		return;
+	SequenceRemove(&handle->sequence);
+	free(handle);
+}
+
+int AIL_init_sequence(HSEQUENCE handle, void* xmi, int)
+{
+	VoiceLock lock;
+
+	if (!handle || !xmi)
+		return 0;
+	handle->sequence.events = (const struct SequenceEvent*) xmi;
+	handle->sequence.count = ((struct FileHead*) xmi - 1)->size / sizeof(struct SequenceEvent);
+	SynthInstruments(&handle->sequence.synth, instruments);
+	return 1;
+}
+
+void AIL_start_sequence(HSEQUENCE handle)
+{
+	VoiceLock lock;
+
+	SequenceStart(&handle->sequence);
+}
+
+void AIL_stop_sequence(HSEQUENCE handle)
+{
+	VoiceLock lock;
+
+	if (handle->sequence.state != VOICE_PLAYING)
+		return;
+	SequenceSilence(&handle->sequence);
+	handle->sequence.state = VOICE_STOPPED;
+}
+
+void AIL_resume_sequence(HSEQUENCE handle)
+{
+	VoiceLock lock;
+
+	if (handle->sequence.state == VOICE_STOPPED)
+		handle->sequence.state = VOICE_PLAYING;
+}
+
+void AIL_end_sequence(HSEQUENCE handle)
+{
+	VoiceLock lock;
+
+	SequenceSilence(&handle->sequence);
+	handle->sequence.state = VOICE_DONE;
+}
+
+DWORD AIL_sequence_status(HSEQUENCE handle)
+{
+	VoiceLock lock;
+
+	return handle->sequence.state;
+}
+
+int AIL_sequence_volume(HSEQUENCE handle)
+{
+	VoiceLock lock;
+
+	return handle->sequence.volume;
+}
+
+// The game always gives 0 milliseconds.
+void AIL_set_sequence_volume(HSEQUENCE handle, int volume, int)
+{
+	VoiceLock lock;
+
+	SequenceVolume(&handle->sequence, volume);
+}

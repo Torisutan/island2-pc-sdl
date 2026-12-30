@@ -783,6 +783,9 @@ void cUnk857f76::FUN_00859cda()
 	}
 	AIL_mem_free_lock(unk0x1a60);
 	AIL_mem_free_lock(unk0x1a64);
+	// Not in the original, which would free them again if there is no next file.
+	unk0x1a60 = NULL;
+	unk0x1a64 = NULL;
 }
 
 // FUNCTION: ISLAND2 0x00859d3e

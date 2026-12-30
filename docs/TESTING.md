@@ -65,6 +65,19 @@ In test mode nothing is heard, but the sounds take as long as they would by the 
 44100 Hz: `ffmpeg -i test.wav -lavfi showspectrumpic picture.png` shows it. Without a test, `SDL_AUDIO_DRIVER=disk SDL_AUDIO_DISK_OUTPUT_FILE=<file>` makes SDL
 write what it would play.
 
+## Music
+
+The rules in `src/platform/sound/Performer.cpp` and `Synth.cpp` are measured. A program of our own played all pieces of the game in Wine with Microsoft's
+DirectMusic (from the DirectX of the disc) and wrote down each event with its time, and the sound of the synthesizer. The same pieces were then played by ours:
+
+- Of 39 pieces 36 have the same notes at the same times for two minutes; [DIVERGENCES.md](DIVERGENCES.md) names the others. `Z02LGIB` has no file.
+- With the same events the sound differs from Microsoft's by -30 to -47 dB for whole pieces, and about -50 dB for single notes.
+- For the MIDI files the `mss32.dll` of the game played into a sound card that only records. The recordings have gaps, so only the loudness and the pan
+  of some parts could be compared. At the start of the seagulls, the fishing, the T. rex and the asteroids both agree within 0.2 dB; the castle could
+  not be matched (its start is about 1 dB louder in Miles). The moments of the notes have not been compared.
+
+In `test.wav` of the island the music is there with a correlation of 0.999, one second after the game asks for it, and as loud as the game sets it.
+
 ## Movies
 
 They are left out in test mode. Without `/nomovies` the game shows them at the start, in full screen, from `_data/fmv` or `Movies` beside `_data`. Any key ends
