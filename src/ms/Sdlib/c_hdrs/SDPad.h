@@ -49,8 +49,8 @@ void FUN_0042023e();
 int FUN_004202af();
 void FUN_0042035c(int a);
 int FUN_00420369();
-char* FUN_004204e2(int a);
-char* FUN_004205c1(int a);
+const char* FUN_004204e2(int a);
+const char* FUN_004205c1(int a);
 void FUN_00420610(int a, int b, int c);
 
 #endif

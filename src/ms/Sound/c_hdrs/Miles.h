@@ -35,12 +35,12 @@ typedef DWORD HPROENUM;
 // The library.
 MILES(int) AIL_startup();
 MILES(void) AIL_shutdown();
-MILES(char*) AIL_set_redist_directory(char* dir);
+MILES(const char*) AIL_set_redist_directory(const char* dir);
 MILES(void) AIL_lock();
 MILES(void) AIL_unlock();
 MILES(void) AIL_mem_free_lock(void* p);
-MILES(int) AIL_file_size(char* name);
-MILES(void*) AIL_file_read(char* name, void* dest);
+MILES(int) AIL_file_size(const char* name);
+MILES(void*) AIL_file_read(const char* name, void* dest);
 
 // Digital sound.
 MILES(int) AIL_waveOutOpen(HDIGDRIVER* driver, LPHWAVEOUT* waveOut, int device, LPWAVEFORMAT format);
@@ -65,7 +65,7 @@ MILES(void) AIL_set_sample_playback_rate(HSAMPLE sample, int rate);
 MILES(int) AIL_enumerate_3D_providers(HPROENUM* next, HPROVIDER* provider, char** name);
 MILES(int) AIL_open_3D_provider(HPROVIDER provider);
 MILES(void) AIL_close_3D_provider(HPROVIDER provider);
-MILES(void) AIL_3D_provider_attribute(HPROVIDER provider, char* name, void* value);
+MILES(void) AIL_3D_provider_attribute(HPROVIDER provider, const char* name, void* value);
 MILES(H3DPOBJECT) AIL_open_3D_listener(HPROVIDER provider);
 MILES(H3DSAMPLE) AIL_allocate_3D_sample_handle(HPROVIDER provider);
 MILES(void) AIL_release_3D_sample_handle(H3DSAMPLE sample);
@@ -103,7 +103,7 @@ MILES(int) AIL_midiOutOpen(HMDIDRIVER* driver, LPHMIDIOUT* midiOut, int device);
 MILES(void) AIL_midiOutClose(HMDIDRIVER driver);
 MILES(HDLSDEVICE) AIL_DLS_open(HMDIDRIVER midi, HDIGDRIVER digital, char* library, DWORD flags, DWORD rate, int bits, int channels);
 MILES(void) AIL_DLS_close(HDLSDEVICE device, DWORD flags);
-MILES(HDLSFILEID) AIL_DLS_load_file(HDLSDEVICE device, char* name, DWORD flags);
+MILES(HDLSFILEID) AIL_DLS_load_file(HDLSDEVICE device, const char* name, DWORD flags);
 MILES(int) AIL_MIDI_to_XMI(void* midi, DWORD size, void** xmi, DWORD* xmiSize, int flags);
 MILES(HSEQUENCE) AIL_allocate_sequence_handle(HMDIDRIVER driver);
 MILES(void) AIL_release_sequence_handle(HSEQUENCE sequence);

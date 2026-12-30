@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 project(island2 CXX)
-set(CMAKE_CXX_STANDARD 98)
+set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -13,6 +13,7 @@ endif()
 
 include(cmake/Sources.cmake)
 include(cmake/SDL3.cmake)
+include(cmake/Strict.cmake)
 
 set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Input.cpp
     src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp)
@@ -59,19 +60,39 @@ list(SORT header_folders)
 target_include_directories(island2 PRIVATE include src src/platform ${header_folders})
 
 # -fasm-blocks and -fdeclspec: extensions of Visual C++ in the sources. 24-bit x87 arithmetic, which the original has, is float arithmetic with SSE;
-# a * b + c must not become one operation. -fwritable-strings: some functions write into texts of the program, such as FUN_00414d00.
-target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ffp-contract=off -fsigned-char -fno-strict-aliasing
-    -fno-delete-null-pointer-checks -fwrapv -fno-exceptions -fno-rtti
-    "SHELL:-Xclang -fwritable-strings" -Wno-everything -Werror=return-type -Werror=array-bounds)
+# a * b + c must not become one operation.
+if(MSVC)
+    # Visual C++ has the same rules by itself, but for these: static variables of functions without a lock, and no second operator delete.
+    target_compile_options(island2 PRIVATE /fp:precise /GR- /Zc:threadSafeInit- /Zc:sizedDealloc- /MP)
+    target_compile_definitions(island2 PRIVATE _HAS_EXCEPTIONS=0 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
+else()
+    target_compile_options(island2 PRIVATE -x c++ -msse2 -mfpmath=sse -ffp-contract=off -fsigned-char -fno-strict-aliasing
+        -fno-delete-null-pointer-checks -fwrapv -fno-exceptions -fno-rtti $<$<CXX_COMPILER_ID:Clang>:-fdeclspec>)
+endif()
+island2_strict(island2 OWN ${platform_sources} DECOMPILED ${ISLAND2_SOURCES})
 
 if(NOT directx)
     # compat: what the game takes from the headers of Windows. Frame pointers: for TestModeRandom.
-    target_include_directories(island2 BEFORE PRIVATE src/platform/compat third_party third_party/khronos)
-    target_compile_options(island2 PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h" -fno-omit-frame-pointer)
+    target_include_directories(island2 BEFORE PRIVATE src/platform/compat)
+    target_include_directories(island2 SYSTEM PRIVATE third_party third_party/khronos)
+    set(visualc ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h)
+    if(MSVC)
+        target_compile_options(island2 PRIVATE /FI${visualc})
+        # The only file with the real headers of Windows.
+        add_library(windows64 OBJECT src/platform/windows64/CrashLog.cpp)
+        island2_strict(windows64 OWN src/platform/windows64/CrashLog.cpp)
+        target_include_directories(windows64 PRIVATE include)
+        target_compile_definitions(windows64 PRIVATE _CRT_SECURE_NO_WARNINGS)
+        target_link_libraries(island2 PRIVATE windows64 SDL3::SDL3)
+        add_custom_command(TARGET island2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SDL3_LIBRARY_FILE} $<TARGET_FILE_DIR:island2> VERBATIM)
+        return()
+    endif()
+    target_compile_options(island2 PRIVATE "SHELL:-include ${visualc}" -fno-omit-frame-pointer)
     target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand)
     if(WIN32)
         # The only file with the real headers of Windows.
         add_library(windows64 OBJECT src/platform/windows64/CrashLog.cpp)
+        island2_strict(windows64 OWN src/platform/windows64/CrashLog.cpp)
         target_include_directories(windows64 PRIVATE include)
         target_compile_options(windows64 PRIVATE -fno-exceptions -fno-rtti)
         # Without the C++ library: its math.h has functions for floats, and sin(x) with a float has to be the one for doubles.
@@ -85,8 +106,12 @@ if(NOT directx)
 
     option(ISLAND2_SANITIZE "Look for wrong uses of memory and undefined behaviour while the game runs" OFF)
     if(ISLAND2_SANITIZE)
-        target_compile_options(island2 PRIVATE -fsanitize=address,undefined -fsanitize-recover=address)
-        target_link_options(island2 PRIVATE -fsanitize=address,undefined)
+        # All that "undefined" leaves out, too. -fwrapv would hide numbers that become too large. Whether a report ends the program is said when it
+        # starts (tools/run.sh), so one run can also collect them all.
+        set(sanitizers -fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow,local-bounds,nullability)
+        target_compile_options(island2 PRIVATE ${sanitizers} -fsanitize-recover=all -fno-sanitize-recover=local-bounds -fsanitize-address-use-after-scope
+            -fsanitize-address-use-after-return=always -fno-wrapv)
+        target_link_options(island2 PRIVATE ${sanitizers})
     endif()
     target_link_options(island2 PRIVATE -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)
     set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)

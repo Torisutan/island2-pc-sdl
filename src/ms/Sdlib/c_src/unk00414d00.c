@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "compiler.h"
 #include "SD2d.h"
 #include "SDText.h"
 #include "SGPauseM.h"
@@ -73,12 +74,12 @@ int g_unk0x009cc4f4;
 int g_unk0x009cc4f8;
 
 // The German program has other names for the texts of a switch.
-#define ON_TEXT ((char*) (IsEnglishEdition() ? "!ON" : "!FEON"))
-#define OFF_TEXT ((char*) (IsEnglishEdition() ? "!OFF" : "!FEOFF"))
+#define ON_TEXT (IsEnglishEdition() ? "!ON" : "!FEON")
+#define OFF_TEXT (IsEnglishEdition() ? "!OFF" : "!FEOFF")
 
 // The text a name stands for: "!NAME", or "@prefix!NAME" for a text with something before it. Other texts stay as they are.
 // FUNCTION: ISLAND2 0x00414d00
-char* FUN_00414d00(char* a, struct sUnk00421226* b)
+const char* FUN_00414d00(const char* a, struct sUnk00421226* b)
 {
 	char* text;
 	int i;
@@ -86,14 +87,12 @@ char* FUN_00414d00(char* a, struct sUnk00421226* b)
 	if (a[0] == '@') {
 		for (i = 1; a[i] != '!'; i++) {
 		}
-		a[i] = 0;
 		text = FUN_00421888(b, &a[i + 1]);
 		if (!stricmp(text, &a[i + 1]))
 			text = FUN_00421888(g_unk0x009cc4e8, &a[i + 1]);
 		if (!stricmp(text, &a[i + 1]))
 			text = FUN_00421888(g_unk0x009cc4ec, &a[i + 1]);
-		sprintf(g_unk0x009cc3c8, "%s%s", text, &a[1]);
-		a[i] = '!';
+		sprintf(g_unk0x009cc3c8, "%s%.*s", text, i - 1, &a[1]);
 		return g_unk0x009cc3c8;
 	}
 	if (a[0] == '!') {
@@ -210,7 +209,7 @@ void FUN_004151ab(struct sUnk0086ce26* a, int b, int c, int d, int e, int f)
 
 // Draws a text, or a tile if it is "^" and a number. b is -1 for text that begins at the place, 0 in the middle, 1 for text that ends there.
 // FUNCTION: ISLAND2 0x0041525d
-void FUN_0041525d(struct sUnk0086ce26* a, int b, int c, char* d, int e, int f, int g)
+void FUN_0041525d(struct sUnk0086ce26* a, int b, int c, const char* d, int e, int f, int g)
 {
 	if (d[0] == '^')
 		FUN_00414f08(a, atoi(d + 1), 0, f, g, -1);
@@ -681,6 +680,7 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 				FUN_0041525d(a, 0, font, "@ 1!SET", -1, i - 2, yTop);
 				FUN_0041525d(a, 0, font, "@ 2!SET", 4, i - 2, yTop);
 			}
+			FALLTHROUGH;
 		case 20:
 		case 30:
 		case 40:
@@ -1177,6 +1177,7 @@ int FUN_004187d5(struct sUnk0086ce26* a, intptr_t* b, int* c, int d)
 		}
 		g_unk0x009cc4f8 = *b;
 		*b = a->unk0x20;
+		FALLTHROUGH;
 	case 1:
 		a->unk0x24[a->unk0x08].unk0x00 = a->unk0x00;
 		a->unk0x24[a->unk0x08].unk0x04 = a->unk0x04;
@@ -1188,6 +1189,7 @@ int FUN_004187d5(struct sUnk0086ce26* a, intptr_t* b, int* c, int d)
 	case 10:
 		ret = 4;
 		*b = g_unk0x009cc4f8;
+		FALLTHROUGH;
 	case 2:
 		FUN_0042a1a0(g_unk0x05d49da4);
 		if (PAGE(a).unk0x00 == 2 && PAGE(a).unk0x08->unk0x44) {

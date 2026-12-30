@@ -34,7 +34,7 @@ extern int g_unk0x05d4e280;
 // GLOBAL: ISLAND2 0x05d4e284
 extern float g_unk0x05d4e284;
 
-void FUN_006cf760(char* path);
+void FUN_006cf760(const char* path);
 void FUN_006cf953(char* name);
 void FUN_006cf970(int a);
 void FUN_006cfacc();

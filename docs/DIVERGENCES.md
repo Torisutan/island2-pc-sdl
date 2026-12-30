@@ -56,6 +56,7 @@
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | No renderer starts | | A message, and the program ends | Yes |
 | Start | | Writes `crash.log` if the program crashes | No |
+| `CSM/Convert.c` | Numbers of commands that do not fit are written over the next variable, which is set afterwards | They are cut off | Not in the tests; whether a script has such a number has not been checked |
 
 ## Arithmetic
 

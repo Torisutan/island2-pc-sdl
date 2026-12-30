@@ -8,6 +8,16 @@
 
 #include "CrashLog.h"
 
+// The address sanitizer has a report of its own.
+#if defined(__SANITIZE_ADDRESS__)
+#define HAS_REPORT
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#define HAS_REPORT
+#endif
+#endif
+
+#ifndef HAS_REPORT
 static void Crashed(int number, siginfo_t* info, void*)
 {
 	void* calls[64];
@@ -17,18 +27,18 @@ static void Crashed(int number, siginfo_t* info, void*)
 	if (file >= 0) {
 		int length = snprintf(line, sizeof(line), "signal %d, address %p\ncalls:\n", number, number == SIGABRT ? NULL : info->si_addr);
 
-		if (write(file, line, length) == length)
+		if (write(file, line, (size_t) length) == length)
 			backtrace_symbols_fd(calls, backtrace(calls, 64), file);
 		close(file);
 	}
 	_exit(3);
 }
+#endif
 
 void StartCrashLog()
 {
 	remove("crash.log");
-	// The address sanitizer has a report of its own.
-#if !__has_feature(address_sanitizer)
+#ifndef HAS_REPORT
 	static const int signals[] = {SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT};
 	// For a crash because the stack is full.
 	static char stack[65536];
@@ -45,7 +55,7 @@ void StartCrashLog()
 	sigaltstack(&other, NULL);
 	memset(&action, 0, sizeof(action));
 	action.sa_sigaction = Crashed;
-	action.sa_flags = SA_SIGINFO | SA_ONSTACK | SA_RESETHAND;
+	action.sa_flags = (int) (SA_SIGINFO | SA_ONSTACK | SA_RESETHAND);
 	for (i = 0; i < sizeof(signals) / sizeof(signals[0]); i++)
 		sigaction(signals[i], &action, NULL);
 #endif

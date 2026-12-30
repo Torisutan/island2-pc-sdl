@@ -14,7 +14,11 @@ if [ -f "$build/island2.exe" ]; then
 fi
 cp "$build/island2" "$game/"
 cd "$game" || exit 1
-export ASAN_OPTIONS=${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=0:log_path=$out/sanitizer} UBSAN_OPTIONS=${UBSAN_OPTIONS:-print_stacktrace=1:log_path=$out/sanitizer}
+# Everything the sanitizers can find, but for memory that is never given back: the game leaves that to the end of the program.
+# They go on after a report, so that one run finds them all; test.sh and zones.sh fail if there is one.
+rm -f "$out"/sanitizer.*
+export ASAN_OPTIONS=${ASAN_OPTIONS:-detect_leaks=0:halt_on_error=0:log_path=$out/sanitizer:detect_stack_use_after_return=1:strict_string_checks=1:check_initialization_order=1:strict_init_order=1:detect_odr_violation=2}
+export UBSAN_OPTIONS=${UBSAN_OPTIONS:-print_stacktrace=1:halt_on_error=0:log_path=$out/sanitizer}
 # The size is the one that the Windows builds have in Wine, so that the pictures can be compared.
 SDL_VIDEO_DRIVER=offscreen timeout -k 3 "$seconds" ./island2 "/size:${SIZE:-1280x1024}" "$@" > "$out/run.log" 2>&1
 echo "exit code $?"

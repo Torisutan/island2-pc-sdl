@@ -1,6 +1,8 @@
 #ifndef NEWFONT_H
 #define NEWFONT_H
 
+#include "compiler.h"
+
 #define NUM_FONTS 2
 #define NUM_COLOURS 11
 
@@ -39,7 +41,7 @@ struct sUnk0097a208 {
 extern struct sUnk0097a208 g_unk0x00895418[NUM_COLOURS];
 // The names of the fonts.
 // GLOBAL: ISLAND2 0x008954c8
-extern char* g_unk0x008954c8[NUM_FONTS];
+extern const char* g_unk0x008954c8[NUM_FONTS];
 // GLOBAL: ISLAND2 0x008954d0
 extern float g_unk0x008954d0;
 // GLOBAL: ISLAND2 0x008954d4
@@ -71,12 +73,12 @@ extern int g_unk0x0097a244;
 extern struct sUnk0040e990** g_unk0x0097a248;
 
 char FUN_0040e8c0();
-struct sUnk0040e990* FUN_0040e990(char* a);
-int FUN_0040eb40(char* a);
-int FUN_0040ebc0(char* a);
+struct sUnk0040e990* FUN_0040e990(const char* a);
+int FUN_0040eb40(const char* a);
+int FUN_0040ebc0(const char* a);
 void FUN_0040ed70(unsigned int a, float b, int c);
-int FUN_0040ee10(int a, int b, char* c, ...);
-void FUN_0040f5e0(int* a, int* b, int c, char* d, ...);
+int FUN_0040ee10(int a, int b, const char* c, ...) LIKE_PRINTF(3, 4);
+void FUN_0040f5e0(int* a, int* b, int c, const char* d, ...) LIKE_PRINTF(4, 5);
 int FUN_0040f6d0(int a);
 
 // Only in the German program (0x40f340): the large font is smaller there, and its lines hold more letters.

@@ -13,7 +13,7 @@
 // Reads the names of the textures of the texts and loads them.
 // Unproven: that the number of texts and their types are one structure. As two locals they give other reloads of fp.
 // FUNCTION: ISLAND2 0x0042b4d0
-void FUN_0042b4d0(char* a, char* b)
+void FUN_0042b4d0(const char* a, const char* b)
 {
 	char string[128];
 	struct {

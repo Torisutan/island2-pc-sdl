@@ -37,6 +37,7 @@
 #include "Common/Z15SSH/c_hdrs/GameLoop.h"
 #include "Common/Z15SSH/c_hdrs/Walk.h"
 #include "Common/Z15SSH/c_hdrs/unk0075b030.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z15SSH\\c_src\\GameLoop.c"
 
@@ -87,7 +88,7 @@ int FUN_00759f42(int* a)
 	int soundId;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	struct Matrix4* pMat;
 	int count;
 	int zoneState;
@@ -210,9 +211,9 @@ restart:
 				FUN_0041ddd0(0);
 			}
 			else {
-				struct Vector3 inVec;
-				struct Matrix4* newMat;
-				struct Vector3 outVec;
+				struct Vector3 inPos;
+				struct Matrix4* bone;
+				struct Vector3 outPos;
 
 				nodeList = g_unk0x00975e44[22].unk0x5c;
 				g_unk0x009ccb18.unk0x00.x = -53.1273f;
@@ -222,15 +223,15 @@ restart:
 				g_unk0x009ccb18.unk0x0c.y = 92.1516f;
 				g_unk0x009ccb18.unk0x0c.z = -205.62f;
 				FUN_00422c0b(&g_unk0x00975e44[3].unk0x0c, &g_unk0x00975e44[22].unk0x0c);
-				newMat = FUN_00425a00(g_unk0x00975e44[22].unk0x04, 6);
-				COPY_VECTOR(inVec, *newMat);
-				FUN_00422772(&outVec, &g_unk0x00975e44[22].unk0x0c, &inVec);
-				COPY_VECTOR(g_unk0x00975e44[3].unk0x0c, outVec);
+				bone = FUN_00425a00(g_unk0x00975e44[22].unk0x04, 6);
+				COPY_VECTOR(inPos, *bone);
+				FUN_00422772(&outPos, &g_unk0x00975e44[22].unk0x0c, &inPos);
+				COPY_VECTOR(g_unk0x00975e44[3].unk0x0c, outPos);
 				FUN_00422c0b(&g_unk0x00975e44[2].unk0x0c, &g_unk0x00975e44[22].unk0x0c);
-				newMat = FUN_00425a00(g_unk0x00975e44[22].unk0x04, 5);
-				COPY_VECTOR(inVec, *newMat);
-				FUN_00422772(&outVec, &g_unk0x00975e44[22].unk0x0c, &inVec);
-				COPY_VECTOR(g_unk0x00975e44[2].unk0x0c, outVec);
+				bone = FUN_00425a00(g_unk0x00975e44[22].unk0x04, 5);
+				COPY_VECTOR(inPos, *bone);
+				FUN_00422772(&outPos, &g_unk0x00975e44[22].unk0x0c, &inPos);
+				COPY_VECTOR(g_unk0x00975e44[2].unk0x0c, outPos);
 				nodeList->unk0x00->unk0x04->unk0x0c(&g_unk0x00975e44[1], nodeList->unk0x00, &camMatrix, &g_unk0x009ccb18);
 				nodeList->unk0x00->unk0x04->unk0x0c(&g_unk0x00975e44[3], nodeList->unk0x00, &camMatrix, &g_unk0x009ccb18);
 				nodeList->unk0x00->unk0x04->unk0x0c(&g_unk0x00975e44[2], nodeList->unk0x00, &camMatrix, &g_unk0x009ccb18);

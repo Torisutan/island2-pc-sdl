@@ -90,7 +90,7 @@ int SequenceRead(const unsigned char* file, unsigned int size, struct SequenceEv
 			return 0;
 		if (events) {
 			memset(&events[count], 0, sizeof(events[count]));
-			events[count].time = (unsigned int) ((double) (int) (seconds * STEPS) * SYNTH_RATE / STEPS);
+			events[count].time = (unsigned int) ((double) (int) (seconds * STEPS) * (double) SYNTH_RATE / STEPS);
 		}
 		if (!track)
 			return count + 1;
@@ -113,7 +113,7 @@ int SequenceRead(const unsigned char* file, unsigned int size, struct SequenceEv
 				continue;
 			}
 			if (events) {
-				events[count].status = track->status & 0xf0;
+				events[count].status = (unsigned char) (track->status & 0xf0);
 				events[count].channel = track->status & 0xf;
 				events[count].a = track->at[0];
 				events[count].b = length == 2 ? track->at[1] : 0;
@@ -202,8 +202,8 @@ static void Mix(struct Sequence* sequence, float* sum, int count)
 		frames = count;
 		if (sequence->state == VOICE_PLAYING) {
 			if (sequence->events[sequence->at].time - sequence->time < (unsigned int) frames)
-				frames = sequence->events[sequence->at].time - sequence->time;
-			sequence->time += frames;
+				frames = (int) (sequence->events[sequence->at].time - sequence->time);
+			sequence->time += (unsigned int) frames;
 		}
 		SynthMix(&sequence->synth, sum, frames);
 		sum += frames * 2;

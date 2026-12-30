@@ -40,6 +40,8 @@ int MessageBox(HWND, LPCSTR text, LPCSTR title, UINT type)
 extern "C" {
 void* __real_malloc(size_t size);
 void* __real_realloc(void* p, size_t size);
+void* __wrap_malloc(size_t size);
+void* __wrap_realloc(void* old, size_t size);
 
 void* __wrap_malloc(size_t size)
 {

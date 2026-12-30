@@ -179,15 +179,15 @@ void PlatformMouse(int* move, unsigned char* buttons)
 	move[1] = (int) restY;
 	// One notch is 120.
 	move[2] = (int) (wheel * 120.0f);
-	restX -= move[0];
-	restY -= move[1];
+	restX -= (float) move[0];
+	restY -= (float) move[1];
 	wheel = 0.0f;
 	memset(buttons, 0, PLATFORM_MOUSE_BUTTONS);
-	buttons[0] = state & SDL_BUTTON_LMASK ? 0x80 : 0;
-	buttons[1] = state & SDL_BUTTON_RMASK ? 0x80 : 0;
-	buttons[2] = state & SDL_BUTTON_MMASK ? 0x80 : 0;
-	buttons[3] = state & SDL_BUTTON_X1MASK ? 0x80 : 0;
-	buttons[4] = state & SDL_BUTTON_X2MASK ? 0x80 : 0;
+	buttons[0] = (unsigned char) (state & SDL_BUTTON_LMASK ? 0x80 : 0);
+	buttons[1] = (unsigned char) (state & SDL_BUTTON_RMASK ? 0x80 : 0);
+	buttons[2] = (unsigned char) (state & SDL_BUTTON_MMASK ? 0x80 : 0);
+	buttons[3] = (unsigned char) (state & SDL_BUTTON_X1MASK ? 0x80 : 0);
+	buttons[4] = (unsigned char) (state & SDL_BUTTON_X2MASK ? 0x80 : 0);
 }
 
 static void CloseJoystick()
@@ -257,7 +257,7 @@ void InputEvent(const SDL_Event* event)
 // As the original sets up DirectInput: 5 % in the middle count as nothing, 95 % as all, and the ends are 65536.
 static int Axis(int value)
 {
-	float x = value / 32767.0f;
+	float x = (float) value / 32767.0f;
 	float size = SDL_fabsf(x);
 
 	if (size <= 0.05f)

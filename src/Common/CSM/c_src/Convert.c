@@ -4,6 +4,7 @@
 #include <string.h>
 #include <wctype.h>
 
+#include "compiler.h"
 #include "Convert.h"
 #include "FileLayout.h"
 #include "Manager.h"
@@ -128,7 +129,7 @@ unsigned char FUN_0044084a(char* line, struct sUnk0043e267* command);
 unsigned char FUN_004408d8(char* line, struct sUnk0043e267* command, char* string);
 unsigned char FUN_00440995(char* line, int a);
 void FUN_00440adc(intptr_t handle);
-void FUN_00440b88(char* line, char* format, ...);
+void FUN_00440b88(char* line, const char* format, ...) LIKE_PRINTF(2, 3);
 
 // FUNCTION: ISLAND2 0x0043e4f0
 void FUN_0043e4f0()
@@ -212,10 +213,10 @@ intptr_t FUN_0043e916(char* name)
 	int error = 0;
 
 	strcpy(g_unk0x05d3f414, name);
-	in = FUN_00423bb7((unsigned char*) name);
+	in = FUN_00423bb7((const unsigned char*) name);
 	if (!in)
 		return in;
-	length = FUN_00423cec((unsigned char*) name);
+	length = FUN_00423cec((const unsigned char*) name);
 	ext = strrchr(name, '.');
 	sprintf(ext, ".cut");
 	fpIn = FUN_0041db33(name, "rb", FILE_NAME, 228);
@@ -223,14 +224,14 @@ intptr_t FUN_0043e916(char* name)
 		FUN_0041dbd9(fpIn, FILE_NAME, 232);
 		goto done;
 	}
-	output = FUN_00423c62((unsigned char*) name);
+	output = FUN_00423c62((const unsigned char*) name);
 	if (!output)
 		goto done;
 	FUN_0041dbd9(fpIn, FILE_NAME, 255);
 	buffer = (char*) FUN_0041c028(length, 1, FILE_NAME, 259);
 	memset(buffer, 0, length);
 	FUN_00423da0(in, buffer, length);
-	for (n = 0; n < length; n++)
+	for (n = 0; (unsigned int) n < length; n++)
 		buffer[n] = toupper(buffer[n]);
 	n = sscanf(buffer, "%s%s%i", title, string, &versionNumber);
 	if (n != 3) {
@@ -250,10 +251,10 @@ intptr_t FUN_0043e916(char* name)
 	FUN_00423e2e(in);
 	FUN_0041c050(buffer);
 	FUN_0041c050(outData);
-	return FUN_00423bb7((unsigned char*) name);
+	return FUN_00423bb7((const unsigned char*) name);
 done:
 	FUN_00423e2e(in);
-	return FUN_00423bb7((unsigned char*) name);
+	return FUN_00423bb7((const unsigned char*) name);
 failed:
 	switch (error) {
 	case 4:
@@ -350,7 +351,7 @@ void FUN_0043ec96(char* buffer, int size, intptr_t handle)
 	g_unk0x05d3f518 = 0;
 	lineCount = 0;
 	while (cur < scriptEnd) {
-		n = sscanf(cur, "%i %f %s %s", &entry.unk0x08, &entry.unk0x0c, actorName, word);
+		n = sscanf(cur, "%hi %f %s %s", (short*) &entry.unk0x08, &entry.unk0x0c, actorName, word);
 		if (n != 4) {
 			cur = FUN_0043ec13(cur, scriptEnd);
 			continue;
@@ -553,16 +554,17 @@ unsigned char FUN_0043ff59(char* line, struct sUnk0043e267* command, char* strin
 	int sync;
 	float time;
 
-	numParams = sscanf(line, "%i %f %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string);
+	numParams = sscanf(line, "%hi %f %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string);
 	if (numParams != 5)
 		return 0;
 	command->unk0x1c = command->unk0x0c;
 	command->unk0x24Text.unk0x00 = strlen(string) + 1;
-	numParams = sscanf(line, "%i %f %s %s %s %i %f", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &sync, &time);
+	numParams = sscanf(line, "%hi %f %s %s %s %i %f", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &sync, &time);
 	switch (numParams) {
 	case 7:
 		command->unk0x10 = time;
 		command->unk0x20 = command->unk0x10;
+		FALLTHROUGH;
 	case 6:
 		command->unk0x0a = sync;
 	}
@@ -578,7 +580,7 @@ unsigned char FUN_00440058(char* line, struct sUnk0043e267* command, char* strin
 	char actorName[80];
 	char type[80];
 
-	numParams = sscanf(line, "%i %f %s %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string);
+	numParams = sscanf(line, "%hi %f %s %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string);
 	if (numParams != 6) {
 		FUN_00440b88(line, "Invalid number of parameters positioning/targeting CAMERA or ACTOR\n"
 			"Expecting: sync delay cmra|actor SETPOSITION|SETTARGET waypoint|actor name\n");
@@ -587,7 +589,7 @@ unsigned char FUN_00440058(char* line, struct sUnk0043e267* command, char* strin
 	command->unk0x1c = command->unk0x0c;
 	command->unk0x24Set.unk0x00 = FUN_00440e14(g_unk0x05d3f40c, type);
 	if (command->unk0x00 == SETPOSITION && command->unk0x24Set.unk0x00 == ACTOR) {
-		numParams = sscanf(line, "%i %f %s %s %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string, side);
+		numParams = sscanf(line, "%hi %f %s %s %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string, side);
 		if (numParams != 7) {
 			FUN_00440b88(line, "Invalid number of parameters positioning CAMERA to an actor\n"
 				"Expecting: sync delay cmra SETPOSITION actor name HEAD|LSIDE|RSIDE|INFRONT|BEHIND\n"
@@ -611,8 +613,8 @@ unsigned char FUN_00440188(char* line, struct sUnk0043e267* command, char* strin
 	char type[80];
 	float time;
 
-	numParams = sscanf(line, "%i %f %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, type);
-	numParams = sscanf(line, "%i %f %s %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string);
+	numParams = sscanf(line, "%hi %f %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, type);
+	numParams = sscanf(line, "%hi %f %s %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string);
 	if (numParams != 6) {
 		FUN_00440b88(line, "Invalid number of parameters for MOVEPOSITION|MOVETARGET\n"
 			"Expecting: sync delay cmra MOVEPOSITION|MOVETARGET waypoint|actor|spline name\n");
@@ -620,12 +622,13 @@ unsigned char FUN_00440188(char* line, struct sUnk0043e267* command, char* strin
 	}
 	command->unk0x1c = command->unk0x0c;
 	command->unk0x24Move.unk0x00 = FUN_00440e14(g_unk0x05d3f40c, type);
-	numParams = sscanf(line, "%i %f %s %s %s %s %i %f", &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string, &sync, &time);
+	numParams = sscanf(line, "%hi %f %s %s %s %s %i %f", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, type, string, &sync, &time);
 	switch (numParams) {
 	case 8:
 		command->unk0x10 = time;
 		command->unk0x20 = command->unk0x10;
 		extras++;
+		FALLTHROUGH;
 	case 7:
 		command->unk0x0a = sync;
 		extras++;
@@ -645,7 +648,7 @@ unsigned char FUN_00440337(char* line, struct sUnk0043e267* command)
 	char cmdName[80];
 	char actorName[80];
 
-	numParams = sscanf(line, "%i %f %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, visibility);
+	numParams = sscanf(line, "%hi %f %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, visibility);
 	if (numParams != 5) {
 		FUN_00440b88(line, "Invalid number of parameters for SETVISIBILITY/ENABLEAI\n"
 			"Expecting: sync delay actor SETVISIBILITY/ENABLEAI true|false\n");
@@ -665,17 +668,18 @@ unsigned char FUN_004403c8(char* line, struct sUnk0043e267* command, char* strin
 	int sync;
 	float time;
 
-	numParams = sscanf(line, "%i %f %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string);
+	numParams = sscanf(line, "%hi %f %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string);
 	if (numParams != 5) {
 		FUN_00440b88(line, "Invalid number of parameters for SETANIN\nExpecting: sync delay actor SETANIM name\n");
 		return 0;
 	}
 	command->unk0x1c = command->unk0x0c;
-	numParams = sscanf(line, "%i %f %s %s %s %i %f", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &sync, &time);
+	numParams = sscanf(line, "%hi %f %s %s %s %i %f", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &sync, &time);
 	switch (numParams) {
 	case 7:
 		command->unk0x10 = time;
 		command->unk0x20 = command->unk0x10;
+		FALLTHROUGH;
 	case 6:
 		command->unk0x0a = sync;
 	}
@@ -692,18 +696,19 @@ unsigned char FUN_004404c3(char* line, struct sUnk0043e267* command, char* strin
 	int sync;
 	float time;
 
-	numParams = sscanf(line, "%i %f %s %s %s %i", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &id);
+	numParams = sscanf(line, "%hi %f %s %s %s %i", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &id);
 	if (numParams != 6) {
 		FUN_00440b88(line, "Invalid number of parameters for SETSWITCH\nExpecting: sync delay actor SETSWITCH value\n");
 		return 0;
 	}
 	command->unk0x1c = command->unk0x0c;
 	command->unk0x24Switch.unk0x04 = id;
-	numParams = sscanf(line, "%i %f %s %s %s %i %i %f", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &id, &sync, &time);
+	numParams = sscanf(line, "%hi %f %s %s %s %i %i %f", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &id, &sync, &time);
 	switch (numParams) {
 	case 8:
 		command->unk0x10 = time;
 		command->unk0x20 = command->unk0x10;
+		FALLTHROUGH;
 	case 7:
 		command->unk0x0a = sync;
 	}
@@ -719,17 +724,18 @@ unsigned char FUN_004405c0(char* line, struct sUnk0043e267* command, char* strin
 	int sync;
 	float time;
 
-	numParams = sscanf(line, "%i %f %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string);
+	numParams = sscanf(line, "%hi %f %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string);
 	if (numParams != 5) {
 		FUN_00440b88(line, "Invalid number of parameters for FOLLOW\nExpecting: sync delay actor FOLLOW actor\n");
 		return 0;
 	}
 	command->unk0x1c = command->unk0x0c;
-	numParams = sscanf(line, "%i %f %s %s %s %i %f", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &sync, &time);
+	numParams = sscanf(line, "%hi %f %s %s %s %i %f", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, &sync, &time);
 	switch (numParams) {
 	case 7:
 		command->unk0x10 = time;
 		command->unk0x20 = command->unk0x10;
+		FALLTHROUGH;
 	case 6:
 		command->unk0x0a = sync;
 	}
@@ -743,7 +749,7 @@ unsigned char FUN_004406bb(char* line, struct sUnk0043e267* command)
 	unsigned char numParams;
 	char actorName[80];
 
-	numParams = sscanf(line, "%i %f %s %s %i %i", &command->unk0x08, &command->unk0x0c, actorName, cmdName, &command->unk0x24Speed.unk0x00, &command->unk0x24Speed.unk0x02);
+	numParams = sscanf(line, "%hi %f %s %s %hi %hi", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, (short*) &command->unk0x24Speed.unk0x00, (short*) &command->unk0x24Speed.unk0x02);
 	if (numParams != 6) {
 		FUN_00440b88(line, "Invalid number of parameters for SETMOVESPEED|SETTARGETSPEED\n"
 			"Expecting: sync delay cmra SETMOVESPEED|SETTARGETSPEED topspeed acceleration\n");
@@ -762,7 +768,7 @@ unsigned char FUN_004407a2(char* line, struct sUnk0043e267* command)
 	unsigned char numParams;
 	char actorName[80];
 
-	numParams = sscanf(line, "%i %f %s %s %f", &command->unk0x08, &command->unk0x0c, actorName, cmdName, &command->unk0x24Angle);
+	numParams = sscanf(line, "%hi %f %s %s %f", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, &command->unk0x24Angle);
 	if (numParams != 5) {
 		FUN_00440b88(line, "Invalid number of parameters for SETFOV\nExpecting: sync delay cmra SETFOV angle\n");
 		return 0;
@@ -779,7 +785,7 @@ unsigned char FUN_0044084a(char* line, struct sUnk0043e267* command)
 	unsigned char numParams;
 	char actorName[80];
 
-	numParams = sscanf(line, "%i %f %s %s %i", &command->unk0x08, &command->unk0x0c, actorName, cmdName, &command->unk0x24Expression);
+	numParams = sscanf(line, "%hi %f %s %s %hhi", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, (signed char*) &command->unk0x24Expression);
 	if (numParams != 5) {
 		FUN_00440b88(line, "Invalid number of parameters for SETEXPRESSION\n"
 			"Expecting: sync delay actor SETEXPRESSION expression open|close\n");
@@ -799,7 +805,7 @@ unsigned char FUN_004408d8(char* line, struct sUnk0043e267* command, char* strin
 	char joint[80];
 	char actorName[80];
 
-	numParams = sscanf(line, "%i %f %s %s %s %s", &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, joint);
+	numParams = sscanf(line, "%hi %f %s %s %s %s", (short*) &command->unk0x08, &command->unk0x0c, actorName, cmdName, string, joint);
 	if (numParams != 6) {
 		FUN_00440b88(line, "Invalid number of parameters for ATTACH\nExpecting: sync delay actor ATTACH gobname bone\n");
 		return 0;
@@ -855,7 +861,7 @@ void FUN_00440adc(intptr_t handle)
 }
 
 // FUNCTION: ISLAND2 0x00440b88
-void FUN_00440b88(char* line, char* format, ...)
+void FUN_00440b88(char* line, const char* format, ...)
 {
 	char text[512];
 	va_list args;

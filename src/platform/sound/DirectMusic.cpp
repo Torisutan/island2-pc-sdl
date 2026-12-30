@@ -12,33 +12,33 @@
 #include "Voice.h"
 
 // The game only compares them.
-const GUID CLSID_DirectMusic = {1};
-const GUID IID_IDirectMusic = {2};
-const GUID CLSID_DirectMusicPerformance = {3};
-const GUID IID_IDirectMusicPerformance = {4};
-const GUID CLSID_DirectMusicLoader = {5};
-const GUID IID_IDirectMusicLoader = {6};
-const GUID CLSID_DirectMusicComposer = {7};
-const GUID IID_IDirectMusicComposer = {8};
-const GUID CLSID_DirectMusicSegment = {9};
-const GUID IID_IDirectMusicSegment = {10};
-const GUID CLSID_DirectMusicChordMap = {11};
-const GUID IID_IDirectMusicChordMap = {12};
-const GUID CLSID_DirectMusicStyle = {13};
-const GUID IID_IDirectMusicStyle = {14};
-const GUID CLSID_DirectMusicCollection = {15};
-const GUID IID_IDirectMusicCollection = {16};
-const GUID GUID_DirectMusicAllTypes = {17};
-const GUID GUID_DefaultGMCollection = {18};
-const GUID GUID_ConnectToDLSCollection = {19};
-const GUID GUID_IDirectMusicStyle = {20};
-const GUID GUID_NOTIFICATION_SEGMENT = {21};
-const GUID GUID_PerfAutoDownload = {22};
-const GUID GUID_PerfMasterVolume = {23};
-const GUID GUID_PerfMasterGrooveLevel = {24};
-const GUID IID_IKsControl = {25};
-const GUID GUID_DMUS_PROP_Effects = {26};
-static const GUID portId = {27};
+const GUID CLSID_DirectMusic = {1, 0, 0, {0}};
+const GUID IID_IDirectMusic = {2, 0, 0, {0}};
+const GUID CLSID_DirectMusicPerformance = {3, 0, 0, {0}};
+const GUID IID_IDirectMusicPerformance = {4, 0, 0, {0}};
+const GUID CLSID_DirectMusicLoader = {5, 0, 0, {0}};
+const GUID IID_IDirectMusicLoader = {6, 0, 0, {0}};
+const GUID CLSID_DirectMusicComposer = {7, 0, 0, {0}};
+const GUID IID_IDirectMusicComposer = {8, 0, 0, {0}};
+const GUID CLSID_DirectMusicSegment = {9, 0, 0, {0}};
+const GUID IID_IDirectMusicSegment = {10, 0, 0, {0}};
+const GUID CLSID_DirectMusicChordMap = {11, 0, 0, {0}};
+const GUID IID_IDirectMusicChordMap = {12, 0, 0, {0}};
+const GUID CLSID_DirectMusicStyle = {13, 0, 0, {0}};
+const GUID IID_IDirectMusicStyle = {14, 0, 0, {0}};
+const GUID CLSID_DirectMusicCollection = {15, 0, 0, {0}};
+const GUID IID_IDirectMusicCollection = {16, 0, 0, {0}};
+const GUID GUID_DirectMusicAllTypes = {17, 0, 0, {0}};
+const GUID GUID_DefaultGMCollection = {18, 0, 0, {0}};
+const GUID GUID_ConnectToDLSCollection = {19, 0, 0, {0}};
+const GUID GUID_IDirectMusicStyle = {20, 0, 0, {0}};
+const GUID GUID_NOTIFICATION_SEGMENT = {21, 0, 0, {0}};
+const GUID GUID_PerfAutoDownload = {22, 0, 0, {0}};
+const GUID GUID_PerfMasterVolume = {23, 0, 0, {0}};
+const GUID GUID_PerfMasterGrooveLevel = {24, 0, 0, {0}};
+const GUID IID_IKsControl = {25, 0, 0, {0}};
+const GUID GUID_DMUS_PROP_Effects = {26, 0, 0, {0}};
+static const GUID portId = {27, 0, 0, {0}};
 
 // Counts who uses an object, and frees it.
 template <class Interface> class Counted : public Interface {
@@ -260,7 +260,7 @@ public:
 		if (option < 0)
 			return S_FALSE;
 		message.dwSize = sizeof(message);
-		message.dwNotificationOption = option;
+		message.dwNotificationOption = (DWORD) option;
 		*result = &message;
 		return S_OK;
 	}
@@ -284,7 +284,7 @@ public:
 
 		if (type == GUID_PerfMasterVolume && size == sizeof(volume)) {
 			memcpy(&volume, parameter, size);
-			PerformerVolume(volume / 100.0f);
+			PerformerVolume((float) volume / 100.0f);
 		} else if (type == GUID_PerfMasterGrooveLevel && size == sizeof(groove)) {
 			memcpy(&groove, parameter, size);
 			PerformerGroove(groove);

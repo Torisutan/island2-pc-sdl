@@ -16,12 +16,12 @@ struct sUnk0090c970 {
 	int unk0x00;
 	int unk0x04;
 	int unk0x08;
-	char* unk0x0c;
+	const char* unk0x0c;
 };
 
 struct sUnk0090ca80 {
 	int unk0x00;
-	char* unk0x04;
+	const char* unk0x04;
 };
 
 struct sUnk0090cad8 {

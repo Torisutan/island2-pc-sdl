@@ -14,7 +14,7 @@ struct sUnk00883f70 {
 class cUnk88da78 {
 public:
 	cUnk88da78(int a, struct Vector3* b, int c, int d);
-	~cUnk88da78();
+	virtual ~cUnk88da78();
 
 	virtual void FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c) = 0;
 	virtual void FUN_008833e0(struct Matrix4* a, float b) = 0;

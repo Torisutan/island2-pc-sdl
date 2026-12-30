@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "compiler.h"
 #include "Manager.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -188,6 +189,7 @@ int FUN_00602d20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			}
 			break;
 		}
+		FALLTHROUGH;
 	case 2:
 		pThis->unk0x20 -= PER_FRAME(1.0f);
 		if (pThis->unk0x20 < 0.0f) {

@@ -59,7 +59,7 @@ cUnk43b4e0::~cUnk43b4e0()
 // FUNCTION: ISLAND2 0x0043b540
 cUnk43b540::cUnk43b540()
 {
-	memset(this, 0, sizeof(*this));
+	memset((void*) this, 0, sizeof(*this));
 }
 
 // FUNCTION: ISLAND2 0x0043b560

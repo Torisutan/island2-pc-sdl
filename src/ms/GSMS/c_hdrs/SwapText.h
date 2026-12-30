@@ -28,7 +28,7 @@ struct sUnk0042a5f0 {
 // The texture animations.
 extern struct sUnk0042a5f0 g_unk0x008a40d0[74];
 
-void FUN_0042a3d0(char* a);
+void FUN_0042a3d0(const char* a);
 void* FUN_0042a410(int a, struct sUnk00425a90* b);
 void FUN_0042a5c0(void* a, int* b, int* c);
 void FUN_0042a5f0(void* a, int b, int c);

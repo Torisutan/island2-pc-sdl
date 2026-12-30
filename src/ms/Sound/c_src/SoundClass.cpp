@@ -11,6 +11,7 @@
 #include "unk00403e10.h"
 #include "unk0085b500.h"
 #include "unk00959030.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Sound\\c_src\\SoundClass.cpp"
 
@@ -256,7 +257,7 @@ void cUnk857f76::FUN_008588a1()
 		unk0x1a4c.FUN_00859e20(data);
 	}
 	// The drivers it can use, the best first.
-	char* providers[7] = {
+	const char* providers[7] = {
 		"Creative Labs EAX 2 (TM)",
 		"Creative Labs EAX (TM)",
 		"DirectSound3D Hardware Support",
@@ -349,7 +350,7 @@ void cUnk857f76::FUN_00858c48()
 	int* volumeSetting;
 
 	volumeSetting = FUN_004040cc(1);
-	if (*volumeSetting != unk0x1a08)
+	if ((unsigned int) (*volumeSetting) != unk0x1a08)
 		FUN_00858b2c(vol);
 	volumeSetting = FUN_004040cc(0);
 	vol = *volumeSetting;
@@ -456,7 +457,7 @@ void cUnk857f76::FUN_00859051(int a, float* b)
 			data = unk0xc88[a].unk0x08;
 			result = AIL_set_3D_sample_file(unk0x1908[i].unk0x00, data);
 			if (!result) {
-				char* name = g_unk0x00959030[unk0xc88[a].unk0x00].unk0x00;
+				const char* name = g_unk0x00959030[unk0xc88[a].unk0x00].unk0x00;
 				return;
 			}
 			AIL_set_3D_sample_playback_rate(unk0x1908[i].unk0x00, g_unk0x00959030[unk0xc88[a].unk0x00].unk0x18);
@@ -561,7 +562,8 @@ int cUnk857f76::FUN_008595a9(int a)
 
 	if (channel != -1)
 		return 0;
-	status = AIL_3D_sample_status(unk0x1908[channel].unk0x00);
+	// The original asks for the entry -1, which is the end of the array in front.
+	status = AIL_3D_sample_status((H3DSAMPLE) unk0xc88[199].unk0x08);
 	if (status == SMP_DONE)
 		return 0;
 	return 1;
@@ -615,7 +617,7 @@ void cUnk857f76::FUN_008596f7(int a, int b, int c)
 // FUNCTION: ISLAND2 0x00859742
 int cUnk857f76::FUN_00859742(int a)
 {
-	float distance;
+	float distance = UNSET_FLOAT;
 	int channel = unk0xc88[a].unk0x05;
 
 	if (channel >= 0)
@@ -710,7 +712,7 @@ class cUnk85b523*cUnk857f76::FUN_0085999e(int a)
 
 // Loads the MIDI file with this name, and its instruments.
 // FUNCTION: ISLAND2 0x00859a68
-void cUnk857f76::FUN_00859a68(char* a)
+void cUnk857f76::FUN_00859a68(const char* a)
 {
 	int size;
 	int i;
@@ -734,7 +736,7 @@ void cUnk857f76::FUN_00859a68(char* a)
 
 // The same without instruments.
 // FUNCTION: ISLAND2 0x00859b76
-void cUnk857f76::FUN_00859b76(char* a)
+void cUnk857f76::FUN_00859b76(const char* a)
 {
 	int size;
 	int i;

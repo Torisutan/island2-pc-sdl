@@ -1349,7 +1349,7 @@ void FUN_004192c7(int a)
 		g_unk0x009cc880[i].unk0x00 = -1;
 		g_unk0x009cc880[i].unk0x04 = -1;
 	}
-	for (i = a * 2; i < a * 2 + 2; i++) {
+	for (i = a * 2; i < (unsigned int) (a * 2 + 2); i++) {
 		for (j = 0; j < g_unk0x0089cae8[i][4]; j++) {
 			if (g_unk0x0089c9b0[i].unk0x04[j].unk0x00 == -1) {
 				g_unk0x0089c9b0[i].unk0x04[j].unk0x08 = g_unk0x00975e44[g_unk0x0089c9b0[i].unk0x04[j].unk0x04].unk0x04;
@@ -1377,7 +1377,7 @@ void FUN_004192c7(int a)
 		}
 		g_unk0x0089da08 = 0;
 	}
-	for (i = g_unk0x0089cbd8[a].unk0x00; i < g_unk0x0089cbd8[a].unk0x00 + g_unk0x0089cbd8[a].unk0x04; i++)
+	for (i = g_unk0x0089cbd8[a].unk0x00; i < (unsigned int) (g_unk0x0089cbd8[a].unk0x00 + g_unk0x0089cbd8[a].unk0x04); i++)
 		g_unk0x00975e44[g_unk0x0089cc08[i].unk0x00].unk0x64 = (g_unk0x0089cc08[i].unk0x04 << 8) | 1 | (g_unk0x0089cc08[i].unk0x05 << 16);
 }
 

@@ -770,14 +770,14 @@ int FUN_0075d747(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	struct Matrix4 mat;
 
 	pShot = pThis->unk0x64;
-	for (j = 0; j < g_unk0x00975e40; j++) {
+	for (j = 0; j < (unsigned int) g_unk0x00975e40; j++) {
 	}
 	FUN_0042b080(a, 0, c, d);
 	for (i = 0; i < 15; i++) {
 		if (pShot->unk0x50 == 1) {
 			FUN_00424d5c(&mat, c, &pShot->unk0x00, (struct Matrix4*) &d->unk0x0c);
 			struct Matrix4 scale = {
-				1.5f, 0.0f, 0.0f, 0.0f, 0.0f, 1.5f, 0.0f, 0.0f, 0.0f, 0.0f, 1.5f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f
+				{{{1.5f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.5f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.5f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}}
 			};
 			FUN_004225e5(&oldMat, &pShot->unk0x00, &scale);
 			FUN_00426140(pThis->unk0x550, &oldMat, pThis->unk0x554, 0);

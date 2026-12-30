@@ -25,6 +25,10 @@ run() {
 		tools/crashlog.sh "$folder/crash.log" "$build" | head -12
 		return 1
 	fi
+	if compgen -G "$output/$name/sanitizer.*" > /dev/null; then
+		echo "$name: SANITIZER, $(grep -hE 'runtime error|ERROR: AddressSanitizer' "$output/$name"/sanitizer.* | wc -l) reports, see tools/sanitizer.py $output/$name"
+		return 1
+	fi
 	sed -i 's/\r$//' "$log"
 	if [ "$(tail -n 1 "$log")" != end ]; then
 		echo "$name: NOT FINISHED, last: $(tail -n 1 "$log")"

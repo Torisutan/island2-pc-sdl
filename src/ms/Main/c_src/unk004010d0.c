@@ -49,7 +49,7 @@ void FUN_004011d7(HWND dialog)
 	int i;
 	int selected;
 	int val;
-	char* name;
+	const char* name;
 	int nValue;
 	char buf[100];
 

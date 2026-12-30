@@ -58,10 +58,10 @@ int ReadWaveFile(struct WaveFile* wave, const void* file, unsigned int size)
 			length = size - at - 8;
 		if (!memcmp(bytes + at, "fmt ", 4) && length >= 16) {
 			wave->format = Number(bytes + at + 8, 2);
-			wave->channels = Number(bytes + at + 10, 2);
-			wave->rate = Number(bytes + at + 12, 4);
+			wave->channels = (int) Number(bytes + at + 10, 2);
+			wave->rate = (int) Number(bytes + at + 12, 4);
 			wave->bytesPerSecond = Number(bytes + at + 16, 4);
-			wave->bits = Number(bytes + at + 22, 2);
+			wave->bits = (int) Number(bytes + at + 22, 2);
 		} else if (!memcmp(bytes + at, "data", 4)) {
 			wave->data = bytes + at + 8;
 			wave->size = length;
@@ -108,7 +108,7 @@ int VoiceSetFile(struct Voice* voice, const void* file, unsigned int size)
 		if (!NeedDecoder(voice))
 			return 0;
 	} else {
-		if (wave.format != 1 || wave.bits != 8 && wave.bits != 16)
+		if (wave.format != 1 || (wave.bits != 8 && wave.bits != 16))
 			return 0;
 		free(voice->mp3);
 		voice->mp3 = NULL;
@@ -137,11 +137,11 @@ static int DecodeMp3(struct Voice* voice, float* frame)
 	mp3dec_frame_info_t info;
 
 	while (mp3->frame >= mp3->numFrames) {
-		mp3->numFrames = mp3dec_decode_frame(&mp3->decoder, voice->data + voice->at, voice->size - voice->at, mp3->frames, &info);
+		mp3->numFrames = mp3dec_decode_frame(&mp3->decoder, voice->data + voice->at, (int) (voice->size - voice->at), mp3->frames, &info);
 		mp3->frame = 0;
 		if (!info.frame_bytes)
 			return 0;
-		voice->at += info.frame_bytes;
+		voice->at += (unsigned int) info.frame_bytes;
 		voice->channels = info.channels;
 	}
 	frame[0] = mp3->frames[mp3->frame * voice->channels];
@@ -153,7 +153,7 @@ static int DecodeMp3(struct Voice* voice, float* frame)
 static int DecodeFrame(struct Voice* voice, float* frame)
 {
 	const unsigned char* bytes = voice->data + voice->at;
-	unsigned int frameSize = voice->channels * voice->bits / 8;
+	unsigned int frameSize = (unsigned int) (voice->channels * voice->bits / 8);
 	int i;
 	int channel;
 
@@ -201,7 +201,7 @@ void VoiceStart(struct Voice* voice)
 
 static double Dot(const double* a, const float* b)
 {
-	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+	return a[0] * (double) b[0] + a[1] * (double) b[1] + a[2] * (double) b[2];
 }
 
 // Full volume up to the minimum distance, then half of it for twice the distance, nothing beyond the maximum distance.
@@ -222,14 +222,14 @@ static void GainAtPlace(const struct Voice* voice, float* gain)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		way[i] = (double) voice->place[i] - ear->place[i];
+		way[i] = (double) voice->place[i] - (double) ear->place[i];
 		right[i] = ear->up[(i + 1) % 3] * ear->front[(i + 2) % 3] - ear->up[(i + 2) % 3] * ear->front[(i + 1) % 3];
 	}
 	distance = sqrt(way[0] * way[0] + way[1] * way[1] + way[2] * way[2]);
-	if (distance > voice->maxDistance)
+	if (distance > (double) voice->maxDistance)
 		volume = 0.0;
-	else if (distance > voice->minDistance && voice->minDistance > 0.0f)
-		volume *= voice->minDistance / distance;
+	else if (distance > (double) voice->minDistance && voice->minDistance > 0.0f)
+		volume *= (double) voice->minDistance / distance;
 
 	// The direction as DirectSound does it without a filter for headphones, from racers2-pc-sdl (Sound3D.cpp): both ears together always get a third of
 	// the energy, and its split follows the tangent of half the angle from straight ahead. Height does not matter, nor front or back. Nearer than
@@ -255,8 +255,8 @@ static void Gain(const struct Voice* voice, float* gain)
 		return;
 	}
 	// The volume is the factor, not a number of decibels. The pan only makes the other side quieter; 63 and 64 are both the middle.
-	gain[0] = voice->volume / 127.0f * (voice->pan <= 64 ? 1.0f : (127 - voice->pan) / 64.5f);
-	gain[1] = voice->volume / 127.0f * (voice->pan >= 63 ? 1.0f : voice->pan / 64.5f);
+	gain[0] = (float) voice->volume / 127.0f * (voice->pan <= 64 ? 1.0f : (float) (127 - voice->pan) / 64.5f);
+	gain[1] = (float) voice->volume / 127.0f * (voice->pan >= 63 ? 1.0f : (float) voice->pan / 64.5f);
 }
 
 // Adds a part of the sound. Between two frames of the file lies a straight line.
@@ -349,7 +349,7 @@ static void SDLCALL FillOutput(void*, SDL_AudioStream* stream, int needed, int)
 		Mix(out, PART_FRAMES);
 		if (!SDL_PutAudioStreamData(stream, out, sizeof(out)))
 			return;
-		needed -= sizeof(out);
+		needed -= (int) sizeof(out);
 	}
 }
 
@@ -382,7 +382,7 @@ static void CatchUp()
 		count = frames < PART_FRAMES ? (int) frames : PART_FRAMES;
 		Mix(out, count);
 		if (record)
-			fwrite(out, 4, count, record);
+			fwrite(out, 4, (size_t) count, record);
 		frames -= count;
 		mixedFrames += count;
 	}

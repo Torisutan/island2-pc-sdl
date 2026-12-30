@@ -93,7 +93,7 @@ int FUN_005c2b9a(int* a)
 	int i;
 	int info;
 	intptr_t handle;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int exitCode;
 	int j;
 	int loop;

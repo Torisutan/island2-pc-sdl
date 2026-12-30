@@ -5,6 +5,7 @@
 #include <string.h>
 #include <windows.h>
 
+#include "compiler.h"
 #include "unk00404210.h"
 #include "BrickFX_Manager.h"
 #include "Bricks.h"
@@ -64,7 +65,7 @@ struct sUnk0042b7a0 {
 	int unk0x90;
 };
 
-void FUN_0042b7a0(struct Vector3* a, struct Matrix4* b, int c, int d, char* e, ...);
+void FUN_0042b7a0(struct Vector3* a, struct Matrix4* b, int c, int d, const char* e, ...) LIKE_PRINTF(5, 6);
 void FUN_0042b9c0(int a, int* b);
 void FUN_0042ba80();
 void FUN_0042bcb0(struct Matrix4* a, struct sUnk0042b930* b);
@@ -169,7 +170,7 @@ void FUN_0042b6d0(int a, float b, int c)
 }
 
 // FUNCTION: ISLAND2 0x0042b6f0
-void FUN_0042b6f0(int a, int b, char* c, ...)
+void FUN_0042b6f0(int a, int b, const char* c, ...)
 {
 	char buffer[256];
 	va_list arguments;
@@ -177,7 +178,7 @@ void FUN_0042b6f0(int a, int b, char* c, ...)
 	va_start(arguments, c);
 	vsprintf(buffer, c, arguments);
 	va_end(arguments);
-	FUN_0040ee10(a, b, buffer);
+	FUN_0040ee10(a, b, "%s", buffer);
 }
 
 // FUNCTION: ISLAND2 0x0042b730
@@ -187,7 +188,7 @@ void FUN_0042b730()
 }
 
 // FUNCTION: ISLAND2 0x0042b740
-void FUN_0042b740(char* a)
+void FUN_0042b740(const char* a)
 {
 }
 
@@ -209,13 +210,14 @@ void FUN_0042b770(struct sUnk00425a90* a, int b, int c, int d, int e)
 }
 
 // FUNCTION: ISLAND2 0x0042b7a0
-void FUN_0042b7a0(struct Vector3* a, struct Matrix4* b, int c, int d, char* e, ...)
+void FUN_0042b7a0(struct Vector3* a, struct Matrix4* b, int c, int d, const char* e, ...)
 {
 	char buffer[256];
 	struct Vector3 position;
 	float depth;
 	float w;
-	int visible;
+	// The original does not set it for a text without a place in the world.
+	int visible = 1;
 	va_list arguments;
 
 	if (g_unk0x05ca77d8 && g_unk0x05ca77e0) {
@@ -244,7 +246,7 @@ void FUN_0042b7a0(struct Vector3* a, struct Matrix4* b, int c, int d, char* e, .
 }
 
 // FUNCTION: ISLAND2 0x0042b8d0
-void FUN_0042b8d0(struct Vector3* a, struct Matrix4* b, int c, char* d, ...)
+void FUN_0042b8d0(struct Vector3* a, struct Matrix4* b, int c, const char* d, ...)
 {
 	char buffer[256];
 	va_list arguments;
@@ -252,7 +254,7 @@ void FUN_0042b8d0(struct Vector3* a, struct Matrix4* b, int c, char* d, ...)
 	va_start(arguments, d);
 	vsprintf(buffer, d, arguments);
 	va_end(arguments);
-	FUN_0042b7a0(a, b, c, 2, buffer);
+	FUN_0042b7a0(a, b, c, 2, "%s", buffer);
 }
 
 // FUNCTION: ISLAND2 0x0042b920
@@ -342,7 +344,7 @@ void FUN_0042bab0()
 	if (g_unk0x05ca77e0) {
 		for (i = 0; i < g_unk0x014c77d0; i++) {
 			FUN_0040ed70(g_unk0x022d77d8[i].unk0x80, g_unk0x022d77d8[i].unk0x8c, g_unk0x022d77d8[i].unk0x90);
-			FUN_0040ee10((int) g_unk0x022d77d8[i].unk0x84, (int) g_unk0x022d77d8[i].unk0x88, g_unk0x022d77d8[i].unk0x00);
+			FUN_0040ee10((int) g_unk0x022d77d8[i].unk0x84, (int) g_unk0x022d77d8[i].unk0x88, "%s", g_unk0x022d77d8[i].unk0x00);
 		}
 	}
 	if (g_unk0x05ca77dc) {
@@ -676,7 +678,7 @@ void FUN_0042c730(struct sUnk00401b8e* a)
 }
 
 // FUNCTION: ISLAND2 0x0042c940
-void* FUN_0042c940(char* name, int b)
+void* FUN_0042c940(const char* name, int b)
 {
 	FUN_0042a870(0);
 	return FUN_008619e0(name, b);
@@ -701,7 +703,7 @@ void FUN_0042c980(void* a, int b)
 }
 
 // FUNCTION: ISLAND2 0x0042c9a0
-int FUN_0042c9a0(char* name)
+int FUN_0042c9a0(const char* name)
 {
 	if (!g_unk0x008a4b30) {
 		g_unk0x05ca7974 = 0;
@@ -744,7 +746,7 @@ void FUN_0042ca50(int a, int b, int c, struct sUnk0042ca50* d, int e)
 }
 
 // FUNCTION: ISLAND2 0x0042ca80
-void FUN_0042ca80(int a, char* name, struct Matrix4* c)
+void FUN_0042ca80(int a, const char* name, struct Matrix4* c)
 {
 	char path[260];
 

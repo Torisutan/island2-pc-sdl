@@ -5,6 +5,7 @@
 #include "Common/Z02LGI/c_hdrs/PepSwitc.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "Common/Z02LGI/c_hdrs/unk004b6e90.h"
+#include "compiler.h"
 #include "hOLO.h"
 #include "Manager.h"
 #include "SDAnim.h"
@@ -64,6 +65,7 @@ int FUN_00452add(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	switch (oldState & 0xfff) {
 	case 0x401:
 		newState = 1;
+		FALLTHROUGH;
 	case 1:
 		if (!(pThis->unk0x24 & 1) && FUN_00411495(88) == 30) {
 			pThis->unk0x24 |= 1;
@@ -146,7 +148,7 @@ int FUN_00452add(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		FUN_004232a3(g_unk0x00975e44[16].unk0x08, play, 0.0f);
 	}
 	if (newState)
-		FUN_004114b7(pThis->unk0x00.unk0x00, newState | oldState & 0x1000);
+		FUN_004114b7(pThis->unk0x00.unk0x00, newState | (oldState & 0x1000));
 	maxDist = 400;
 	COPY_VECTOR(pos, g_unk0x00975e44[16].unk0x0c);
 	if (g_unk0x05de1ca0 + 8.0f > pos.y)

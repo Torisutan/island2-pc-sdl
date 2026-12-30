@@ -65,8 +65,8 @@ struct sUnk00429720 {
 // GLOBAL: ISLAND2 0x009d0cf4
 extern int g_unk0x009d0cf4;
 
-intptr_t FUN_00426310(char* name);
-intptr_t FUN_004266a0(char* name);
+intptr_t FUN_00426310(const char* name);
+intptr_t FUN_004266a0(const char* name);
 void FUN_00429580(struct sUnk00401b8e* a);
 struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f, float g, float h);
 struct sUnk00401b8e* FUN_00428a30(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f);

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z42BRP/c_hdrs/GameLoop.h"
@@ -38,6 +39,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\GameLoop.c"
@@ -92,7 +94,7 @@ int FUN_007cd894(int* a)
 	int points;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int timeTaken;
 	char text[32];
 	int mins;
@@ -115,7 +117,7 @@ int FUN_007cd894(int* a)
 	FUN_0041aa0d(&g_unk0x00975e44[90]);
 	FUN_0042a9e0(g_unk0x009ccafc);
 	FUN_0042c090();
-	for (index = 0; index < g_unk0x00975e40; index++) {
+	for (index = 0; index < (unsigned int) g_unk0x00975e40; index++) {
 		switch (index) {
 		case 14:
 		case 19:
@@ -211,6 +213,7 @@ restart:
 			}
 			if (FUN_00411495(250) == 2 && !msgShown)
 				zoneState = 10;
+			FALLTHROUGH;
 		default:
 			FUN_007cd845(&matWorld);
 			switch (zoneState) {

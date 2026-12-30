@@ -27,7 +27,7 @@ extern "C" void __main()
 extern "C" {
 void* __real_malloc(size_t size);
 void* __real_realloc(void* p, size_t size);
-size_t __cdecl _msize(void* p);
+__declspec(dllimport) size_t __cdecl _msize(void* p);
 
 void* __wrap_malloc(size_t size)
 {

@@ -44,7 +44,7 @@ int g_unk0x008a0674[7] = {1, 0, 0, 0, 0, 0, 0};
 int g_unk0x008a0690 = 1;
 
 // GLOBAL: ISLAND2 0x009cd364
-char* g_unk0x009cd364;
+const char* g_unk0x009cd364;
 // GLOBAL: ISLAND2 0x009cd368
 void (*g_unk0x009cd368[64])();
 // GLOBAL: ISLAND2 0x009cd468
@@ -125,7 +125,7 @@ void FUN_00420ca4(int a, char* b)
 			return;
 		}
 	}
-	fprintf(g_unk0x009cdda0, b);
+	fprintf(g_unk0x009cdda0, "%s", b);
 	fflush(g_unk0x009cdda0);
 	if (g_unk0x008a0268[a].unk0x04)
 		OutputDebugString(b);
@@ -154,7 +154,7 @@ void FUN_00420d70(int a)
 }
 
 // FUNCTION: ISLAND2 0x00420db0
-int FUN_00420db0(int type, char* file, int line, char* message)
+int FUN_00420db0(int type, const char* file, int line, char* message)
 {
 	int a, b, c;
 	char string[1024];
@@ -198,7 +198,7 @@ int FUN_00420db0(int type, char* file, int line, char* message)
 }
 
 // FUNCTION: ISLAND2 0x00420f76
-char* FUN_00420f76(char* format, ...)
+char* FUN_00420f76(const char* format, ...)
 {
 	va_list args;
 	va_start(args, format);
@@ -221,7 +221,7 @@ void FUN_00420fa5(int a, char* format, ...)
 		FUN_00420ca4(g_unk0x009cdc68, g_unk0x009cdd98);
 	fp = g_unk0x009cdc70[a & ~0x100];
 	if (fp) {
-		fprintf(fp, g_unk0x009cdd98);
+		fprintf(fp, "%s", g_unk0x009cdd98);
 		fflush(fp);
 	}
 }

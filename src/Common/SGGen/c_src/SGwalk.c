@@ -25,6 +25,7 @@
 #include "Common/CSM/c_hdrs/Manager.h"
 #include "Common/Z01BPK/c_hdrs/skate.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "unset.h"
 #include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGwalk.c"
@@ -830,12 +831,12 @@ void FUN_00870396(struct sUnk00401b8e* a, int b)
 	int add4;
 	int add3;
 	int add2;
-	int add1;
+	int add1 = UNSET_INT;
 	int snd4;
 	int snd3;
 	int snd2;
 	char choice;
-	int snd1;
+	int snd1 = UNSET_INT;
 	int frame;
 	unsigned char thePlay;
 	unsigned char second;
@@ -1539,7 +1540,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int one1;
 	float startY2;
 	struct Vector3 tmpPos;
-	unsigned char active;
+	unsigned char active = UNSET_CHAR;
 	struct Vector3 tmpNorm;
 	float myHeight;
 	unsigned char theCamera;
@@ -1722,7 +1723,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				a->unk0x50 = atan2(step.x, step.z);
 			else {
 				float wanted;
-				float part;
+				float part = UNSET_FLOAT;
 				float current;
 
 				current = a->unk0x50;

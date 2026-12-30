@@ -51,7 +51,7 @@ void FUN_0086cef0()
 		FUN_0041c050(g_unk0x00975e5c);
 	FUN_008824b0();
 	FUN_0042b730();
-	for (i = 0; i < g_unk0x00975e40; i++)
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++)
 		FUN_00423211(g_unk0x00975e44[i].unk0x08);
 	for (i = 0; i < g_unk0x00975e68; i++) {
 		if (g_unk0x00975e6c[i] != NOT_SET && g_unk0x00975e6c[i]) {
@@ -340,7 +340,7 @@ void FUN_0086d724()
 	struct sUnk0041abfe* node;
 	struct sUnk0041abfe* next;
 
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		ai = g_unk0x00975e44[i].unk0x5c;
 		if (!ai)
 			continue;

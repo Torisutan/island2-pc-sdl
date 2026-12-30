@@ -36,7 +36,7 @@ void FUN_0080a3c0()
 
 // Lets the text a blink b times. c and d are how long it is shown and hidden.
 // FUNCTION: ISLAND2 0x0080a3f9
-void FUN_0080a3f9(char* a, int b, int c, int d, int e, int f)
+void FUN_0080a3f9(const char* a, int b, int c, int d, int e, int f)
 {
 	int i;
 

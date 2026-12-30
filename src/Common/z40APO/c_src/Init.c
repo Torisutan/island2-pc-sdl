@@ -40,7 +40,7 @@ void FUN_006fb2a0(int a)
 
 // Loads the pictures of the display.
 // FUNCTION: ISLAND2 0x006fb2dc
-void FUN_006fb2dc(char* path)
+void FUN_006fb2dc(const char* path)
 {
 	int startTex;
 	int endTex;

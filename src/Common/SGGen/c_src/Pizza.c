@@ -143,7 +143,7 @@ float FUN_0087402e(struct sUnk00401b8e* a, struct Vector3* b, struct sUnk00401b8
 	found = NULL;
 	bestDist = 40000.0f;
 	COPY_POSITION(ownPos, a);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (!(g_unk0x00975e44[i].unk0x60 & 2))
 			continue;
 		info = g_unk0x00975e44[i].unk0x5c;
@@ -236,7 +236,7 @@ struct sUnk00401b8e* FUN_0087437f(struct sUnk00401b8e* a, struct Vector3* b, str
 	ray.unk0x04 = c;
 	ray.unk0x00 = b;
 	least = 1e38f;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		info = g_unk0x00975e44[i].unk0x5c;
 		if (info && info->unk0x0c & 64 && FUN_00428ab0(&g_unk0x00975e44[i], &ray, 0)) {
 			vec.x = hit.x - b->x;

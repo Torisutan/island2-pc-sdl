@@ -64,7 +64,7 @@ static DWORD State(struct Voice* voice)
 {
 	VoiceLock lock;
 
-	return voice->state;
+	return (DWORD) voice->state;
 }
 
 static void Start(struct Voice* voice)
@@ -142,7 +142,7 @@ static int SetFile(struct Voice* voice, void* file)
 
 int AIL_startup() { return 1; }
 void AIL_shutdown() {}
-char* AIL_set_redist_directory(char* dir) { return dir; }
+const char* AIL_set_redist_directory(const char* dir) { return dir; }
 // They keep the threads of Miles away from the memory of the game, which the one of the mixer does not use.
 void AIL_lock() {}
 void AIL_unlock() {}
@@ -158,7 +158,7 @@ void AIL_mem_free_lock(void* p)
 	free(head);
 }
 
-int AIL_file_size(char* name)
+int AIL_file_size(const char* name)
 {
 	FILE* file = PlatformOpen(name, "rb");
 	int size;
@@ -166,13 +166,13 @@ int AIL_file_size(char* name)
 	if (!file)
 		return 0;
 	fseek(file, 0, SEEK_END);
-	size = ftell(file);
+	size = (int) ftell(file);
 	fclose(file);
 	return size;
 }
 
 // The game never gives a place to read to.
-void* AIL_file_read(char* name, void*)
+void* AIL_file_read(const char* name, void*)
 {
 	FILE* file = PlatformOpen(name, "rb");
 	struct FileHead* head;
@@ -181,17 +181,17 @@ void* AIL_file_read(char* name, void*)
 	if (!file)
 		return NULL;
 	fseek(file, 0, SEEK_END);
-	size = ftell(file);
+	size = (int) ftell(file);
 	rewind(file);
-	head = size < 0 ? NULL : (struct FileHead*) malloc(sizeof(struct FileHead) + size);
-	if (head && (int) fread(head + 1, 1, size, file) != size) {
+	head = size < 0 ? NULL : (struct FileHead*) malloc(sizeof(struct FileHead) + (size_t) size);
+	if (head && (int) fread(head + 1, 1, (size_t) size, file) != size) {
 		free(head);
 		head = NULL;
 	}
 	fclose(file);
 	if (!head)
 		return NULL;
-	head->size = size;
+	head->size = (unsigned int) size;
 	return head + 1;
 }
 
@@ -265,12 +265,12 @@ int AIL_enumerate_3D_providers(HPROENUM* next, HPROVIDER* provider, char** name)
 
 int AIL_open_3D_provider(HPROVIDER) { return 0; }
 void AIL_close_3D_provider(HPROVIDER) {}
-void AIL_3D_provider_attribute(HPROVIDER, char*, void* value) { *(int*) value = 16; }
+void AIL_3D_provider_attribute(HPROVIDER, const char*, void* value) { *(int*) value = 16; }
 
 H3DPOBJECT AIL_open_3D_listener(HPROVIDER)
 {
 	// There is only one, however often the game asks.
-	static struct h3DPOBJECT listener = {{0}, {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f}}, 1};
+	static struct h3DPOBJECT listener = {Voice(), {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f}}, 1};
 
 	VoiceListener(&listener.listener);
 	return &listener;
@@ -317,8 +317,8 @@ void AIL_stop_3D_sample(H3DSAMPLE sample) { Stop(&sample->voice); }
 void AIL_resume_3D_sample(H3DSAMPLE sample) { Resume(&sample->voice); }
 void AIL_end_3D_sample(H3DSAMPLE sample) { End(&sample->voice); }
 DWORD AIL_3D_sample_status(H3DSAMPLE sample) { return sample ? State(&sample->voice) : SMP_DONE; }
-DWORD AIL_3D_sample_loop_count(H3DSAMPLE sample) { return Loops(&sample->voice); }
-void AIL_set_3D_sample_loop_count(H3DSAMPLE sample, DWORD count) { SetLoops(&sample->voice, count); }
+DWORD AIL_3D_sample_loop_count(H3DSAMPLE sample) { return (DWORD) Loops(&sample->voice); }
+void AIL_set_3D_sample_loop_count(H3DSAMPLE sample, DWORD count) { SetLoops(&sample->voice, (int) count); }
 void AIL_set_3D_sample_volume(H3DSAMPLE sample, int volume) { SetVolume(&sample->voice, volume); }
 void AIL_set_3D_sample_playback_rate(H3DSAMPLE sample, int rate) { SetRate(&sample->voice, rate); }
 
@@ -497,7 +497,7 @@ static void ForgetInstruments()
 
 void AIL_DLS_close(HDLSDEVICE, DWORD) { ForgetInstruments(); }
 
-HDLSFILEID AIL_DLS_load_file(HDLSDEVICE, char* name, DWORD)
+HDLSFILEID AIL_DLS_load_file(HDLSDEVICE, const char* name, DWORD)
 {
 	if (!instruments || strcasecmp(name, instrumentsName)) {
 		ForgetInstruments();
@@ -517,10 +517,10 @@ int AIL_MIDI_to_XMI(void* midi, DWORD, void** xmi, DWORD*, int)
 
 	*xmi = NULL;
 	if (count)
-		head = (struct FileHead*) malloc(sizeof(struct FileHead) + count * sizeof(struct SequenceEvent));
+		head = (struct FileHead*) malloc(sizeof(struct FileHead) + (size_t) count * sizeof(struct SequenceEvent));
 	if (!head)
 		return 0;
-	head->size = count * sizeof(struct SequenceEvent);
+	head->size = (unsigned int) ((size_t) count * sizeof(struct SequenceEvent));
 	SequenceRead(file, size, (struct SequenceEvent*) (head + 1));
 	*xmi = head + 1;
 	return 1;
@@ -554,7 +554,7 @@ int AIL_init_sequence(HSEQUENCE handle, void* xmi, int)
 	if (!handle || !xmi)
 		return 0;
 	handle->sequence.events = (const struct SequenceEvent*) xmi;
-	handle->sequence.count = ((struct FileHead*) xmi - 1)->size / sizeof(struct SequenceEvent);
+	handle->sequence.count = (int) (((struct FileHead*) xmi - 1)->size / sizeof(struct SequenceEvent));
 	SynthInstruments(&handle->sequence.synth, instruments);
 	return 1;
 }
@@ -596,7 +596,7 @@ DWORD AIL_sequence_status(HSEQUENCE handle)
 {
 	VoiceLock lock;
 
-	return handle->sequence.state;
+	return (DWORD) handle->sequence.state;
 }
 
 int AIL_sequence_volume(HSEQUENCE handle)

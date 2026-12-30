@@ -86,8 +86,8 @@ extern unsigned char g_unk0x05d50ed8;
 
 void FUN_007e7710();
 void FUN_007e79f0();
-void FUN_007e7a01(char* a);
-void FUN_007e7bf7(char* a);
+void FUN_007e7a01(const char* a);
+void FUN_007e7bf7(const char* a);
 void FUN_007e7c14(int a);
 void FUN_007e7d2f();
 void FUN_007e7d40();

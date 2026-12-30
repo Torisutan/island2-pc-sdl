@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-char* g_unk0x0088fb6c = "GInfo.bin";
+const char* g_unk0x0088fb6c = "GInfo.bin";
 int g_unk0x0088fb70 = 640;
 int g_unk0x0088fb74 = 480;
 int g_unk0x0088fb78 = 16;
@@ -80,11 +80,11 @@ BOOL CALLBACK FUN_004050f0(GUID* guid, LPSTR description, LPSTR name, LPVOID con
 // FUNCTION: ISLAND2 0x00405270
 int FUN_00405270(LPDDSURFACEDESC2 desc)
 {
-	if (desc->ddpfPixelFormat.dwRGBBitCount != g_unk0x00976060)
+	if (desc->ddpfPixelFormat.dwRGBBitCount != (unsigned int) g_unk0x00976060)
 		return 0;
-	if (desc->dwWidth < g_unk0x0088fb70)
+	if (desc->dwWidth < (unsigned int) g_unk0x0088fb70)
 		return 0;
-	if (desc->dwHeight < g_unk0x0088fb74)
+	if (desc->dwHeight < (unsigned int) g_unk0x0088fb74)
 		return 0;
 	if (desc->dwWidth == 640 && desc->dwHeight == 480)
 		return 1;

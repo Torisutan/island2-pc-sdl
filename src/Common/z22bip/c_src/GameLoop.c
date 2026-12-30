@@ -36,6 +36,7 @@
 #include "unk008765e0.h"
 #include "unk00881af0.h"
 #include "unk008825b0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z22bip\\c_src\\GameLoop.c"
@@ -89,7 +90,7 @@ int FUN_0071b58e(int* a)
 	int soundId;
 	intptr_t handle;
 	int exitCode;
-	int exitState;
+	int exitState = UNSET_INT;
 	int stage;
 	int highScore;
 

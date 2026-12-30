@@ -18,20 +18,22 @@ editions have not been tried. What comes next is in [docs/ROADMAP.md](docs/ROADM
 
 ## Building
 
-All of it builds on Linux. For 64-bit Linux, with Clang, CMake, Ninja and SDL 3:
+For 64-bit Linux, with Clang, CMake, Ninja and SDL 3 (`linux-gcc` takes GCC instead):
 
 ```
 cmake --preset linux-clang
 cmake --build --preset linux-clang
 ```
 
-For 64-bit Windows, with llvm-mingw, which the first line downloads:
+For 64-bit Windows, on Linux with llvm-mingw, which the first line downloads:
 
 ```
 tools/llvm-mingw.sh
 cmake --preset windows-x64
 cmake --build --preset windows-x64
 ```
+
+On Windows itself the preset `windows-msvc` is for Visual C++. It is new and has not been compiled by it yet.
 
 `island2` from `build/linux-clang`, or `island2.exe` and `SDL3.dll` from `build/windows-x64`, belong in the folder of the game; the movies are found in the folder `Movies` of the disc,
 if that is copied beside `_data`. `/nomovies` starts it in a window, `/renderer vulkan` draws with Vulkan 1.1 and not OpenGL 3.3 or ES 3.0. The preset `linux-sanitize` adds the sanitizers of Clang.

@@ -110,10 +110,10 @@ int FUN_0080b083(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 {
 	struct sUnk0080b200* pThis = (struct sUnk0080b200*) b;
 	struct Matrix4 mat = {
-		0.5f, 0.0f, 0.0f, 0.0f,
-		0.0f, 0.5f, 0.0f, 0.0f,
-		0.0f, 0.0f, 0.5f, 0.0f,
-		0.0f, 0.0f, -1.0f, 1.0f
+		{{{0.5f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.5f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.5f, 0.0f},
+		{0.0f, 0.0f, -1.0f, 1.0f}}}
 	};
 
 	FUN_0042acd0(&mat);

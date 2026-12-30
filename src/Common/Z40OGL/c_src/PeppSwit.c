@@ -254,7 +254,7 @@ int FUN_0077bc52(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		FUN_004232a3(g_unk0x00975e44[2].unk0x08, next, 0.0f);
 	}
 	if (newStatus)
-		FUN_004114b7(pThis->unk0x00.unk0x00, newStatus | status & 0x1000);
+		FUN_004114b7(pThis->unk0x00.unk0x00, newStatus | (status & 0x1000));
 	if (g_unk0x00975e80 & 0x10000)
 		FUN_007a866d(a);
 	FUN_007a8702(a);

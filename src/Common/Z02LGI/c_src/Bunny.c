@@ -4,6 +4,7 @@
 #include "Collision.h"
 #include "Common/Z02LGI/c_hdrs/Bunny.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "compiler.h"
 #include "F_CurveMgr.h"
 #include "FileLayout.h"
 #include "GSMS_MI.h"
@@ -937,6 +938,7 @@ int FUN_00456399(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			}
 			break;
 		}
+		FALLTHROUGH;
 	case 1:
 		if (pThis->unk0x38 < 0.0f) {
 			bEnded = FUN_00423474(a->unk0x08, 1.0f, 0);

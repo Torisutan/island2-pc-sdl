@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "compiler.h"
 #include "hOLO.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -34,7 +35,7 @@ unsigned char g_unk0x05de20f8;
 float g_unk0x05de20fc;
 
 // FUNCTION: ISLAND2 0x0087dc90
-void FUN_0087dc90(char* a)
+void FUN_0087dc90(const char* a)
 {
 	g_unk0x05de20f4 = FUN_00421226(a);
 }
@@ -207,6 +208,7 @@ int FUN_0087e076(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 			break;
 		}
 		pThis->unk0x18.unk0x3f = 3;
+		FALLTHROUGH;
 	case 2:
 		if (FUN_0087c534(&pMat, a)) {
 			vec.x = pMat->x - holoPos.x;
@@ -219,6 +221,7 @@ int FUN_0087e076(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 				FUN_0042336a(a->unk0x08, 1.0f);
 			break;
 		}
+		FALLTHROUGH;
 	case 0:
 	case 3:
 		vec.x = g_unk0x009ccb00->unk0x0c.x - holoPos.x;

@@ -14,7 +14,7 @@
 #define NUM_RINGS 8
 
 // FUNCTION: ISLAND2 0x00435f80
-void FUN_00435f80(char* path, char* name, int c)
+void FUN_00435f80(char* path, const char* name, int c)
 {
 	char file[260];
 	struct sUnk008613f8* lines;
@@ -33,7 +33,7 @@ void FUN_00435ff0(struct sUnk008613f8* a, class cUnk436260* b)
 	struct sUnk004362d0* ring;
 	int line = 0;
 
-	memset(b, 0, sizeof(*b));
+	memset((void*) b, 0, sizeof(*b));
 	strcpy(b->unk0x0c, a->unk0x110[line++]);
 	sscanf(a->unk0x110[line++], "%i", &b->unk0x5c);
 	b->unk0x5c = b->unk0x5c > NUM_RINGS ? NUM_RINGS : b->unk0x5c;
@@ -52,7 +52,7 @@ void FUN_00435ff0(struct sUnk008613f8* a, class cUnk436260* b)
 
 // How many files with an extension a folder has.
 // FUNCTION: ISLAND2 0x00436150
-int FUN_00436150(char* extension, char* path)
+int FUN_00436150(const char* extension, char* path)
 {
 	struct PlatformSearch* search;
 	const char* found;

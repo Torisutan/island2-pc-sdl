@@ -7,6 +7,7 @@
 #include "Common/HUD/c_hdrs/DrawHUD.h"
 #include "Common/Z02LGI/c_hdrs/Ptera.h"
 #include "Common/Z02LGI/c_hdrs/unk00452a50.h"
+#include "compiler.h"
 #include "GSMS_MI.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -492,11 +493,13 @@ int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_0042a1a0(g_unk0x05d4a300);
 				info->unk0x84 = 3;
 			}
+			FALLTHROUGH;
 		case 3:
 			if (frameNo >= 45) {
 				FUN_0042a1a0(g_unk0x05d4a304);
 				info->unk0x84 = 4;
 			}
+			FALLTHROUGH;
 		case 4:
 			if (flapLooped)
 				info->unk0x84 = 0;

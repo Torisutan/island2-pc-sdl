@@ -36,7 +36,7 @@ static SDL_EnumerationResult SDLCALL SameName(void* data, const char*, const cha
 // so that it can be made. Returns 0 if a folder on the way is missing or the name is too long.
 static int FindName(char* path, const char* name)
 {
-	int length = strlen(name);
+	int length = (int) strlen(name);
 	char* part = path;
 	char* end;
 	char separator;
@@ -100,10 +100,8 @@ FILE* PlatformOpenUserFile(const char* name, const char* mode)
 	char* folder = SDL_GetPrefPath(NULL, "island2-pc-sdl");
 	FILE* file = NULL;
 
-	if (folder && strlen(folder) + strlen(name) < MAX_NAME) {
-		sprintf(path, "%s%s", folder, name);
+	if (folder && snprintf(path, sizeof(path), "%s%s", folder, name) < (int) sizeof(path))
 		file = fopen(path, mode);
-	}
 	SDL_free(folder);
 	return file;
 }
@@ -130,7 +128,7 @@ struct PlatformSearch* PlatformStartSearch(const char* folder, const char* exten
 		search->names = SDL_GlobDirectory(path, pattern, SDL_GLOB_CASEINSENSITIVE, &search->count);
 		// Linux gives them in any order, but the game numbers what it reads.
 		if (search->names)
-			SDL_qsort(search->names, search->count, sizeof(char*), CompareNames);
+			SDL_qsort(search->names, (size_t) search->count, sizeof(char*), CompareNames);
 		else
 			search->count = 0;
 	}
@@ -163,7 +161,7 @@ void PlatformEnterGameFolder()
 	if (!folder)
 		return;
 #ifdef _WIN32
-	Uint16* wide = (Uint16*) SDL_iconv_string("UTF-16LE", "UTF-8", folder, strlen(folder) + 1);
+	Uint16* wide = (Uint16*) (void*) SDL_iconv_string("UTF-16LE", "UTF-8", folder, strlen(folder) + 1);
 
 	if (wide)
 		_wchdir((const wchar_t*) wide);

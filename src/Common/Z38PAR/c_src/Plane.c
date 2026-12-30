@@ -20,7 +20,7 @@ int FUN_006d81e0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct sUnk006d81e0* pThis = (struct sUnk006d81e0*) b;
 	struct Matrix4 mat;
 	float speed;
-	struct Matrix4 offset = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 70.0f, 1.0f};
+	struct Matrix4 offset = {{{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 70.0f, 1.0f}}}};
 	struct Vector3 pos;
 
 	FUN_004221e4(&mat, a->unk0x4c, 0.0f, 0.0f, -49.7f, 705.5f, -110.0f);

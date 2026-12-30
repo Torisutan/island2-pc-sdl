@@ -447,7 +447,7 @@ void FUN_00424881()
 }
 
 // FUNCTION: ISLAND2 0x00424886
-int FUN_00424886(char* a)
+int FUN_00424886(const char* a)
 {
 	return FUN_0040ebc0(a);
 }
@@ -466,21 +466,21 @@ void FUN_004248a1()
 	FUN_00445034();
 	for (i = 0; i < g_unk0x009d0c4c; i++) {
 		FUN_0040ed70(8, g_unk0x009cf2e8[i].unk0x08, g_unk0x009cf2e8[i].unk0x00);
-		FUN_0040ee10(g_unk0x009cf2e8[i].unk0x10 + 2, g_unk0x009cf2e8[i].unk0x14 + 2, &g_unk0x009cfc48[g_unk0x009cf2e8[i].unk0x0c]);
+		FUN_0040ee10(g_unk0x009cf2e8[i].unk0x10 + 2, g_unk0x009cf2e8[i].unk0x14 + 2, "%s", &g_unk0x009cfc48[g_unk0x009cf2e8[i].unk0x0c]);
 		FUN_0040ed70(g_unk0x009cf2e8[i].unk0x04, g_unk0x009cf2e8[i].unk0x08, g_unk0x009cf2e8[i].unk0x00);
-		FUN_0040ee10(g_unk0x009cf2e8[i].unk0x10, g_unk0x009cf2e8[i].unk0x14, &g_unk0x009cfc48[g_unk0x009cf2e8[i].unk0x0c]);
+		FUN_0040ee10(g_unk0x009cf2e8[i].unk0x10, g_unk0x009cf2e8[i].unk0x14, "%s", &g_unk0x009cfc48[g_unk0x009cf2e8[i].unk0x0c]);
 	}
 	g_unk0x009d0c48 = 0;
 	g_unk0x009d0c4c = 0;
 }
 
 // FUNCTION: ISLAND2 0x004249ab
-int FUN_004249ab(char* a, int b)
+int FUN_004249ab(const char* a, int b)
 {
 	int width;
 	int height;
 
-	FUN_0040f5e0(&width, &height, b, a);
+	FUN_0040f5e0(&width, &height, b, "%s", a);
 	return width;
 }
 
@@ -491,7 +491,7 @@ int FUN_004249d0(int a)
 }
 
 // FUNCTION: ISLAND2 0x004249e1
-int FUN_004249e1(int a, int b, int c, char* d, int e, int f)
+int FUN_004249e1(int a, int b, int c, const char* d, int e, int f)
 {
 	e -= FUN_004249ab(d, a) / 2;
 	g_unk0x009cf2e8[g_unk0x009d0c4c].unk0x10 = e;
@@ -507,7 +507,7 @@ int FUN_004249e1(int a, int b, int c, char* d, int e, int f)
 }
 
 // FUNCTION: ISLAND2 0x00424ab7
-int FUN_00424ab7(int a, int b, int c, char* d, int e, int f)
+int FUN_00424ab7(int a, int b, int c, const char* d, int e, int f)
 {
 	e -= FUN_004249ab(d, a);
 	g_unk0x009cf2e8[g_unk0x009d0c4c].unk0x10 = e;
@@ -556,7 +556,7 @@ int FUN_00424ba5(char* a, int* b)
 }
 
 // FUNCTION: ISLAND2 0x00424bac
-int FUN_00424bac(int a, int b, int c, char* d, int e, int f)
+int FUN_00424bac(int a, int b, int c, const char* d, int e, int f)
 {
 	g_unk0x009cf2e8[g_unk0x009d0c4c].unk0x10 = e;
 	g_unk0x009cf2e8[g_unk0x009d0c4c].unk0x14 = f;
@@ -573,5 +573,5 @@ int FUN_00424bac(int a, int b, int c, char* d, int e, int f)
 // FUNCTION: ISLAND2 0x00424c65
 void FUN_00424c65(char* a, int b, int* c, int* d)
 {
-	FUN_0040f5e0(c, d, b, a);
+	FUN_0040f5e0(c, d, b, "%s", a);
 }

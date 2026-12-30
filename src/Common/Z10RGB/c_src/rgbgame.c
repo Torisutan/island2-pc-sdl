@@ -406,7 +406,7 @@ void FUN_00537421(struct sUnk00537327* a)
 	a->unk0x44 = FUN_00428a30(a->unk0x00, &a->unk0x00->unk0x0c.position, &dir, &vNormal, &point, 2);
 	if (a->unk0x44)
 		a->unk0x00->unk0x60 &= ~2;
-	found = !!FUN_00428ab0(&g_unk0x00975e44[4], &g_unk0x008c7fe0, 0) | !!FUN_00428ab0(&g_unk0x00975e44[124], &g_unk0x008c7fe0, 0);
+	found = (int) !!FUN_00428ab0(&g_unk0x00975e44[4], &g_unk0x008c7fe0, 0) | (int) !!FUN_00428ab0(&g_unk0x00975e44[124], &g_unk0x008c7fe0, 0);
 	if (found) {
 		a->unk0x00->unk0x0c.x = point.x;
 		a->unk0x00->unk0x0c.y = point.y;
@@ -432,7 +432,7 @@ void FUN_00537421(struct sUnk00537327* a)
 			FUN_00429ff0(g_unk0x05d4c988, &point.x);
 		else if (strncmp((char*) a->unk0x00, "CB09", 4))
 			FUN_00429ff0(g_unk0x05d4c97c, &point.x);
-		if (a->unk0x4c != 0xbabababa) {
+		if ((unsigned int) a->unk0x4c != 0xbabababa) {
 			FUN_004299c0(a->unk0x4c, 2, 1, 1);
 			FUN_004299a0(a->unk0x4c, &a->unk0x00->unk0x0c);
 		}

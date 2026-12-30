@@ -222,7 +222,7 @@ void FUN_0077dda0(union uUnk0077dda0* a)
 	a->unk0x00d.unk0x08 = 0;
 	a->unk0x00d.unk0x00 = 2;
 	item = FUN_0086d182(&g_unk0x00975e44[39], FUN_004cb3f9, a, count++, 2, 1, 1);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (!strncmp("MRK", g_unk0x00975e44[i].unk0x00, 3))
 			FUN_0042b150(&g_unk0x00975e44[i], 255, 2);
 	}

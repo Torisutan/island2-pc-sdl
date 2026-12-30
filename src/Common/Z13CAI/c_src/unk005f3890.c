@@ -61,7 +61,7 @@ void FUN_005f38fb(struct sUnk00456da0* a)
 
 	a->unk0x00 = 1;
 	a->unk0x04 = 1;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'G' && g_unk0x00975e44[i].unk0x00[1] == 'L') {
 			FUN_0086d47c(&g_unk0x00975e44[i]);
 			FUN_0086d182(&g_unk0x00975e44[i], FUN_00456da0, a, 0, 2, 1, 1);
@@ -77,7 +77,7 @@ void FUN_005f39b0()
 	int found = FUN_00411495(29);
 	unsigned int i;
 
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'G' && g_unk0x00975e44[i].unk0x00[1] == 'E' && g_unk0x00975e44[i].unk0x00[2] == 'M') {
 			if (found & flag)
 				g_unk0x00975e44[i].unk0x60 &= ~2;

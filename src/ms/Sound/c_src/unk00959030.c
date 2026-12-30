@@ -906,7 +906,7 @@ struct sUnk00959030 g_unk0x00959030[902] = {
 	{"_Data\\sounds\\\\cutscene\\rocket.wav", 72, 0, 48.0f, 756.0f, 64, 22050, 0},
 };
 
-char* g_unk0x00968148[1732] = {
+const char* g_unk0x00968148[1732] = {
 	"LECSIN01",
 	"LECSIN02",
 	"LECSIN03",

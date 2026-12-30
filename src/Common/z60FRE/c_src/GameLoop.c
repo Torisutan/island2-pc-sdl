@@ -32,6 +32,7 @@
 #include "Common/z60FRE/c_hdrs/GameLoop.h"
 #include "Common/z60FRE/c_hdrs/Menu.h"
 #include "Common/z60FRE/c_hdrs/unk007a8da0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z60FRE\\c_src\\GameLoop.c"
 
@@ -84,9 +85,9 @@ int FUN_007a87f3(int* a)
 	int rolling = 0;
 	int count; // not used
 	int choice;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	struct Matrix4 matrix;
-	int nextLevel;
+	int nextLevel = UNSET_INT;
 
 	handle = FUN_0041c50d("_data\\z60FRE.bob");
 	if (!g_unk0x05d50a74) {

@@ -43,7 +43,7 @@ void FUN_0041dcf2()
 }
 
 // FUNCTION: ISLAND2 0x0041dcf7
-int FUN_0041dcf7(char* a, char* b, char* c)
+int FUN_0041dcf7(const char* a, const char* b, const char* c)
 {
 	return 1;
 }
@@ -105,7 +105,7 @@ void FUN_0041ddd0(int a)
 }
 
 // FUNCTION: ISLAND2 0x0041de22
-void FUN_0041de22(char* a)
+void FUN_0041de22(const char* a)
 {
 }
 

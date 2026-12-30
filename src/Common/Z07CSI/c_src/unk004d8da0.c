@@ -141,7 +141,7 @@ void FUN_004d906a(void* a)
 	int flag;
 
 	flag = 1;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'G' && g_unk0x00975e44[i].unk0x00[1] == 'O' && g_unk0x00975e44[i].unk0x00[2] == 'B') {
 			FUN_0086d47c(&g_unk0x00975e44[i]);
 			FUN_0086d182(&g_unk0x00975e44[i], FUN_004dc5ab, 0, 0, 188, flag, 0);
@@ -157,7 +157,7 @@ void FUN_004d9140()
 	unsigned int i;
 
 	FUN_0042b130(FUN_00426100(g_unk0x00975e44[3].unk0x04, 0), 8, 1, 8);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		g_unk0x00975e44[i].unk0x50 = -g_unk0x00975e44[i].unk0x50;
 		if (!strncmp(g_unk0x00975e44[i].unk0x00, "TREE", 4))
 			FUN_00429850(&g_unk0x00975e44[i], 2.0f, 14.0f);
@@ -476,7 +476,7 @@ void FUN_004d93d7(int a)
 	DATA(sUnk0087d84eB)->unk0x20 = -1;
 	DATA(sUnk0087d84eB)->unk0x24 = 0.0f;
 	FUN_0086d182(&g_unk0x00975e44[69], FUN_0087d84e, params, 2, 98, 0, 1);
-	for (number = 0; number < g_unk0x00975e40; number++) {
+	for (number = 0; number < (unsigned int) g_unk0x00975e40; number++) {
 		if (g_unk0x00975e44[number].unk0x00[0] == 'R' && g_unk0x00975e44[number].unk0x00[1] == 'A' && g_unk0x00975e44[number].unk0x00[2] == 'T') {
 			FUN_0086d47c(&g_unk0x00975e44[number]);
 			FUN_0086d507(g_unk0x00975e44[number].unk0x5c, 134);

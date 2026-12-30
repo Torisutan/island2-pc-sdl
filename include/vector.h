@@ -2,6 +2,8 @@
 #ifndef VECTOR_H
 #define VECTOR_H
 
+#include "compiler.h"
+
 struct Vector3 {
 	float x, y, z;
 };
@@ -9,10 +11,10 @@ struct Vector3 {
 struct Matrix4 {
 	union {
 		float m[4][4];
-		struct {
+		UNNAMED struct {
 			float rows[3][4];
 			union {
-				struct {
+				UNNAMED struct {
 					float x, y, z, w;
 				};
 				struct Vector3 position;

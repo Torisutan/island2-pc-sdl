@@ -507,7 +507,7 @@ int FUN_0073c872(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (g_unk0x05d50854 || g_unk0x05d5085c)
 			g_unk0x05d3fde0.unk0x68.unk0x04[0] = '\0';
 		else {
-			sprintf(g_unk0x05d3fde0.unk0x68.unk0x04, FUN_00421888(g_unk0x05d5084c, pThis->unk0x1c));
+			sprintf(g_unk0x05d3fde0.unk0x68.unk0x04, "%s", FUN_00421888(g_unk0x05d5084c, pThis->unk0x1c));
 			if (g_unk0x00975e80 & 1) {
 				if (!memcmp(actor - 1, "PONT", 4)) {
 					FUN_004114b7(250, FUN_00411495(250) - 1);

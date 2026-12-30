@@ -29,14 +29,14 @@ extern int g_unk0x00899748;
 
 struct sUnk0086ce26;
 
-char* FUN_00414d00(char* a, struct sUnk00421226* b);
+const char* FUN_00414d00(const char* a, struct sUnk00421226* b);
 void FUN_00414e86(struct sUnk0086ce26* a, int b, int c, int d);
 void FUN_00414f08(struct sUnk0086ce26* a, int b, int c, int d, int e, int f);
 void FUN_00414faf(struct sUnk0086ce26* a, int b, int c, int d, int e, int f);
 void FUN_00415056(struct sUnk0086ce26* a, int b, int c, int d, int e, int f);
 void FUN_00415100(struct sUnk0086ce26* a, int b, int c, int d, int e, int f);
 void FUN_004151ab(struct sUnk0086ce26* a, int b, int c, int d, int e, int f);
-void FUN_0041525d(struct sUnk0086ce26* a, int b, int c, char* d, int e, int f, int g);
+void FUN_0041525d(struct sUnk0086ce26* a, int b, int c, const char* d, int e, int f, int g);
 void FUN_004153f4(struct sUnk0086ce26* a, int b, char* c, int d, int e, int f);
 int FUN_0041563c(struct sUnk0086ce26* a, int b);
 int FUN_004161f5(struct sUnk0086ce26* a, int b);

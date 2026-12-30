@@ -13,7 +13,7 @@ extern struct sUnk00421226* g_unk0x05d4e2f8;
 // GLOBAL: ISLAND2 0x05d4e300
 extern class cUnk860c80* g_unk0x05d4e300;
 
-void FUN_006d6ce0(char* path);
+void FUN_006d6ce0(const char* path);
 void FUN_006d6d9d(int a);
 void FUN_006d6dd6(int a);
 void FUN_006d7026();

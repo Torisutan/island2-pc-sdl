@@ -471,7 +471,7 @@ void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c)
 	ADD(corners[3], corners[3], right);
 	SUBTRACT(corners[4], center, up);
 	SUBTRACT(corners[4], corners[4], right);
-	memcpy(g_unk0x0097a250, &corners[1], sizeof(g_unk0x0097a250));
+	memcpy((void*) g_unk0x0097a250, &corners[1], sizeof(g_unk0x0097a250));
 	SET_PLANE(g_unk0x0097a300[0], corners[1], corners[0], corners[2], corners[0]);
 	SET_PLANE(g_unk0x0097a300[1], corners[2], corners[0], corners[3], corners[0]);
 	SET_PLANE(g_unk0x0097a300[2], corners[3], corners[0], corners[4], corners[0]);

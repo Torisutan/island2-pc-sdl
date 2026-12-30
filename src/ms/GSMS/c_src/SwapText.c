@@ -935,7 +935,7 @@ int g_unk0x009d27c0;
 char g_unk0x009d27c4[260];
 
 // FUNCTION: ISLAND2 0x0042a3d0
-void FUN_0042a3d0(char* a)
+void FUN_0042a3d0(const char* a)
 {
 	strcpy(g_unk0x009d27c4, a);
 	g_unk0x009d27c0 = 1;

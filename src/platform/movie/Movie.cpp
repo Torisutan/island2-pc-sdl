@@ -42,8 +42,8 @@ static int ReadMovie(struct Movie* movie, const char* name)
 	fseek(file, 0, SEEK_END);
 	size = ftell(file);
 	rewind(file);
-	if (size > 0 && (movie->file = (unsigned char*) malloc(size)))
-		movie->size = fread(movie->file, 1, size, file);
+	if (size > 0 && (movie->file = (unsigned char*) malloc((size_t) size)))
+		movie->size = fread(movie->file, 1, (size_t) size, file);
 	fclose(file);
 	return movie->size > 0;
 }
@@ -81,7 +81,7 @@ static int OpenMovie(struct Movie* movie, const char* name)
 		movie->pictures = plm_create_with_memory(movie->file, movie->size, FALSE);
 		if (movie->pictures && plm_has_headers(movie->pictures) && plm_get_width(movie->pictures) > 0 && plm_get_height(movie->pictures) > 0) {
 			plm_set_audio_enabled(movie->pictures, FALSE);
-			movie->pixels = (unsigned char*) malloc(plm_get_width(movie->pictures) * plm_get_height(movie->pictures) * 4);
+			movie->pixels = (unsigned char*) malloc((size_t) (plm_get_width(movie->pictures) * plm_get_height(movie->pictures) * 4));
 			if (movie->pixels) {
 				CollectSound(movie);
 				return 1;
@@ -172,7 +172,7 @@ static void Play(struct Movie* movie, const struct Renderer* renderer, int canSt
 int g_unk0x05d516e8;
 
 // Plays the movie with this name from the folder of the game.
-void FUN_0081c670(char* name)
+void FUN_0081c670(const char* name)
 {
 	char path[512];
 

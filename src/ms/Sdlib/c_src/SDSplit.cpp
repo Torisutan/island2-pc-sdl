@@ -8,7 +8,7 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Sdlib\\c_src\\SDSplit.cpp"
 
 // FUNCTION: ISLAND2 0x00420620
-int FUN_00420620(char* a, char** args, int* argc, char* separators)
+int FUN_00420620(char* a, char** args, int* argc, const char* separators)
 {
 	int sepLen;
 	unsigned char last = 1;

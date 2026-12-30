@@ -3,6 +3,7 @@
 
 #include "Common/Z02LGI/c_hdrs/building.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "compiler.h"
 #include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
@@ -825,7 +826,7 @@ int FUN_004cffde(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	case 2:
 		if (pressed)
 			pThis->unk0x3c = 3;
-		else if (!(pThis->unk0x36 & 1) && (dist > pThis->unk0x18 && pThis->unk0x38 < 0 || dist > pThis->unk0x14 && pThis->unk0x38 >= 0))
+		else if (!(pThis->unk0x36 & 1) && ((dist > pThis->unk0x18 && pThis->unk0x38 < 0) || (dist > pThis->unk0x14 && pThis->unk0x38 >= 0)))
 			pThis->unk0x3c = 3;
 		else if (dist <= g_unk0x05d4a37c && pThis->unk0x38 >= 0 && FUN_00411495(94) & 5)
 			FUN_004114b7(5, pThis->unk0x38);
@@ -987,12 +988,14 @@ int FUN_004d08e6(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	switch (pThis->unk0x24) {
 	case 0:
 		pThis->unk0x24 = 1;
+		FALLTHROUGH;
 	case 1:
 		pThis->unk0x28 += PER_FRAME(pThis->unk0x18);
 		state = FUN_004cff8c(&pThis->unk0x28, pThis->unk0x18, pThis->unk0x1c, 2);
 		break;
 	case 2:
 		pThis->unk0x24 = 3;
+		FALLTHROUGH;
 	case 3:
 		pThis->unk0x28 -= PER_FRAME(pThis->unk0x18);
 		state = FUN_004cff8c(&pThis->unk0x28, -pThis->unk0x18, pThis->unk0x14, 0);

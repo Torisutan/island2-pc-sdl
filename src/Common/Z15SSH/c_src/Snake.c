@@ -10,7 +10,7 @@
 
 struct sUnk0041af55 g_unk0x009193c8 = {FUN_0075deb0, FUN_0075deca, FUN_0075e00d, FUN_0075dee4, FUN_0075df5a, FUN_0075df35};
 struct Matrix4 g_unk0x009193e0 = {
-	0.75f, 0.0f, 0.0f, 0.0f, 0.0f, 0.75f, 0.0f, 0.0f, 0.0f, 0.0f, 0.75f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f
+	{{{0.75f, 0.0f, 0.0f, 0.0f}, {0.0f, 0.75f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.75f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}}
 };
 
 // FUNCTION: ISLAND2 0x0075deb0

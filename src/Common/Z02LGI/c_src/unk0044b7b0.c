@@ -451,7 +451,7 @@ void FUN_0044da05()
 	FUN_00490aeb();
 	FUN_0042b130(FUN_00426100(g_unk0x00975e44[4].unk0x04, 0), 8, 1, 8);
 	FUN_0042b130(FUN_00426100(g_unk0x00975e44[0].unk0x04, 0), 8, 1, 8);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		g_unk0x00975e44[i].unk0x50 = -g_unk0x00975e44[i].unk0x50;
 		if (!strncmp(g_unk0x00975e44[i].unk0x00, "ROCK", 4))
 			FUN_00429780(&g_unk0x00975e44[i]);

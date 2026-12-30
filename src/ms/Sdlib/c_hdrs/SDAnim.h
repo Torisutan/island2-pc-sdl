@@ -24,7 +24,7 @@ struct sUnk00423587;
 void FUN_00422d50(int a);
 int FUN_00422d71(int a);
 void FUN_00422dcf();
-void* FUN_00422dff(char* name);
+void* FUN_00422dff(const char* name);
 void FUN_0042308f(void* a);
 void* FUN_004230e2(void* a, int b);
 void FUN_00423211(void* a);

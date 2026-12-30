@@ -103,7 +103,7 @@ struct sUnk00401b8e* g_unk0x009d0d04;
 int g_unk0x009d0d08;
 
 // FUNCTION: ISLAND2 0x00426310
-intptr_t FUN_00426310(char* name)
+intptr_t FUN_00426310(const char* name)
 {
 	FILE* fp;
 	struct sUnk00426310* p;
@@ -183,7 +183,7 @@ intptr_t FUN_00426310(char* name)
 }
 
 // FUNCTION: ISLAND2 0x004266a0
-intptr_t FUN_004266a0(char* name)
+intptr_t FUN_004266a0(const char* name)
 {
 	FILE* fp;
 	struct sUnk00426310* p;
@@ -758,7 +758,7 @@ struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, str
 	g_unk0x008a0ba4 = 4.0f;
 	hit.unk0x24 = 0;
 	hit.unk0x00 = g;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x009d0cfc && &g_unk0x00975e44[i] == g_unk0x009d0cf8)
 			continue;
 		actor = &g_unk0x00975e44[i];

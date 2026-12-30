@@ -2,6 +2,7 @@
 
 #include "Common/z22bip/c_hdrs/Recover.h"
 #include "Common/z22bip/c_hdrs/Walk.h"
+#include "compiler.h"
 #include "Manager.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -44,6 +45,7 @@ int FUN_00724750(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x18 = 1;
 		pThis->unk0x3c = (g_unk0x05d50834 - g_unk0x05d50838) / 30.0f;
 		pThis->unk0x34 = 0;
+		FALLTHROUGH;
 	case 1:
 		from.x = PER_FRAME(1.0f) * pThis->unk0x1c.x;
 		from.y = PER_FRAME(1.0f) * pThis->unk0x1c.y;

@@ -1,12 +1,14 @@
 // No assert names this file.
 #include <math.h>
 
+#include "compiler.h"
 #include "DrawHUD.h"
 #include "maths.h"
 #include "SDAnim.h"
 #include "unk0044a0e0.h"
 #include "unk00421f40.h"
 #include "unk00448250.h"
+#include "unset.h"
 
 // How something follows a path of waypoints: it drives from one to the next and turns in an arc before it gets there.
 
@@ -202,7 +204,7 @@ int FUN_00448a17(struct sUnk05d40270* a, struct sUnk00449a5e* b, int c)
 {
 	float cut;
 	float speed;
-	float r;
+	float r = UNSET_FLOAT;
 	int loose;
 	float turn;
 	float t;
@@ -696,7 +698,7 @@ int FUN_00449eb6(struct sUnk05d40270* a, struct Vector3* b, float* c, float* d)
 			r = -1;
 		}
 		break;
-	case 0x80000000:
+	case (int) 0x80000000:
 		if (a->unk0x00 & 4) {
 			if (FUN_00449a5e(a, &p)) {
 				FUN_0044947a(a, &p);
@@ -714,6 +716,7 @@ int FUN_00449eb6(struct sUnk05d40270* a, struct Vector3* b, float* c, float* d)
 			r = -1;
 			break;
 		}
+		FALLTHROUGH;
 	case 0x20000000:
 	case 0x60000000:
 		r = FUN_004496d4(a, &p);

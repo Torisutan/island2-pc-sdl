@@ -75,8 +75,8 @@ static void ReadArticulation(struct Region* region, struct Chunk list)
 		count = (art.size - 8) / 12;
 	for (i = 0; i < count; i++) {
 		const unsigned char* link = art.data + 8 + i * 12;
-		int source = U16(link);
-		int target = U16(link + 4);
+		int source = (int) U16(link);
+		int target = (int) U16(link + 4);
 		int value = (int) U32(link + 8);
 
 		if (source == 0 && target == 0x206)
@@ -86,9 +86,9 @@ static void ReadArticulation(struct Region* region, struct Chunk list)
 		else if (source == 0 && target == 0x209)
 			region->release = value >> 16;
 		else if (source == 0 && target == 0x20a)
-			region->sustain = SILENCE * (1.0f - value / 65536.0f / 1000.0f);
+			region->sustain = SILENCE * (1.0f - (float) value / 65536.0f / 1000.0f);
 		else if (source == 0 && target == 4)
-			region->pan = value / 65536.0f / 1000.0f * 127.0f;
+			region->pan = (float) value / 65536.0f / 1000.0f * 127.0f;
 	}
 }
 
@@ -99,9 +99,9 @@ static void ReadTuning(struct Region* region, struct Chunk tuning)
 
 	if (tuning.size < 20)
 		return;
-	region->unityKey = U16(tuning.data + 4);
+	region->unityKey = (int) U16(tuning.data + 4);
 	region->fine = (short) U16(tuning.data + 6);
-	region->loudness = (int) U32(tuning.data + 8) / 655360.0f;
+	region->loudness = (float) ((int) U32(tuning.data + 8)) / 655360.0f;
 	region->loopLength = 0;
 	size = U32(tuning.data);
 	if (U32(tuning.data + 16) && size <= tuning.size && tuning.size - size >= 16) {
@@ -123,7 +123,7 @@ static int ReadWave(struct Region* region, struct Chunk wave)
 	rate = U32(format.data + 4);
 	if (rate < 1000 || rate > 192000)
 		return 0;
-	region->cents = (int) floor(1200.0 * log((double) rate / SYNTH_RATE) / log(2.0) + 0.5);
+	region->cents = (int) floor(1200.0 * log((double) rate / (double) SYNTH_RATE) / log(2.0) + 0.5);
 	ReadTuning(region, Find(wave, "wsmp"));
 	return 1;
 }
@@ -141,8 +141,8 @@ static int ReadRegion(struct Region* region, struct Chunk chunk, struct Chunk ar
 	if (header.size < 12 || link.size < 12 || pool.size < 8)
 		return 0;
 	memset(region, 0, sizeof(*region));
-	region->lowKey = U16(header.data);
-	region->highKey = U16(header.data + 2);
+	region->lowKey = (int) U16(header.data);
+	region->highKey = (int) U16(header.data + 2);
 	region->exclusive = !(U16(header.data + 8) & 1);
 	region->unityKey = 60;
 	index = U32(link.data + 8);
@@ -182,12 +182,12 @@ struct Instruments* InstrumentsLoad(unsigned char* file, unsigned int size)
 	pool = Find(dls, "ptbl");
 	waves = Find(dls, "wvpl");
 	list = Find(dls, "lins");
-	result->list = (struct Instrument*) calloc(Count(list, "ins ") + 1, sizeof(struct Instrument));
+	result->list = (struct Instrument*) calloc((size_t) (Count(list, "ins ") + 1), sizeof(struct Instrument));
 	for (rest = list; Next(&rest, name, &chunk);) {
 		if (Is(name, "ins "))
 			regions += Count(Find(chunk, "lrgn"), "rgn ");
 	}
-	result->regions = (struct Region*) calloc(regions + 1, sizeof(struct Region));
+	result->regions = (struct Region*) calloc((size_t) (regions + 1), sizeof(struct Region));
 	regions = 0;
 	for (rest = list; Next(&rest, name, &chunk);) {
 		struct Instrument* instrument = &result->list[result->count];
@@ -267,7 +267,7 @@ void SynthForget(struct Synth* synth, const struct Instruments* instruments)
 // The time of the DLS files in frames.
 static float Frames(int time)
 {
-	return time == NO_TIME ? 0.0f : (float) (pow(2.0, time / 1200.0) * SYNTH_RATE);
+	return time == NO_TIME ? 0.0f : (float) (pow(2.0, time / 1200.0) * (double) SYNTH_RATE);
 }
 
 static const struct Region* FindRegion(const struct SynthChannel* channel, int isDrum, int key)
@@ -386,10 +386,10 @@ static void Control(struct Synth* synth, int channel, int number, int value)
 
 	switch (number) {
 	case 0:
-		c->bank = (c->bank & 0x7f) | value << 8;
+		c->bank = (c->bank & 0x7f) | (unsigned int) (value << 8);
 		break;
 	case 32:
-		c->bank = (c->bank & 0x7f00) | value;
+		c->bank = (c->bank & 0x7f00) | (unsigned int) value;
 		break;
 	case 6:
 		if (c->parameter == 0)
@@ -455,7 +455,7 @@ void SynthEvent(struct Synth* synth, int channel, int status, int a, int b)
 		Control(synth, channel, a, b);
 		break;
 	case 0xc0:
-		synth->channels[channel].program = a;
+		synth->channels[channel].program = (unsigned int) a;
 		break;
 	case 0xe0:
 		synth->channels[channel].bend = (a | b << 7) - 8192;
@@ -465,14 +465,14 @@ void SynthEvent(struct Synth* synth, int channel, int status, int a, int b)
 
 static float Factor(float decibels)
 {
-	return decibels <= -SILENCE ? 0.0f : (float) pow(10.0, decibels / 20.0);
+	return decibels <= -SILENCE ? 0.0f : (float) pow(10.0, (double) decibels / 20.0);
 }
 
 static void Gain(const struct Synth* synth, const struct SynthVoice* voice, float* gain)
 {
 	const struct SynthChannel* channel = &synth->channels[voice->channel];
 	float loudness = voice->loudness + Decibels(channel->volume) + Decibels(channel->expression) + synth->volume - voice->fall;
-	float pan = channel->pan + voice->region->pan;
+	float pan = (float) channel->pan + voice->region->pan;
 	int side;
 
 	pan = pan < 0.0f ? 0.0f : pan > 127.0f ? 127.0f : pan;
@@ -480,7 +480,7 @@ static void Gain(const struct Synth* synth, const struct SynthVoice* voice, floa
 		float part = (side ? pan : 127.0f - pan) / 127.0f;
 
 		// Even the far side gets a little. This table lacks the rest beyond the tenths.
-		gain[side] = Factor(loudness + (part < 0.0032f ? -25.0f : (ceil(100.0 * log10(part)) / 10.0))) * voice->attack;
+		gain[side] = Factor((float) ((double) loudness + (part < 0.0032f ? (double) (-25.0f) : (ceil(100.0 * log10((double) part)) / 10.0)))) * voice->attack;
 	}
 }
 
@@ -493,15 +493,15 @@ static int Advance(struct SynthVoice* voice, int count)
 	if (voice->released) {
 		// From the volume that the attack had reached.
 		if (voice->attack < 1.0f) {
-			voice->fall = voice->attack > 0.0f ? (float) (-20.0 * log10(voice->attack)) : SILENCE;
+			voice->fall = voice->attack > 0.0f ? (float) (-20.0 * log10((double) voice->attack)) : SILENCE;
 			voice->attack = 1.0f;
 		}
 		release = Frames(region->release);
-		voice->fall += release < 1.0f ? SILENCE : SILENCE * count / release;
+		voice->fall += release < 1.0f ? SILENCE : SILENCE * (float) count / release;
 		return voice->fall < SILENCE;
 	}
 	if (voice->attack < 1.0f) {
-		voice->attack += voice->attackStep * count;
+		voice->attack += voice->attackStep * (float) count;
 		if (voice->attack >= 1.0f) {
 			voice->attack = 1.0f;
 			voice->fall = region->sustain;
@@ -549,7 +549,7 @@ static void MixVoice(struct Synth* synth, struct SynthVoice* voice, float* sum, 
 	goesOn = Advance(voice, count);
 	Gain(synth, voice, target);
 	for (side = 0; side < 2; side++)
-		change[side] = ((goesOn ? target[side] : 0.0f) - voice->gain[side]) / count;
+		change[side] = ((goesOn ? target[side] : 0.0f) - voice->gain[side]) / (float) count;
 	for (i = 0; i < count; i++) {
 		unsigned int at = (unsigned int) voice->at;
 		float a = Sample(region, at);

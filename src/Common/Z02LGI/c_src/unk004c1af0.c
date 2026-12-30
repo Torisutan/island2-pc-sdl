@@ -666,7 +666,7 @@ void FUN_004c4f19(void* a)
 	g_unk0x00975e44[362].unk0x60 &= ~2;
 	if (g_unk0x05d4a350 < 10) {
 		flag = 1;
-		for (loop = 0; loop < g_unk0x00975e40; loop++) {
+		for (loop = 0; loop < (unsigned int) g_unk0x00975e40; loop++) {
 			if (g_unk0x00975e44[loop].unk0x00[0] == 'P' && g_unk0x00975e44[loop].unk0x00[1] == 'A' && g_unk0x00975e44[loop].unk0x00[2] == 'G') {
 				FUN_0086d47c(&g_unk0x00975e44[loop]);
 				g_unk0x05d4a348 = 0;
@@ -678,7 +678,7 @@ void FUN_004c4f19(void* a)
 		}
 	}
 	else {
-		for (i = 0; i < g_unk0x00975e40; i++) {
+		for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 			if (g_unk0x00975e44[i].unk0x00[0] == 'P' && g_unk0x00975e44[i].unk0x00[1] == 'A' && g_unk0x00975e44[i].unk0x00[2] == 'G')
 				g_unk0x00975e44[i].unk0x60 &= ~2;
 		}

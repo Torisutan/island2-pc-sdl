@@ -48,7 +48,7 @@ unsigned char g_unk0x05d5171d;
 
 // Reports an error in the debugger.
 // Unproven: the unused local.
-inline void FUN_0081d1ce(HRESULT hr, char* file, int line)
+inline void FUN_0081d1ce(HRESULT hr, const char* file, int line)
 {
 	char text[256];
 	int i;
@@ -61,7 +61,7 @@ inline void FUN_0081d1ce(HRESULT hr, char* file, int line)
 
 // Plays the movie with this name from the folder of the game.
 // FUNCTION: ISLAND2 0x0081c670
-void FUN_0081c670(char* name)
+void FUN_0081c670(const char* name)
 {
 	char path[256];
 

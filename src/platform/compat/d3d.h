@@ -215,7 +215,7 @@ inline D3DVALUE SquareMagnitude(const D3DVECTOR& v)
 
 inline D3DVALUE Magnitude(const D3DVECTOR& v)
 {
-	return (D3DVALUE) sqrt(SquareMagnitude(v));
+	return (D3DVALUE) sqrt((double) SquareMagnitude(v));
 }
 
 inline D3DVECTOR CrossProduct(const D3DVECTOR& a, const D3DVECTOR& b)

@@ -7,7 +7,7 @@
 // An error and its name.
 struct sUnk0094c0a0 {
 	HRESULT unk0x00;
-	char* unk0x04;
+	const char* unk0x04;
 };
 
 // GLOBAL: ISLAND2 0x0094c0a0
@@ -46,7 +46,7 @@ extern unsigned char g_unk0x05d5171c;
 // GLOBAL: ISLAND2 0x05d5171d
 extern unsigned char g_unk0x05d5171d;
 
-void FUN_0081c670(char* name);
+void FUN_0081c670(const char* name);
 int FUN_0081c6d3(char* name, HWND window, int a);
 int FUN_0081c850(char* name);
 int FUN_0081cb45();
@@ -60,7 +60,7 @@ int FUN_0081d007();
 int FUN_0081d019();
 void FUN_0081d128();
 
-inline char* FUN_0081d180(HRESULT hr)
+inline const char* FUN_0081d180(HRESULT hr)
 {
 	int i = 0;
 

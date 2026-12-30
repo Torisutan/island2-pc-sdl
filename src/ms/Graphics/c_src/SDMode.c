@@ -735,7 +735,7 @@ int FUN_00409ba0(HWND window)
 	}
 	FUN_0041c050(formats);
 	if (!created) {
-		sprintf(text, "Deleting Primary %X\n", g_unk0x0097607c);
+		sprintf(text, "Deleting Primary %p\n", (void*) g_unk0x0097607c);
 		OutputDebugString(text);
 		SAFE_RELEASE(g_unk0x0097607c);
 		return 0;

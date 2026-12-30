@@ -199,7 +199,7 @@ static int messageCount;
 
 template <class T> static T* Array(int count)
 {
-	return (T*) calloc(count + 1, sizeof(T));
+	return (T*) calloc((size_t) (count + 1), sizeof(T));
 }
 
 // An array in the file: the size of an item, then the items. Returns how many there are.
@@ -208,7 +208,7 @@ static int Items(struct Chunk chunk, unsigned int smallest, unsigned int* size)
 	if (chunk.size < 4)
 		return 0;
 	*size = U32(chunk.data);
-	return *size < smallest ? 0 : (chunk.size - 4) / *size;
+	return *size < smallest ? 0 : (int) ((chunk.size - 4) / *size);
 }
 
 static unsigned char* ReadFrom(const char* folder, const char* name, unsigned int* size)
@@ -224,7 +224,7 @@ static unsigned char* ReadFrom(const char* folder, const char* name, unsigned in
 static int GridTime(const unsigned char* signature, int grid)
 {
 	int beat = 4 * BEAT / (signature[1] ? signature[1] : 256);
-	int grids = U16(signature + 2);
+	int grids = (int) U16(signature + 2);
 
 	if (!grids)
 		return 0;
@@ -233,7 +233,7 @@ static int GridTime(const unsigned char* signature, int grid)
 
 static int Measures(const unsigned char* signature, int count)
 {
-	return GridTime(signature, U16(signature + 2) * signature[0] * count);
+	return GridTime(signature, (int) (U16(signature + 2) * signature[0] * (unsigned int) count));
 }
 
 static void ReadPart(struct Part* part, struct Chunk chunk)
@@ -247,7 +247,7 @@ static void ReadPart(struct Part* part, struct Chunk chunk)
 	if (header.size < 153)
 		return;
 	memcpy(part->id, header.data + 132, 16);
-	part->length = Measures(header.data, U16(header.data + 148));
+	part->length = Measures(header.data, (int) U16(header.data + 148));
 	part->mode = header.data[150];
 	for (i = 0; i < 32; i++) {
 		// The upper bits are for the kinds of chords; without the others no chord allows the variation.
@@ -257,25 +257,25 @@ static void ReadPart(struct Part* part, struct Chunk chunk)
 	part->noteCount = Items(notes, 22, &size);
 	part->notes = Array<struct Note>(part->noteCount);
 	for (i = 0; i < part->noteCount; i++) {
-		const unsigned char* item = notes.data + 4 + i * size;
+		const unsigned char* item = notes.data + 4 + (unsigned int) i * size;
 		struct Note* note = &part->notes[i];
 
-		note->time = GridTime(header.data, U32(item)) + (short) U16(item + 12);
+		note->time = GridTime(header.data, (int) U32(item)) + (short) U16(item + 12);
 		note->variations = U32(item + 4);
-		note->length = U32(item + 8);
-		note->value = U16(item + 14);
+		note->length = (int) U32(item + 8);
+		note->value = (int) U16(item + 14);
 		note->velocity = item[16];
 		note->mode = item[21];
 	}
 	part->curveCount = Items(curves, 28, &size);
 	part->curves = Array<struct Curve>(part->curveCount);
 	for (i = 0; i < part->curveCount; i++) {
-		const unsigned char* item = curves.data + 4 + i * size;
+		const unsigned char* item = curves.data + 4 + (unsigned int) i * size;
 		struct Curve* curve = &part->curves[i];
 
-		curve->time = GridTime(header.data, U32(item)) + (short) U16(item + 16);
+		curve->time = GridTime(header.data, (int) U32(item)) + (short) U16(item + 16);
 		curve->variations = U32(item + 4);
-		curve->length = U32(item + 8);
+		curve->length = (int) U32(item + 8);
 		curve->from = (short) U16(item + 18);
 		curve->to = (short) U16(item + 20);
 		curve->type = item[24];
@@ -297,7 +297,7 @@ static void ReadPattern(struct Pattern* pattern, struct Chunk chunk, const struc
 		return;
 	pattern->lowGroove = header.data[4];
 	pattern->highGroove = header.data[5];
-	pattern->length = Measures(header.data, U16(header.data + 8));
+	pattern->length = Measures(header.data, (int) U16(header.data + 8));
 	while (Next(&chunk, name, &item)) {
 		if (!Is(name, "pref"))
 			continue;
@@ -309,7 +309,7 @@ static void ReadPattern(struct Pattern* pattern, struct Chunk chunk, const struc
 				struct PartUse* u = &pattern->uses[pattern->useCount++];
 
 				u->part = &style->parts[i];
-				u->channel = use.size >= 28 ? U32(use.data + 24) : U16(use.data + 16);
+				u->channel = use.size >= 28 ? (int) U32(use.data + 24) : (int) U16(use.data + 16);
 				u->lock = use.data[18];
 				u->level = use.data[19] & 31;
 				break;
@@ -379,7 +379,7 @@ static void ReadStyles(struct Segment* segment, struct Chunk list, const char* f
 		for (i = 0; i < sizeof(path) - 1 && i * 2 + 1 < file.size && U16(file.data + i * 2); i++)
 			path[i] = (char) U16(file.data + i * 2);
 		path[i] = '\0';
-		segment->styles[segment->styleCount].time = U32(time.data);
+		segment->styles[segment->styleCount].time = (int) U32(time.data);
 		segment->styles[segment->styleCount++].style = LoadStyle(segment, folder, path);
 	}
 }
@@ -405,7 +405,7 @@ static void ReadBands(struct Segment* segment, struct Chunk list)
 		if (header.size < 4)
 			continue;
 		segment->bandCount++;
-		band->time = U32(header.data);
+		band->time = (int) U32(header.data);
 		instruments = Find(Find(item, "DMBD"), "lbil");
 		band->items = Array<struct BandItem>(Count(instruments, "lbin"));
 		while (Next(&instruments, name, &instrument)) {
@@ -416,7 +416,7 @@ static void ReadBands(struct Segment* segment, struct Chunk list)
 				continue;
 			band->itemCount++;
 			to->patch = U32(bins.data);
-			to->channel = U32(bins.data + 24);
+			to->channel = (int) U32(bins.data + 24);
 			to->flags = U32(bins.data + 28);
 			to->pan = bins.data[32];
 			to->volume = bins.data[33];
@@ -444,7 +444,7 @@ static void ReadChords(struct Segment* segment, struct Chunk list)
 		if (size < 36 || size > item.size - 12)
 			continue;
 		segment->chordCount++;
-		chord->time = U32(item.data + 4 + 32);
+		chord->time = (int) U32(item.data + 4 + 32);
 		step = U32(item.data + 4 + size + 4);
 		for (i = 0; i < U32(item.data + 4 + size) && i < 4 && step >= 18 && step < 1000 && 12 + size + (i + 1) * step <= item.size; i++) {
 			const unsigned char* part = item.data + 12 + size + i * step;
@@ -469,12 +469,12 @@ static void ReadSequence(struct Segment* segment, struct Chunk chunk)
 	segment->noteCount = Items(list, 17, &size);
 	segment->notes = Array<struct SequenceNote>(segment->noteCount);
 	for (i = 0; i < segment->noteCount; i++) {
-		const unsigned char* item = list.data + 4 + i * size;
+		const unsigned char* item = list.data + 4 + (unsigned int) i * size;
 		struct SequenceNote* note = &segment->notes[i];
 
-		note->time = U32(item) + (short) U16(item + 12);
-		note->length = U32(item + 4);
-		note->channel = U32(item + 8);
+		note->time = (int) (U32(item) + (unsigned int) ((short) U16(item + 12)));
+		note->length = (int) U32(item + 4);
+		note->channel = (int) U32(item + 8);
 		note->status = item[14];
 		note->a = item[15];
 		note->b = item[16];
@@ -482,12 +482,12 @@ static void ReadSequence(struct Segment* segment, struct Chunk chunk)
 	segment->curveCount = Items(curves, 28, &size);
 	segment->curves = Array<struct Curve>(segment->curveCount);
 	for (i = 0; i < segment->curveCount; i++) {
-		const unsigned char* item = curves.data + 4 + i * size;
+		const unsigned char* item = curves.data + 4 + (unsigned int) i * size;
 		struct Curve* curve = &segment->curves[i];
 
-		curve->time = U32(item) + (short) U16(item + 16);
-		curve->length = U32(item + 4);
-		curve->channel = U32(item + 12);
+		curve->time = (int) (U32(item) + (unsigned int) ((short) U16(item + 16)));
+		curve->length = (int) U32(item + 4);
+		curve->channel = (int) U32(item + 12);
 		curve->from = (short) U16(item + 18);
 		curve->to = (short) U16(item + 20);
 		curve->type = item[24];
@@ -510,9 +510,9 @@ static void ReadTrack(struct Segment* segment, struct Chunk track, const char* f
 			count = Items(chunk, 12, &size);
 			segment->tempos = Array<struct Tempo>(count);
 			for (i = 0; i < count; i++) {
-				const unsigned char* item = chunk.data + 4 + i * size;
+				const unsigned char* item = chunk.data + 4 + (unsigned int) i * size;
 
-				segment->tempos[i].time = U32(item);
+				segment->tempos[i].time = (int) U32(item);
 				memcpy(&segment->tempos[i].beats, item + (size >= 16 ? 8 : 4), 8);
 				if (segment->tempos[i].beats >= 1.0 && segment->tempos[i].beats <= 1000.0)
 					segment->tempoCount++;
@@ -523,9 +523,9 @@ static void ReadTrack(struct Segment* segment, struct Chunk track, const char* f
 			segment->grooveCount = Items(chunk, 10, &size);
 			segment->grooves = Array<struct Groove>(segment->grooveCount);
 			for (i = 0; i < segment->grooveCount; i++) {
-				const unsigned char* item = chunk.data + 4 + i * size;
+				const unsigned char* item = chunk.data + 4 + (unsigned int) i * size;
 
-				segment->grooves[i].time = U32(item);
+				segment->grooves[i].time = (int) U32(item);
 				segment->grooves[i].level = item[8];
 				segment->grooves[i].range = item[9];
 			}
@@ -561,11 +561,11 @@ struct Segment* SegmentLoad(const char* folder, const char* name)
 		return NULL;
 	}
 	segment = Array<struct Segment>(1);
-	segment->repeats = U32(header.data);
-	segment->length = U32(header.data + 4);
-	segment->start = U32(header.data + 8);
-	segment->loopStart = U32(header.data + 12);
-	segment->loopEnd = U32(header.data + 16);
+	segment->repeats = (int) U32(header.data);
+	segment->length = (int) U32(header.data + 4);
+	segment->start = (int) U32(header.data + 8);
+	segment->loopStart = (int) U32(header.data + 12);
+	segment->loopEnd = (int) U32(header.data + 16);
 	if (segment->loopEnd <= 0 || segment->loopEnd > segment->length)
 		segment->loopEnd = segment->length;
 	if (segment->loopStart < 0 || segment->loopStart >= segment->loopEnd)
@@ -632,7 +632,7 @@ static void AddEvent(double time, int channel, int status, int a, int b)
 
 	if (eventCount == eventRoom) {
 		eventRoom = eventRoom ? eventRoom * 2 : 1024;
-		events = (struct Event*) realloc(events, eventRoom * sizeof(*events));
+		events = (struct Event*) realloc(events, (size_t) eventRoom * sizeof(*events));
 	}
 	for (i = eventCount++; i > 0 && IsBefore(&event, &events[(i - 1) / 2]); i = (i - 1) / 2)
 		events[i] = events[(i - 1) / 2];
@@ -695,11 +695,11 @@ static double Duration(int from, int to)
 	for (i = 0; i < current->tempoCount && current->tempos[i].time <= from; i++)
 		beats = current->tempos[i].beats;
 	for (; i < current->tempoCount && current->tempos[i].time < to; i++) {
-		frames += (current->tempos[i].time - from) * 60.0 * SYNTH_RATE / (beats * BEAT);
+		frames += (current->tempos[i].time - from) * 60.0 * (double) SYNTH_RATE / (beats * BEAT);
 		from = current->tempos[i].time;
 		beats = current->tempos[i].beats;
 	}
-	return frames + (to - from) * 60.0 * SYNTH_RATE / (beats * BEAT);
+	return frames + (to - from) * 60.0 * (double) SYNTH_RATE / (beats * BEAT);
 }
 
 static double TimeOf(int time)
@@ -1045,7 +1045,7 @@ static void NeedSynth()
 
 void PerformerPlay(struct Segment* segment)
 {
-	double start = played + AHEAD * SYNTH_RATE;
+	double start = played + AHEAD * (double) SYNTH_RATE;
 
 	NeedSynth();
 	CutEvents(start);
@@ -1099,7 +1099,7 @@ int PerformerMessage()
 	if (!messageCount)
 		return -1;
 	messageCount--;
-	memmove(messages, messages + 1, messageCount * sizeof(messages[0]));
+	memmove(messages, messages + 1, (size_t) messageCount * sizeof(messages[0]));
 	return message;
 }
 
@@ -1119,7 +1119,7 @@ void PerformerMix(float* sum, int count)
 	int frames;
 
 	NeedSynth();
-	Prepare(played + count + AHEAD * SYNTH_RATE);
+	Prepare(played + count + AHEAD * (double) SYNTH_RATE);
 	while (count > 0) {
 		while (eventCount && events[0].time < played + 1.0) {
 			struct Event event = TakeEvent();

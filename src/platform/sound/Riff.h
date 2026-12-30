@@ -11,7 +11,7 @@
 
 inline unsigned int U16(const unsigned char* bytes)
 {
-	return bytes[0] | bytes[1] << 8;
+	return (unsigned int) (bytes[0] | bytes[1] << 8);
 }
 
 inline unsigned int U32(const unsigned char* bytes)
@@ -95,9 +95,9 @@ inline unsigned char* ReadFile(const char* path, unsigned int* size)
 	length = ftell(file);
 	rewind(file);
 	if (length > 0)
-		data = (unsigned char*) malloc(length);
+		data = (unsigned char*) malloc((size_t) length);
 	if (data)
-		*size = (unsigned int) fread(data, 1, length, file);
+		*size = (unsigned int) fread(data, 1, (size_t) length, file);
 	fclose(file);
 	return data;
 }

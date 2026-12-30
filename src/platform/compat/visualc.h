@@ -9,13 +9,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <wctype.h>
+#ifndef _MSC_VER
 #include <strings.h>
 #include <unistd.h>
-#include <wctype.h>
 
+#undef __cdecl
 #define __cdecl
+#undef __stdcall
 #define __stdcall
 #define __int64 long long
+#endif
+static_assert(sizeof(sin(1.0f)) == sizeof(double), "math.h must not have functions for floats");
 // Of rand in src/platform/Random.cpp.
 #undef RAND_MAX
 #define RAND_MAX 0x7fff
@@ -33,6 +38,18 @@ inline void _assert(const char* text, const char* file, int line) { fprintf(stde
 #include <assert.h>
 #include <direct.h>
 #include <float.h>
+#endif
+
+#ifdef _MSC_VER
+// src/platform/windows64/Runtime.cpp and src/platform/Random.cpp. With the other compilers the linker puts them in the place of the usual ones.
+void* FilledMalloc(size_t size);
+void* FilledRealloc(void* old, size_t size);
+int OriginalRand();
+void OriginalSrand(unsigned int seed);
+#define malloc(size) FilledMalloc(size)
+#define realloc(old, size) FilledRealloc(old, size)
+#define rand() OriginalRand()
+#define srand(seed) OriginalSrand(seed)
 #endif
 
 // Macros in Visual C++, with the same answer for equal numbers.

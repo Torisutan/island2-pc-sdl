@@ -85,7 +85,7 @@ struct sUnk00405420 {
 };
 
 // GLOBAL: ISLAND2 0x0088fb6c
-extern char* g_unk0x0088fb6c;
+extern const char* g_unk0x0088fb6c;
 // The smallest mode that is used, and its bits per pixel.
 // GLOBAL: ISLAND2 0x0088fb70
 extern int g_unk0x0088fb70;

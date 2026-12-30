@@ -22,6 +22,7 @@
 #include "unk0042a870.h"
 #include "unk00440fe0.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\peptop.c"
@@ -106,7 +107,7 @@ int FUN_007cf234(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 next;
 	struct Vector3 step;
 	struct Vector3 start;
-	float yaw;
+	float yaw = UNSET_FLOAT;
 	struct sUnk00424c9c* cam;
 	struct Vector3 facing;
 	struct Vector3 hitPos;

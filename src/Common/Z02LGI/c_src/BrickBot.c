@@ -4,6 +4,7 @@
 #include "Common/Z02LGI/c_hdrs/BrickBot.h"
 #include "Common/Z02LGI/c_hdrs/StartCSM.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "compiler.h"
 #include "DrawHUD.h"
 #include "FileLayout.h"
 #include "Manager.h"
@@ -276,22 +277,27 @@ int FUN_004cbfd4(int a, struct sUnk004cb510* b)
 	case 13:
 	case 115:
 		if (b->unk0x18 == 1) {
+		FALLTHROUGH;
 	case 275:
 			return 141;
 		}
 		if (b->unk0x18 == 2) {
+		FALLTHROUGH;
 	case 141:
 			return 142;
 		}
+		FALLTHROUGH;
 	case 142:
 		return 275;
 	case 133:
 		return 291;
 	case 116:
 		if (b->unk0x18 == 1) {
+		FALLTHROUGH;
 	case 144:
 			return 145;
 		}
+		FALLTHROUGH;
 	case 145:
 		return 144;
 	}
@@ -817,6 +823,7 @@ int FUN_004cd241(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		else
 			break;
+		FALLTHROUGH;
 	case 0:
 		if (!pThis->unk0x1c)
 			pThis->unk0x1c = g_unk0x009ccb00;

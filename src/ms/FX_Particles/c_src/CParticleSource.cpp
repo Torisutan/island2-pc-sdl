@@ -16,6 +16,7 @@
 #include "unk00421f40.h"
 #include "unk00881810.h"
 #include "unk004391a0.h"
+#include "unset.h"
 #include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Particles\\c_src\\CParticleSource.cpp"
@@ -46,7 +47,7 @@ cUnk436d20::cUnk436d20()
 	unk0x002 = 0;
 	unk0x06c = NULL;
 	unk0x070 = NULL;
-	memset(&unk0x07c, 0, sizeof(unk0x07c));
+	memset((void*) &unk0x07c, 0, sizeof(unk0x07c));
 	g_unk0x05d2d190++;
 }
 
@@ -119,7 +120,7 @@ void cUnk436d20::FUN_00436fd0()
 {
 	struct sUnk00436bc0* p;
 	struct sUnk00436bc0* q;
-	class cUnk436970* app;
+	class cUnk436970* app = NULL;
 	struct sUnk0043bab0* emi;
 	class cUnk43b800* mov;
 	class cUnk436d20* splash;
@@ -397,7 +398,7 @@ void cUnk436d20::FUN_004380e0(struct sUnk00436bc0* a, class cUnk43b750* b)
 	struct Vector3 u;
 	float amount;
 	int wanted;
-	int count;
+	int count = UNSET_INT;
 	int i;
 
 	if (a->unk0x2f4 > FLT_EPSILON) {

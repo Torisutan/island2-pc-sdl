@@ -26,7 +26,7 @@ struct sUnk008deec0 g_unk0x008deec0[8] = {
 struct sUnk008deec0 g_unk0x05d4d928[8];
 
 // FUNCTION: ISLAND2 0x005d2eb0
-void FUN_005d2eb0(char* a)
+void FUN_005d2eb0(const char* a)
 {
 	int i;
 

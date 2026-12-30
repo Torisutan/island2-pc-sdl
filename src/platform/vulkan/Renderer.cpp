@@ -378,7 +378,7 @@ static const char* StartDevice()
 	info.enabledExtensionCount = 1;
 	info.ppEnabledExtensionNames = &extension;
 	if (vk.CreateDevice(card, &info, NULL, &device) != VK_SUCCESS) {
-		snprintf(problem, sizeof(problem), "the graphics card %s does not start with Vulkan", cardProperties.deviceName);
+		snprintf(problem, sizeof(problem), "the graphics card %.200s does not start with Vulkan", cardProperties.deviceName);
 		return problem;
 	}
 #define VULKAN_DEVICE(name) \
@@ -546,7 +546,7 @@ static struct Buffer* MakeBuffer(int size, VkBufferUsageFlags usage, VkMemoryPro
 	buffer->size = size;
 	memset(&info, 0, sizeof(info));
 	info.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
-	info.size = size;
+	info.size = (VkDeviceSize) size;
 	info.usage = usage;
 	Check(vk.CreateBuffer(device, &info, NULL, &buffer->buffer), "vkCreateBuffer");
 	vk.GetBufferMemoryRequirements(device, buffer->buffer, &needs);
@@ -701,8 +701,8 @@ static void DrawInto(struct RendererImage* target)
 	info.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
 	info.renderPass = renderPass;
 	info.framebuffer = target->framebuffer;
-	info.renderArea.extent.width = target->width;
-	info.renderArea.extent.height = target->height;
+	info.renderArea.extent.width = (uint32_t) target->width;
+	info.renderArea.extent.height = (uint32_t) target->height;
 	vk.CmdBeginRenderPass(list->commands, &info, VK_SUBPASS_CONTENTS_INLINE);
 	drawing = target;
 }
@@ -898,8 +898,8 @@ static VkImage MakeImage(int width, int height, VkFormat format, VkImageUsageFla
 	info.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
 	info.imageType = VK_IMAGE_TYPE_2D;
 	info.format = format;
-	info.extent.width = width;
-	info.extent.height = height;
+	info.extent.width = (uint32_t) width;
+	info.extent.height = (uint32_t) height;
 	info.extent.depth = 1;
 	info.mipLevels = info.arrayLayers = 1;
 	info.samples = VK_SAMPLE_COUNT_1_BIT;
@@ -956,8 +956,8 @@ static struct RendererImage* CreateImage(int width, int height, int isTarget)
 		info.renderPass = renderPass;
 		info.attachmentCount = 2;
 		info.pAttachments = views;
-		info.width = width;
-		info.height = height;
+		info.width = (uint32_t) width;
+		info.height = (uint32_t) height;
 		info.layers = 1;
 		Check(vk.CreateFramebuffer(device, &info, NULL, &image->framebuffer), "vkCreateFramebuffer");
 	}
@@ -988,11 +988,11 @@ static void SendIfMuch()
 static void DescribeCopy(const struct RendererImage* image, int place, VkBufferImageCopy* copy)
 {
 	memset(copy, 0, sizeof(*copy));
-	copy->bufferOffset = place;
+	copy->bufferOffset = (VkDeviceSize) place;
 	copy->imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
 	copy->imageSubresource.layerCount = 1;
-	copy->imageExtent.width = image->width;
-	copy->imageExtent.height = image->height;
+	copy->imageExtent.width = (uint32_t) image->width;
+	copy->imageExtent.height = (uint32_t) image->height;
 	copy->imageExtent.depth = 1;
 }
 
@@ -1003,7 +1003,7 @@ static void WriteImage(struct RendererImage* image, const unsigned char* pixels)
 	int place;
 
 	SendIfMuch();
-	memcpy(Take(size, 16, &place), pixels, size);
+	memcpy(Take(size, 16, &place), pixels, (size_t) size);
 	DescribeCopy(image, place, &copy);
 	Move(image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
 	vk.CmdCopyBufferToImage(list->commands, list->buffers->buffer, image->image, image->layout, 1, &copy);
@@ -1028,7 +1028,7 @@ static void ReadImage(struct RendererImage* image, unsigned char* pixels)
 	vk.CmdPipelineBarrier(list->commands, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_HOST_BIT, 0, 1, &barrier, 0, NULL, 0, NULL);
 	Send(0, 0);
 	Check(vk.WaitForFences(device, 1, &done, VK_TRUE, UINT64_MAX), "vkWaitForFences");
-	memcpy(pixels, buffer->data, size);
+	memcpy(pixels, buffer->data, (size_t) size);
 	vk.DestroyBuffer(device, buffer->buffer, NULL);
 	vk.FreeMemory(device, buffer->memory, NULL);
 	free(buffer);
@@ -1037,10 +1037,10 @@ static void ReadImage(struct RendererImage* image, unsigned char* pixels)
 
 static void SplitColor(float* parts, unsigned int color)
 {
-	parts[0] = (color >> 16 & 0xff) / 255.0f;
-	parts[1] = (color >> 8 & 0xff) / 255.0f;
-	parts[2] = (color & 0xff) / 255.0f;
-	parts[3] = (color >> 24) / 255.0f;
+	parts[0] = (float) (color >> 16 & 0xff) / 255.0f;
+	parts[1] = (float) (color >> 8 & 0xff) / 255.0f;
+	parts[2] = (float) (color & 0xff) / 255.0f;
+	parts[3] = (float) (color >> 24) / 255.0f;
 }
 
 static void Clear(struct RendererImage* target, int clearColor, unsigned int color, int clearDepth, float depth)
@@ -1061,11 +1061,11 @@ static void Clear(struct RendererImage* target, int clearColor, unsigned int col
 	if (!count)
 		return;
 	memset(&rect, 0, sizeof(rect));
-	rect.rect.extent.width = target->width;
-	rect.rect.extent.height = target->height;
+	rect.rect.extent.width = (uint32_t) target->width;
+	rect.rect.extent.height = (uint32_t) target->height;
 	rect.layerCount = 1;
 	DrawInto(target);
-	vk.CmdClearAttachments(list->commands, count, clears, 1, &rect);
+	vk.CmdClearAttachments(list->commands, (uint32_t) count, clears, 1, &rect);
 }
 
 static VkBlendFactor BlendFactor(int factor)
@@ -1080,10 +1080,10 @@ static VkBlendFactor BlendFactor(int factor)
 // What a vertex does not have comes from the second buffer, which has the same for all.
 static void DescribePart(VkVertexInputAttributeDescription* part, int location, VkFormat format, int place, int otherwise)
 {
-	part->location = location;
+	part->location = (uint32_t) location;
 	part->binding = place < 0;
 	part->format = format;
-	part->offset = place < 0 ? otherwise : place;
+	part->offset = place < 0 ? (uint32_t) otherwise : (uint32_t) place;
 }
 
 static VkPipeline MakePipeline(const struct Way* way)
@@ -1114,7 +1114,7 @@ static VkPipeline MakePipeline(const struct Way* way)
 	stages[1].module = pixelModule;
 	stages[0].pName = stages[1].pName = "main";
 	memset(bindings, 0, sizeof(bindings));
-	bindings[0].stride = way->size;
+	bindings[0].stride = (uint32_t) way->size;
 	bindings[1].binding = 1;
 	DescribePart(&parts[0], 0, way->onScreen ? VK_FORMAT_R32G32B32A32_SFLOAT : VK_FORMAT_R32G32B32_SFLOAT, 0, 0);
 	DescribePart(&parts[1], 1, VK_FORMAT_R32G32B32_SFLOAT, way->normal, 0);
@@ -1202,7 +1202,7 @@ static VkPipeline FindPipeline(const struct RendererState* state, int kind, cons
 	way.depthFunction = state->depthFunction;
 	way.cull = state->cull;
 	for (i = 0; i < sizeof(way) / sizeof(int); i++)
-		sum = sum * 31 + ((const int*) &way)[i];
+		sum = sum * 31 + (unsigned int) (((const int*) &way)[i]);
 	sum = (sum ^ sum >> 8 ^ sum >> 16) % NUM_WAYS;
 	for (found = pipelines[sum]; found; found = found->next) {
 		if (!memcmp(&found->way, &way, sizeof(way)))
@@ -1241,7 +1241,7 @@ static void Apply(struct RendererImage* target, const struct RendererState* stat
 	constants.size[0] = (float) target->width;
 	constants.size[1] = (float) target->height;
 	constants.depthSteps = (state->maxZ - state->minZ) * 16777216.0f;
-	constants.alphaReference = state->alphaReference / 255.0f;
+	constants.alphaReference = (float) state->alphaReference / 255.0f;
 	constants.fogStart = state->fogStart;
 	constants.fogEnd = state->fogEnd;
 	constants.onScreen = state->onScreen;
@@ -1252,7 +1252,7 @@ static void Apply(struct RendererImage* target, const struct RendererState* stat
 	constants.fog = state->fog;
 	constants.alphaFunction = state->alphaTest ? state->alphaFunction : 8;
 	memcpy(Take(sizeof(constants), (int) cardProperties.limits.minUniformBufferOffsetAlignment, &place), &constants, sizeof(constants));
-	offset = place;
+	offset = (uint32_t) place;
 	sets[0] = list->buffers->set;
 	sets[1] = texture->set;
 	sets[2] = samplerSets[SamplerNumber(state->linearMin, state->linearMag, state->wrapU, state->wrapV)];
@@ -1264,8 +1264,8 @@ static void Apply(struct RendererImage* target, const struct RendererState* stat
 	viewport.maxDepth = state->maxZ;
 	vk.CmdSetViewport(list->commands, 0, 1, &viewport);
 	memset(&scissor, 0, sizeof(scissor));
-	scissor.extent.width = target->width;
-	scissor.extent.height = target->height;
+	scissor.extent.width = (uint32_t) target->width;
+	scissor.extent.height = (uint32_t) target->height;
 	vk.CmdSetScissor(list->commands, 0, 1, &scissor);
 	memcpy(&current, state, sizeof(current));
 	currentTarget = target;
@@ -1295,19 +1295,19 @@ static void Draw(struct RendererImage* target, const struct RendererState* state
 	if (pipeline != currentPipeline)
 		vk.CmdBindPipeline(list->commands, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
 	currentPipeline = pipeline;
-	memcpy(Take(vertices->count * vertices->size, 4, &place), vertices->data, vertices->count * vertices->size);
+	memcpy(Take(vertices->count * vertices->size, 4, &place), vertices->data, (size_t) (vertices->count * vertices->size));
 	buffers[0] = list->buffers->buffer;
 	buffers[1] = missing->buffer;
-	offsets[0] = place;
+	offsets[0] = (VkDeviceSize) place;
 	offsets[1] = 0;
 	vk.CmdBindVertexBuffers(list->commands, 0, 2, buffers, offsets);
 	if (indices) {
-		memcpy(Take(numIndices * sizeof(*indices), 4, &place), indices, numIndices * sizeof(*indices));
-		vk.CmdBindIndexBuffer(list->commands, list->buffers->buffer, place, VK_INDEX_TYPE_UINT16);
-		vk.CmdDrawIndexed(list->commands, numIndices, 1, 0, 0, 0);
+		memcpy(Take((int) ((size_t) numIndices * sizeof(*indices)), 4, &place), indices, (size_t) numIndices * sizeof(*indices));
+		vk.CmdBindIndexBuffer(list->commands, list->buffers->buffer, (VkDeviceSize) place, VK_INDEX_TYPE_UINT16);
+		vk.CmdDrawIndexed(list->commands, (uint32_t) numIndices, 1, 0, 0, 0);
 	}
 	else
-		vk.CmdDraw(list->commands, vertices->count, 1, 0, 0);
+		vk.CmdDraw(list->commands, (uint32_t) vertices->count, 1, 0, 0);
 }
 
 static VkPresentModeKHR ChoosePresentMode()
@@ -1357,8 +1357,8 @@ static int MakeScreen(int windowWidth, int windowHeight)
 	info.imageExtent = can.currentExtent;
 	if (can.currentExtent.width == 0xffffffff) {
 		// The window gets the size of the images.
-		info.imageExtent.width = windowWidth;
-		info.imageExtent.height = windowHeight;
+		info.imageExtent.width = (uint32_t) windowWidth;
+		info.imageExtent.height = (uint32_t) windowHeight;
 	}
 	if (!info.imageExtent.width || !info.imageExtent.height)
 		return 0;
@@ -1381,15 +1381,15 @@ static int MakeScreen(int windowWidth, int windowHeight)
 	Check(result, "vkCreateSwapchainKHR");
 	Check(vk.GetSwapchainImagesKHR(device, screen.swapchain, &count, NULL), "vkGetSwapchainImagesKHR");
 	if (count > MAX_SHOWN)
-		Fail("too many images for the window", count);
+		Fail("too many images for the window", (int) count);
 	Check(vk.GetSwapchainImagesKHR(device, screen.swapchain, &count, screen.images), "vkGetSwapchainImagesKHR");
 	memset(&semaphore, 0, sizeof(semaphore));
 	semaphore.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
 	for (i = 0; i < count; i++)
 		Check(vk.CreateSemaphore(device, &semaphore, NULL, &screen.finished[i]), "vkCreateSemaphore");
 	screen.count = count;
-	screen.width = info.imageExtent.width;
-	screen.height = info.imageExtent.height;
+	screen.width = (int) info.imageExtent.width;
+	screen.height = (int) info.imageExtent.height;
 	screen.windowWidth = windowWidth;
 	screen.windowHeight = windowHeight;
 	return 1;
@@ -1413,7 +1413,7 @@ static int GetScreenImage()
 		}
 		result = vk.AcquireNextImageKHR(device, screen.swapchain, UINT64_MAX, list->received, 0, &index);
 		if (result == VK_SUCCESS || result == VK_SUBOPTIMAL_KHR)
-			return index;
+			return (int) index;
 		if (result != VK_ERROR_OUT_OF_DATE_KHR)
 			Check(result, "vkAcquireNextImageKHR");
 		screen.windowWidth = 0;
@@ -1430,7 +1430,7 @@ static void Show(struct RendererImage* image)
 	VkPresentInfoKHR info;
 	VkSemaphore finished;
 	VkResult result;
-	uint32_t number = index;
+	uint32_t number = (uint32_t) index;
 	int left;
 	int top;
 	int width;

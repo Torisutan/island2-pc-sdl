@@ -237,7 +237,7 @@ void FUN_006e1ecb()
 }
 
 // FUNCTION: ISLAND2 0x006e1f08
-void FUN_006e1f08(char* a)
+void FUN_006e1f08(const char* a)
 {
 	int endTex;
 	int* texList;

@@ -50,8 +50,8 @@ struct sUnk00970b28 {
 };
 
 struct sUnk00970a70 {
-	char* unk0x00; // name of a sound
-	char* unk0x04; // name of its text
+	const char* unk0x00; // name of a sound
+	const char* unk0x04; // name of its text
 };
 
 // GLOBAL: ISLAND2 0x009706a0
@@ -461,9 +461,9 @@ int g_unk0x05de1c88;
 int FUN_0086baa0(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 {
 	if (c == 0 && a->unk0x08 > 0) {
-		sprintf(b->unk0x00, a->unk0x64[a->unk0x24[a->unk0x08 - 1].unk0x00].unk0x08->unk0x00);
+		sprintf(b->unk0x00, "%s", a->unk0x64[a->unk0x24[a->unk0x08 - 1].unk0x00].unk0x08->unk0x00);
 		if (!stricmp(b->unk0x00, "!PAUSE"))
-			sprintf(b->unk0x00, a->unk0x64[a->unk0x24[a->unk0x08 - 1].unk0x00].unk0x08[a->unk0x24[a->unk0x08 - 1].unk0x04].unk0x00);
+			sprintf(b->unk0x00, "%s", a->unk0x64[a->unk0x24[a->unk0x08 - 1].unk0x00].unk0x08[a->unk0x24[a->unk0x08 - 1].unk0x04].unk0x00);
 	}
 	return -1;
 }
@@ -481,7 +481,7 @@ int FUN_0086bb2e(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 		b->unk0x48 = 32;
 	}
 	else {
-		sprintf(b->unk0x00, FUN_00414b24(c - 1, a->unk0x70));
+		sprintf(b->unk0x00, "%s", FUN_00414b24(c - 1, a->unk0x70));
 		b->unk0x40 = 9;
 		b->unk0x48 = 0;
 	}
@@ -501,7 +501,7 @@ int FUN_0086bbb3(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 		b->unk0x48 = 32;
 	}
 	else {
-		sprintf(b->unk0x00, FUN_00414b24(c - 1, a->unk0x70));
+		sprintf(b->unk0x00, "%s", FUN_00414b24(c - 1, a->unk0x70));
 		b->unk0x40 = 4;
 		b->unk0x48 = 0;
 	}
@@ -550,7 +550,7 @@ int FUN_0086bcf7(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 	key = FUN_00420142(d);
 	b->unk0x44 = key->unk0x24;
 	b->unk0x48 = key->unk0x20;
-	sprintf(b->unk0x00, key->unk0x00);
+	sprintf(b->unk0x00, "%s", key->unk0x00);
 	return g_unk0x009706a8 - d - 1;
 }
 
@@ -576,7 +576,7 @@ int FUN_0086bd92(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 	if (d == -1)
 		return -1;
 	text = FUN_004217a0(a->unk0x70, g_unk0x00970a70[d].unk0x04);
-	sprintf(b->unk0x00, text);
+	sprintf(b->unk0x00, "%s", text);
 	b->unk0x44 = (intptr_t) g_unk0x00970a70[d].unk0x00;
 	return g_unk0x00970b24 - d - 1;
 }
@@ -588,7 +588,7 @@ int FUN_0086bded(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 
 	if (d == -1)
 		return -1;
-	sprintf(b->unk0x00, g_unk0x009706b0[d].unk0x00);
+	sprintf(b->unk0x00, "%s", g_unk0x009706b0[d].unk0x00);
 	if (g_unk0x009706b0[d].unk0x28 == -1) {
 		b->unk0x48 = g_unk0x009706b0[d].unk0x24;
 		if (d == 1 && (FUN_00411495(88) < 7 || FUN_00411495(88) > 10))
@@ -612,7 +612,7 @@ int FUN_0086bee7(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 
 	if (d == -1)
 		return -1;
-	sprintf(b->unk0x00, g_unk0x00970b28[d].unk0x00);
+	sprintf(b->unk0x00, "%s", g_unk0x00970b28[d].unk0x00);
 	b->unk0x48 = g_unk0x00970b28[d].unk0x24;
 	return count - d - 1;
 }
@@ -624,7 +624,7 @@ int FUN_0086bf34(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 
 	if (d == -1)
 		return -1;
-	sprintf(b->unk0x00, g_unk0x00971188[d].unk0x00);
+	sprintf(b->unk0x00, "%s", g_unk0x00971188[d].unk0x00);
 	b->unk0x48 = g_unk0x00971188[d].unk0x24;
 	return count - d - 1;
 }
@@ -668,7 +668,7 @@ void FUN_0086c017()
 }
 
 // FUNCTION: ISLAND2 0x0086c026
-int FUN_0086c026(char* a)
+int FUN_0086c026(const char* a)
 {
 	int first = FUN_0042b6c0();
 	int list;
@@ -708,7 +708,7 @@ void FUN_0086c163()
 	FUN_004216f7(g_unk0x00974450.unk0x70);
 	FUN_004216f7(g_unk0x009cc4e8);
 	FUN_004216f7(g_unk0x009cc4ec);
-	g_unk0x009cc4e8 = g_unk0x009cc4e8 = g_unk0x00974450.unk0x70 = NULL;
+	g_unk0x009cc4e8 = g_unk0x00974450.unk0x70 = NULL;
 }
 
 // Unused space: 4 bytes, here dummy2.

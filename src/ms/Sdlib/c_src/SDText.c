@@ -41,7 +41,7 @@ struct sUnk00421226* FUN_00421190(struct sUnk00421226* a, int b, int c)
 }
 
 // FUNCTION: ISLAND2 0x00421226
-struct sUnk00421226* FUN_00421226(char* name)
+struct sUnk00421226* FUN_00421226(const char* name)
 {
 	struct sUnk00421226* result;
 	int fsize;
@@ -59,7 +59,7 @@ struct sUnk00421226* FUN_00421226(char* name)
 		sprintf(path, "%s%s", name, ".txt");
 	else
 		sprintf(path, "%s", name);
-	fsize = FUN_00423cec((unsigned char*) path);
+	fsize = FUN_00423cec((const unsigned char*) path);
 	if (fsize > 0) {
 		if (result) {
 			data = result->unk0x0c;
@@ -74,7 +74,7 @@ struct sUnk00421226* FUN_00421226(char* name)
 			length = fsize;
 			total = 0;
 			state = 0;
-			fh = FUN_00423bb7((unsigned char*) path);
+			fh = FUN_00423bb7((const unsigned char*) path);
 			if (fh) {
 				if (FUN_00423da0(fh, data, fsize)) {
 					while (length-- > 0) {
@@ -220,7 +220,7 @@ int FUN_00421758(struct sUnk00421226* a, int b, char* c, ...)
 }
 
 // Editions for other languages have another name for one of the messages. Returns 0 if the texts do not have that either.
-static char* OtherName(struct sUnk00421226* a, char* b)
+static char* OtherName(struct sUnk00421226* a, const char* b)
 {
 	char* text;
 
@@ -232,15 +232,15 @@ static char* OtherName(struct sUnk00421226* a, char* b)
 
 // Finds the text of the message b, or b itself if there is none.
 // FUNCTION: ISLAND2 0x004217a0
-char* FUN_004217a0(struct sUnk00421226* a, char* b)
+char* FUN_004217a0(struct sUnk00421226* a, const char* b)
 {
-	unsigned char* p;
+	const unsigned char* p;
 	int diff;
 	char** list;
 	int count;
 	int middle;
 
-	p = (unsigned char*) b;
+	p = (const unsigned char*) b;
 	if (a) {
 		count = a->unk0x00;
 		list = a->unk0x10;
@@ -249,8 +249,8 @@ char* FUN_004217a0(struct sUnk00421226* a, char* b)
 			if (!list[middle]) {
 				if (OtherName(a, b))
 					return OtherName(a, b);
-				g_unk0x009ce1a4 = (char*) p;
-				return (char*) p;
+				g_unk0x009ce1a4 = const_cast<char*>((const char*) p);
+				return g_unk0x009ce1a4;
 			}
 			diff = strcmp(list[middle], b);
 			if (diff) {
@@ -264,19 +264,19 @@ char* FUN_004217a0(struct sUnk00421226* a, char* b)
 				p = (unsigned char*) list[middle];
 				while (*p++ >= ' ')
 					;
-				g_unk0x009ce1a4 = (char*) p;
-				return (char*) p + 4;
+				g_unk0x009ce1a4 = const_cast<char*>((const char*) p);
+				return g_unk0x009ce1a4 + 4;
 			}
 		} while (count >= 0);
 		if (OtherName(a, b))
 			return OtherName(a, b);
 	}
-	g_unk0x009ce1a4 = (char*) p;
-	return (char*) p;
+	g_unk0x009ce1a4 = const_cast<char*>((const char*) p);
+	return g_unk0x009ce1a4;
 }
 
 // FUNCTION: ISLAND2 0x00421888
-char* FUN_00421888(struct sUnk00421226* a, char* b, ...)
+char* FUN_00421888(struct sUnk00421226* a, const char* b, ...)
 {
 	va_list args;
 	char* str;
@@ -294,7 +294,7 @@ static char* SkipSize(char* p, unsigned char sign)
 }
 
 // FUNCTION: ISLAND2 0x004218b9
-char* FUN_004218b9(struct sUnk00421226* a, char* b, va_list c)
+char* FUN_004218b9(struct sUnk00421226* a, const char* b, va_list c)
 {
 	char* dest = g_unk0x009cdda4;
 	char* pStr;
@@ -348,7 +348,7 @@ char* FUN_004218b9(struct sUnk00421226* a, char* b, va_list c)
 }
 
 // FUNCTION: ISLAND2 0x00421ad5
-void FUN_00421ad5(va_list a, char* b, char** c, char d, char e)
+void FUN_00421ad5(va_list a, const char* b, char** c, char d, char e)
 {
 	int skipped;
 
@@ -396,7 +396,7 @@ void FUN_00421b8c(int a, int b, float c, float d, int e, char* f)
 }
 
 // FUNCTION: ISLAND2 0x00421c4d
-char* FUN_00421c4d(struct sUnk00421226* a, char* b, int* c)
+char* FUN_00421c4d(struct sUnk00421226* a, const char* b, int* c)
 {
 	char* str;
 	char buf[5];
@@ -415,7 +415,7 @@ char* FUN_00421c4d(struct sUnk00421226* a, char* b, int* c)
 
 // Draws a message in lines of at most h characters.
 // FUNCTION: ISLAND2 0x00421cc4
-void FUN_00421cc4(struct sUnk00421226* a, int b, char* c, unsigned char d, unsigned char e, unsigned short f, unsigned short g, unsigned char h)
+void FUN_00421cc4(struct sUnk00421226* a, int b, const char* c, unsigned char d, unsigned char e, unsigned short f, unsigned short g, unsigned char h)
 {
 	unsigned short idx;
 	unsigned char finished;
@@ -427,8 +427,9 @@ void FUN_00421cc4(struct sUnk00421226* a, int b, char* c, unsigned char d, unsig
 
 	if (b == 1)
 		h = (unsigned char) (int) (h * g_lineScale);
+	// It cuts the text itself. Those that come without a table are in memory of the caller.
 	if (!a)
-		str = c;
+		str = const_cast<char*>(c);
 	else
 		str = FUN_00421888(a, c);
 	len = strlen(str);

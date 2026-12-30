@@ -1,6 +1,7 @@
 #ifndef BKDCMON_Z08BKD_H
 #define BKDCMON_Z08BKD_H
 
+#include "compiler.h"
 #include "unk00401a20.h"
 
 struct sUnk00428ab0;
@@ -94,7 +95,7 @@ float FUN_00520fc2();
 int FUN_00520fcd(int a);
 int FUN_0052102d(float a, float b, float* c, float* d);
 float FUN_00521134(float a);
-void FUN_00521178(char* a, ...);
+void FUN_00521178(char* a, ...) LIKE_PRINTF(1, 2);
 void FUN_005211eb(int a, struct Vector3* b, int c, int* d);
 void FUN_005212aa();
 void FUN_00521366();

@@ -188,7 +188,7 @@ int FUN_00412de7(int a)
 	memcpy(pos, &mark, numBytes);
 	ADVANCE(pos, offset);
 
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x08) {
 			numBytes = sizeof(g_unk0x00975e44[i].unk0x00);
 			memcpy(pos, g_unk0x00975e44[i].unk0x00, numBytes);
@@ -224,7 +224,7 @@ int FUN_00412de7(int a)
 	memcpy(pos, &mark, numBytes);
 	ADVANCE(pos, offset);
 
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		pInfo = g_unk0x00975e44[i].unk0x5c;
 		if (!pInfo)
 			continue;
@@ -329,7 +329,7 @@ struct sUnk00401b8e* FUN_00413999(char* name)
 
 	if (!*name)
 		return 0;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		match = 1;
 		for (j = 0; j < 4; j++) {
 			if (name[j] != g_unk0x00975e44[i].unk0x00[j]) {
@@ -704,7 +704,7 @@ int FUN_00414944(int a, int* b, int* c, int* d)
 // The text for the save a in the menu.
 // Unused space: 12 bytes, here n, i and idx.
 // FUNCTION: ISLAND2 0x00414b24
-char* FUN_00414b24(int a, struct sUnk00421226* b)
+const char* FUN_00414b24(int a, struct sUnk00421226* b)
 {
 	// Three locals are unused: the frame has room for four.
 	int n;
@@ -715,8 +715,8 @@ char* FUN_00414b24(int a, struct sUnk00421226* b)
 	if (!g_unk0x009cc162)
 		FUN_004148d5();
 	if (g_unk0x0097a36c[a].unk0x00 == -1)
-		return (char*) (IsEnglishEdition() ? "<unused>" : "<-------->");
-	sprintf(g_unk0x009cc058, g_unk0x008993ac[g_unk0x0097a36c[a].unk0x08]);
+		return IsEnglishEdition() ? "<unused>" : "<-------->";
+	sprintf(g_unk0x009cc058, "%s", g_unk0x008993ac[g_unk0x0097a36c[a].unk0x08]);
 	str = FUN_00421888(b, g_unk0x009cc058);
 	sprintf(g_unk0x009cc058, "%s", str);
 	return g_unk0x009cc058;

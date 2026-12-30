@@ -1548,7 +1548,7 @@ void FUN_007fbc8f()
 {
 	g_unk0x00975e40 = 56;
 	g_unk0x00975e44 = (struct sUnk00401b8e*) FUN_0041c028(56 * sizeof(struct sUnk00401b8e), 1, FILE_NAME, 5606);
-	if (g_unk0x00975e40 != g_unk0x00975e48) {
+	if ((unsigned int) g_unk0x00975e40 != g_unk0x00975e48) {
 	}
 	memset(g_unk0x00975e44, 0, 56 * sizeof(struct sUnk00401b8e));
 	g_unk0x00975e48 = 56;

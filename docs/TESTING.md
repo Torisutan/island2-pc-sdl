@@ -62,8 +62,24 @@ A test shows only the frames that it takes pictures of, and those are read befor
     cmake --preset linux-sanitize && cmake --build --preset linux-sanitize
     ISLAND2_GAME=<folder> ISLAND2_BUILD=build/linux-sanitize TEST_OUTPUT=build/tests-linux tools/test.sh
 
-That build looks for wrong uses of memory and undefined behaviour. It goes on after a report; the reports are in files `sanitizer.<number>` in the output
-folder, whatever the test itself says.
+That build looks for wrong uses of memory and undefined behaviour with everything that Clang can check: also numbers that become too large, division of
+floats by zero, floats that do not fit into an int, addresses that are not aligned, and variables of functions that have ended. It goes on after a report, so that
+one run finds them all, but `tools/test.sh` and `tools/zones.sh` fail if there is one. The reports are in files `sanitizer.<number>` in the output folder;
+`tools/sanitizer.py <folder>` counts them by their place in the sources. Memory that is never given back is not reported: the game leaves that to the end of the program.
+
+Neither the sanitizers nor the compilers see every variable that is read before it is set, such as a struct that a function fills in only in part. Two builds that fill
+all variables of functions differently show them: `cmake --preset linux-clang -B build/fill-zero -DCMAKE_CXX_FLAGS=-ftrivial-auto-var-init=zero`, the same with `pattern`,
+and then `tools/test.sh` and `tools/zones.sh` with both. Their logs have to be the same as those of the usual build.
+
+## Strict compilers
+
+Every build has the strict warnings of its compiler, as errors (`cmake/Strict.cmake`, off with `-DISLAND2_STRICT=OFF`): Clang and GCC on Linux
+(`linux-clang`, `linux-gcc`) and Clang for both Windows programs. Our own code in `src/platform` has all of them. The decompiled code goes without those that
+would change its look for no gain:
+
+- Conversions between numbers, and variables that are not used: the original is full of them. The sanitizers look at the numbers while the game runs.
+- Alignment of pointers and the sizes of texts: the sanitizers look at both.
+- Warnings about mistakes of the original that stay as they are ([BUGS.md](BUGS.md)).
 
 ## Sound
 

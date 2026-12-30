@@ -1,5 +1,6 @@
 #include <windows.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z16PYA/c_hdrs/GameLoop.h"
@@ -109,6 +110,7 @@ int FUN_0062ec00()
 		case 6:
 			FUN_004410d2();
 			FUN_0041abfe(&g_unk0x00975e44[0], g_unk0x00975e40);
+			FALLTHROUGH;
 		default:
 			FUN_0062ebb1(&camMatrix);
 			switch (zoneState) {

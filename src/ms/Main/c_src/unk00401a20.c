@@ -74,7 +74,7 @@ int FUN_00401af9(HWND hList)
 {
 	char* end;
 	int item;
-	char buf[100];
+	char buf[100] = "00000";
 	int len;
 
 	item = SendMessage(hList, LB_GETCURSEL, 0, 0);
@@ -257,8 +257,8 @@ void FUN_004024a1(HWND dialog)
 	UINT i;
 	int wanted;
 	int pepIndex = UNSET_INT;
-	char* ai_text;
-	char* visible;
+	const char* ai_text;
+	const char* visible;
 	struct sUnk00401b8e* pActor;
 	char buf[98];
 	char num[10];
@@ -268,7 +268,7 @@ void FUN_004024a1(HWND dialog)
 	hList = GetDlgItem(dialog, 1057);
 	wanted = g_unk0x0088f110;
 	SendMessage(hList, LB_RESETCONTENT, 0, 0);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		pActor = &g_unk0x00975e44[i];
 		if (pActor->unk0x60 & 2)
 			visible = "Yes";
@@ -287,7 +287,7 @@ void FUN_004024a1(HWND dialog)
 	if (wanted < 0)
 		wanted = pepIndex;
 	sprintf(num, "%4d)", wanted);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		SendMessage(hList, LB_GETTEXT, i, (LPARAM) buf);
 		len = strlen(buf);
 		endp = &buf[len - 5];

@@ -38,7 +38,7 @@ cUnk436260::~cUnk436260()
 // Starts as a copy of an .swl file.
 // Unproven: unk0x60[i] once where the other lines use ring. It decides the member that the loop's pointer stands on.
 // FUNCTION: ISLAND2 0x004362d0
-void cUnk436260::FUN_004362d0(char* name, struct Vector3* b, struct Vector3* c)
+void cUnk436260::FUN_004362d0(const char* name, struct Vector3* b, struct Vector3* c)
 {
 	struct Matrix4 m;
 	struct sUnk004362d0* ring;

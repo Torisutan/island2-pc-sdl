@@ -70,7 +70,7 @@ int FUN_005b71fa(int* a)
 {
 	int nextLevel;
 	int menuRes;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	intptr_t handle;
 	int delta;
 	__int64 limit;

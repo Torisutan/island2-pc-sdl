@@ -163,13 +163,13 @@ void PlatformWindowTitle(const char* title)
 	int n = 0;
 
 	for (; *title && n < (int) sizeof(text) - 3; title++) {
-		unsigned char c = *title;
+		unsigned char c = (unsigned char) (*title);
 
 		if (c < 0x80)
-			text[n++] = c;
+			text[n++] = (char) c;
 		else {
-			text[n++] = 0xc0 | c >> 6;
-			text[n++] = 0x80 | (c & 0x3f);
+			text[n++] = (char) (0xc0 | c >> 6);
+			text[n++] = (char) (0x80 | (c & 0x3f));
 		}
 	}
 	text[n] = 0;

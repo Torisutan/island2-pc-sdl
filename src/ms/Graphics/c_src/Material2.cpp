@@ -557,7 +557,7 @@ int FUN_004060b0(int a, char* b, int c)
 			if (count == a && !IsEnglishEdition()) {
 				// The German program takes the words from its texts.
 				sprintf(text, "%dx%d", g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x00, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x04);
-				sprintf(b, "%s %s", text, FUN_00421888(g_unk0x00974450.unk0x70, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? (char*) "FEHIGH" : (char*) "FELOW"));
+				sprintf(b, "%s %s", text, FUN_00421888(g_unk0x00974450.unk0x70, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? "FEHIGH" : "FELOW"));
 			}
 			else if (count == a)
 				sprintf(b, "%dx%d Res=%s", g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x00, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x04, g_unk0x00976058.unk0x04[c].unk0x114.unk0x04[i].unk0x08 == 32 ? "Hi" : "Low");
@@ -747,7 +747,7 @@ void cUnk406760::FUN_004067f0(char* name)
 	if (fp) {
 		for (i = 0; i < NUM_RENDER_STATES; i++) {
 			FUN_0040a8f0(g_unk0x00976078->GetRenderState(g_unk0x0088fcb8[i], &value));
-			fprintf(fp, "%d\n", value);
+			fprintf(fp, "%d\n", (int) value);
 		}
 		fclose(fp);
 	}
@@ -764,7 +764,7 @@ void cUnk406760::FUN_00406860(char* name, int stage)
 	if (fp) {
 		for (i = 0; i < NUM_STAGE_STATES; i++) {
 			FUN_0040a8f0(g_unk0x00976078->GetTextureStageState(stage, g_unk0x0088fd58[i], &value));
-			fprintf(fp, "%d\n", value);
+			fprintf(fp, "%d\n", (int) value);
 		}
 		fclose(fp);
 	}
@@ -1006,7 +1006,7 @@ cUnk406760::~cUnk406760()
 
 	if (g_unk0x00976078) {
 		for (i = 0; i < NUM_BLOCKS; i++) {
-			if (unk0x164[i] != -1)
+			if (unk0x164[i] != (unsigned int) (-1))
 				g_unk0x00976078->DeleteStateBlock(unk0x164[i]);
 		}
 	}
@@ -1101,7 +1101,7 @@ int cUnk406760::FUN_004079d0(int a)
 
 	if (!g_unk0x0097633c[a])
 		a = FUN_004079b0(a);
-	if (unk0x00 != a) {
+	if (unk0x00 != (unsigned int) a) {
 		g_unk0x00976468++;
 		g_unk0x00976078->GetRenderState(D3DRENDERSTATE_SRCBLEND, &value);
 		g_unk0x00976078->GetRenderState(D3DRENDERSTATE_DESTBLEND, &value);

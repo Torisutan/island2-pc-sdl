@@ -9,7 +9,7 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\COMMON\\CSM\\c_src\\TDict.c"
 
 struct sUnk00440cc4 {
-	char* unk0x00;
+	const char* unk0x00;
 	short unk0x04;
 	unsigned char unk0x06;
 	unsigned char unk0x07;
@@ -52,7 +52,7 @@ void FUN_00440c95(void* dict)
 
 // Unproven: the empty if. A test of two loaded values stood there; the otherwise unused length suggests which.
 // FUNCTION: ISLAND2 0x00440cc4
-void FUN_00440cc4(void* dict, char* name, short value)
+void FUN_00440cc4(void* dict, const char* name, short value)
 {
 	struct sUnk00440bf0* pDict = (struct sUnk00440bf0*) dict;
 	char string[40];
@@ -75,7 +75,7 @@ void FUN_00440cc4(void* dict, char* name, short value)
 }
 
 // FUNCTION: ISLAND2 0x00440d86
-unsigned char FUN_00440d86(char* to, char* from, unsigned char* check)
+unsigned char FUN_00440d86(char* to, const char* from, unsigned char* check)
 {
 	unsigned char crc = 0;
 	int i;
@@ -93,7 +93,7 @@ unsigned char FUN_00440d86(char* to, char* from, unsigned char* check)
 }
 
 // FUNCTION: ISLAND2 0x00440e14
-int FUN_00440e14(void* dict, char* name)
+int FUN_00440e14(void* dict, const char* name)
 {
 	char string[40];
 	unsigned char stringLen;
@@ -115,7 +115,7 @@ int FUN_00440e14(void* dict, char* name)
 }
 
 // FUNCTION: ISLAND2 0x00440f12
-int FUN_00440f12(char* a, char* b, int n)
+int FUN_00440f12(const char* a, char* b, int n)
 {
 	int i;
 
@@ -127,7 +127,7 @@ int FUN_00440f12(char* a, char* b, int n)
 }
 
 // FUNCTION: ISLAND2 0x00440f5e
-char* FUN_00440f5e(void* dict, int value)
+const char* FUN_00440f5e(void* dict, int value)
 {
 	struct sUnk00440bf0* p = (struct sUnk00440bf0*) dict;
 	int i;

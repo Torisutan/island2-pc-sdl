@@ -1,0 +1,68 @@
+# Builds the game with every compiler, with strict warnings as errors, and tries what needs no game files.
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: ${{ matrix.preset }} ${{ matrix.type }}
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [linux-clang, linux-gcc]
+        type: [Debug, RelWithDebInfo]
+        include:
+          - { preset: linux-sanitize, type: Debug }
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04       # the first long-term one with SDL 3
+    timeout-minutes: 30
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends ca-certificates clang cmake g++ git libclang-rt-dev libsdl3-dev ninja-build pkgconf
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cmake --preset ${{ matrix.preset }} -DCMAKE_BUILD_TYPE=${{ matrix.type }}
+      - run: cmake --build --preset ${{ matrix.preset }}
+      - name: Names of files
+        if: matrix.preset == 'linux-sanitize'
+        run: tools/filetest.sh
+
+  windows-x64:
+    name: windows-x64 (llvm-mingw)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends ninja-build
+      - run: tools/llvm-mingw.sh
+      - run: cmake --preset windows-x64
+      - run: cmake --build --preset windows-x64
+
+  windows-msvc:
+    name: windows-msvc (Visual C++)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cmake --preset windows-msvc
+      - run: cmake --build --preset windows-msvc

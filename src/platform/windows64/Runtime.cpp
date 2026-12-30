@@ -8,6 +8,15 @@
 
 #include "Platform.h"
 
+#ifdef _MSC_VER
+// These are the real ones; the game calls ours by a macro (compat/visualc.h).
+#undef malloc
+#undef realloc
+#define __real_malloc malloc
+#define __real_realloc realloc
+#define __wrap_malloc FilledMalloc
+#define __wrap_realloc FilledRealloc
+#else
 typedef void (*Function)();
 
 extern "C" {
@@ -33,10 +42,14 @@ void __cxa_pure_virtual()
 	abort();
 }
 
-// The original runs with the debug heap, which fills new memory with 0xcd, and it reads some of that memory without having set it.
 void* __real_malloc(size_t size);
 void* __real_realloc(void* p, size_t size);
+void* __wrap_malloc(size_t size);
+void* __wrap_realloc(void* old, size_t size);
+}
+#endif
 
+// The original runs with the debug heap, which fills new memory with 0xcd, and it reads some of that memory without having set it.
 void* __wrap_malloc(size_t size)
 {
 	void* p = __real_malloc(size);
@@ -54,7 +67,6 @@ void* __wrap_realloc(void* old, size_t size)
 	if (p && size > before)
 		memset(p + before, 0xcd, size - before);
 	return p;
-}
 }
 
 void OutputDebugString(LPCSTR text)

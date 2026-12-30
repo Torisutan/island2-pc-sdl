@@ -72,8 +72,8 @@ public:
 	class cUnk85b523* FUN_008598d0(char* a);
 	void FUN_00859975(int a, char* b);
 	class cUnk85b523* FUN_0085999e(int a);
-	void FUN_00859a68(char* a);
-	void FUN_00859b76(char* a);
+	void FUN_00859a68(const char* a);
+	void FUN_00859b76(const char* a);
 	void FUN_00859c66();
 	void FUN_00859cda();
 	void FUN_00859d3e();

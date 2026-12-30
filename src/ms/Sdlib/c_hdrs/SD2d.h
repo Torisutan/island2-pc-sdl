@@ -56,20 +56,20 @@ void FUN_00424870();
 int FUN_00424875();
 void FUN_0042487c();
 void FUN_00424881();
-int FUN_00424886(char* a);
+int FUN_00424886(const char* a);
 void FUN_00424897(int a);
 void FUN_004248a1();
-int FUN_004249ab(char* a, int b);
+int FUN_004249ab(const char* a, int b);
 int FUN_004249d0(int a);
-int FUN_004249e1(int a, int b, int c, char* d, int e, int f);
-int FUN_00424ab7(int a, int b, int c, char* d, int e, int f);
+int FUN_004249e1(int a, int b, int c, const char* d, int e, int f);
+int FUN_00424ab7(int a, int b, int c, const char* d, int e, int f);
 void FUN_00424b88();
 void FUN_00424b8d();
 int FUN_00424b92();
 int FUN_00424b99();
 void FUN_00424ba0();
 int FUN_00424ba5(char* a, int* b);
-int FUN_00424bac(int a, int b, int c, char* d, int e, int f);
+int FUN_00424bac(int a, int b, int c, const char* d, int e, int f);
 void FUN_00424c65(char* a, int b, int* c, int* d);
 
 #endif

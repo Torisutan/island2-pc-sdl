@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Common/Z02LGI/c_hdrs/StartCSM.h"
+#include "compiler.h"
 #include "DrawHUD.h"
 #include "Manager.h"
 #include "maths.h"
@@ -17,6 +18,8 @@
 #include "unk00421f40.h"
 #include "unk0042a870.h"
 #include "unk00440fe0.h"
+#include "unk0045c6a0.h"
+#include "unk004b9290.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\StartCSM.c"
@@ -33,16 +36,19 @@ void FUN_004b82e0(struct sUnk00401b8e* a, short b, int c, short d)
 		FUN_004114ea(166, 1000);
 		FUN_004114ea(18, 1000);
 		FUN_004114ea(176, -1);
+		FALLTHROUGH;
 	case 1:
 		FUN_004114b7(c, d);
 		return;
 	case 16:
 		FUN_0087b811(a, d, 0);
+		FALLTHROUGH;
 	case 2:
 		FUN_0041153b(c, d);
 		return;
 	case 32:
 		FUN_0087b811(a, d, 2);
+		FALLTHROUGH;
 	case 4:
 		FUN_0041158c(c, d);
 		break;
@@ -423,7 +429,9 @@ int FUN_004b9235(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
 	struct sUnk004b8c3b* pThis = (struct sUnk004b8c3b*) b;
 
-	FUN_004b8b05(0, 0, 0, 0);
+	// The original calls FUN_004b8b05(0, 0, 0, 0), which clears what lies in front of the table: these two.
+	g_unk0x05d4a34c = 0;
+	g_unk0x05d4a350 = 0;
 	FUN_004b8b05(1, 0, 0, 0);
 	FUN_0041c050(b);
 	return 1;

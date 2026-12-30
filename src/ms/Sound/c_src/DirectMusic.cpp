@@ -254,7 +254,7 @@ HRESULT cUnk85a160::FUN_0085a86f()
 
 // Loads a collection of instruments.
 // FUNCTION: ISLAND2 0x0085a8a9
-cUnk8610a2* cUnk85a160::FUN_0085a8a9(char* a)
+cUnk8610a2* cUnk85a160::FUN_0085a8a9(const char* a)
 {
 	HRESULT hr;
 	cUnk8610a2* collection;
@@ -273,7 +273,7 @@ cUnk8610a2* cUnk85a160::FUN_0085a8a9(char* a)
 
 // Loads the music with this name.
 // FUNCTION: ISLAND2 0x0085a991
-cUnk860c80* cUnk85a160::FUN_0085a991(char* a)
+cUnk860c80* cUnk85a160::FUN_0085a991(const char* a)
 {
 	int i;
 	cUnk860c80* seg = NULL;
@@ -437,7 +437,7 @@ void cUnk85a160::FUN_0085ad46()
 
 // Tells the loader in which folder the music is.
 // FUNCTION: ISLAND2 0x0085ae50
-void cUnk85a160::FUN_0085ae50(char* a, int b)
+void cUnk85a160::FUN_0085ae50(const char* a, int b)
 {
 	WCHAR path[512];
 	HRESULT hr;
@@ -456,7 +456,7 @@ void cUnk85a160::FUN_0085ae50(char* a, int b)
 
 // Loads a segment and its instruments.
 // FUNCTION: ISLAND2 0x0085aefb
-cUnk860c80* cUnk85a160::FUN_0085aefb(char* a, char* b)
+cUnk860c80* cUnk85a160::FUN_0085aefb(const char* a, const char* b)
 {
 	HRESULT hr;
 	cUnk860c80* segment;
@@ -615,7 +615,7 @@ HRESULT cUnk85a160::FUN_0085b43a(cUnk860c80* a)
 }
 
 // FUNCTION: ISLAND2 0x0085b470
-void cUnk85a160::FUN_0085b470(char* a, HRESULT b)
+void cUnk85a160::FUN_0085b470(const char* a, HRESULT b)
 {
 }
 

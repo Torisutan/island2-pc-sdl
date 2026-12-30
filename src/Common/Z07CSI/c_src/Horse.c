@@ -94,7 +94,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 step;
 	struct Vector3 tailPos;
 	float pitch;
-	float jump;
+	float jump = UNSET_FLOAT;
 	struct Vector3 vRay;
 	struct Vector3 start;
 	struct Vector3 vNewPos;
@@ -771,7 +771,7 @@ int FUN_004deddd(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
 	struct sUnk004dc858* pThis = (struct sUnk004dc858*) b;
 
-	if (g_unk0x05d4a4bc || g_unk0x00975e80 & 0x10 && g_unk0x009749b8 != 98) {
+	if (g_unk0x05d4a4bc || (g_unk0x00975e80 & 0x10 && g_unk0x009749b8 != 98)) {
 		if (g_unk0x05de1e80 == a) {
 			FUN_0041153b(pThis->unk0x00.unk0x00, 1);
 			FUN_004114b7(94, 16);

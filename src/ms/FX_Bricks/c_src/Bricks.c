@@ -5,6 +5,7 @@
 #include "BrickRead.h"
 #include "Bricks.h"
 #include "Common/CSM/c_hdrs/TDict.h"
+#include "compiler.h"
 #include "GSMS_TXT.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
@@ -99,11 +100,13 @@ int FUN_0042f2b0(char* a)
 			break;
 		case 2:
 			USE_LOD(i, 0, 1);
+			FALLTHROUGH;
 		case 3:
 			USE_LOD(i, 2, 1);
 			break;
 		case 4:
 			USE_LOD(i, 0, 2);
+			FALLTHROUGH;
 		case 5:
 			USE_LOD(i, 1, 2);
 			break;

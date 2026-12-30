@@ -39,28 +39,28 @@ static int Convert(char* memory, char* file, int end, const struct FilePart* par
 				if (how == READ || !number)
 					memcpy(member, &pointer, sizeof(pointer));
 			}
-			offset += sizeof(number);
+			offset += (int) sizeof(number);
 			member += sizeof(pointer);
 		}
 		if (how == WRITE)
-			memcpy(file + offset - start, member, next - offset);
+			memcpy(file + offset - start, member, (size_t) (next - offset));
 		else
-			memcpy(member, file + offset - start, next - offset);
+			memcpy(member, file + offset - start, (size_t) (next - offset));
 	}
 	return end - start;
 }
 
 int ReadLayout(void* memory, const void* file, int end, const struct FilePart* parts, int count)
 {
-	return Convert((char*) memory, (char*) file, end, parts, count, READ);
+	return Convert((char*) memory, const_cast<char*>((const char*) file), end, parts, count, READ);
 }
 
 int WriteLayout(void* file, const void* memory, int end, const struct FilePart* parts, int count)
 {
-	return Convert((char*) memory, (char*) file, end, parts, count, WRITE);
+	return Convert(const_cast<char*>((const char*) memory), (char*) file, end, parts, count, WRITE);
 }
 
 int LoadLayout(void* memory, const void* file, int end, const struct FilePart* parts, int count)
 {
-	return Convert((char*) memory, (char*) file, end, parts, count, LOAD);
+	return Convert((char*) memory, const_cast<char*>((const char*) file), end, parts, count, LOAD);
 }

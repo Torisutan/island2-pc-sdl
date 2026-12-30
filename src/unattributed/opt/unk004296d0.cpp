@@ -142,7 +142,7 @@ void FUN_00429850(struct sUnk00401b8e* a, float b, float c)
 }
 
 // FUNCTION: ISLAND2 0x004298a0
-int FUN_004298a0(char* name)
+int FUN_004298a0(const char* name)
 {
 	FUN_00433530(g_unk0x00975d38, name);
 	g_unk0x009d0d0c = 0;
@@ -167,19 +167,19 @@ void FUN_004298e0()
 }
 
 // FUNCTION: ISLAND2 0x00429900
-int FUN_00429900(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
+int FUN_00429900(const char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
 {
 	return FUN_004335f0(name, b, c, d, e, f, g, h, i, j, k);
 }
 
 // FUNCTION: ISLAND2 0x00429940
-int FUN_00429940(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
+int FUN_00429940(const char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
 {
 	return FUN_00433660(name, b, c, d, e, f, g, h, i, j, k);
 }
 
 // FUNCTION: ISLAND2 0x00429980
-int FUN_00429980(char* name, float b, float c, float d, float e, float f, float g, int h, int i, int j)
+int FUN_00429980(const char* name, float b, float c, float d, float e, float f, float g, int h, int i, int j)
 {
 	return NOT_SET;
 }
@@ -326,7 +326,7 @@ void FUN_00429e20(int a)
 }
 
 // FUNCTION: ISLAND2 0x00429e30
-void FUN_00429e30(char* a, char* b)
+void FUN_00429e30(const char* a, const char* b)
 {
 	if (!strncmp(b, "none", 4))
 		g_unk0x009d0d50.FUN_00859b76(a);
@@ -359,7 +359,7 @@ void FUN_00429ea0()
 }
 
 // FUNCTION: ISLAND2 0x00429eb0
-class cUnk860c80* FUN_00429eb0(char* name)
+class cUnk860c80* FUN_00429eb0(const char* name)
 {
 	return g_unk0x009d0d20.FUN_0085a991(name);
 }

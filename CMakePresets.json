@@ -17,10 +17,20 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
     },
     {
+      "name": "windows-msvc", "displayName": "Windows, 64 bit, built on Windows with Visual C++",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
       "name": "linux-clang", "displayName": "Linux, 64 bit",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_CXX_COMPILER": "clang++" }
+    },
+    {
+      "name": "linux-gcc", "displayName": "Linux, 64 bit, with GCC",
+      "inherits": "linux-clang",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "g++" }
     },
     {
       "name": "linux-sanitize", "displayName": "The same, with the address and undefined sanitizers",
@@ -31,7 +41,9 @@
   "buildPresets": [
     { "name": "windows-x86-clang", "configurePreset": "windows-x86-clang" },
     { "name": "windows-x64", "configurePreset": "windows-x64" },
+    { "name": "windows-msvc", "configurePreset": "windows-msvc", "configuration": "RelWithDebInfo" },
     { "name": "linux-clang", "configurePreset": "linux-clang" },
+    { "name": "linux-gcc", "configurePreset": "linux-gcc" },
     { "name": "linux-sanitize", "configurePreset": "linux-sanitize" }
   ]
 }

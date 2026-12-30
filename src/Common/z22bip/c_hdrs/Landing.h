@@ -23,7 +23,7 @@ struct sUnk00722dbc {
 };
 
 struct sUnk00723240 {
-	char* unk0x00;
+	const char* unk0x00;
 };
 
 // GLOBAL: ISLAND2 0x0090d4a8

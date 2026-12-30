@@ -5,7 +5,7 @@
 
 unsigned long SystemTicks()
 {
-	return (unsigned long) SDL_GetTicks();
+	return static_cast<unsigned long>(SDL_GetTicks());
 }
 
 long long SystemCounter()
@@ -20,5 +20,5 @@ long long SystemCounterFrequency()
 
 void SystemSleep(int milliseconds)
 {
-	SDL_Delay(milliseconds);
+	SDL_Delay((Uint32) milliseconds);
 }

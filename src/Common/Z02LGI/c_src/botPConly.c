@@ -90,7 +90,7 @@ int FUN_004d82a5(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	struct sUnk0087d84e* state = (struct sUnk0087d84e*) ai->unk0x00;
 	float diff = pThis->unk0x20 - a->unk0x0c.y;
 
-	if (state->unk0x36 || pThis->unk0x2b && diff > 0.04f) {
+	if (state->unk0x36 || (pThis->unk0x2b && diff > 0.04f)) {
 		pThis->unk0x24 = 0.0f;
 		pThis->unk0x2b = 1;
 		if (current != 149)

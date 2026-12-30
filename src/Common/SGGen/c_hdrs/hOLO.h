@@ -29,7 +29,7 @@ struct sUnk0087de2f {
 // GLOBAL: ISLAND2 0x00974f78
 extern struct sUnk0041af55 g_unk0x00974f78;
 
-void FUN_0087dc90(char* a);
+void FUN_0087dc90(const char* a);
 void FUN_0087dca6();
 void FUN_0087dccc();
 void FUN_0087dcdb(struct sUnk00401b8e* a, struct sUnk0087de2f* b, struct sUnk0044406e* c, int d);

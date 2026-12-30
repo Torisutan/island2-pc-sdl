@@ -2,6 +2,7 @@
 #include <math.h>
 #include <stdio.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z20DSP/c_hdrs/GameLoop.h"
@@ -83,7 +84,7 @@ void FUN_0066d2a2()
 {
 	int i;
 
-	sprintf(g_unk0x05d3fde0.unk0x4c.unk0x04, g_unk0x05d4dd60);
+	sprintf(g_unk0x05d3fde0.unk0x4c.unk0x04, "%s", g_unk0x05d4dd60);
 	FUN_0044472d(22, 20, 0);
 	FUN_00421cc4(g_unk0x05d4dd28, g_unk0x05d4dd48, "ADSGDS12", 1, 0, 320, 80, 30);
 }
@@ -240,6 +241,7 @@ void FUN_0066d716()
 		}
 		case 2:
 			g_unk0x05d4dd50 = FUN_00881bce(g_unk0x00975e44[38].unk0x64);
+			FALLTHROUGH;
 		case 3:
 		case 4:
 		case 5:

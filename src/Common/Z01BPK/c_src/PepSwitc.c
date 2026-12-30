@@ -55,8 +55,8 @@ void FUN_007ed150(struct sUnk007ed150* a, struct sUnk00401b8e* b)
 	if (g_unk0x05d50ec0 != 0.0f)
 		sprintf(g_unk0x05d3fde0.unk0x2d8.unk0x04, "%d", (int) g_unk0x05d50ec0);
 	else {
-		sprintf(g_unk0x05d3fde0.unk0x208.unk0x04, "                           ", 0);
-		sprintf(g_unk0x05d3fde0.unk0x2d8.unk0x04, "    ", 0);
+		sprintf(g_unk0x05d3fde0.unk0x208.unk0x04, "                           ");
+		sprintf(g_unk0x05d3fde0.unk0x2d8.unk0x04, "    ");
 	}
 	FUN_00445ecf();
 }

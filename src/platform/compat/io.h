@@ -1,5 +1,7 @@
 // The game includes it and uses nothing of it. Other headers of Windows need theirs.
-#ifdef _WIN32
+#if defined(_MSC_VER)
+#include <../ucrt/io.h>
+#elif defined(_WIN32)
 #include_next <io.h>
 #else
 #include <windows.h>
