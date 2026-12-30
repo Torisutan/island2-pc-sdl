@@ -1,17 +1,18 @@
 #ifndef PCDBG_FILE_H
 #define PCDBG_FILE_H
 
+#include <stdint.h>
 #include <stdio.h>
 
 void FUN_0041c500(int a);
-int FUN_0041c50d(char* name);
-void FUN_0041c84a(int a);
+intptr_t FUN_0041c50d(char* name);
+void FUN_0041c84a(intptr_t a);
 FILE* FUN_0041cbef(char* name, char* mode);
 int FUN_0041cec4(char* name, int mode);
 void UseLanguageFolder(char* name);
 int IsEnglishEdition();
-int FUN_0041d19a(int a, char* name);
-int FUN_0041d281(char* name, char* extension, char* c);
+intptr_t FUN_0041d19a(intptr_t a, char* name);
+intptr_t FUN_0041d281(char* name, char* extension, char* c);
 void FUN_0041d544(FILE* fp);
 FILE* FUN_0041d5bd(FILE* fp);
 size_t FUN_0041d640(void* b, size_t size, size_t count, FILE* fp);

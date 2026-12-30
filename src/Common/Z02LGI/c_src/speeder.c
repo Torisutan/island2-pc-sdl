@@ -591,7 +591,7 @@ struct sUnk0041abfe* FUN_004d2c63(struct sUnk00401b8e* a, void* b, struct sUnk00
 	struct sUnk004d29d6* pThis;
 
 	if (!c) {
-		pThis = (struct sUnk004d29d6*) FUN_0041c028(40, 1, FILE_NAME, 1213);
+		pThis = (struct sUnk004d29d6*) FUN_0041c028(sizeof(struct sUnk004d29d6), 1, FILE_NAME, 1213);
 		pThis->unk0x00.unk0x04 = &g_unk0x008ba1a0;
 	}
 	else

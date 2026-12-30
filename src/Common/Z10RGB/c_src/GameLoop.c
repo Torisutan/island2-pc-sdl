@@ -92,7 +92,7 @@ int FUN_0053331b(int* a)
 	float fadeTime;
 	int nextZone;
 	char won;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int zoneState;

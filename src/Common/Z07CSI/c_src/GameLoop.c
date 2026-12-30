@@ -76,7 +76,7 @@ void FUN_004d85e1(struct Matrix4* a)
 // FUNCTION: ISLAND2 0x004d8630
 int FUN_004d8630(int* a)
 {
-	int handle;
+	intptr_t handle;
 	int res;
 	int count;
 

@@ -612,7 +612,7 @@ void FUN_008631b0(float a, float b)
 // FUNCTION: ISLAND2 0x00863440
 void FUN_00863440(struct Vector3* a, struct Vector3* b, int c, int d)
 {
-	struct sUnk00863440 vertices[4];
+	struct sUnk00863440 vertices[4] = {};
 	int old = FUN_0040a6a0();
 	int i;
 
@@ -620,7 +620,8 @@ void FUN_00863440(struct Vector3* a, struct Vector3* b, int c, int d)
 	g_unk0x0097a0f8.FUN_0040def0(0, c);
 	FUN_0040a640(0);
 	for (i = 0; i < 4; i++) {
-		vertices[i] = *(struct sUnk00863440*) &b[i];
+		// The original copies as much for every corner, and so reads behind the fourth.
+		memcpy(&vertices[i], &b[i], i < 2 ? sizeof(vertices[i]) : (4 - i) * sizeof(b[i]));
 		vertices[i].unk0x10 = a[i].x * 0.005f;
 		vertices[i].unk0x14 = a[i].y * 0.005f;
 		vertices[i].unk0x0c = -1;

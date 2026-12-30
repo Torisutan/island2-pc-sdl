@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <d3d.h>
 
+#include "FileLayout.h"
 #include "ModelIni.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
@@ -21,6 +22,7 @@
 #define VERTEX(i) ((struct sUnk00863530*) unk0x08)[i]
 #define COLOURED(i) ((struct sUnk00863440*) unk0x08)[i]
 
+const struct FilePart g_meshParts[2] = {FILE_PART(0, struct sUnk008620c0, unk0x00), FILE_POINTER(0x10, struct sUnk008620c0, unk0x10)};
 
 struct Matrix4 g_unk0x008929d0 = {
 	1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f
@@ -382,7 +384,12 @@ cUnk8620c0::cUnk8620c0(FILE* a, char* b)
 				unk0x28 = (struct sUnk008620c0*) FUN_0041c028(n * sizeof(struct sUnk008620c0), 1, FILE_NAME, 504);
 				unk0x2c = (struct sUnk0086a6b0*) FUN_0041c028(n * sizeof(struct sUnk0086a6b0), 1, FILE_NAME, 505);
 				memset(unk0x2c, 0, n * sizeof(struct sUnk0086a6b0));
-				FUN_0041d640(unk0x28, sizeof(struct sUnk008620c0), n, a);
+				for (i = 0; i < n; i++) {
+					char data[MESH_PART_SIZE];
+
+					FUN_0041d640(data, MESH_PART_SIZE, 1, a);
+					ReadLayout(&unk0x28[i], data, MESH_PART_SIZE, g_meshParts, PART_COUNT(g_meshParts));
+				}
 				unk0x68 = (int*) FUN_0041c028(n * sizeof(int), 1, FILE_NAME, 508);
 				memset(unk0x68, 0, n * sizeof(int));
 				for (i = 0; i < n; i++) {
@@ -393,7 +400,7 @@ cUnk8620c0::cUnk8620c0(FILE* a, char* b)
 						unk0x28[i].unk0x00 |= 0x80;
 					}
 					unk0x2c[i].unk0x04 = FUN_0041c028(unk0x28[i].unk0x04 / 3, 1, FILE_NAME, 517);
-					unk0x28[i].unk0x10 = &unk0x14[(int) unk0x28[i].unk0x10];
+					unk0x28[i].unk0x10 = &unk0x14[(intptr_t) unk0x28[i].unk0x10];
 				}
 				break;
 			case 'MOTG':

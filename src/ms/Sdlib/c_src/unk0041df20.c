@@ -40,7 +40,7 @@ void FUN_0041df51()
 }
 
 // FUNCTION: ISLAND2 0x0041df61
-DWORD FUN_0041df61()
+unsigned long FUN_0041df61()
 {
 	DWORD time = PlatformTicks();
 

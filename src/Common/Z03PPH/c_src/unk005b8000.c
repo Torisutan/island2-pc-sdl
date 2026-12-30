@@ -23,7 +23,7 @@
 // No assert names this file.
 
 int g_unk0x05d4d388;
-int g_unk0x05d4d38c;
+class cUnk860c80* g_unk0x05d4d38c;
 int g_unk0x05d4d390;
 int g_unk0x05d4d394;
 int g_unk0x05d4d398;

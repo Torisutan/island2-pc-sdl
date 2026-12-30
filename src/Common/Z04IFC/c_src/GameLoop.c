@@ -69,7 +69,7 @@ int FUN_0073a85a(int* a)
 {
 	int nextLevel;
 	int prevStatus;
-	int handle;
+	intptr_t handle;
 	int delta;
 	int menuResult;
 	__int64 limit;

@@ -4,15 +4,26 @@ set(CMAKE_CXX_STANDARD 98)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "Only 32-bit Windows works so far: cmake --preset windows-x86-clang (docs/ROADMAP.md)")
+if(WIN32 AND NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+    message(FATAL_ERROR "On Windows only 32 bits work so far: cmake --preset windows-x86-clang (docs/ROADMAP.md)")
 endif()
 
 include(cmake/Sources.cmake)
 include(cmake/SDL3.cmake)
 
-add_executable(island2 WIN32 ${ISLAND2_SOURCES} src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Input.cpp
-    src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp src/platform/windows/Start.cpp)
+set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Input.cpp
+    src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp)
+if(WIN32)
+    list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp
+        src/platform/windows/Start.cpp)
+else()
+    # No picture and no sound so far: these take the place of DirectX and Miles.
+    list(REMOVE_ITEM ISLAND2_SOURCES src/ms/Sound/c_src/DirectMusic.cpp src/ms/DX8Movie/c_src/MSFMV.cpp)
+    list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/null/Direct3D.cpp
+        src/platform/null/Miles.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp)
+endif()
+
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} ${platform_sources})
 # The original compiles its .c files as C++ too.
 set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -27,6 +38,20 @@ target_include_directories(island2 PRIVATE include src src/platform ${header_fol
 target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ffp-contract=off -fsigned-char -fno-strict-aliasing
     -fno-delete-null-pointer-checks -fwrapv -fno-exceptions -fno-rtti
     "SHELL:-Xclang -fwritable-strings" -Wno-everything -Werror=return-type -Werror=array-bounds)
+
+if(NOT WIN32)
+    option(ISLAND2_SANITIZE "Look for wrong uses of memory and undefined behaviour while the game runs" OFF)
+    # compat: what the game takes from the headers of Windows. Frame pointers: for TestModeRandom.
+    target_include_directories(island2 BEFORE PRIVATE src/platform/compat)
+    target_compile_options(island2 PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h" -fno-omit-frame-pointer)
+    if(ISLAND2_SANITIZE)
+        target_compile_options(island2 PRIVATE -fsanitize=address,undefined -fsanitize-recover=address)
+        target_link_options(island2 PRIVATE -fsanitize=address,undefined)
+    endif()
+    target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand)
+    target_link_libraries(island2 PRIVATE SDL3::SDL3 m)
+    return()
+endif()
 
 # The Miles Sound System is a file of the game; only what is needed to link against it is made here.
 set(mss32 ${CMAKE_CURRENT_BINARY_DIR}/libmss32.a)

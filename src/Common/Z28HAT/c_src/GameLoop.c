@@ -50,7 +50,7 @@ int g_unk0x05d4d230;
 unsigned char g_unk0x05d4d234;
 char g_unk0x05d4d24d;
 struct sUnk00421226* g_unk0x05d4d250;
-int g_unk0x05d4d254;
+class cUnk860c80* g_unk0x05d4d254;
 int g_unk0x05d4d258;
 
 // FUNCTION: ISLAND2 0x00559940
@@ -145,7 +145,7 @@ int FUN_00559d20(int* a)
 	int nextZone;
 	int start;
 	unsigned char won;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int bSaid;

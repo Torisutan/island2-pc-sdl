@@ -32,7 +32,7 @@
 
 // The packed archives that are open while the game runs.
 // GLOBAL: ISLAND2 0x009754e0
-int g_unk0x009754e0[9];
+intptr_t g_unk0x009754e0[9];
 
 // FUNCTION: ISLAND2 0x00402940
 void FUN_00402940()

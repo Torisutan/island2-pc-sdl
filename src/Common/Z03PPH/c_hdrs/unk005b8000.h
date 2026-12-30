@@ -5,7 +5,7 @@
 extern int g_unk0x05d4d388;
 // The music.
 // GLOBAL: ISLAND2 0x05d4d38c
-extern int g_unk0x05d4d38c;
+extern class cUnk860c80* g_unk0x05d4d38c;
 // GLOBAL: ISLAND2 0x05d4d390
 extern int g_unk0x05d4d390;
 // GLOBAL: ISLAND2 0x05d4d394

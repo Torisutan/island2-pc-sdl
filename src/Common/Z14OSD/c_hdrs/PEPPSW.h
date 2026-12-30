@@ -23,7 +23,7 @@ struct sUnk00603c40 {
 // GLOBAL: ISLAND2 0x008e7cc8
 extern struct sUnk0041af55 g_unk0x008e7cc8;
 // GLOBAL: ISLAND2 0x05d4dad0
-extern int g_unk0x05d4dad0;
+extern class cUnk860c80* g_unk0x05d4dad0;
 
 int FUN_00603c40(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
 int FUN_00603d13(struct sUnk00401b8e* a, struct sUnk0041abfe* b);

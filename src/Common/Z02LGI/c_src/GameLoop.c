@@ -87,7 +87,7 @@ int FUN_0044a247(int* a)
 	float fadeTime;
 	int nextLevel;
 	unsigned char won;
-	int handle;
+	intptr_t handle;
 	int task;
 	int prevStatus;
 	int exitCode;

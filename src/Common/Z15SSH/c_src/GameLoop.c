@@ -85,7 +85,7 @@ int FUN_00759f42(int* a)
 	unsigned char won = 0;
 	struct sUnk0044406e* nodeList;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	struct Matrix4* pMat;

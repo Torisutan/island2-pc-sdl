@@ -246,7 +246,7 @@ int FUN_00600520()
 // FUNCTION: ISLAND2 0x00600ae2
 int FUN_00600ae2(int* a)
 {
-	int handle;
+	intptr_t handle;
 	int res;
 	int count; // not used
 

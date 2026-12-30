@@ -5115,8 +5115,8 @@ void FUN_00699453()
 	g_unk0x00975e3c = (void**) FUN_0041c028(3 * sizeof(void*), 1, FILE_NAME, 11580);
 	memset(g_unk0x00975e3c, 0, 3 * sizeof(void*));
 	g_unk0x00975e68 = 138;
-	g_unk0x00975e6c = (int*) FUN_0041c028(138 * sizeof(int), 1, FILE_NAME, 11586);
-	memset(g_unk0x00975e6c, 0, 138 * sizeof(int));
+	g_unk0x00975e6c = (intptr_t*) FUN_0041c028(138 * sizeof(intptr_t), 1, FILE_NAME, 11586);
+	memset(g_unk0x00975e6c, 0, 138 * sizeof(intptr_t));
 	g_unk0x00975e58 = 573;
 	g_unk0x00975e5c = (int*) FUN_0041c028(573 * sizeof(int), 1, FILE_NAME, 11592);
 	memset(g_unk0x00975e5c, 0, 573 * sizeof(int));

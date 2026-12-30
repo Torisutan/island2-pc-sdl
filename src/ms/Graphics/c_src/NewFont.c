@@ -138,7 +138,8 @@ int FUN_0040eb40(char* a)
 	struct sUnk0040e990** fonts;
 
 	fonts = (struct sUnk0040e990**) FUN_0041c028((g_unk0x0097a244 + 1) * sizeof(struct sUnk0040e990*), 1, FILE_NAME, 149);
-	memcpy(fonts, g_unk0x0097a248, g_unk0x0097a244 * sizeof(struct sUnk0040e990*));
+	if (g_unk0x0097a248)
+		memcpy(fonts, g_unk0x0097a248, g_unk0x0097a244 * sizeof(struct sUnk0040e990*));
 	FUN_0041c050(g_unk0x0097a248);
 	g_unk0x0097a248 = fonts;
 	g_unk0x0097a248[g_unk0x0097a244] = FUN_0040e990(a);

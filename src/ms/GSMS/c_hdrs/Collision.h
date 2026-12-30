@@ -39,23 +39,23 @@ struct sUnk00426310 {
 	struct Vector3 unk0x58;
 };
 
-// How an actor collides: sUnk00401b8e.unk0x58.
+// How an actor collides: sUnk00401b8e.unk0x58. The same as sUnk00426310, so its pointers are at the same places.
 struct sUnk00429720 {
 	int unk0x00;
-	int unk0x04;
+	void* unk0x04;
 	int unk0x08;
 	struct Vector3 unk0x0c;
 	struct Vector3 unk0x18;
 	float unk0x24;
 	int unk0x28;
-	int unk0x2c;
+	void* unk0x2c;
 	int unk0x30;
 	int unk0x34;
 	int unk0x38;
 	int unk0x3c;
 	int unk0x40;
 	int unk0x44;
-	int unk0x48;
+	void* unk0x48;
 	int unk0x4c;
 	float unk0x50;
 	int unk0x54;
@@ -65,8 +65,8 @@ struct sUnk00429720 {
 // GLOBAL: ISLAND2 0x009d0cf4
 extern int g_unk0x009d0cf4;
 
-int FUN_00426310(char* name);
-int FUN_004266a0(char* name);
+intptr_t FUN_00426310(char* name);
+intptr_t FUN_004266a0(char* name);
 void FUN_00429580(struct sUnk00401b8e* a);
 struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f, float g, float h);
 struct sUnk00401b8e* FUN_00428a30(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f);

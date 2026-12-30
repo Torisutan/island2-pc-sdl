@@ -21,6 +21,10 @@ struct sUnk008620c0 {
 	unsigned short* unk0x10;	// the indices
 };
 
+// The same in a file, with the number of the first index at the end.
+#define MESH_PART_SIZE 20
+extern const struct FilePart g_meshParts[2];
+
 // The bone that moves a part.
 struct sUnk0086a6b0 {
 	int unk0x00;

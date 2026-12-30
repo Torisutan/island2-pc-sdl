@@ -19,7 +19,7 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z14OSD\\c_src\\PEPPSW.c"
 
-int g_unk0x05d4dad0;
+class cUnk860c80* g_unk0x05d4dad0;
 struct sUnk0041af55 g_unk0x008e7cc8 = {FUN_00603c40, FUN_00603d13, FUN_006043c2, FUN_0060422c, FUN_0060428d, FUN_00604268};
 
 // Unused space: 8 bytes, here num and i.
@@ -169,7 +169,7 @@ int FUN_00604268(struct sUnk0041abfe* a, void** b)
 	struct sUnk00603c40* pThis = (struct sUnk00603c40*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00603c40, unk0x18);
+	return SAVED_TO(0x38, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x0060428d
@@ -177,7 +177,7 @@ int FUN_0060428d(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00603c40* pThis = (struct sUnk00603c40*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00603c40, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x38, 0x18));
 	FUN_0062e650();
 	return 1;
 }

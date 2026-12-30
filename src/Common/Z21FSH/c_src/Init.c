@@ -49,7 +49,7 @@ struct Vector3 g_unk0x00949908[10] = {
 	{-6.0f, -1.0f, -16.0f},
 	{26.0f, -1.0f, 25.0f}
 };
-int g_unk0x05d50eec;
+class cUnk860c80* g_unk0x05d50eec;
 struct sUnk05d50ef8 g_unk0x05d50ef8[8];
 struct Vector3 g_unk0x05d50fe0;
 char g_unk0x05d50fec[4];

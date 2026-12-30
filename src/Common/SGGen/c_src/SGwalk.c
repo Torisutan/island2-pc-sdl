@@ -86,6 +86,13 @@ int g_unk0x05de1da8;
 int g_unk0x05de1dac;
 float g_unk0x05de1db0;
 
+// Zone 21 has no actor g_unk0x05de1e7c (-1). The original writes in front of the actors there.
+static void HideBoard()
+{
+	if (g_unk0x05de1e7c >= 0)
+		g_unk0x00975e44[g_unk0x05de1e7c].unk0x60 &= ~2;
+}
+
 // Sets a figure upright on the ground below it.
 // FUNCTION: ISLAND2 0x0086e6a0
 void FUN_0086e6a0(struct sUnk00401b8e* a)
@@ -403,7 +410,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 			rate = 0.666f;
 		else
 			rate = 0.0f;
-		g_unk0x00975e44[g_unk0x05de1e7c].unk0x60 &= ~2;
+		HideBoard();
 		break;
 	case 3:
 		if (a->unk0x06) {
@@ -558,7 +565,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 	case 55:
 		if (!a->unk0x07 && a->unk0x4c >= 0.01f)
 			next = 8;
-		g_unk0x00975e44[g_unk0x05de1e7c].unk0x60 &= ~2;
+		HideBoard();
 		{
 			struct Vector3 up;
 
@@ -1660,7 +1667,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 	}
 	if (pThis->unk0x18.unk0x03)
-		g_unk0x00975e44[g_unk0x05de1e7c].unk0x60 &= ~2;
+		HideBoard();
 	if (g_unk0x00975e80 & 128 && pThis->unk0x18.unk0x00 != 1 && pThis->unk0x18.unk0x00 != 31 && pThis->unk0x18.unk0x00 != 87) {
 		int action = FUN_008742d5(a);
 
@@ -2058,7 +2065,10 @@ int FUN_00873802(struct sUnk0041abfe* a, void** b)
 	ptr += size;
 	total += size;
 	size = sizeof(g_unk0x00975e44[g_unk0x05de1e7c].unk0x60);
-	memcpy(ptr, &g_unk0x00975e44[g_unk0x05de1e7c].unk0x60, size);
+	if (g_unk0x05de1e7c >= 0)
+		memcpy(ptr, &g_unk0x00975e44[g_unk0x05de1e7c].unk0x60, size);
+	else
+		memset(ptr, 0, size);
 	ptr += size;
 	total += size;
 	return total;
@@ -2121,7 +2131,8 @@ int FUN_00873aad(struct sUnk0041abfe* a, void* b)
 	ptr += size;
 	total += size;
 	size = sizeof(g_unk0x00975e44[g_unk0x05de1e7c].unk0x60);
-	memcpy(&g_unk0x00975e44[g_unk0x05de1e7c].unk0x60, ptr, size);
+	if (g_unk0x05de1e7c >= 0)
+		memcpy(&g_unk0x00975e44[g_unk0x05de1e7c].unk0x60, ptr, size);
 	ptr += size;
 	total += size;
 	return 1;

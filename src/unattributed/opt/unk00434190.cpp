@@ -28,8 +28,10 @@ int cUnk887150::FUN_00434190(int a, struct sUnk00868de0* b, struct sUnk00868f30*
 	float z = b->unk0x08;
 	float w = g_unk0x05d2d158 * b->unk0x0c;
 	unsigned long colour = ((p->unk0x10.unk0x64[3] & 0xff00) << 16) + ((p->unk0x10.unk0x64[0] & 0xff00) << 8) + (p->unk0x10.unk0x64[1] & 0xff00) + ((p->unk0x10.unk0x64[2] & 0xff00) >> 8);
-	float x = (g_unk0x05d2d1b0[p->unk0x10.unk0xc4] * p->unk0x10.unk0xa4 * w) * unk0x38;
-	float y = (g_unk0x05d2d5b0[p->unk0x10.unk0xc4] * p->unk0x10.unk0xa4 * w) * unk0x38;
+	// The angle is below 0 after some turns to the left; the original then reads in front of the tables.
+	int angle = p->unk0x10.unk0xc4 & 0xff;
+	float x = (g_unk0x05d2d1b0[angle] * p->unk0x10.unk0xa4 * w) * unk0x38;
+	float y = (g_unk0x05d2d5b0[angle] * p->unk0x10.unk0xa4 * w) * unk0x38;
 	int count;
 
 	if (!g_unk0x05d290e8) {
@@ -176,9 +178,9 @@ void cUnk887150::FUN_004346b0(int a)
 }
 
 // FUNCTION: ISLAND2 0x004346d0
-void cUnk887150::FUN_004346d0(int a, int b)
+void cUnk887150::FUN_004346d0(int a, struct sUnk00401b8e* b)
 {
-	unk0x04[a].FUN_00436f60((struct sUnk00401b8e*) b);
+	unk0x04[a].FUN_00436f60(b);
 }
 
 // Gives a source another value for something.

@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Common/Z41MAP/c_hdrs/Slug.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -160,13 +161,19 @@ int FUN_007109c8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0071076e[] = {
+	FILE_PART(0x18, struct sUnk0071076e, unk0x18),
+	FILE_POINTER(0x34, struct sUnk0071076e, unk0x34)
+};
+
 // FUNCTION: ISLAND2 0x00710a41
 int FUN_00710a41(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0071076e* pThis = (struct sUnk0071076e*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0071076e, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x3c, saved0071076e, PART_COUNT(saved0071076e));
 }
 
 // FUNCTION: ISLAND2 0x00710a66
@@ -174,7 +181,7 @@ int FUN_00710a66(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0071076e* pThis = (struct sUnk0071076e*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0071076e, unk0x18));
+	LoadLayout(pThis, b, 0x3c, saved0071076e, PART_COUNT(saved0071076e));
 	return 1;
 }
 

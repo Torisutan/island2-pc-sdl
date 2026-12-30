@@ -473,7 +473,7 @@ void FUN_0041170d()
 void FUN_00411740()
 {
 	int size = (235 - 15) * sizeof(int);
-	int handle = FUN_00423c62((unsigned char*) "_data\\sw.dat");
+	intptr_t handle = FUN_00423c62((unsigned char*) "_data\\sw.dat");
 	if (!handle)
 		return;
 	FUN_00423dce(handle, &g_unk0x00896c90[15], size);
@@ -484,7 +484,7 @@ void FUN_00411740()
 void FUN_0041178a()
 {
 	int size = (235 - 15) * sizeof(int);
-	int handle = FUN_00423bb7((unsigned char*) "_data\\sw.dat");
+	intptr_t handle = FUN_00423bb7((unsigned char*) "_data\\sw.dat");
 	if (!handle)
 		return;
 	FUN_00423da0(handle, &g_unk0x00896c90[15], size);

@@ -15,6 +15,22 @@
 // Written behind every block to notice writes past its end.
 #define GUARD 0xbadfebad
 
+// The size is any number, so the guard can be at an odd address.
+static void SetGuard(char* p)
+{
+	unsigned int guard = GUARD;
+
+	memcpy(p, &guard, sizeof(guard));
+}
+
+static unsigned int GetGuard(const char* p)
+{
+	unsigned int guard;
+
+	memcpy(&guard, p, sizeof(guard));
+	return guard;
+}
+
 struct sUnk0041bc25 {
 	char* unk0x00;
 	int unk0x04;
@@ -247,7 +263,7 @@ char* FUN_0041bfee(int size, int heap)
 	if (!size)
 		return 0;
 	p = (char*) malloc(size + 4);
-	*(unsigned int*) (p + size) = GUARD;
+	SetGuard(p + size);
 	return p;
 }
 
@@ -275,7 +291,7 @@ void* FUN_0041c061(void* p, int size, int heap)
 	if (!p)
 		return FUN_0041c028(size, heap, FILE_NAME, 478);
 	mem = (char*) realloc(p, size + 4);
-	*(unsigned int*) (mem + size) = GUARD;
+	SetGuard(mem + size);
 	return mem;
 }
 
@@ -287,7 +303,7 @@ void* FUN_0041c0b0(void* p, int size, int heap, char* file, int line)
 	if (!p)
 		return FUN_0041c028(size, heap, file, line);
 	mem = (char*) realloc(p, size + 4);
-	*(unsigned int*) (mem + size) = GUARD;
+	SetGuard(mem + size);
 	return mem;
 }
 
@@ -300,7 +316,7 @@ void FUN_0041c0fd(struct sUnk0041bc25* a, int b, int heap)
 	while (a != g_unk0x009ccbc4[heap]) {
 		if (a->unk0x0c != -1) {
 			_CrtIsValidPointer(a->unk0x00, a->unk0x04, TRUE);
-			if (*(unsigned int*) (a->unk0x00 + a->unk0x04) != GUARD && *(int*) (a->unk0x00 + a->unk0x04) != a->unk0x98)
+			if (GetGuard(a->unk0x00 + a->unk0x04) != GUARD && (int) GetGuard(a->unk0x00 + a->unk0x04) != a->unk0x98)
 				g_unk0x0089da90 = 0;
 			if (a->unk0x08 != heap) {
 			}

@@ -187,7 +187,8 @@ void FUN_00444756(int a, int b, int c)
 // FUNCTION: ISLAND2 0x00444c21
 char* FUN_00444c21(struct sUnk00421226* a, int b, char** c, unsigned char* d)
 {
-	char label[12];
+	// Static, because c gets it if there is no such text.
+	static char label[16];
 	char part[20];
 	char* start;
 	char* next;

@@ -92,7 +92,7 @@ int FUN_006d5ed9(int* a)
 	struct Vector3 lookPos;
 	int nextLevel;
 	unsigned char won;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int zoneState;
 	float fadeTime;

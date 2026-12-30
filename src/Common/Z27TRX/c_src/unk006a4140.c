@@ -38,7 +38,7 @@ int g_unk0x05d4e0b0;
 int g_unk0x05d4e0b4[2];
 int g_unk0x05d4e0bc;
 struct sUnk006a8ea5 g_unk0x05d4e0c0;
-int g_unk0x05d4e0c8;
+class cUnk860c80* g_unk0x05d4e0c8;
 int g_unk0x05d4e0cc;
 int g_unk0x05d4e0d0;
 struct sUnk00421226* g_unk0x05d4e0d4;

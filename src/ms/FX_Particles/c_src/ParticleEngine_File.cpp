@@ -181,7 +181,7 @@ void FUN_00434df0(char* path)
 	struct PlatformSearch* search;
 	const char* found;
 	char name[32];
-	int file;
+	intptr_t file;
 	int i = 0;
 
 	search = PlatformStartSearch(path, "app");
@@ -300,7 +300,7 @@ void FUN_004351e0(char* path)
 	struct PlatformSearch* search;
 	const char* found;
 	char name[32];
-	int file;
+	intptr_t file;
 	int i = 0;
 
 	search = PlatformStartSearch(path, "mov");
@@ -396,7 +396,7 @@ void FUN_00435550(char* path)
 	struct PlatformSearch* search;
 	const char* found;
 	char name[32];
-	int file;
+	intptr_t file;
 	int i = 0;
 
 	search = PlatformStartSearch(path, "emi");
@@ -482,7 +482,7 @@ void FUN_004357f0(char* path)
 	struct PlatformSearch* search;
 	const char* found;
 	char name[32];
-	int file;
+	intptr_t file;
 	int i = 0;
 
 	search = PlatformStartSearch(path, "par");
@@ -635,7 +635,7 @@ void FUN_00435ec0(char* path)
 	struct PlatformSearch* search;
 	const char* found;
 	char name[32];
-	int file;
+	intptr_t file;
 	int i = 0;
 
 	search = PlatformStartSearch(path, "swl");

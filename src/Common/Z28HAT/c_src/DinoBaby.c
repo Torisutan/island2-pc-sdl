@@ -1,6 +1,8 @@
 #include <math.h>
 #include <string.h>
 
+#include "FileLayout.h"
+#include "notset.h"
 #include "Collision.h"
 #include "Common/Z28HAT/c_hdrs/DinoBaby.h"
 #include "Common/Z28HAT/c_hdrs/Fireball.h"
@@ -236,7 +238,7 @@ int FUN_0055c9a4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (g_unk0x00975e80 & 0x40 && pThis->unk0x44 > g_unk0x008ce4c4)
 			pThis->unk0x3e = 2;
 		pThis->unk0x48 = g_unk0x00975e44[65].unk0x58;
-		g_unk0x00975e44[65].unk0x58 = 0xbabababa;
+		g_unk0x00975e44[65].unk0x58 = NOT_SET;
 		if (g_unk0x05d4d236) {
 			pThis->unk0x3e = 2;
 			g_unk0x05d4d236 = 0;
@@ -319,13 +321,19 @@ int FUN_0055d33f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0055c7a8[] = {
+	FILE_PART(0x3c, struct sUnk0055c7a8, unk0x3c),
+	FILE_POINTER(0x48, struct sUnk0055c7a8, unk0x48)
+};
+
 // FUNCTION: ISLAND2 0x0055d37b
 int FUN_0055d37b(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0055c7a8* pThis = (struct sUnk0055c7a8*) a;
 
-	*b = &pThis->unk0x3c;
-	return SAVED_SIZE(struct sUnk0055c7a8, unk0x3c);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x58, saved0055c7a8, PART_COUNT(saved0055c7a8));
 }
 
 // FUNCTION: ISLAND2 0x0055d3a0
@@ -333,7 +341,7 @@ int FUN_0055d3a0(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0055c7a8* pThis = (struct sUnk0055c7a8*) a;
 
-	memcpy(&pThis->unk0x3c, b, SAVED_SIZE(struct sUnk0055c7a8, unk0x3c));
+	LoadLayout(pThis, b, 0x58, saved0055c7a8, PART_COUNT(saved0055c7a8));
 	return 1;
 }
 

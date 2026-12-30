@@ -50,7 +50,7 @@ struct sUnk00421226* FUN_00421226(char* name)
 	unsigned char* pStr;
 	int state;
 	int length;
-	int fh;
+	intptr_t fh;
 	char** pp;
 	int total;
 

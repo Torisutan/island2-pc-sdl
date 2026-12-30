@@ -129,7 +129,7 @@ int FUN_006e0f56(int* a)
 	int nextLevel;
 	char won;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int ending;

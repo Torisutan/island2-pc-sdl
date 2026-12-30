@@ -8,7 +8,7 @@ struct sUnk0086ce26;
 struct sUnk00971600 {
 	char unk0x00[64]; // the text, or "!" and the name of a text
 	int unk0x40; // what it does: FUN_004187d5 returns it
-	int unk0x44; // its value
+	intptr_t unk0x44; // its value: a number, a text, or the actor that a page shows
 	int unk0x48; // flags
 };
 
@@ -46,6 +46,8 @@ struct sUnk0086ce26 {
 	int unk0x74; // a list of textures
 };
 
+// GLOBAL: ISLAND2 0x00974110
+extern struct sUnk00971600 g_unk0x00974110[];
 // GLOBAL: ISLAND2 0x00974450
 extern struct sUnk0086ce26 g_unk0x00974450;
 
@@ -70,8 +72,8 @@ int FUN_0086bf81(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d);
 int FUN_0086bfbd(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d);
 void FUN_0086c017();
 int FUN_0086c026(char* a);
-int FUN_0086c1b4(int a, int b, int c);
-int FUN_0086c665(int a, int b, int c, int d);
+int FUN_0086c1b4(int a, intptr_t b, int c);
+int FUN_0086c665(int a, intptr_t b, int c, int d);
 void FUN_0086c855();
 int FUN_0086cacd(int* a, int b);
 void FUN_0086cebc(struct sUnk0086ce26* a);

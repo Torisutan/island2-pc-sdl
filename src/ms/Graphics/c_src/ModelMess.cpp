@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "FileLayout.h"
 #include "Platform.h"
 #include "ModelIni.h"
 #include "ModelMess.h"
@@ -35,13 +36,18 @@ void cUnk8620c0::FUN_008651f0(char* a)
 	fwrite(&g_unk0x00892a1c, 1, 4, fp);
 	fwrite(&unk0x24, 1, 4, fp);
 	for (i = 0; i < unk0x24; i++) {
-		int offset = unk0x28[i].unk0x10 - unk0x14;
+		intptr_t offset = unk0x28[i].unk0x10 - unk0x14;
 		unk0x28[i].unk0x10 = (unsigned short*) offset;
 		if (unk0x28[i].unk0x03 == (char) 0xff || unk0x28[i].unk0x03 == 0xff)
 			DEBUG_BREAK();
 	}
-	fwrite(unk0x28, sizeof(struct sUnk008620c0), unk0x24, fp);
+	for (i = 0; i < unk0x24; i++) {
+		char data[MESH_PART_SIZE];
+
+		WriteLayout(data, &unk0x28[i], MESH_PART_SIZE, g_meshParts, PART_COUNT(g_meshParts));
+		fwrite(data, MESH_PART_SIZE, 1, fp);
+	}
 	fclose(fp);
 	for (i = 0; i < unk0x24; i++)
-		unk0x28[i].unk0x10 = &unk0x14[(int) unk0x28[i].unk0x10];
+		unk0x28[i].unk0x10 = &unk0x14[(intptr_t) unk0x28[i].unk0x10];
 }

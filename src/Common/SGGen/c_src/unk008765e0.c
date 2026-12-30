@@ -66,7 +66,7 @@ void FUN_00876719(struct sUnk0044406e* a, struct Vector3* b, struct Vector3* c, 
 
 // Unproven: the empty if. The registers show a test there; without flag 8 the two vectors are not set.
 // FUNCTION: ISLAND2 0x008767cb
-int FUN_008767cb(struct sUnk0044406e* a, struct Vector3* b, struct Vector3* c)
+intptr_t FUN_008767cb(struct sUnk0044406e* a, struct Vector3* b, struct Vector3* c)
 {
 	if (!(a->unk0x20.unk0x3c & 8)) {
 	}
@@ -76,7 +76,7 @@ int FUN_008767cb(struct sUnk0044406e* a, struct Vector3* b, struct Vector3* c)
 }
 
 // FUNCTION: ISLAND2 0x00876808
-int FUN_00876808(struct sUnk0044406e* a)
+intptr_t FUN_00876808(struct sUnk0044406e* a)
 {
 	return a->unk0x20.unk0x44;
 }
@@ -162,7 +162,7 @@ void FUN_00876813(struct sUnk00401b8e* a, int b)
 		}
 		if (check->unk0x3c & 0x20) {
 			check->unk0x0c = check->unk0x00;
-			level = FUN_00881b65(&check->unk0x00, 4.0f, (int*) check->unk0x2c);
+			level = FUN_00881b65(&check->unk0x00, 4.0f, (int*) (intptr_t) check->unk0x2c);
 			if (level > -1.0e38f) {
 				if (level - check->unk0x00.y > check->unk0x18.y) {
 					check->unk0x0c.y = level;
@@ -176,9 +176,9 @@ void FUN_00876813(struct sUnk00401b8e* a, int b)
 		if (!(check->unk0x3c & 0x40)) {
 			g_unk0x009d0cf4 = 1;
 			if (check->unk0x3c & 0x30)
-				check->unk0x44 = (int) FUN_00428a60(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c);
+				check->unk0x44 = (intptr_t) FUN_00428a60(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c);
 			else
-				check->unk0x44 = (int) FUN_00428210(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c, check->unk0x28, check->unk0x24);
+				check->unk0x44 = (intptr_t) FUN_00428210(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c, check->unk0x28, check->unk0x24);
 			if (check->unk0x44) {
 				if ((check->unk0x3c & 0x1000) && (((struct sUnk00401b8e*) check->unk0x44)->unk0x60 & 0x40) && found) {
 					check->unk0x44 = 0;

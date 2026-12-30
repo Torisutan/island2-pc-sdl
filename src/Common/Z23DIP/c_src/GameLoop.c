@@ -235,7 +235,7 @@ int FUN_00577ce1()
 // FUNCTION: ISLAND2 0x0057827c
 int FUN_0057827c(int* a)
 {
-	int handle;
+	intptr_t handle;
 	int res;
 	int count;
 

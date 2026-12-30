@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
@@ -383,13 +384,18 @@ int FUN_005bad0f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved005ba6d0[] = {
+	FILE_POINTER(0x18, struct sUnk005ba6d0, unk0x18)
+};
+
 // FUNCTION: ISLAND2 0x005bad29
 int FUN_005bad29(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk005ba6d0* pThis = (struct sUnk005ba6d0*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk005ba6d0, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x58, saved005ba6d0, PART_COUNT(saved005ba6d0));
 }
 
 // FUNCTION: ISLAND2 0x005bad4e
@@ -397,7 +403,7 @@ int FUN_005bad4e(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk005ba6d0* pThis = (struct sUnk005ba6d0*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk005ba6d0, unk0x18));
+	LoadLayout(pThis, b, 0x58, saved005ba6d0, PART_COUNT(saved005ba6d0));
 	return 1;
 }
 

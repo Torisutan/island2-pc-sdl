@@ -131,7 +131,7 @@ int FUN_006a37d2(int* a)
 	int nextLevel;
 	char won;
 	int msgFirst;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int place;

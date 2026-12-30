@@ -33,7 +33,7 @@
 #include "unk0042f8c0.h"
 #include "unk00861e40.h"
 
-#define NOT_SET 0xbabababa
+#define NOT_SET ((int) 0xbabababa)
 #define QUEUE_SIZE 0x64000
 
 // A cross, a plus or a square that is drawn at the end of the frame.
@@ -614,7 +614,7 @@ void FUN_0042c180(struct sUnk00401b8e* a)
 		points[i].y += g_unk0x008a4a60[g_unk0x008a4a38] * 8.0f;
 	FUN_00861e40(g_unk0x05ca7964, 2, points, 0);
 	FUN_00407ba0(3);
-	FUN_00426140(g_unk0x05ca7964, &g_unk0x05ca7820, (void*) g_unk0x05ca77f8[g_unk0x008a4a38], 0);
+	FUN_00426140(g_unk0x05ca7964, &g_unk0x05ca7820, (void*) (intptr_t) g_unk0x05ca77f8[g_unk0x008a4a38], 0);
 	FUN_00410e00(&saved);
 }
 
@@ -670,7 +670,7 @@ void FUN_0042c730(struct sUnk00401b8e* a)
 		FUN_00422772(&points[4], &facing, &g_unk0x008a4ad0[4]);
 		FUN_00410ff0(&saved);
 		FUN_00861e40(g_unk0x05ca7964, 2, points, 0);
-		FUN_00426140(g_unk0x05ca7964, &g_unk0x05ca7820, (void*) g_unk0x05ca77f8[7], 2);
+		FUN_00426140(g_unk0x05ca7964, &g_unk0x05ca7820, (void*) (intptr_t) g_unk0x05ca77f8[7], 2);
 		FUN_00410e00(&saved);
 	}
 }

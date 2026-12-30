@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "GSMS_TXT.h"
 #include "maths.h"
 #include "SD2d.h"
@@ -1182,6 +1183,21 @@ int FUN_00447a0f(int a, struct sUnk00401b8e* b, int c)
 	return FUN_00446195(a, b, c);
 }
 
+// An entry as it is saved. unk0x10 points to another entry; in the save it has the address that this one has in the original.
+#define SAVED_ENTRY_SIZE 0x84
+#define SAVED_ENTRIES 0x05d40270
+static const struct FilePart savedEntry[] = {
+	FILE_PART(0x00, struct sUnk05d40270, unk0x00),
+	FILE_POINTER(0x08, struct sUnk05d40270, unk0x08),
+	FILE_PART(0x0c, struct sUnk05d40270, unk0x0c),
+	FILE_POINTER(0x10, struct sUnk05d40270, unk0x10),
+	FILE_POINTER(0x14, struct sUnk05d40270, unk0x14),
+	FILE_PART(0x18, struct sUnk05d40270, unk0x18),
+	FILE_POINTER(0x24, struct sUnk05d40270, unk0x24[0]),
+	FILE_POINTER(0x28, struct sUnk05d40270, unk0x24[1]),
+	FILE_POINTER(0x2c, struct sUnk05d40270, unk0x24[2])
+};
+
 // FUNCTION: ISLAND2 0x00447a4b
 int FUN_00447a4b(void* a)
 {
@@ -1190,10 +1206,16 @@ int FUN_00447a4b(void* a)
 	int n;
 	int bytes;
 
-	n = sizeof(g_unk0x05d40270);
+	n = 60 * SAVED_ENTRY_SIZE;
 	p = (char*) a;
 	bytes = n;
-	memcpy(p, g_unk0x05d40270, n);
+	for (i = 0; i < 60; i++) {
+		struct sUnk05d40270 entry = g_unk0x05d40270[i];
+
+		if (entry.unk0x10)
+			entry.unk0x10 = (struct sUnk05d40270*) (intptr_t) (SAVED_ENTRIES + (entry.unk0x10 - g_unk0x05d40270) * SAVED_ENTRY_SIZE);
+		WriteLayout(p + i * SAVED_ENTRY_SIZE, &entry, SAVED_ENTRY_SIZE, savedEntry, PART_COUNT(savedEntry));
+	}
 	p += n;
 	n = 4;
 	for (i = 0; i < 60; i++) {
@@ -1227,10 +1249,17 @@ int FUN_00447b35(void* a)
 	int m;
 	char id[5];
 
-	length = sizeof(g_unk0x05d40270);
+	length = 60 * SAVED_ENTRY_SIZE;
 	flag = 0;
 	p = (char*) a;
-	memcpy(g_unk0x05d40270, p, length);
+	for (slot = 0; slot < 60; slot++) {
+		struct sUnk05d40270* entry = &g_unk0x05d40270[slot];
+		intptr_t number;
+
+		ReadLayout(entry, p + slot * SAVED_ENTRY_SIZE, SAVED_ENTRY_SIZE, savedEntry, PART_COUNT(savedEntry));
+		number = ((intptr_t) entry->unk0x10 - SAVED_ENTRIES) / SAVED_ENTRY_SIZE;
+		entry->unk0x10 = entry->unk0x10 && number >= 0 && number < 60 ? &g_unk0x05d40270[number] : NULL;
+	}
 	used = length;
 	p += length;
 	length = 4;

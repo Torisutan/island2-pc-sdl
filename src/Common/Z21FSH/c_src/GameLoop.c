@@ -41,7 +41,7 @@
 
 int g_unk0x05d50ee0;
 int g_unk0x05d50ee4;
-int g_unk0x05d50ee8;
+class cUnk860c80* g_unk0x05d50ee8;
 int g_unk0x05d50ef0;
 struct sUnk00421226* g_unk0x05d50fd8;
 
@@ -81,7 +81,7 @@ int FUN_00809041(int* a)
 	unsigned char won;
 	unsigned char played;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int i;

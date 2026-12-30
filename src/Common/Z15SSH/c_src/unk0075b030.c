@@ -19,7 +19,7 @@
 
 // No assert names this file.
 
-int g_unk0x05d508a0;
+class cUnk860c80* g_unk0x05d508a0;
 struct sUnk00421226* g_unk0x05d508a4;
 int g_unk0x05d508a8;
 int g_unk0x05d508ac;

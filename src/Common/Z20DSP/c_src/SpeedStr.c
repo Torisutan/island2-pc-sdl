@@ -13,6 +13,7 @@
 #include "Common/HUD/c_hdrs/DrawHUD.h"
 #include "Collision.h"
 #include "F_CurveMgr.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -1456,13 +1457,28 @@ int FUN_0067634b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved006725c7[] = {
+	FILE_PART(0x18, struct sUnk006725c7, unk0x18),
+	FILE_PART(0x288, struct sUnk006725c7, unk0x288[0].unk0x00),
+	FILE_POINTER(0x2a0, struct sUnk006725c7, unk0x288[0].unk0x18),
+	FILE_POINTER(0x2b0, struct sUnk006725c7, unk0x288[0].unk0x28),
+	FILE_POINTER(0x2e4, struct sUnk006725c7, unk0x288[1].unk0x18),
+	FILE_POINTER(0x2f4, struct sUnk006725c7, unk0x288[1].unk0x28),
+	FILE_POINTER(0x328, struct sUnk006725c7, unk0x288[2].unk0x18),
+	FILE_POINTER(0x338, struct sUnk006725c7, unk0x288[2].unk0x28),
+	FILE_POINTER(0x36c, struct sUnk006725c7, unk0x288[3].unk0x18),
+	FILE_POINTER(0x37c, struct sUnk006725c7, unk0x288[3].unk0x28),
+	FILE_POINTER(0x408, struct sUnk006725c7, unk0x408)
+};
+
 // FUNCTION: ISLAND2 0x006763d4
 int FUN_006763d4(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk006725c7* pThis = (struct sUnk006725c7*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk006725c7, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x414, saved006725c7, PART_COUNT(saved006725c7));
 }
 
 // FUNCTION: ISLAND2 0x006763f9
@@ -1470,7 +1486,7 @@ int FUN_006763f9(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk006725c7* pThis = (struct sUnk006725c7*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk006725c7, unk0x18));
+	LoadLayout(pThis, b, 0x414, saved006725c7, PART_COUNT(saved006725c7));
 	return 1;
 }
 

@@ -15,6 +15,7 @@
 #include "Common/z08BKD/c_hdrs/SwimBeh.h"
 #include "Common/z08BKD/c_hdrs/unk0051ea90.h"
 #include "Common/z08BKD/c_hdrs/unk00533070.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
 #include "maths.h"
@@ -605,13 +606,19 @@ int FUN_0052831e(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+static const struct FilePart saved00526828[] = {
+	FILE_PART(0x18, struct sUnk00526828, unk0x18),
+	FILE_POINTER(0x104, struct sUnk00526828, unk0x104)
+};
+
 // FUNCTION: ISLAND2 0x00528338
 int FUN_00528338(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00526828* pThis = (struct sUnk00526828*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00526828, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x128, saved00526828, PART_COUNT(saved00526828));
 }
 
 // FUNCTION: ISLAND2 0x0052835d
@@ -619,7 +626,7 @@ int FUN_0052835d(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00526828* pThis = (struct sUnk00526828*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00526828, unk0x18));
+	LoadLayout(pThis, b, 0x128, saved00526828, PART_COUNT(saved00526828));
 	return 1;
 }
 

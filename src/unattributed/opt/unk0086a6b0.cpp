@@ -186,7 +186,7 @@ void cUnk8620c0::FUN_0086a900(void* a, int b)
 		}
 	} else {
 		vertices = unk0x0c->FUN_0040f8a0(0);
-		FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(vertices, unk0x04, 0));
+		FUN_00865bb0(unk0x8c());
 		unk0x0c->FUN_0040f8d0();
 	}
 	memset(unk0x68, 0, unk0x24 * sizeof(int));
@@ -197,7 +197,7 @@ void cUnk8620c0::FUN_0086a900(void* a, int b)
 		FUN_0086a820(1);
 		buffer = unk0x0c->unk0x04;
 	}
-	g_unk0x0097a0f8.FUN_0040dd70((int) a);
+	g_unk0x0097a0f8.FUN_0040dd70((int) (intptr_t) a);
 	for (pass = 0; pass < 3; pass++) {
 		part = unk0x28;
 		bone = unk0x2c;
@@ -285,11 +285,11 @@ void cUnk8620c0::FUN_0086ac40(void* a, int b)
 			}
 		} else {
 			vertices = mesh->unk0x0c->FUN_0040f8a0(0);
-			FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(vertices, unk0x04, 0));
+			FUN_00865bb0(unk0x8c());
 			mesh->unk0x0c->FUN_0040f8d0();
 		}
 	}
-	g_unk0x0097a0f8.FUN_0040dd70((int) a);
+	g_unk0x0097a0f8.FUN_0040dd70((int) (intptr_t) a);
 	for (i = 0; i < unk0x24; i++) {
 		for (j = 0; j < unk0x70; j++) {
 			mesh = unk0x74[j];
@@ -338,7 +338,7 @@ void cUnk8620c0::FUN_0086ae40(int a, int b)
 		else {
 			vertices = unk0x0c->FUN_0040f8a0(0);
 			if (unk0x8c)
-				FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(vertices, unk0x04, 0));
+				FUN_00865bb0(unk0x8c());
 			else
 				FUN_00407ba0(3);
 			unk0x0c->FUN_0040f8d0();
@@ -629,7 +629,7 @@ void cUnk8620c0::FUN_0086b870(struct Matrix4* a)
 				further++;
 			}
 			if (unk0x8c)
-				FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(vertices, unk0x04, 0));
+				FUN_00865bb0(unk0x8c());
 			else
 				FUN_00407ba0(1);
 			unk0x0c->FUN_0040f8d0();

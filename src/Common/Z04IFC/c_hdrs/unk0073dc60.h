@@ -17,7 +17,7 @@ extern int g_unk0x05d50878;
 extern int g_unk0x05d5087c;
 // The music.
 // GLOBAL: ISLAND2 0x05d50880
-extern int g_unk0x05d50880;
+extern class cUnk860c80* g_unk0x05d50880;
 // GLOBAL: ISLAND2 0x05d50884
 extern int g_unk0x05d50884;
 // GLOBAL: ISLAND2 0x05d50888

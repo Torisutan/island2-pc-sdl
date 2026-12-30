@@ -52,7 +52,7 @@ class cUnk857f76 g_unk0x009d0d50;
 class cUnk85a160 g_unk0x009d0d20;
 
 // FUNCTION: ISLAND2 0x004296d0
-void FUN_004296d0(int a)
+void FUN_004296d0(intptr_t a)
 {
 	struct sUnk00426310* p = (struct sUnk00426310*) a;
 
@@ -211,7 +211,7 @@ void FUN_004299e0(int a)
 // FUNCTION: ISLAND2 0x004299f0
 void FUN_004299f0(int a, struct sUnk00401b8e* b)
 {
-	FUN_00433820(a, (int) b);
+	FUN_00433820(a, b);
 }
 
 // Unproven: x and z. The order of the pushes further on needs two more values before it, as FUN_0042c180 also has.
@@ -359,9 +359,9 @@ void FUN_00429ea0()
 }
 
 // FUNCTION: ISLAND2 0x00429eb0
-int FUN_00429eb0(char* name)
+class cUnk860c80* FUN_00429eb0(char* name)
 {
-	return (int) g_unk0x009d0d20.FUN_0085a991(name);
+	return g_unk0x009d0d20.FUN_0085a991(name);
 }
 
 // FUNCTION: ISLAND2 0x00429ec0
@@ -371,10 +371,10 @@ class cUnk860c80* FUN_00429ec0(char* a, char* b)
 }
 
 // FUNCTION: ISLAND2 0x00429ee0
-void FUN_00429ee0(int a)
+void FUN_00429ee0(class cUnk860c80* a)
 {
 	if (a)
-		g_unk0x009d0d20.FUN_0085b07b((class cUnk860c80*) a);
+		g_unk0x009d0d20.FUN_0085b07b(a);
 }
 
 // FUNCTION: ISLAND2 0x00429f00
@@ -396,15 +396,15 @@ void FUN_00429f30(char a)
 }
 
 // FUNCTION: ISLAND2 0x00429f40
-void FUN_00429f40(int a)
+void FUN_00429f40(class cUnk860c80* a)
 {
-	g_unk0x009d0d20.FUN_0085b38b((class cUnk860c80*) a);
+	g_unk0x009d0d20.FUN_0085b38b(a);
 }
 
 // FUNCTION: ISLAND2 0x00429f50
-void FUN_00429f50(int a)
+void FUN_00429f50(class cUnk860c80* a)
 {
-	g_unk0x009d0d20.FUN_0085b43a((class cUnk860c80*) a);
+	g_unk0x009d0d20.FUN_0085b43a(a);
 }
 
 // FUNCTION: ISLAND2 0x00429f60
@@ -474,9 +474,9 @@ void FUN_0042a0b0(int a)
 }
 
 // FUNCTION: ISLAND2 0x0042a0c0
-int FUN_0042a0c0()
+void* FUN_0042a0c0()
 {
-	return (int) g_unk0x009d0d50.FUN_008597de();
+	return g_unk0x009d0d50.FUN_008597de();
 }
 
 // FUNCTION: ISLAND2 0x0042a0d0
@@ -546,9 +546,9 @@ void FUN_0042a200(int a, int b)
 }
 
 // FUNCTION: ISLAND2 0x0042a220
-class cUnk85b523* FUN_0042a220(int a)
+class cUnk85b523* FUN_0042a220(char* a)
 {
-	return g_unk0x009d0d50.FUN_008598d0((char*) a);
+	return g_unk0x009d0d50.FUN_008598d0(a);
 }
 
 // FUNCTION: ISLAND2 0x0042a230

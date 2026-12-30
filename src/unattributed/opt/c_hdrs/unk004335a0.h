@@ -16,7 +16,7 @@ void FUN_004335a0();
 void FUN_004335b0();
 void FUN_004335e0();
 void FUN_004337c0(int a);
-void FUN_00433820(int a, int b);
+void FUN_00433820(int a, struct sUnk00401b8e* b);
 int FUN_00433890();
 void FUN_00433900();
 void FUN_00433910();

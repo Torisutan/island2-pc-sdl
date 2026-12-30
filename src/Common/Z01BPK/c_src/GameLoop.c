@@ -47,7 +47,7 @@ int g_unk0x05d50ecc;
 unsigned char g_unk0x05d50ed0;
 float g_unk0x05d50ec0;
 struct sUnk00421226* g_unk0x05d50dfc;
-int g_unk0x05d50e0c;
+class cUnk860c80* g_unk0x05d50e0c;
 int g_unk0x05d50e20;
 
 // FUNCTION: ISLAND2 0x007e6900
@@ -206,7 +206,7 @@ int FUN_007e6e1f(int* a)
 	int index;
 	int nextLevel;
 	unsigned char won;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	float dist;

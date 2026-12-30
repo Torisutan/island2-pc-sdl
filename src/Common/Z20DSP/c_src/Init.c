@@ -41,7 +41,7 @@ struct sUnk00676435 g_unk0x05d4de18;
 struct sUnk006717f6 g_unk0x05d4de20;
 struct sUnk00671d19 g_unk0x05d4de38;
 struct sUnk00670f21 g_unk0x05d4de40;
-int g_unk0x05d4de48;
+class cUnk860c80* g_unk0x05d4de48;
 int g_unk0x05d4de4c;
 struct sUnk006a3210* g_unk0x05d4de50;
 

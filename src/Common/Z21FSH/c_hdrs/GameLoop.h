@@ -12,7 +12,7 @@ extern int g_unk0x05d50ee0;
 extern int g_unk0x05d50ee4;
 // The music.
 // GLOBAL: ISLAND2 0x05d50ee8
-extern int g_unk0x05d50ee8;
+extern class cUnk860c80* g_unk0x05d50ee8;
 // The font.
 // GLOBAL: ISLAND2 0x05d50ef0
 extern int g_unk0x05d50ef0;

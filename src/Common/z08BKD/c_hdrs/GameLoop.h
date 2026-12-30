@@ -12,7 +12,7 @@ extern int g_unk0x05d4a4c8;
 // GLOBAL: ISLAND2 0x05d4a4cc
 extern int g_unk0x05d4a4cc;
 // GLOBAL: ISLAND2 0x05d4a4f0
-extern int g_unk0x05d4a4f0;
+extern class cUnk860c80* g_unk0x05d4a4f0;
 
 void FUN_0051dda0();
 void FUN_0051dda5();

@@ -5,6 +5,7 @@
 #include "Common/Z18MMP/c_hdrs/symbol.h"
 #include "Common/Z18MMP/c_hdrs/unk00654a00.h"
 #include "Common/Z18MMP/c_hdrs/unk0065c2b0.h"
+#include "FileLayout.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -349,13 +350,19 @@ int FUN_0065be36(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0065ad96[] = {
+	FILE_PART(0x18, struct sUnk0065ad96, unk0x18),
+	FILE_POINTER(0x28, struct sUnk0065ad96, unk0x28)
+};
+
 // FUNCTION: ISLAND2 0x0065be89
 int FUN_0065be89(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0065ad96* pThis = (struct sUnk0065ad96*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0065ad96, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x40, saved0065ad96, PART_COUNT(saved0065ad96));
 }
 
 // FUNCTION: ISLAND2 0x0065beae
@@ -363,7 +370,7 @@ int FUN_0065beae(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0065ad96* pThis = (struct sUnk0065ad96*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0065ad96, unk0x18));
+	LoadLayout(pThis, b, 0x40, saved0065ad96, PART_COUNT(saved0065ad96));
 	return 1;
 }
 

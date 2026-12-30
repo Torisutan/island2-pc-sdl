@@ -1,6 +1,8 @@
 #ifndef UNK004296D0_H
 #define UNK004296D0_H
 
+#include <stdint.h>
+
 #include "vector.h"
 
 class cUnk85b523;
@@ -25,8 +27,8 @@ void FUN_00429d30(float a, float b, float c, float d, int e, int f);
 void FUN_00429e30(char* a, char* b);
 void FUN_00429e70();
 void FUN_00429ea0();
-int FUN_00429eb0(char* name);
-void FUN_00429ee0(int a);
+class cUnk860c80* FUN_00429eb0(char* name);
+void FUN_00429ee0(class cUnk860c80* a);
 void FUN_00429f20();
 void FUN_00429f30(char a);
 void FUN_00429f70(int a);
@@ -43,7 +45,7 @@ void FUN_0042a200(int a, int b);
 class cUnk85b523* FUN_0042a230(int a);
 void FUN_0042a270(class cUnk85b523* a);
 int FUN_0042a2d0(class cUnk85b523* a, class cUnk85b523* b);
-void FUN_004296d0(int a);
+void FUN_004296d0(intptr_t a);
 void FUN_004298e0();
 void FUN_00429cf0(int a, int b, unsigned int c, int d);
 void FUN_00429d00(int* a, int* b, unsigned int* c, int* d);
@@ -69,18 +71,18 @@ void FUN_00429e80();
 void FUN_00429e90();
 class cUnk860c80* FUN_00429ec0(char* a, char* b);
 void FUN_00429f00(char* a);
-void FUN_00429f40(int a);
-void FUN_00429f50(int a);
+void FUN_00429f40(class cUnk860c80* a);
+void FUN_00429f50(class cUnk860c80* a);
 void FUN_00429f60();
 int FUN_00429fa0();
 int FUN_00429fc0(int a);
-int FUN_0042a0c0();
+void* FUN_0042a0c0();
 void FUN_0042a120(int a, int b);
 void FUN_0042a140(int a, float b, float c);
 void FUN_0042a170();
 void FUN_0042a1c0(int a, int b);
 void FUN_0042a1e0(int a, int b);
-class cUnk85b523* FUN_0042a220(int a);
+class cUnk85b523* FUN_0042a220(char* a);
 void FUN_0042a240(class cUnk85b523* a);
 void FUN_0042a250(class cUnk85b523* a);
 void FUN_0042a260(class cUnk85b523* a);

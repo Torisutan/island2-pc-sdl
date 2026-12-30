@@ -8,6 +8,7 @@
 #include "Common/Z41MAP/c_hdrs/Pepper.h"
 #include "Common/Z41MAP/c_hdrs/Topping.h"
 #include "Common/Z41MAP/c_hdrs/unk0070ed00.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
 #include "SDAnim.h"
@@ -267,13 +268,47 @@ int FUN_0071152b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved00710d76[] = {
+	FILE_PART(0x18, struct sUnk00710d76, unk0x18),
+	FILE_POINTER(0x30, struct sUnk00710d76, unk0x1c[0].unk0x14),
+	FILE_POINTER(0x34, struct sUnk00710d76, unk0x1c[0].unk0x18),
+	FILE_PART(0x8c, struct sUnk00710d76, unk0x1c[1].unk0x00),
+	FILE_POINTER(0xa0, struct sUnk00710d76, unk0x1c[1].unk0x14),
+	FILE_POINTER(0xa4, struct sUnk00710d76, unk0x1c[1].unk0x18),
+	FILE_PART(0xfc, struct sUnk00710d76, unk0x1c[2].unk0x00),
+	FILE_POINTER(0x110, struct sUnk00710d76, unk0x1c[2].unk0x14),
+	FILE_POINTER(0x114, struct sUnk00710d76, unk0x1c[2].unk0x18),
+	FILE_PART(0x16c, struct sUnk00710d76, unk0x1c[3].unk0x00),
+	FILE_POINTER(0x180, struct sUnk00710d76, unk0x1c[3].unk0x14),
+	FILE_POINTER(0x184, struct sUnk00710d76, unk0x1c[3].unk0x18),
+	FILE_PART(0x1dc, struct sUnk00710d76, unk0x1c[4].unk0x00),
+	FILE_POINTER(0x1f0, struct sUnk00710d76, unk0x1c[4].unk0x14),
+	FILE_POINTER(0x1f4, struct sUnk00710d76, unk0x1c[4].unk0x18),
+	FILE_PART(0x24c, struct sUnk00710d76, unk0x1c[5].unk0x00),
+	FILE_POINTER(0x260, struct sUnk00710d76, unk0x1c[5].unk0x14),
+	FILE_POINTER(0x264, struct sUnk00710d76, unk0x1c[5].unk0x18),
+	FILE_PART(0x2bc, struct sUnk00710d76, unk0x1c[6].unk0x00),
+	FILE_POINTER(0x2d0, struct sUnk00710d76, unk0x1c[6].unk0x14),
+	FILE_POINTER(0x2d4, struct sUnk00710d76, unk0x1c[6].unk0x18),
+	FILE_PART(0x32c, struct sUnk00710d76, unk0x1c[7].unk0x00),
+	FILE_POINTER(0x340, struct sUnk00710d76, unk0x1c[7].unk0x14),
+	FILE_POINTER(0x344, struct sUnk00710d76, unk0x1c[7].unk0x18),
+	FILE_PART(0x39c, struct sUnk00710d76, unk0x1c[8].unk0x00),
+	FILE_POINTER(0x3b0, struct sUnk00710d76, unk0x1c[8].unk0x14),
+	FILE_POINTER(0x3b4, struct sUnk00710d76, unk0x1c[8].unk0x18),
+	FILE_PART(0x40c, struct sUnk00710d76, unk0x1c[9].unk0x00),
+	FILE_POINTER(0x420, struct sUnk00710d76, unk0x1c[9].unk0x14),
+	FILE_POINTER(0x424, struct sUnk00710d76, unk0x1c[9].unk0x18)
+};
+
 // FUNCTION: ISLAND2 0x007115b9
 int FUN_007115b9(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00710d76* pThis = (struct sUnk00710d76*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00710d76, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x47c, saved00710d76, PART_COUNT(saved00710d76));
 }
 
 // FUNCTION: ISLAND2 0x007115de
@@ -281,7 +316,7 @@ int FUN_007115de(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00710d76* pThis = (struct sUnk00710d76*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00710d76, unk0x18));
+	LoadLayout(pThis, b, 0x47c, saved00710d76, PART_COUNT(saved00710d76));
 	return 1;
 }
 

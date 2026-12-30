@@ -3,20 +3,22 @@
 
 #include "unk00401a20.h"
 
+class cUnk860c80;
+
 struct sUnk004535f0 {
 	struct sUnk0041abfe unk0x00;
 	unsigned int unk0x14;
-	int unk0x18; // the tunes
-	int unk0x1c;
-	int unk0x20;
-	int unk0x24;
-	int unk0x28;
-	int unk0x2c;
-	int unk0x30;
-	int unk0x34;
-	int unk0x38;
-	int unk0x3c;
-	int unk0x40;
+	class cUnk860c80* unk0x18; // the tunes
+	class cUnk860c80* unk0x1c;
+	class cUnk860c80* unk0x20;
+	class cUnk860c80* unk0x24;
+	class cUnk860c80* unk0x28;
+	class cUnk860c80* unk0x2c;
+	class cUnk860c80* unk0x30;
+	class cUnk860c80* unk0x34;
+	class cUnk860c80* unk0x38;
+	class cUnk860c80* unk0x3c;
+	class cUnk860c80* unk0x40;
 	int unk0x44;
 	int unk0x48;
 	unsigned char unk0x4c;

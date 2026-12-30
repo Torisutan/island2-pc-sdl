@@ -11,7 +11,7 @@ extern int g_unk0x05d4e2f4;
 extern struct sUnk00421226* g_unk0x05d4e2f8;
 // The music, from FUN_00429eb0.
 // GLOBAL: ISLAND2 0x05d4e300
-extern int g_unk0x05d4e300;
+extern class cUnk860c80* g_unk0x05d4e300;
 
 void FUN_006d6ce0(char* path);
 void FUN_006d6d9d(int a);

@@ -14,6 +14,13 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Particles\\c_src\\CParticleActionManager.cpp"
 
+// FUN_0043a420 takes the addresses of members, also if it reads a script without a particle system.
+#ifdef __clang__
+#define NO_NULL_CHECK __attribute__((no_sanitize("null")))
+#else
+#define NO_NULL_CHECK
+#endif
+
 // FUNCTION: ISLAND2 0x00439350
 cUnk439350::cUnk439350(class cUnk887180* a)
 {
@@ -239,7 +246,7 @@ void cUnk4393b0::FUN_0043a390()
 // FUNCTION: ISLAND2 0x0043a3d0
 void cUnk4393b0::FUN_0043a3d0(struct sUnk008613f8* a, class cUnk436d20* b)
 {
-	unk0x0c = &b->unk0x07c;
+	unk0x0c = b ? &b->unk0x07c : NULL;
 	FUN_0043a420(a, b, 1, 0);
 	for (unk0x08 = unk0x00; unk0x08; unk0x08 = unk0x08->unk0x00)
 		unk0x08->unk0x0c = unk0x08->unk0x04;
@@ -248,7 +255,7 @@ void cUnk4393b0::FUN_0043a3d0(struct sUnk008613f8* a, class cUnk436d20* b)
 
 // Reads the lines behind [SCRIPT], or all lines of a script file, whose times count from d on.
 // FUNCTION: ISLAND2 0x0043a420
-void cUnk4393b0::FUN_0043a420(struct sUnk008613f8* a, class cUnk436d20* b, int c, float d)
+NO_NULL_CHECK void cUnk4393b0::FUN_0043a420(struct sUnk008613f8* a, class cUnk436d20* b, int c, float d)
 {
 	char path[260];
 	char shape[260];

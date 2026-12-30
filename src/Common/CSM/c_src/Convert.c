@@ -5,6 +5,7 @@
 #include <wctype.h>
 
 #include "Convert.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "PCDBG_File.h"
 #include "SDFile.h"
@@ -53,10 +54,67 @@ char g_unk0x05d3f414[260];
 // GLOBAL: ISLAND2 0x05d3f518
 int g_unk0x05d3f518;
 
+// The commands in a file: where their members are, and how large each kind is. The unions in MOVEPOSITION hold no pointer that comes from the file.
+#define COMMAND struct sUnk0043e267
+#define COMMAND_HEAD FILE_PART(0, COMMAND, unk0x00), FILE_POINTER(0x14, COMMAND, unk0x14)
+
+static const struct FilePart plainCommand[] = {COMMAND_HEAD, FILE_PART(0x24, COMMAND, unk0x24)};
+static const struct FilePart setCommand[] = {COMMAND_HEAD, FILE_PART(0x24, COMMAND, unk0x24Set), FILE_POINTER(0x28, COMMAND, unk0x24Set.unk0x04Actor)};
+static const struct FilePart moveCommand[] = {COMMAND_HEAD, FILE_PART(0x24, COMMAND, unk0x24Move), FILE_POINTER(0x34, COMMAND, unk0x24Move.unk0x10),
+	FILE_PART(0x38, COMMAND, unk0x24Move.unk0x14Waypoint)};
+static const struct FilePart followCommand[] = {COMMAND_HEAD, FILE_POINTER(0x24, COMMAND, unk0x24Follow.unk0x00)};
+static const struct FilePart textCommand[] = {COMMAND_HEAD, FILE_PART(0x24, COMMAND, unk0x24Text), FILE_POINTER(0x28, COMMAND, unk0x24Text.unk0x04)};
+static const struct FilePart soundCommand[] = {COMMAND_HEAD, FILE_PART(0x24, COMMAND, unk0x24Sound), FILE_POINTER(0x30, COMMAND, unk0x24Sound.unk0x0cActor)};
+static const struct FilePart attachCommand[] = {COMMAND_HEAD, FILE_POINTER(0x24, COMMAND, unk0x24Attach.unk0x00)};
+
+#define PARTS(parts) parts, PART_COUNT(parts)
+
+static const struct {
+	int size;
+	const struct FilePart* parts;
+	int count;
+} g_commands[] = {
+	{0x28, PARTS(plainCommand)}, // SETVISIBILITY
+	{0x30, PARTS(plainCommand)}, // SETANIM
+	{0x3c, PARTS(textCommand)}, // SAYTEXT
+	{0x38, PARTS(setCommand)}, // SETTARGET
+	{0x70, PARTS(moveCommand)}, // MOVETARGET
+	{0x38, PARTS(setCommand)}, // SETPOSITION
+	{0x70, PARTS(moveCommand)}, // MOVEPOSITION
+	{0x2c, PARTS(followCommand)}, // FOLLOW
+	{0x2c, PARTS(plainCommand)}, // SETSWITCH
+	{0x38, PARTS(soundCommand)}, // MIDI
+	{0x28, PARTS(plainCommand)}, // SETMOVESPEED
+	{0x28, PARTS(plainCommand)}, // SETTARGETSPEED
+	{0x28, PARTS(plainCommand)}, // SETFOV
+	{0x28, PARTS(plainCommand)}, // SETEXPRESSION
+	{0x2c, PARTS(attachCommand)}, // ATTACH
+	{0x28, PARTS(plainCommand)}, // ENABLEAI
+};
+
+// Reads a command whose kind, unk0x00, is known.
+void ReadCommand(intptr_t handle, struct sUnk0043e267* command)
+{
+	char data[0x70];
+	int kind = command->unk0x00;
+
+	if (FUN_00423da0(handle, data, g_commands[kind].size) == g_commands[kind].size)
+		ReadLayout(command, data, g_commands[kind].size, g_commands[kind].parts, g_commands[kind].count);
+}
+
+static void WriteCommand(intptr_t handle, struct sUnk0043e267* command)
+{
+	char data[0x70];
+	int kind = command->unk0x00;
+
+	WriteLayout(data, command, g_commands[kind].size, g_commands[kind].parts, g_commands[kind].count);
+	WRITE(handle, data, g_commands[kind].size);
+}
+
 char* FUN_0043eb98(char* p, char* end);
 char* FUN_0043ebd1(char* p, char* end);
 char* FUN_0043ec13(char* p, char* end);
-void FUN_0043ec96(char* buffer, int size, int handle);
+void FUN_0043ec96(char* buffer, int size, intptr_t handle);
 unsigned char FUN_0043ff59(char* line, struct sUnk0043e267* command, char* string);
 unsigned char FUN_00440058(char* line, struct sUnk0043e267* command, char* string);
 unsigned char FUN_00440188(char* line, struct sUnk0043e267* command, char* string);
@@ -69,7 +127,7 @@ unsigned char FUN_004407a2(char* line, struct sUnk0043e267* command);
 unsigned char FUN_0044084a(char* line, struct sUnk0043e267* command);
 unsigned char FUN_004408d8(char* line, struct sUnk0043e267* command, char* string);
 unsigned char FUN_00440995(char* line, int a);
-void FUN_00440adc(int handle);
+void FUN_00440adc(intptr_t handle);
 void FUN_00440b88(char* line, char* format, ...);
 
 // FUNCTION: ISLAND2 0x0043e4f0
@@ -138,16 +196,16 @@ void FUN_0043e55b()
 // Unproven: the cases of the last switch, which left no code.
 // Evidence: goto. Each of these exits jumps through its own jump at the end of the function, in reverse order, as VC6 writes a forward goto.
 // FUNCTION: ISLAND2 0x0043e916
-int FUN_0043e916(char* name)
+intptr_t FUN_0043e916(char* name)
 {
 	char string[80];
 	char title[80];
 	int n;
 	unsigned int length;
-	int in;
+	intptr_t in;
 	char* buffer = 0;
 	int versionNumber;
-	int output;
+	intptr_t output;
 	FILE* fpIn;
 	char* outData = 0;
 	char* ext = 0;
@@ -239,7 +297,7 @@ char* FUN_0043ec13(char* p, char* end)
 }
 
 // FUNCTION: ISLAND2 0x0043ec96
-void FUN_0043ec96(char* buffer, int size, int handle)
+void FUN_0043ec96(char* buffer, int size, intptr_t handle)
 {
 	char magic[80];
 	int n;
@@ -312,7 +370,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_00440058(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk00440058));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -329,7 +387,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_00440337(cur, &entry)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(int));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -341,7 +399,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_00440188(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, sizeof(entry));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -365,7 +423,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_004405c0(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk004405c0));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -377,7 +435,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_004403c8(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk004403c8));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -389,7 +447,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_0043ff59(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk0043ff59));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -401,7 +459,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_004404c3(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk004404c3));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -416,7 +474,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 				entry.unk0x00 = SETMOVESPEED;
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk004406bb));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -428,7 +486,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 				entry.unk0x00 = SETTARGETSPEED;
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk004406bb));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -440,7 +498,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 				entry.unk0x00 = SETFOV;
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(float));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -451,7 +509,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_0044084a(cur, &entry)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(int));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -462,7 +520,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_004408d8(cur, &entry, arg)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(struct sUnk004408d8));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -474,7 +532,7 @@ void FUN_0043ec96(char* buffer, int size, int handle)
 			if (FUN_00440337(cur, &entry)) {
 				WRITE(handle, &entry.unk0x00, sizeof(int));
 				WRITE(handle, actorName, 4);
-				WRITE(handle, &entry, COMMAND_SIZE(int));
+				WriteCommand(handle, &entry);
 				fixedDelay = entry.unk0x1c * 4096.0f;
 				duration2 = entry.unk0x20 * 4096.0f;
 				WRITE(handle, &fixedDelay, sizeof(int));
@@ -784,7 +842,7 @@ unsigned char FUN_00440995(char* line, int a)
 }
 
 // FUNCTION: ISLAND2 0x00440adc
-void FUN_00440adc(int handle)
+void FUN_00440adc(intptr_t handle)
 {
 	int i;
 	int len;

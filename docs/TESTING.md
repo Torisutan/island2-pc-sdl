@@ -36,6 +36,19 @@ position of the player, and the state of the random numbers.
 `ISLAND2_GAME=<folder> tools/zones.sh [numbers]` starts each zone with `/zone:<number>`, presses some keys there and reports which crash. It shows nothing
 about whether a zone is right; the pictures in `build/tests/zones` are for looking at.
 
+The logs stay there too, as `zone<number>.log`, so two builds can be compared.
+
+## Linux and the sanitizers
+
+`ISLAND2_BUILD=build/linux-clang` tests another build, and `TEST_OUTPUT=build/tests-linux` keeps its copies of the game apart. The references are the same as
+for Windows. The pictures are empty.
+
+    cmake --preset linux-sanitize && cmake --build --preset linux-sanitize
+    ISLAND2_GAME=<folder> ISLAND2_BUILD=build/linux-sanitize TEST_OUTPUT=build/tests-linux tools/test.sh
+
+That build looks for wrong uses of memory and undefined behaviour. It goes on after a report; the reports are in files `sanitizer.<number>` in the output
+folder, whatever the test itself says.
+
 ## Names of files
 
 `tools/filetest.sh` builds `src/platform/sdl/File.cpp` for Linux with the address and undefined sanitizers and tries names in the wrong case, `\`, searches and
@@ -59,6 +72,10 @@ Speech lasts as many frames as its file is long in test mode, because the story 
 State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
 and in 1608 of 1802 frames on the island. What is left are a last digit and a -0; see `DIVERGENCES.md`.
 With `tests/menu.txt` and `tests/mouse.txt` everything is the same in all frames. In the pictures of all three at most 0.13 % of the pixels differ, nearly all by 1 of 255.
+
+State on 2026-12-30 for Linux: the three tests and all zones have the same states as the Windows build in all frames. Saves of both were loaded in both,
+with the same 550 lines of log. The retail program loads both too, and all objects, variables and random numbers are the same as in the port for all
+371 frames after it.
 
 State on 2026-12-30 for saves: each program loaded a save that the other one had made on the island. In the 371 frames after it all variables, random numbers
 and positions are the same. For 21 frames the flag 0x4000 of two objects (`BML1`, `BML3`) differs. Open.

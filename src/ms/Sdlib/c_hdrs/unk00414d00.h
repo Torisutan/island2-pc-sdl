@@ -45,7 +45,7 @@ int FUN_00417c11(struct sUnk0086ce26* a, int b, int c);
 void FUN_00418125(struct sUnk0086ce26* a, int b, int c);
 int FUN_004183f6(struct sUnk0086ce26* a, int b, int c);
 int FUN_00418514(struct sUnk0086ce26* a, int b, int c);
-int FUN_004187d5(struct sUnk0086ce26* a, int* b, int* c, int d);
+int FUN_004187d5(struct sUnk0086ce26* a, intptr_t* b, int* c, int d);
 void FUN_00418c3a(struct sUnk0086ce26* a);
 // GLOBAL: ISLAND2 0x009cc4e8
 extern struct sUnk00421226* g_unk0x009cc4e8;

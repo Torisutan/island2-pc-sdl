@@ -12,6 +12,7 @@
 #include "Common/z22bip/c_hdrs/Walk.h"
 #include "DrawHUD.h"
 #include "F_CurveMgr.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
 #include "maths.h"
@@ -969,13 +970,43 @@ int FUN_0071ff1b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0071e94c[] = {
+	FILE_PART(0x1c, struct sUnk0071e94c, unk0x1c),
+	FILE_PART(0xa8, struct sUnk0071e94c, unk0xa8[0].unk0x00),
+	FILE_POINTER(0xc0, struct sUnk0071e94c, unk0xa8[0].unk0x18),
+	FILE_POINTER(0xdc, struct sUnk0071e94c, unk0xa8[1].unk0x18),
+	FILE_POINTER(0xf8, struct sUnk0071e94c, unk0xa8[2].unk0x18),
+	FILE_POINTER(0x114, struct sUnk0071e94c, unk0xa8[3].unk0x18),
+	FILE_POINTER(0xdd4, struct sUnk0071e94c, unk0xdc0[0].unk0x14),
+	FILE_POINTER(0xdd8, struct sUnk0071e94c, unk0xdc0[0].unk0x18),
+	FILE_POINTER(0xdf0, struct sUnk0071e94c, unk0xdc0[1].unk0x14),
+	FILE_POINTER(0xdf4, struct sUnk0071e94c, unk0xdc0[1].unk0x18),
+	FILE_POINTER(0xe0c, struct sUnk0071e94c, unk0xdc0[2].unk0x14),
+	FILE_POINTER(0xe10, struct sUnk0071e94c, unk0xdc0[2].unk0x18),
+	FILE_POINTER(0xe28, struct sUnk0071e94c, unk0xdc0[3].unk0x14),
+	FILE_POINTER(0xe2c, struct sUnk0071e94c, unk0xdc0[3].unk0x18),
+	FILE_POINTER(0xe44, struct sUnk0071e94c, unk0xdc0[4].unk0x14),
+	FILE_POINTER(0xe48, struct sUnk0071e94c, unk0xdc0[4].unk0x18),
+	FILE_POINTER(0xe60, struct sUnk0071e94c, unk0xdc0[5].unk0x14),
+	FILE_POINTER(0xe64, struct sUnk0071e94c, unk0xdc0[5].unk0x18),
+	FILE_POINTER(0xe7c, struct sUnk0071e94c, unk0xdc0[6].unk0x14),
+	FILE_POINTER(0xe80, struct sUnk0071e94c, unk0xdc0[6].unk0x18),
+	FILE_POINTER(0xe98, struct sUnk0071e94c, unk0xdc0[7].unk0x14),
+	FILE_POINTER(0xe9c, struct sUnk0071e94c, unk0xdc0[7].unk0x18),
+	FILE_POINTER(0xeb4, struct sUnk0071e94c, unk0xdc0[8].unk0x14),
+	FILE_POINTER(0xeb8, struct sUnk0071e94c, unk0xdc0[8].unk0x18),
+	FILE_POINTER(0xed0, struct sUnk0071e94c, unk0xdc0[9].unk0x14),
+	FILE_POINTER(0xed4, struct sUnk0071e94c, unk0xdc0[9].unk0x18)
+};
+
 // FUNCTION: ISLAND2 0x007200e0
 int FUN_007200e0(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0071e94c* pThis = (struct sUnk0071e94c*) a;
 
-	*b = &pThis->unk0x1c;
-	return SAVED_SIZE(struct sUnk0071e94c, unk0x1c);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0xf10, saved0071e94c, PART_COUNT(saved0071e94c));
 }
 
 // FUNCTION: ISLAND2 0x00720105
@@ -983,7 +1014,7 @@ int FUN_00720105(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0071e94c* pThis = (struct sUnk0071e94c*) a;
 
-	memcpy(&pThis->unk0x1c, b, SAVED_SIZE(struct sUnk0071e94c, unk0x1c));
+	LoadLayout(pThis, b, 0xf10, saved0071e94c, PART_COUNT(saved0071e94c));
 	return 1;
 }
 

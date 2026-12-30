@@ -48,7 +48,7 @@ public:
 	void FUN_00434520(int a, struct Matrix4* b);
 	void FUN_004345d0(int a, int b, short c, short d);
 	void FUN_004346b0(int a);
-	void FUN_004346d0(int a, int b);
+	void FUN_004346d0(int a, struct sUnk00401b8e* b);
 	void FUN_00434700(int a, int b, void* c);
 	void FUN_00434780();
 

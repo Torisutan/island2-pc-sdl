@@ -8,9 +8,22 @@
       "binaryDir": "${sourceDir}/build/${presetName}",
       "toolchainFile": "${sourceDir}/cmake/windows-x86-clang.cmake",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-clang", "displayName": "Linux, 64 bit, without picture and sound",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_CXX_COMPILER": "clang++" }
+    },
+    {
+      "name": "linux-sanitize", "displayName": "The same, with the address and undefined sanitizers",
+      "inherits": "linux-clang",
+      "cacheVariables": { "ISLAND2_SANITIZE": "ON" }
     }
   ],
   "buildPresets": [
-    { "name": "windows-x86-clang", "configurePreset": "windows-x86-clang" }
+    { "name": "windows-x86-clang", "configurePreset": "windows-x86-clang" },
+    { "name": "linux-clang", "configurePreset": "linux-clang" },
+    { "name": "linux-sanitize", "configurePreset": "linux-sanitize" }
   ]
 }

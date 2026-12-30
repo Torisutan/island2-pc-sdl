@@ -110,7 +110,8 @@ struct sUnk00425a90* FUN_00425a40(int a)
 {
 	struct sUnk00425a90* p = (struct sUnk00425a90*) FUN_0041c028(a * sizeof(struct sUnk00425a90), 1, FILE_NAME, 114);
 
-	memset(p, 0, a * sizeof(struct sUnk00425a90));
+	if (p)
+		memset(p, 0, a * sizeof(struct sUnk00425a90));
 	FUN_0042a870(5);
 	return p;
 }
@@ -347,7 +348,7 @@ void* FUN_00426100(struct sUnk00425a90* a, int b)
 // FUNCTION: ISLAND2 0x00426120
 void* FUN_00426120(struct sUnk00425a90* a, int b)
 {
-	return (void*) a->unk0x10[b].unk0x0c;
+	return (void*) (intptr_t) a->unk0x10[b].unk0x0c;
 }
 
 // FUNCTION: ISLAND2 0x00426140

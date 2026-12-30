@@ -203,8 +203,9 @@ extern int g_unk0x00979db8;
 extern struct sUnk00421226* g_unk0x00979dbc;
 // GLOBAL: ISLAND2 0x0097a0e8
 extern int g_unk0x0097a0e8;
+// A copy of the text that nobody reads. The original has 4 bytes here and writes over the two variables behind it.
 // GLOBAL: ISLAND2 0x0097a0ec
-extern char g_unk0x0097a0ec[4];
+extern char g_unk0x0097a0ec[128];
 // GLOBAL: ISLAND2 0x0097a0f0
 extern int g_unk0x0097a0f0;
 // GLOBAL: ISLAND2 0x0097a1fc

@@ -16,7 +16,7 @@
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\GSMS\\c_src\\Collision.c"
 
-#define NOT_SET 0xbabababa
+#define NOT_SET ((int) 0xbabababa)
 
 #define SUBTRACT_VECTOR(to, a, b) \
 	(to).x = (a).x - (b).x; \
@@ -103,7 +103,7 @@ struct sUnk00401b8e* g_unk0x009d0d04;
 int g_unk0x009d0d08;
 
 // FUNCTION: ISLAND2 0x00426310
-int FUN_00426310(char* name)
+intptr_t FUN_00426310(char* name)
 {
 	FILE* fp;
 	struct sUnk00426310* p;
@@ -130,7 +130,7 @@ int FUN_00426310(char* name)
 	if (!_strnicmp(id, "NCOL", 4)) {
 		p->unk0x00 = 0;
 		FUN_0041dbd9(fp, FILE_NAME, 110);
-		return (int) p;
+		return (intptr_t) p;
 	}
 	if (_strnicmp(id, "COLP", 4)) {
 		FUN_0041dbd9(fp, FILE_NAME, 115);
@@ -165,7 +165,7 @@ int FUN_00426310(char* name)
 		p->unk0x30.x = (p->unk0x18.x + 1.0f) * 2.0f / ((float) p->unk0x3c);
 		p->unk0x30.y = (p->unk0x18.y + 1.0f) * 2.0f / ((float) p->unk0x40);
 		p->unk0x30.z = (p->unk0x18.z + 1.0f) * 2.0f / ((float) p->unk0x44);
-		return (int) p;
+		return (intptr_t) p;
 	}
 	if (!_strnicmp(id, "GRDC", 4)) {
 		FUN_0041d640(&p->unk0x3c, 12, 1, fp);
@@ -179,11 +179,11 @@ int FUN_00426310(char* name)
 		FUN_0041dbd9(fp, FILE_NAME, 199);
 		return NOT_SET;
 	}
-	return (int) p;
+	return (intptr_t) p;
 }
 
 // FUNCTION: ISLAND2 0x004266a0
-int FUN_004266a0(char* name)
+intptr_t FUN_004266a0(char* name)
 {
 	FILE* fp;
 	struct sUnk00426310* p;
@@ -208,7 +208,7 @@ int FUN_004266a0(char* name)
 	p->unk0x54 = 4.0f;
 	p->unk0x58 = p->unk0x18;
 	FUN_0041dbd9(fp, FILE_NAME, 247);
-	return (int) p;
+	return (intptr_t) p;
 }
 
 // FUNCTION: ISLAND2 0x004267a0
@@ -928,6 +928,10 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 	hit.unk0x20 = 1e30f;
 	hit.unk0x24 = 0;
 	hit.unk0x00 = b->unk0x14;
+	// The original sets neither: what is left on the stack decides whether the point is given in the coordinates of the world, and how long the ray is
+	// for shapes. These are the values of the function above, which does the same for a sphere.
+	hit.unk0x2c = 0;
+	radius = b->unk0x14 > b->unk0x18 ? b->unk0x14 : b->unk0x18;
 	if (!(a->unk0x60 & 32) || b->unk0x10 & 128) {
 		if (!(a->unk0x60 & 2))
 			return 0;

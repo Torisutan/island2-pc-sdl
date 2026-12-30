@@ -88,10 +88,10 @@ int FUN_006fa489(int* a)
 	struct Matrix4 camMatrix;
 	struct sUnk0041f9c9 button; // not used
 	char buffer[12];
-	int ogelHandle;
+	intptr_t ogelHandle;
 	int nextLevel;
 	unsigned char won;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int i; // not used

@@ -7,7 +7,7 @@ struct sUnk00421226;
 struct sUnk0055970f;
 
 // GLOBAL: ISLAND2 0x05d4c9e4
-extern int g_unk0x05d4c9e4;
+extern class cUnk860c80* g_unk0x05d4c9e4;
 // GLOBAL: ISLAND2 0x05d4c9f0
 extern struct sUnk00421226* g_unk0x05d4c9f0;
 
