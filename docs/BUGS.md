@@ -35,6 +35,7 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_00859482`, `FUN_008594e9` (`SoundClass.cpp`) | Set the entry -1 of the voices if the sound does not play: a voice of the other kind counts as free | Fixed |
 | `FUN_00857f76` (`SoundClass.cpp`) | Frees the sound effects without stopping them, so Miles can go on reading them | Kept; on Linux they are stopped then (`VoiceForget`) |
 | `FUN_00859559` (`SoundClass.cpp`) | Asks for the state of the voice -1 | Kept, reads the voice in front by its name |
+| `FUN_007a9f20` (`z60FRE/Walk.c`) | The figure that walks through the main menu: reads one entry in front of the table of its animations when it turns around during one, and one behind it and behind the table of the figures if a random number is the largest there is | Fixed, with the values the original finds |
 | `FUN_00867bd0` (`Effects.c`) | Reads the colour -1 in front of the table. A part of a path of a file lies there, so a texture coordinate is 3e29 | Fixed: 0 |
 | `FUN_00863440` (`unk00862050.cpp`) | Copies 32 bytes for each corner from an array of 12 bytes for each, and so reads behind it | Fixed |
 | `SGwalk.c`, `g_unk0x05de1e7c` | Zone 21 has no such actor (-1), and the flag is cleared in the memory in front of the actors, also in saves | Fixed |

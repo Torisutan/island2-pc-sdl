@@ -33,6 +33,22 @@ struct sUnk0041af55 g_unk0x009339e8 = {FUN_007aa80b, FUN_007aa8f1, FUN_007aaa8e,
 struct sUnk0041af55 g_unk0x00933a00 = {FUN_007aaaad, FUN_007aac84, FUN_007aaee0, FUN_007aac97, FUN_007aace0, FUN_007aacc2};
 struct sUnk05d50ab8 g_unk0x05d50ab8[3];
 
+// The original reads one entry in front of this table and, as the largest random number gives the whole of what is asked for, one behind it. In front
+// lies the end of g_unk0x009338f8, behind it are the addresses of functions: no numbers of animations, and a length that never ends.
+static struct sUnk00933940* Animation(int a)
+{
+	static struct sUnk00933940 before = {18, 19, 20};
+	static struct sUnk00933940 behind = {0x007a9f20, 0x007aa3ef, 0x007aa5f3};
+
+	return a < 0 ? &before : a > 9 ? &behind : &g_unk0x00933940[a];
+}
+
+// The same: behind g_unk0x009338f8 lies g_unk0x00933940.
+static int Actor(int a)
+{
+	return a > 17 ? g_unk0x00933940[0].unk0x00 : g_unk0x009338f8[a];
+}
+
 // Evidence: the 0.0 before bob is in the code.
 // FUNCTION: ISLAND2 0x007a9f20
 int FUN_007a9f20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -59,9 +75,9 @@ int FUN_007a9f20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		else
 			pThis->unk0x34 = 0;
 		if (pThis->unk0x34 >= 0) {
-			FUN_004232a3(g_unk0x00975e44[0].unk0x08, g_unk0x00933940[pThis->unk0x34].unk0x00, 0.0f);
-			FUN_004232a3(g_unk0x00975e44[1].unk0x08, g_unk0x00933940[pThis->unk0x34].unk0x04, 0.0f);
-			pThis->unk0x38 = g_unk0x00933940[pThis->unk0x34].unk0x08;
+			FUN_004232a3(g_unk0x00975e44[0].unk0x08, Animation(pThis->unk0x34)->unk0x00, 0.0f);
+			FUN_004232a3(g_unk0x00975e44[1].unk0x08, Animation(pThis->unk0x34)->unk0x04, 0.0f);
+			pThis->unk0x38 = Animation(pThis->unk0x34)->unk0x08;
 		}
 		else
 			pThis->unk0x38 = 0;
@@ -82,7 +98,7 @@ int FUN_007a9f20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x14 = 0.064f;
 		}
 		if (FUN_004209ae(1.0f) < 0.9f)
-			a->unk0x04 = g_unk0x00975e44[g_unk0x009338f8[(int) FUN_004209ae(18.0f)]].unk0x04;
+			a->unk0x04 = g_unk0x00975e44[Actor((int) FUN_004209ae(18.0f))].unk0x04;
 		else
 			a->unk0x04 = pThis->unk0x20;
 	}
@@ -91,11 +107,11 @@ int FUN_007a9f20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x2c = pThis->unk0x30;
 	}
 	if (pThis->unk0x38 > 0) {
-		pThis->unk0x38 = g_unk0x00933940[pThis->unk0x34].unk0x08 - FUN_0042333f(a->unk0x08);
-		if (pThis->unk0x38 > g_unk0x00933940[pThis->unk0x34].unk0x08 / 2)
-			bob = (g_unk0x00933940[pThis->unk0x34].unk0x08 - pThis->unk0x38) * 8.0f / g_unk0x00933940[pThis->unk0x34].unk0x08;
+		pThis->unk0x38 = Animation(pThis->unk0x34)->unk0x08 - FUN_0042333f(a->unk0x08);
+		if (pThis->unk0x38 > Animation(pThis->unk0x34)->unk0x08 / 2)
+			bob = (Animation(pThis->unk0x34)->unk0x08 - pThis->unk0x38) * 8.0f / Animation(pThis->unk0x34)->unk0x08;
 		else
-			bob = pThis->unk0x38 * 8.0f / g_unk0x00933940[pThis->unk0x34].unk0x08;
+			bob = pThis->unk0x38 * 8.0f / Animation(pThis->unk0x34)->unk0x08;
 	}
 	else
 		bob = 0.0f;

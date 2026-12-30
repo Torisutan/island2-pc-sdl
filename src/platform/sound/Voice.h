@@ -10,13 +10,13 @@ enum { VOICE_DONE = 2, VOICE_PLAYING = 4, VOICE_STOPPED = 8 };
 
 struct Voice {
 	struct Voice* next;
-	// A WAV file in memory: where its sound starts, how long it is and how far it has been read, in bytes. The memory belongs to somebody else.
+	// A file in memory: where its sound starts, how long it is and how far it has been read, in bytes. The memory belongs to somebody else.
 	const unsigned char* data;
 	unsigned int size;
 	unsigned int at;
 	int channels;
 	int bits;
-	// NULL if the file is not MP3.
+	// NULL if the file is not MPEG.
 	struct Mp3* mp3;
 	int state;
 	// How often it still plays, 0 for ever.
@@ -52,8 +52,9 @@ struct VoiceLock {
 	~VoiceLock();
 };
 
-// Opens the sound card. Without one, and in test mode, the sounds take as long but are not heard.
-void VoicesStart();
+// Opens the sound card. Without one, and in test mode, the sounds take as long but are not heard. Returns 1 if it has opened it, 0 if there is none or it
+// was open.
+int VoicesStart();
 void VoicesStop();
 void VoiceAdd(struct Voice* voice);
 void VoiceRemove(struct Voice* voice);
@@ -61,6 +62,8 @@ void VoiceRemove(struct Voice* voice);
 void VoiceListener(const struct Listener* listener);
 // Gives a stopped voice a WAV file, of PCM or MP3. Returns 0 if it is something else. size is that of the memory.
 int VoiceSetFile(struct Voice* voice, const void* file, unsigned int size);
+// The same with MPEG sound, layer 1 to 3, without a WAV file around it. The volume is the full one.
+int VoiceSetMpeg(struct Voice* voice, const void* sound, unsigned int size, int rate);
 // Plays from the start.
 void VoiceStart(struct Voice* voice);
 // To call before memory with files is freed.
