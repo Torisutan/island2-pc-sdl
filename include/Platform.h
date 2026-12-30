@@ -89,7 +89,7 @@ int PlatformJoystick(int* axes, unsigned char* buttons);
 // The zone given with /zone:<number>, to start there and not in the main menu; or -1.
 int PlatformStartZone();
 
-// Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan and /size from the command line. The other functions work without it.
+// Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan, /recordsound and /size from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.
@@ -99,6 +99,10 @@ void TestModeMouse(int* move, unsigned char* buttons);
 // Speech, for which the story waits, lasts as many frames as its length says (in milliseconds). The status is one of Miles: 4 plays, 2 is at the end.
 void TestModeStartStream(void* stream, int length);
 int TestModeStreamStatus(void* stream);
+// The clock of the test for the sounds, in milliseconds. Unlike with PlatformTicks, it makes no difference how often they ask.
+unsigned long TestModeTicks();
+// Whether /recordsound asks for test.wav with all that would be heard.
+int TestModeRecordsSound();
 // What the next random number comes from (src/platform/Random.cpp), and to call for each number, with the frame pointer of the caller.
 extern unsigned int g_randomState;
 void TestModeRandom(void* const* frame);

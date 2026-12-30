@@ -8,7 +8,7 @@
 | 4. Platform layer with SDL3: window, events, time, files, settings, input | done; DirectX 7 draws into the window of SDL. Names of files are found whatever their case, also on Linux (`tools/filetest.sh`). A game saved in the port loads in the retail program and the other way round. Files that Miles, DirectMusic and DirectShow open themselves wait for step 7. Not tried: a joystick, switching to another program, and the movement of a real mouse (Wine passes none on from the virtual screen, neither to SDL nor to DirectInput) |
 | 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | done: the three tests give the same states as on Windows, and so do all 30 zones for 900 frames. A save made on either system goes on in the same way on both. The address and undefined sanitizers report nothing in any of these runs |
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux, see below. The Windows program still draws with DirectX 7, which the pictures are compared with |
-| 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | |
+| 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | sound effects and speech work on Linux, see below; movies and music are missing |
 | 8. First playable release for Linux and Windows | |
 | 9. Widescreen, more than 30 frames per second, other systems | |
 
@@ -26,6 +26,17 @@ As in [racers2-pc-sdl](https://github.com/Torisutan/racers2-pc-sdl): no SDL_GPU,
 - [ ] Vulkan in a window on a real graphics card; so far with one only without a window, and in a window with a processor that draws
 - [ ] OpenGL for the Windows program, beside DirectX
 - The game draws only with one texture at a time and calculates its lights itself, so a renderer needs neither more stages nor lights.
+
+## Sound (step 7)
+
+- `src/platform/sound/Miles.cpp` has the functions of the Miles Sound System that the game calls, `Voice.cpp` mixes. SDL only takes the finished sound.
+- Volume and pan are those that the `mss32.dll` of the game gives for a sound of a constant value, and the distances those it tells DirectSound. Speech is
+  MP3, decoded by minimp3 while it plays.
+- [x] Sound effects, sounds with a place in the world, speech
+- [ ] Listened to on real speakers
+- [ ] Movies
+- [ ] Music, and the background sounds that play as MIDI
+- [ ] The same for the Windows program, beside Miles
 
 ## Known obstacles
 

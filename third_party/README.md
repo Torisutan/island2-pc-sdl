@@ -5,3 +5,4 @@ Each under its own licence. The licence of this repository does not apply to the
 | Folder | What | From | Licence | Changes |
 |---|---|---|---|---|
 | `khronos` | Types and numbers of Vulkan (`src/platform/vulkan`). Of the video part only what `vulkan_core.h` asks for | Vulkan SDK 1.4.370.0, https://github.com/KhronosGroup/Vulkan-Headers | Apache 2.0 or MIT | None |
+| `minimp3` | Decodes MP3 (`src/platform/sound/Voice.cpp`) | https://github.com/lieff/minimp3, commit 43ca0d8b20ff6a03c69de11f355364fc290c0cb7 | Public domain (CC0) | None |

@@ -17,11 +17,11 @@ if(WIN32)
     list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp
         src/platform/windows/Start.cpp)
 else()
-    # No sound so far: those in null take the place of Miles, DirectMusic and DirectShow.
+    # No music and no movies so far: those in null take the place of DirectMusic and DirectShow. sound is for Miles.
     list(REMOVE_ITEM ISLAND2_SOURCES src/ms/Sound/c_src/DirectMusic.cpp src/ms/DX8Movie/c_src/MSFMV.cpp)
     list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/direct3d/Direct3D.cpp
-        src/platform/gl/Renderer.cpp src/platform/null/Miles.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp src/platform/null/Renderer.cpp
-        src/platform/Renderer.cpp src/platform/vulkan/Renderer.cpp)
+        src/platform/gl/Renderer.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp src/platform/null/Renderer.cpp
+        src/platform/Renderer.cpp src/platform/sound/Miles.cpp src/platform/sound/Voice.cpp src/platform/vulkan/Renderer.cpp)
 
     # The compiled shaders for Vulkan are in the repository, so that building needs no Vulkan SDK. Do they belong to the text?
     set(shader_text "")
@@ -58,7 +58,7 @@ target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ff
 if(NOT WIN32)
     option(ISLAND2_SANITIZE "Look for wrong uses of memory and undefined behaviour while the game runs" OFF)
     # compat: what the game takes from the headers of Windows. Frame pointers: for TestModeRandom.
-    target_include_directories(island2 BEFORE PRIVATE src/platform/compat third_party/khronos)
+    target_include_directories(island2 BEFORE PRIVATE src/platform/compat third_party third_party/khronos)
     target_compile_options(island2 PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h" -fno-omit-frame-pointer)
     if(ISLAND2_SANITIZE)
         target_compile_options(island2 PRIVATE -fsanitize=address,undefined -fsanitize-recover=address)
