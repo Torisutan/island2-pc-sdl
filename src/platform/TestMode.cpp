@@ -45,6 +45,7 @@ extern int g_unk0x00896c90[NUM_VARIABLES];
 
 static int startZone = -1;
 static int renderer = PLATFORM_OPENGL;
+static int checkVulkan;
 static int wantedWidth;
 static int wantedHeight;
 static int testing;
@@ -142,6 +143,11 @@ int PlatformRenderer()
 	return renderer;
 }
 
+int PlatformCheckVulkan()
+{
+	return checkVulkan;
+}
+
 int PlatformWantedSize(int* width, int* height)
 {
 	*width = wantedWidth;
@@ -167,6 +173,9 @@ void StartTestMode(const char* commandLine)
 		startZone = atoi(strstr(commandLine, "/zone:") + 6);
 	if (strstr(commandLine, "/renderer none"))
 		renderer = PLATFORM_NO_RENDERER;
+	if (strstr(commandLine, "/renderer vulkan"))
+		renderer = PLATFORM_VULKAN;
+	checkVulkan = strstr(commandLine, "/checkvulkan") != NULL;
 	if (strstr(commandLine, "/opengles"))
 		renderer = PLATFORM_OPENGLES;
 	if (strstr(commandLine, "/size:") && sscanf(strstr(commandLine, "/size:"), "/size:%dx%d", &wantedWidth, &wantedHeight) != 2)

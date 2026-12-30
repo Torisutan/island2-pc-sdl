@@ -2,6 +2,7 @@
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3/SDL_vulkan.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -78,6 +79,11 @@ void PlatformOpenWindow(const char* title, int width, int height)
 #else
 	if (PlatformRenderer() == PLATFORM_NO_RENDERER)
 		window = CreateWindow(title, width, height, NULL);
+	else if (PlatformRenderer() == PLATFORM_VULKAN) {
+		window = CreateWindow(title, width, height, SDL_PROP_WINDOW_CREATE_VULKAN_BOOLEAN);
+		if (!window)
+			Fail("No window with Vulkan");
+	}
 	else if (PlatformRenderer() == PLATFORM_OPENGLES || !CreateGLWindow(title, width, height, 0))
 		CreateGLWindow(title, width, height, 1);
 	if (!window)
@@ -103,6 +109,21 @@ int PlatformIsGLES()
 void PlatformShowGL()
 {
 	SDL_GL_SwapWindow(window);
+}
+
+void* PlatformVulkanFunctions()
+{
+	return (void*) SDL_Vulkan_GetVkGetInstanceProcAddr();
+}
+
+const char* const* PlatformVulkanExtensions(unsigned int* count)
+{
+	return SDL_Vulkan_GetInstanceExtensions(count);
+}
+
+int PlatformVulkanSurface(void* instance, void* surface)
+{
+	return SDL_Vulkan_CreateSurface(window, (VkInstance) instance, NULL, (VkSurfaceKHR*) surface);
 }
 
 void PlatformWindowPixels(int* width, int* height)

@@ -1,7 +1,8 @@
 #ifndef RENDERER_H
 #define RENDERER_H
 
-// What src/platform/direct3d needs to draw. src/platform/gl does it with OpenGL 3.3 or OpenGL ES 3.0. The numbers of states, operations, blend
+// What src/platform/direct3d needs to draw. src/platform/gl does it with OpenGL 3.3 or OpenGL ES 3.0, src/platform/vulkan with
+// Vulkan 1.1. The numbers of states, operations, blend
 // factors and comparisons are those of Direct3D 7 (d3d.h).
 
 // Pixels on the graphics card: a texture, or a picture to draw into, which has a depth buffer. The first row is the upper one, a pixel has the bytes
@@ -83,7 +84,11 @@ struct Renderer {
 };
 
 extern const struct Renderer openGLRenderer;
+extern const struct Renderer vulkanRenderer;
 // Draws nothing, for /renderer none.
 extern const struct Renderer noRenderer;
+
+// Where a picture goes in a window: in the middle, as large as possible.
+void RendererFit(int width, int height, int windowWidth, int windowHeight, int* left, int* top, int* shownWidth, int* shownHeight);
 
 #endif

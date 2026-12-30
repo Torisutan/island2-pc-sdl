@@ -412,19 +412,7 @@ static void Show(struct RendererImage* image)
 
 	PlatformWindowPixels(&width, &height);
 	knownState = 0;
-	shownWidth = image->width;
-	shownHeight = image->height;
-	// The game draws for a screen of 4:3, also with 1280 x 1024 pixels.
-	if (width != shownWidth || height != shownHeight) {
-		shownWidth = width;
-		shownHeight = width * 3 / 4;
-		if (shownHeight > height) {
-			shownHeight = height;
-			shownWidth = height * 4 / 3;
-		}
-	}
-	left = (width - shownWidth) / 2;
-	bottom = (height - shownHeight) / 2;
+	RendererFit(image->width, image->height, width, height, &left, &bottom, &shownWidth, &shownHeight);
 	gl.glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	gl.glClearBufferfv(GL_COLOR, 0, black);
 	gl.glBindFramebuffer(GL_READ_FRAMEBUFFER, image->framebuffer);

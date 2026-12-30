@@ -757,7 +757,16 @@ public:
 	{
 		const char* problem;
 
-		renderer = PlatformRenderer() == PLATFORM_NO_RENDERER ? &noRenderer : &openGLRenderer;
+		switch (PlatformRenderer()) {
+		case PLATFORM_NO_RENDERER:
+			renderer = &noRenderer;
+			break;
+		case PLATFORM_VULKAN:
+			renderer = &vulkanRenderer;
+			break;
+		default:
+			renderer = &openGLRenderer;
+		}
 		problem = renderer->Start();
 
 		if (problem) {

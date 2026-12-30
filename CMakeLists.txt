@@ -20,7 +20,23 @@ else()
     # No sound so far: those in null take the place of Miles, DirectMusic and DirectShow.
     list(REMOVE_ITEM ISLAND2_SOURCES src/ms/Sound/c_src/DirectMusic.cpp src/ms/DX8Movie/c_src/MSFMV.cpp)
     list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/direct3d/Direct3D.cpp
-        src/platform/gl/Renderer.cpp src/platform/null/Miles.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp src/platform/null/Renderer.cpp)
+        src/platform/gl/Renderer.cpp src/platform/null/Miles.cpp src/platform/null/Movie.cpp src/platform/null/Music.cpp src/platform/null/Renderer.cpp
+        src/platform/Renderer.cpp src/platform/vulkan/Renderer.cpp)
+
+    # The compiled shaders for Vulkan are in the repository, so that building needs no Vulkan SDK. Do they belong to the text?
+    set(shader_text "")
+    foreach(name draw.frag draw.vert state.glsl)
+        file(READ src/platform/vulkan/${name} text)
+        string(APPEND shader_text "${text}")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/platform/vulkan/${name})
+    endforeach()
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/platform/vulkan/Shaders.h)
+    string(REPLACE "\r\n" "\n" shader_text "${shader_text}")
+    string(SHA256 shader_sum "${shader_text}")
+    file(STRINGS src/platform/vulkan/Shaders.h shader_line REGEX "^// sum: ")
+    if(NOT shader_line STREQUAL "// sum: ${shader_sum}")
+        message(FATAL_ERROR "The shaders in src/platform/vulkan have changed. Start tools/shaders.py, which compiles them.")
+    endif()
 endif()
 
 add_executable(island2 WIN32 ${ISLAND2_SOURCES} ${platform_sources})
@@ -42,7 +58,7 @@ target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ff
 if(NOT WIN32)
     option(ISLAND2_SANITIZE "Look for wrong uses of memory and undefined behaviour while the game runs" OFF)
     # compat: what the game takes from the headers of Windows. Frame pointers: for TestModeRandom.
-    target_include_directories(island2 BEFORE PRIVATE src/platform/compat)
+    target_include_directories(island2 BEFORE PRIVATE src/platform/compat third_party/khronos)
     target_compile_options(island2 PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h" -fno-omit-frame-pointer)
     if(ISLAND2_SANITIZE)
         target_compile_options(island2 PRIVATE -fsanitize=address,undefined -fsanitize-recover=address)
