@@ -62,6 +62,11 @@ static int traceRandom;
 
 static void FindRandomEvent();
 
+void SetTestMode()
+{
+	testing = 1;
+}
+
 int IsTestMode()
 {
 	return testing;

@@ -828,13 +828,13 @@ void FUN_00870188(struct sUnk0086ed27* a)
 // FUNCTION: ISLAND2 0x00870396
 void FUN_00870396(struct sUnk00401b8e* a, int b)
 {
-	int add4;
-	int add3;
-	int add2;
+	int add4 = UNSET_INT;
+	int add3 = UNSET_INT;
+	int add2 = UNSET_INT;
 	int add1 = UNSET_INT;
-	int snd4;
-	int snd3;
-	int snd2;
+	int snd4 = UNSET_INT;
+	int snd3 = UNSET_INT;
+	int snd2 = UNSET_INT;
 	char choice;
 	int snd1 = UNSET_INT;
 	int frame;

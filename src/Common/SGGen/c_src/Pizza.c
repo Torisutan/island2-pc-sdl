@@ -22,6 +22,7 @@
 #include "unk00881810.h"
 #include "Common/CSM/c_hdrs/unk00440fe0.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\Pizza.c"
 
@@ -87,7 +88,7 @@ void FUN_00873e90(float a, float b)
 	int mask;
 	int i;
 	int oldest;
-	int oldBit;
+	int oldBit = UNSET_INT;
 	int flag;
 
 	mask = FUN_00411495(99);
@@ -765,7 +766,7 @@ int FUN_00875843(struct sUnk00401b8e* a, float* b)
 	struct Vector3 vec;
 	struct Vector3 to;
 	struct Vector3 flight;
-	struct Vector3 ownPos;
+	struct Vector3 ownPos = UNSET_VECTOR;
 	float t;
 	struct Vector3 hit;
 

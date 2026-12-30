@@ -91,12 +91,12 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float newHeading;
 	float newY;
 	short typeB;
-	struct Vector3 step;
+	struct Vector3 step = UNSET_VECTOR;
 	struct Vector3 tailPos;
-	float pitch;
+	float pitch = UNSET_FLOAT;
 	float jump = UNSET_FLOAT;
 	struct Vector3 vRay;
-	struct Vector3 start;
+	struct Vector3 start = UNSET_VECTOR;
 	struct Vector3 vNewPos;
 	struct sUnk00401b8e* hitActor;
 	char bEnded;
@@ -119,7 +119,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float yRear;
 	struct Vector3 frontFeet;
 	struct Vector3 vNormal;
-	float fall;
+	float fall = UNSET_FLOAT;
 
 	moveType = 0;
 	signDir = 1;

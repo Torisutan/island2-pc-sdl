@@ -81,6 +81,11 @@ would change its look for no gain:
 - Alignment of pointers and the sizes of texts: the sanitizers look at both.
 - Warnings about mistakes of the original that stay as they are ([BUGS.md](BUGS.md)).
 
+## Packages
+
+`tools/packagetest.sh <file>` looks whether a package is complete and has nothing of the game, and starts its program without the game. The workflow `packages.yml` does
+that for the AppImage and, on Windows, for the zip. A tag such as `v0.1.0` also makes a draft of a release, which only the owners see (`tools/release.sh`).
+
 ## Sound
 
 In test mode nothing is heard, but the sounds take as long as they would by the clock of the test. On Linux `/recordsound` writes all of it to `test.wav`,

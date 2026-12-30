@@ -249,7 +249,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 point[3];
 	float hitHeight;
 	float newSpeed;
-	struct Vector3 trackAxis;
+	struct Vector3 trackAxis = UNSET_VECTOR;
 	float curveTime;
 	float realTime;
 	struct Vector3 below;

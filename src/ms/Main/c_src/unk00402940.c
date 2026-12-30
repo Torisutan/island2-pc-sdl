@@ -98,7 +98,6 @@ int FUN_00402bac(char* cmdLine)
 	FUN_00404170();
 	FUN_00403e10();
 	FUN_004041c5(FUN_00402940);
-	PlatformEnterGameFolder();
 	// The original has the whole path here. It overflows buffers such as fullPath[80] in FUN_0044120a if the game's folder has a long name.
 	strcpy(g_unk0x00975d38, "_Data\\");
 	FUN_00420a5b();
@@ -139,6 +138,7 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	int i;
 	SECURITY_ATTRIBUTES saAttr;
 
+	PlatformEnterGameFolder(lpCmdLine);
 	StartCrashLog();
 	StartTestMode(lpCmdLine);
 	strcpy(line, lpCmdLine);

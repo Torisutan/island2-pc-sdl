@@ -4,9 +4,12 @@
 #ifndef UNSET_H
 #define UNSET_H
 
+#include <string.h>
+
 #define UNSET_INT ((int) 0xcccccccc)
 #define UNSET_CHAR 0xcc
 #define UNSET_FLOAT -107374176.0f
 #define UNSET_VECTOR {UNSET_FLOAT, UNSET_FLOAT, UNSET_FLOAT}
+#define UNSET_STRUCT(variable) memset((void*) &(variable), 0xcc, sizeof(variable))
 
 #endif

@@ -4,12 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#ifdef _WIN32
-#include <direct.h>
-#include <wchar.h>
-#else
-#include <unistd.h>
-#endif
 
 #include "Platform.h"
 
@@ -152,22 +146,4 @@ void PlatformEndSearch(struct PlatformSearch* search)
 	if (search)
 		SDL_free(search->names);
 	free(search);
-}
-
-void PlatformEnterGameFolder()
-{
-	const char* folder = SDL_GetBasePath();
-
-	if (!folder)
-		return;
-#ifdef _WIN32
-	Uint16* wide = (Uint16*) (void*) SDL_iconv_string("UTF-16LE", "UTF-8", folder, strlen(folder) + 1);
-
-	if (wide)
-		_wchdir((const wchar_t*) wide);
-	SDL_free(wide);
-#else
-	if (chdir(folder))
-		SDL_Log("cannot enter %s", folder);
-#endif
 }

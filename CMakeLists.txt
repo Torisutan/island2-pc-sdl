@@ -15,7 +15,7 @@ include(cmake/Sources.cmake)
 include(cmake/SDL3.cmake)
 include(cmake/Strict.cmake)
 
-set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Input.cpp
+set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Folder.cpp src/platform/sdl/Input.cpp
     src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp)
 if(directx)
     list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp
@@ -24,7 +24,9 @@ else()
     # sound is for Miles and DirectMusic, movie for DirectShow.
     list(REMOVE_ITEM ISLAND2_SOURCES src/ms/DX8Movie/c_src/MSFMV.cpp)
     if(WIN32)
+        enable_language(RC)
         list(APPEND platform_sources src/platform/windows64/Runtime.cpp)
+        set(icon src/platform/windows64/island2.rc)
     else()
         list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp)
     endif()
@@ -49,7 +51,7 @@ else()
     endif()
 endif()
 
-add_executable(island2 WIN32 ${ISLAND2_SOURCES} ${platform_sources})
+add_executable(island2 WIN32 ${ISLAND2_SOURCES} ${platform_sources} ${icon})
 # The original compiles its .c files as C++ too.
 set_source_files_properties(${ISLAND2_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -63,7 +65,7 @@ target_include_directories(island2 PRIVATE include src src/platform ${header_fol
 # a * b + c must not become one operation.
 if(MSVC)
     # Visual C++ has the same rules by itself, but for these: static variables of functions without a lock, and no second operator delete.
-    target_compile_options(island2 PRIVATE /fp:precise /GR- /Zc:threadSafeInit- /Zc:sizedDealloc- /MP)
+    target_compile_options(island2 PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/fp:precise;/GR-;/Zc:threadSafeInit-;/Zc:sizedDealloc-;/MP>")
     target_compile_definitions(island2 PRIVATE _HAS_EXCEPTIONS=0 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
 else()
     target_compile_options(island2 PRIVATE -x c++ -msse2 -mfpmath=sse -ffp-contract=off -fsigned-char -fno-strict-aliasing
@@ -77,7 +79,7 @@ if(NOT directx)
     target_include_directories(island2 SYSTEM PRIVATE third_party third_party/khronos)
     set(visualc ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h)
     if(MSVC)
-        target_compile_options(island2 PRIVATE /FI${visualc})
+        target_compile_options(island2 PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/FI${visualc}>)
         # The only file with the real headers of Windows.
         add_library(windows64 OBJECT src/platform/windows64/CrashLog.cpp)
         island2_strict(windows64 OWN src/platform/windows64/CrashLog.cpp)

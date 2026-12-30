@@ -20,6 +20,7 @@
 #include "unk00440fe0.h"
 #include "unk0045c6a0.h"
 #include "unk004b9290.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\StartCSM.c"
@@ -291,7 +292,7 @@ int FUN_004b8c3b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int i;
 	struct sUnk0044406e* pActor;
 	struct Vector3 vec;
-	int loop;
+	int loop = UNSET_INT;
 
 	pThis->unk0x40 += PER_FRAME(1.0f);
 	if (pThis->unk0x31) {

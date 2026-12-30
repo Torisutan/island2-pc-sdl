@@ -35,8 +35,10 @@ cmake --build --preset windows-x64
 
 On Windows itself the preset `windows-msvc` is for Visual C++. So far it is only tried in the CI.
 
-`island2` from `build/linux-clang`, or `island2.exe` and `SDL3.dll` from `build/windows-x64`, belong in the folder of the game; the movies are found in the folder `Movies` of the disc,
+`island2` from `build/linux-clang`, or `island2.exe` and `SDL3.dll` from `build/windows-x64`, belong in the folder of the installed game, the one with `_data`; an AppImage too. Elsewhere, `/game:<folder>` says where the game is. The movies are found in the folder `Movies` of the disc,
 if that is copied beside `_data`. `/nomovies` starts it in a window, `/renderer vulkan` draws with Vulkan 1.1 and not OpenGL 3.3 or ES 3.0. The preset `linux-sanitize` adds the sanitizers of Clang.
+
+`tools/appimage.sh` and `tools/windowspackage.sh` make the packages of a release.
 
 The 32-bit Windows program for comparisons needs Clang, LLD and the other LLVM tools, and Wine with its headers and 32-bit import libraries (on Arch Linux the packages
 `clang lld llvm cmake ninja wine`). It needs the `mss32.dll` of the game beside it:

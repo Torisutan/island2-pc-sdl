@@ -36,7 +36,7 @@ int FUN_004ca120(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float tilt;
 	float pitch;
 	float height;
-	int wanted;
+	int wanted = UNSET_INT;
 
 	ok = 0;
 	nIndex = 0;

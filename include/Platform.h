@@ -29,8 +29,9 @@ struct PlatformSearch;
 struct PlatformSearch* PlatformStartSearch(const char* folder, const char* extension);
 const char* PlatformNextFile(struct PlatformSearch* search);
 void PlatformEndSearch(struct PlatformSearch* search);
-// Makes the folder of the program the current one.
-void PlatformEnterGameFolder();
+// Makes the folder of the game the current one: that of the option /game:<folder>, which it takes out of the options, or the one beside the program.
+// Without the game it shows a message and ends the program.
+void PlatformEnterGameFolder(char* commandLine);
 
 // The window. It has no border until PlatformShowInWindow, because DirectDraw fills the screen with it.
 void PlatformOpenWindow(const char* title, int width, int height);
@@ -97,6 +98,7 @@ int PlatformStartZone();
 // Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan, /recordsound and /size from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
+void SetTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.
 void TestModeKeys(unsigned char* keys);
 // The same for the mouse, as PlatformMouse gives it.

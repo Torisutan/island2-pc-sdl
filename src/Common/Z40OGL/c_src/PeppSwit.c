@@ -465,7 +465,7 @@ int FUN_0077c588(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 probe;
 	struct sUnk00401b8e* res = (struct sUnk00401b8e*) UNSET_INT;
 	int flag;
-	struct Vector3 end;
+	struct Vector3 end = UNSET_VECTOR;
 	struct Vector3 towards;
 	struct Vector3 position;
 	struct Vector3 front;
