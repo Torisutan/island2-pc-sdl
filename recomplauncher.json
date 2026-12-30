@@ -1,0 +1,61 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "LEGO Island 2",
+  "repo": "Torisutan/island2-pc-sdl",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "The folder of your installed LEGO Island 2 (PC, 2001)",
+      "help": "The folder with _data and mss32.dll. Install the game from your CD first if you have not yet. For the movies, copy the folder Movies of the CD into it.",
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "mss32.dll" }
+    }
+  ],
+  "start": {
+    "program": ["island2.exe", "island2.AppImage", "AppRun"],
+    "args": ["/game:{input:game}", "/data:{data}"],
+    "opens": "game"
+  },
+  "saves": ["{data}/Saved Games", "{data}/Settings.set"],
+  "settings": [
+    {
+      "id": "movies",
+      "label": "Movies",
+      "help": "Without the movies the game runs in a window.",
+      "group": "Picture",
+      "in": "args",
+      "choices": [
+        { "label": "On, full screen", "args": [] },
+        { "label": "Off, in a window", "args": ["/nomovies"] }
+      ]
+    },
+    {
+      "id": "renderer",
+      "label": "Graphics",
+      "help": "Both look the same. Try the other one if the picture is wrong.",
+      "group": "Picture",
+      "advanced": true,
+      "in": "args",
+      "choices": [
+        { "label": "OpenGL", "args": [] },
+        { "label": "Vulkan", "args": ["/renderer", "vulkan"] }
+      ]
+    }
+  ],
+  "folders": {
+    "logs": [{ "path": "{data}/logs" }],
+    "photos": [{ "path": "{data}/Photos" }]
+  },
+  "actions": [
+    { "id": "photos", "label": "Open Photos Folder", "open": "photos" }
+  ],
+  "exit_codes": {
+    "20": "The game's files were not found. Pick the folder of the installed game again on the game's page: the one with _data in it."
+  },
+  "system": {
+    "windows": { "version": "10", "graphics": { "opengl": "3.3" } },
+    "linux": { "glibc": "2.34", "graphics": { "opengl": "3.3" } }
+  }
+}

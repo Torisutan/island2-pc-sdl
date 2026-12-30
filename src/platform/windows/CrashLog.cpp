@@ -4,6 +4,7 @@
 #include <signal.h>
 
 #include "CrashLog.h"
+#include "Platform.h"
 
 static void WriteAddress(FILE* file, DWORD address)
 {
@@ -44,7 +45,7 @@ static void WriteCalls(FILE* file, DWORD ip, DWORD bp, DWORD sp)
 
 static LONG WINAPI Crashed(EXCEPTION_POINTERS* exception)
 {
-	FILE* file = fopen("crash.log", "w");
+	FILE* file = PlatformOpen("crash.log", "w");
 
 	if (file) {
 		fprintf(file, "exception %08lx, address %08lx\n", exception->ExceptionRecord->ExceptionCode,
@@ -57,7 +58,7 @@ static LONG WINAPI Crashed(EXCEPTION_POINTERS* exception)
 
 static void Aborted(int)
 {
-	FILE* file = fopen("crash.log", "w");
+	FILE* file = PlatformOpen("crash.log", "w");
 	DWORD* frame = (DWORD*) __builtin_frame_address(0);
 
 	if (file) {
@@ -70,7 +71,7 @@ static void Aborted(int)
 
 void StartCrashLog()
 {
-	remove("crash.log");
+	PlatformRemove("crash.log");
 	SetUnhandledExceptionFilter(Crashed);
 	signal(SIGABRT, Aborted);
 }

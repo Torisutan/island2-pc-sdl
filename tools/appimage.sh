@@ -48,6 +48,7 @@ cp "$source/LICENSE" $app/usr/share/licenses/island2.txt
 cp "$source/third_party/README.md" $app/usr/share/licenses/third_party.txt
 cp SDL3-$sdl/LICENSE.txt $app/usr/share/licenses/SDL3.txt
 cp "$source/icon.png" $app/island2.png
+cp "$source/recomplauncher.json" $app/      # tells RecompLauncher how to start the game
 ln -s island2.png $app/.DirIcon
 ln -s usr/bin/island2 $app/AppRun
 cat > $app/island2.desktop << 'END'

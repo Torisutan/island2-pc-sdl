@@ -7,6 +7,7 @@
 #include <unistd.h>
 
 #include "CrashLog.h"
+#include "Platform.h"
 
 // The address sanitizer has a report of its own.
 #if defined(__SANITIZE_ADDRESS__)
@@ -18,11 +19,13 @@
 #endif
 
 #ifndef HAS_REPORT
+static char logName[1024];
+
 static void Crashed(int number, siginfo_t* info, void*)
 {
 	void* calls[64];
 	char line[80];
-	int file = open("crash.log", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	int file = open(logName, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 
 	if (file >= 0) {
 		int length = snprintf(line, sizeof(line), "signal %d, address %p\ncalls:\n", number, number == SIGABRT ? NULL : info->si_addr);
@@ -37,7 +40,7 @@ static void Crashed(int number, siginfo_t* info, void*)
 
 void StartCrashLog()
 {
-	remove("crash.log");
+	PlatformRemove("crash.log");
 #ifndef HAS_REPORT
 	static const int signals[] = {SIGSEGV, SIGBUS, SIGFPE, SIGILL, SIGABRT};
 	// For a crash because the stack is full.
@@ -47,6 +50,7 @@ void StartCrashLog()
 	void* first[1];
 	unsigned int i;
 
+	PlatformUserPath(logName, sizeof(logName), "crash.log");
 	// The first call loads a library, which must not happen after the crash.
 	backtrace(first, 1);
 	memset(&other, 0, sizeof(other));

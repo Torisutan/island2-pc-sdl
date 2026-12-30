@@ -1,5 +1,7 @@
 # island2-pc-sdl
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A platform independent port of *LEGO Island 2: The Brickster's Revenge* (PC, Silicon Dreams, 2001) for modern compilers, with SDL in place of the Windows and
 DirectX 7 parts.
 
@@ -64,20 +66,26 @@ For the movies, copy the folder `Movies` of the disc beside `_data`.
 | Option | |
 |---|---|
 | `/game:<folder>` | where the game is |
+| `/data:<folder>` | where saved games, settings, photos and logs go |
 | `/renderer vulkan` | draws with Vulkan 1.1 and not OpenGL 3.3 |
 | `/opengles` | draws with OpenGL ES 3.0 |
 | `/nomovies` | leaves the movies out and starts in a window |
 
-Saved games (`Save00.lgo` and so on) and the settings (`Settings.set`) are in `_data`, as in the original, so the folder has to be writable. Saved games work in the
-port and in the original.
+Saved games, settings, photos and logs are in `Documents/Games/LEGO Island 2`, so nothing is written into the folder of the game. `/data:<folder>` puts all of them into
+another folder. The environment variable `RECOMPLAUNCHER_DATA` does the same; the option comes first.
 
-If the game crashes, `crash.log` in the folder of the game says where. Please add it to the issue.
+The original keeps its saved games in `_data`. To go on with one, copy `Save00.lgo` and so on into `Saved Games` of that folder. It also works the other way round.
+
+[RecompLauncher](https://recomplauncher.com) finds in `recomplauncher.json` how to start the game. The file is in every package. `tools/launchertest.py` checks it,
+`tools/launcherstart.py` starts an unpacked package the way the launcher does.
+
+If the game crashes, `crash.log` in the folder `logs` in there says where. Please add it to the issue.
 
 Differences from the retail game are listed in [docs/DIVERGENCES.md](docs/DIVERGENCES.md).
 
 ## Status
 
-**Not finished yet, and there is no release.**
+An early version. Finished packages are under [Releases](https://github.com/Torisutan/island2-pc-sdl/releases).
 
 - The game runs on 64-bit Linux and as a 64-bit Windows program, with sound effects, speech, music and movies. On real Windows only its start without the game has been tested; the rest was in Wine.
 - The menu, a new game and the first scenes on the island work, and all 30 zones start. It is tested by programs and pictures more than by playing: nobody has played

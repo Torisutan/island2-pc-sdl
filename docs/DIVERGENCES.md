@@ -29,7 +29,7 @@
 | `FUN_008588a1`, `FUN_00859a68`, `FUN_00859b76` | Use the MIDI driver without a test whether it was opened, and crash without a MIDI device | Go on without these sounds | Only without a MIDI device |
 | `rand` | One state for the whole program | The same (`src/platform/Random.cpp`), not the one of the system's library, which has a state for each thread | No |
 | All files | `fopen` and `_findfirst` | `src/platform/sdl/File.cpp`. Outside Windows it accepts `\` and any case. Searches give the names sorted | No |
-| `unk00403e10.c` | If the settings cannot be written beside the game, they go to `c:\windows\temp` | They go to the user's folder for `island2-pc-sdl`. Not tried | Only where the folder of the game is read-only |
+| Saved games, settings, photos, `Game.log` | In the folder of the game (settings in `c:\windows\temp` if they cannot be written there) | In `Documents/Games/LEGO Island 2`, or the folder of `/data:<folder>` or `RECOMPLAUNCHER_DATA`. If it cannot be made, and in tests, as in the original; the settings then go to the folder of the user. The 32-bit Windows program keeps the places of the original without these options. Nothing is copied | No |
 | `unk00402940.c` | Takes the folder of the game from the command line | `/game:<folder>`, or the folder of the AppImage, that of the program or the current one, whichever has the game first. Without the game a message says so | No |
 | Times in saves and in `SDMem2.cpp` | `time_t` and `long` of 4 bytes | `int`, so that a save has the same form everywhere | No |
 | Saves | Hold pointers, which are of no use after loading | Have the same form on all systems (`include/FileLayout.h`). A pointer in a save is not used: the present one stays | No |
