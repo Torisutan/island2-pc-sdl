@@ -90,7 +90,7 @@ int FUN_007cd894(int* a)
 	int nextLevel;
 	char won;
 	int points;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int timeTaken;

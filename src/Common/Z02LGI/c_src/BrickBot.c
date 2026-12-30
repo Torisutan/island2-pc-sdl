@@ -5,6 +5,7 @@
 #include "Common/Z02LGI/c_hdrs/StartCSM.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "Pizza.h"
 #include "SDAnim.h"
@@ -305,6 +306,11 @@ int FUN_004cc233(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved004cb510[] = {
+	FILE_PART(0x1c, struct sUnk004cb510, unk0x1c),
+	FILE_POINTER(0x94, struct sUnk004cb510, unk0x94)
+};
+
 // FUNCTION: ISLAND2 0x004cc24d
 int FUN_004cc24d(struct sUnk0041abfe* a, void** b)
 {
@@ -325,7 +331,7 @@ int FUN_004cc24d(struct sUnk0041abfe* a, void** b)
 		name[3] = 0;
 		total = 0;
 		n = 164;
-		memcpy(out, pThis->unk0x1c, n);
+		WriteLayout(out, pThis, 0xc0, saved004cb510, PART_COUNT(saved004cb510));
 		total += n;
 		out += n;
 		n = 4;
@@ -350,7 +356,7 @@ int FUN_004cc329(struct sUnk0041abfe* a, void* b)
 	source = (char*) b;
 	length = 0;
 	part = 164;
-	memcpy(pThis->unk0x1c, source, part);
+	LoadLayout(pThis, source, 0xc0, saved004cb510, PART_COUNT(saved004cb510));
 	length += part;
 	source += part;
 	part = 4;
@@ -609,7 +615,7 @@ int FUN_004ccdb7(struct sUnk0041abfe* a, void** b)
 	struct sUnk004cc527* pThis = (struct sUnk004cc527*) a;
 
 	*b = &pThis->unk0x1c;
-	return SAVED_SIZE(struct sUnk004cc527, unk0x1c);
+	return SAVED_TO(0x30, 0x1c);
 }
 
 // FUNCTION: ISLAND2 0x004ccddc
@@ -617,7 +623,7 @@ int FUN_004ccddc(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk004cc527* pThis = (struct sUnk004cc527*) a;
 
-	memcpy(&pThis->unk0x1c, b, SAVED_SIZE(struct sUnk004cc527, unk0x1c));
+	memcpy(&pThis->unk0x1c, b, SAVED_TO(0x30, 0x1c));
 	if (pThis->unk0x20 && pThis->unk0x22 != -1)
 		FUN_00433730(pThis->unk0x18, 2, 1, 1);
 	return 1;
@@ -1056,7 +1062,7 @@ int FUN_004ce1da(struct sUnk0041abfe* a, void** b)
 	struct sUnk004cd241* pThis = (struct sUnk004cd241*) a;
 
 	*b = &pThis->unk0x24;
-	return SAVED_SIZE(struct sUnk004cd241, unk0x24);
+	return SAVED_TO(0x44, 0x24);
 }
 
 // FUNCTION: ISLAND2 0x004ce1ff
@@ -1064,7 +1070,7 @@ int FUN_004ce1ff(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk004cd241* pThis = (struct sUnk004cd241*) a;
 
-	memcpy(&pThis->unk0x24, b, SAVED_SIZE(struct sUnk004cd241, unk0x24));
+	memcpy(&pThis->unk0x24, b, SAVED_TO(0x44, 0x24));
 	return 1;
 }
 

@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "Collision.h"
+#include "FileLayout.h"
 #include "maths.h"
 #include "notset.h"
 #include "Pizza.h"
@@ -41,6 +42,25 @@ short g_unk0x00974b52 = 5;
 // GLOBAL: ISLAND2 0x00974b54
 float g_unk0x00974b54 = 23.04f;
 struct sUnk0041af55 g_unk0x00974b58 = {FUN_00875e54, NULL, FUN_00876496, FUN_00875fea, FUN_00876333, FUN_0087626a};
+
+// What the three behaviours save: from unk0x20 to the end.
+#define PIZZA_END 0x50
+#define HELD_END 0x34
+#define ATTACHED_END 0x44
+
+static const struct FilePart flyingPizza[] = {
+	FILE_PART(0x20, struct sUnk008744c2, unk0x20),
+	FILE_POINTER(0x2c, struct sUnk008744c2, unk0x2c),
+	FILE_POINTER(0x30, struct sUnk008744c2, unk0x30)
+};
+static const struct FilePart heldPizza[] = {
+	FILE_POINTER(0x20, struct sUnk0087511f, unk0x20),
+	FILE_POINTER(0x24, struct sUnk0087511f, unk0x24)
+};
+static const struct FilePart attached[] = {
+	FILE_PART(0x20, struct sUnk00875e54, unk0x20),
+	FILE_POINTER(0x24, struct sUnk00875e54, unk0x24)
+};
 
 // Who can be hit.
 // GLOBAL: ISLAND2 0x05de1db8
@@ -380,7 +400,7 @@ int FUN_00874be0(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
 	struct sUnk008744c2* pThis = (struct sUnk008744c2*) b;
 	struct sUnk0044406e* info;
-	int ret;
+	intptr_t ret;
 	struct Vector3 hitPos;
 	struct Vector3 norm;
 
@@ -436,8 +456,7 @@ int FUN_00874d54(struct sUnk0041abfe* a, void** b)
 
 	if (!*b)
 		return -1;
-	len = SAVED_SIZE(struct sUnk008744c2, unk0x20);
-	memcpy(ptr, &pThis->unk0x20, len);
+	len = WriteLayout(ptr, pThis, PIZZA_END, flyingPizza, PART_COUNT(flyingPizza));
 	total += len;
 	ptr += len;
 	len = 4;
@@ -465,8 +484,7 @@ int FUN_00874e60(struct sUnk0041abfe* a, void* b)
 	char text[6] = "\0\0\0\0\0";
 	int len;
 
-	len = SAVED_SIZE(struct sUnk008744c2, unk0x20);
-	memcpy(&pThis->unk0x20, ptr, len);
+	len = ReadLayout(pThis, ptr, PIZZA_END, flyingPizza, PART_COUNT(flyingPizza));
 	total += len;
 	ptr += len;
 	len = 4;
@@ -637,8 +655,7 @@ int FUN_008754d5(struct sUnk0041abfe* a, void** b)
 
 	if (!*b)
 		return -1;
-	len = SAVED_SIZE(struct sUnk0087511f, unk0x20);
-	memcpy(ptr, &pThis->unk0x20, len);
+	len = WriteLayout(ptr, pThis, HELD_END, heldPizza, PART_COUNT(heldPizza));
 	total += len;
 	ptr += len;
 	len = 4;
@@ -667,8 +684,7 @@ int FUN_008755e8(struct sUnk0041abfe* a, void* b)
 	char text[6] = "\0\0\0\0\0";
 	int len;
 
-	len = SAVED_SIZE(struct sUnk0087511f, unk0x20);
-	memcpy(&pThis->unk0x20, ptr, len);
+	len = ReadLayout(pThis, ptr, HELD_END, heldPizza, PART_COUNT(heldPizza));
 	total += len;
 	ptr += len;
 	len = 4;
@@ -1007,18 +1023,20 @@ int FUN_0087626a(struct sUnk0041abfe* a, void** b)
 	char* ptr = (char*) *b;
 	int total = 0;
 	char text[6] = "\0\0\0\0\0";
-	int i;
+	intptr_t i;
 	int len;
 
 	if (!*b)
 		return -1;
-	len = SAVED_SIZE(struct sUnk00875e54, unk0x20);
-	memcpy(ptr, &pThis->unk0x20, len);
+	len = WriteLayout(ptr, pThis, ATTACHED_END, attached, PART_COUNT(attached));
 	total += len;
 	ptr += len;
-	i = (int) pThis->unk0x24;
-	if (i == 1 || i == 0)
-		memcpy(ptr, &i, len);
+	// The original writes the same number of bytes again, and so the number or name and what lies behind it.
+	i = (intptr_t) pThis->unk0x24;
+	if (i == 1 || i == 0) {
+		memset(ptr, 0, len);
+		memcpy(ptr, &i, sizeof(int));
+	}
 	else
 		memcpy(ptr, pThis->unk0x24->unk0x00, len);
 	total += len;
@@ -1038,14 +1056,13 @@ int FUN_00876333(struct sUnk0041abfe* a, void* b)
 	pThis = (struct sUnk00875e54*) a;
 	size = 0;
 	ptr = (char*) b;
-	len = SAVED_SIZE(struct sUnk00875e54, unk0x20);
-	memcpy(&pThis->unk0x20, ptr, len);
+	len = ReadLayout(pThis, ptr, ATTACHED_END, attached, PART_COUNT(attached));
 	size += len;
 	ptr += len;
 	len = 4;
 	memcpy(&value, ptr, len);
 	if (value == 0 || value == 1)
-		pThis->unk0x24 = (struct sUnk00401b8e*) value;
+		pThis->unk0x24 = (struct sUnk00401b8e*) (intptr_t) value;
 	else
 		pThis->unk0x24 = FUN_00413999((char*) &value);
 	size += len;

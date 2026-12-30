@@ -30,6 +30,12 @@
 | `unk00403e10.c` | If the settings cannot be written beside the game, they go to `c:\windows\temp` | They go to the user's folder for `island2-pc-sdl`. Not tried | Only where the folder of the game is read-only |
 | `unk00402940.c` | Takes the folder of the game from the command line | Asks SDL for the folder of the program | No |
 | Times in saves and in `SDMem2.cpp` | `time_t` and `long` of 4 bytes | `int`, so that a save has the same form everywhere | No |
+| Saves | Hold pointers, which are of no use after loading | Have the same form on all systems (`include/FileLayout.h`). A pointer in a save is not used: the present one stays | No |
+| `DrawHUD.c`, 60 entries of saves | Pointers to variables of the program | Written with the addresses of the original | No |
+| `Z04IFC/Map.c`, variable 250 | Holds the address of an actor | Holds its number | No |
+| `rand` | At most 0x7fff | The same on Linux, whose own goes further: `RAND_MAX` is set to 0x7fff | No |
+| Linux | | No picture, no sound, no movies and no music yet (`src/platform/null`). Speech lasts as long as with Miles, so the story goes on at the same time | Yes |
+| Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |
 

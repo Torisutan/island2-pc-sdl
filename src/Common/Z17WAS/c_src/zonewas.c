@@ -5,6 +5,7 @@
 #include "Common/Z17WAS/c_hdrs/unk007c4fb0.h"
 #include "Common/Z17WAS/c_hdrs/zonewas.h"
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "maths.h"
 #include "SDAnim.h"
@@ -376,13 +377,21 @@ int FUN_007c68f4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved007c54e0[] = {
+	FILE_POINTER(0xb0, struct sUnk007c54e0, unk0xb0[0]),
+	FILE_POINTER(0xb4, struct sUnk007c54e0, unk0xb0[1]),
+	FILE_POINTER(0xb8, struct sUnk007c54e0, unk0xb0[2]),
+	FILE_POINTER(0xbc, struct sUnk007c54e0, unk0xb0[3])
+};
+
 // FUNCTION: ISLAND2 0x007c6930
 int FUN_007c6930(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk007c54e0* pThis = (struct sUnk007c54e0*) a;
 
-	*b = pThis->unk0xb0;
-	return SAVED_SIZE(struct sUnk007c54e0, unk0xb0);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x154, saved007c54e0, PART_COUNT(saved007c54e0));
 }
 
 // FUNCTION: ISLAND2 0x007c6958
@@ -390,7 +399,7 @@ int FUN_007c6958(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk007c54e0* pThis = (struct sUnk007c54e0*) a;
 
-	memcpy(pThis->unk0xb0, b, SAVED_SIZE(struct sUnk007c54e0, unk0xb0));
+	LoadLayout(pThis, b, 0x154, saved007c54e0, PART_COUNT(saved007c54e0));
 	return 1;
 }
 

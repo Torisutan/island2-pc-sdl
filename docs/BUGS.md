@@ -7,7 +7,7 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_004392c0`, `FUN_00439320` (`unk004391a0.cpp`) | Look at 48 entries of tables that have fewer | Fixed |
 | `FUN_006fd1b0` (`Z40APO/Brickbot.c`) | Sets the entries 8 and 9 of an array of 8 | Fixed |
 | `SGwalk.c`, `skate.c` | `&normal.y > 0` tests the address, not the value, and is always true. Probably only slopes that face up were meant | Kept, the test is gone |
-| `Collision.c`, `length = ... + radius` | `radius` is not set yet | Kept: undefined, has to get the value the original sees |
+| `FUN_00428ab0` (`Collision.c`), `hit.unk0x2c` and `radius` | Not set, the original takes what is left on the stack. If `unk0x2c` happens to be 1 or 2 there, the height of the ground is off by the height of the model: the car of zone 16 went another way with each compiler | Fixed: 0 and the larger radius, as in the function above it |
 | `Human1.c`, `apex` and `downTime` | Not set if no jump is high enough | Kept, with the value of the original (`include/unset.h`) |
 | `Z21FSH/unk0081b930.c`, `dist` | Not set in one branch | Kept, with the value of the original |
 | 24 more files that include `unset.h` | Read local variables that were never set | Kept, with the value of the original |
@@ -27,4 +27,15 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_0041487e` (`unk00412d60.c`) | Is meant to delete a save, but calls `_rmdir` on a file | Kept |
 | `FUN_0042aa40` (`unk0042a870.cpp`) | The length of a frame may only grow by a factor, so after a frame of length 0 the game stands still for good. After a load there is no protection from it | Kept: no real frame takes no time |
 | German program only, `0x40b47d` | Gives the place of the text for loading in pixels to a function that wants it for a width of 640, so the text is below the picture at high resolutions | Kept with the files of that edition |
+| `FUN_0040aa70` (`TextureManager.cpp`) | Copies the text for loading into 4 bytes (`g_unk0x0097a0ec`) and writes over the two variables behind them. Nobody reads the copy | Fixed |
+| `FUN_004161f5` (`unk00414d00.c`) | Asks what eight lines of a page do, also of pages with three or four, and reads the tables behind them | Fixed, with the values the original finds |
+| `FUN_00417c11` (`unk00414d00.c`) | Looks up the line under the mouse before it tests whether there is one | Fixed |
+| `FUN_00434190` (`unk00434190.cpp`) | The angle of a particle can be below 0, and then the sine and cosine are read in front of their tables | Fixed |
+| `FUN_0042367a`, `FUN_004239bd` (`SDAnim.c`) | An animation that does not repeat stops one behind its last frame, and the pose is read from what lies there | Fixed: the last frame |
+| `FUN_00859482`, `FUN_008594e9` (`SoundClass.cpp`) | Set the entry -1 of the voices if the sound does not play: a voice of the other kind counts as free | Fixed |
+| `FUN_00859559` (`SoundClass.cpp`) | Asks for the state of the voice -1 | Kept, reads the voice in front by its name |
+| `FUN_00867bd0` (`Effects.c`) | Reads the colour -1 in front of the table. A part of a path of a file lies there, so a texture coordinate is 3e29 | Fixed: 0 |
+| `FUN_00863440` (`unk00862050.cpp`) | Copies 32 bytes for each corner from an array of 12 bytes for each, and so reads behind it | Fixed |
+| `SGwalk.c`, `g_unk0x05de1e7c` | Zone 21 has no such actor (-1), and the flag is cleared in the memory in front of the actors, also in saves | Fixed |
+| `FUN_00444c21` (`unk00444330.cpp`) | Gives back the name of a text that does not exist, from a local variable that is gone by then | Fixed: the name is shown |
 | `FUN_0041eabf`, `FUN_0041e534`, `FUN_0041f155` (`SDPad.cpp`) | Clear the states of the frame before, so `FUN_0041f4ba`, which asks whether a key was just pressed, is true as long as it is held | Kept |

@@ -566,7 +566,7 @@ int FUN_00452568(struct sUnk0041abfe* a, void** b)
 	struct sUnk004507d0* pThis = (struct sUnk004507d0*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk004507d0, unk0x18);
+	return SAVED_TO(0x88, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x0045258d
@@ -574,7 +574,7 @@ int FUN_0045258d(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk004507d0* pThis = (struct sUnk004507d0*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk004507d0, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x88, 0x18));
 	return 1;
 }
 
@@ -689,7 +689,7 @@ int FUN_004528b5(struct sUnk0041abfe* a, void** b)
 	if (!*b)
 		return -1;
 	ptr = (char*) *b;
-	len = SAVED_SIZE(struct sUnk00452845, unk0x18);
+	len = SAVED_TO(0x20, 0x18);
 	memcpy(ptr, &pThis->unk0x18, len);
 	total += len;
 	ptr += len;
@@ -709,7 +709,7 @@ int FUN_0045292f(struct sUnk0041abfe* a, void* b)
 
 	total = 0;
 	ptr = (char*) b;
-	len = SAVED_SIZE(struct sUnk00452845, unk0x18);
+	len = SAVED_TO(0x20, 0x18);
 	memcpy(&pThis->unk0x18, ptr, len);
 	total += len;
 	ptr += len;

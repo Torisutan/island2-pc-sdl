@@ -21,7 +21,7 @@ extern int g_unk0x009498f8[3];
 extern struct Vector3 g_unk0x00949908[10];
 // The music while a fish is on the line.
 // GLOBAL: ISLAND2 0x05d50eec
-extern int g_unk0x05d50eec;
+extern class cUnk860c80* g_unk0x05d50eec;
 // GLOBAL: ISLAND2 0x05d50ef8
 extern struct sUnk05d50ef8 g_unk0x05d50ef8[8];
 // The middle of the water.

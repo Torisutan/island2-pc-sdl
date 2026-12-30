@@ -22,7 +22,7 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z16PYA\\c_src\\PeppSw.c"
 
 struct sUnk008ef348 g_unk0x008ef348[1] = {{-1, 0, 0}};
-int g_unk0x05d4dafc;
+class cUnk860c80* g_unk0x05d4dafc;
 struct sUnk0041af55 g_unk0x008ef318 = {FUN_0062ffa0, FUN_00630065, FUN_00630708, FUN_00630581, FUN_006305e2, FUN_006305bd};
 struct sUnk0041af55 g_unk0x008ef330 = {FUN_00630744, 0, FUN_00630868, 0, 0, 0};
 
@@ -165,7 +165,7 @@ int FUN_006305bd(struct sUnk0041abfe* a, void** b)
 	struct sUnk0062ffa0* pThis = (struct sUnk0062ffa0*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0062ffa0, unk0x18);
+	return SAVED_TO(0x38, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x006305e2
@@ -173,7 +173,7 @@ int FUN_006305e2(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0062ffa0* pThis = (struct sUnk0062ffa0*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0062ffa0, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x38, 0x18));
 	FUN_00651c10();
 	return 1;
 }

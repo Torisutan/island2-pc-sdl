@@ -119,147 +119,147 @@ struct sUnk00971600 g_unk0x00911310[3] = {
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009113f8[3] = {
-	{"!IFCBRIK", 0, (int) &g_unk0x00975e44[1], 0},
+	{"!IFCBRIK", 0, (intptr_t) &g_unk0x00975e44[1], 0},
 	{"!IFCBRIK02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009114e0[3] = {
-	{"!IFCINFO", 0, (int) &g_unk0x00975e44[2], 0},
+	{"!IFCINFO", 0, (intptr_t) &g_unk0x00975e44[2], 0},
 	{"!IFCINFO02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009115c8[3] = {
-	{"!IFCPAPA", 0, (int) &g_unk0x00975e44[3], 0},
+	{"!IFCPAPA", 0, (intptr_t) &g_unk0x00975e44[3], 0},
 	{"!IFCPAPA02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009116b0[3] = {
-	{"!IFCMAMA", 0, (int) &g_unk0x00975e44[4], 0},
+	{"!IFCMAMA", 0, (intptr_t) &g_unk0x00975e44[4], 0},
 	{"!IFCMAMA02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911798[3] = {
-	{"!IFCNICK", 0, (int) &g_unk0x00975e44[5], 0},
+	{"!IFCNICK", 0, (intptr_t) &g_unk0x00975e44[5], 0},
 	{"!IFCNICK02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911880[3] = {
-	{"!IFCBILL", 0, (int) &g_unk0x00975e44[6], 0},
+	{"!IFCBILL", 0, (intptr_t) &g_unk0x00975e44[6], 0},
 	{"!IFCBILL02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911968[3] = {
-	{"!IFCPEPP", 0, (int) &g_unk0x00975e44[7], 0},
+	{"!IFCPEPP", 0, (intptr_t) &g_unk0x00975e44[7], 0},
 	{"!IFCPEPP02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911a50[3] = {
-	{"!IFCNANC", 0, (int) &g_unk0x00975e44[8], 0},
+	{"!IFCNANC", 0, (intptr_t) &g_unk0x00975e44[8], 0},
 	{"!IFCNANC02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911b38[3] = {
-	{"!IFCNUBB", 0, (int) &g_unk0x00975e44[9], 0},
+	{"!IFCNUBB", 0, (intptr_t) &g_unk0x00975e44[9], 0},
 	{"!IFCNUBB02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911c20[3] = {
-	{"!IFCLICK", 0, (int) &g_unk0x00975e44[10], 0},
+	{"!IFCLICK", 0, (intptr_t) &g_unk0x00975e44[10], 0},
 	{"!IFCLICK02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911d08[3] = {
-	{"!IFCVALS", 0, (int) &g_unk0x00975e44[11], 0},
+	{"!IFCVALS", 0, (intptr_t) &g_unk0x00975e44[11], 0},
 	{"!IFCVALS02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911df0[3] = {
-	{"!IFCTBOB", 0, (int) &g_unk0x00975e44[12], 0},
+	{"!IFCTBOB", 0, (intptr_t) &g_unk0x00975e44[12], 0},
 	{"!IFCTBOB02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911ed8[3] = {
-	{"!IFCDJAB", 0, (int) &g_unk0x00975e44[13], 0},
+	{"!IFCDJAB", 0, (intptr_t) &g_unk0x00975e44[13], 0},
 	{"!IFCDJAB02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00911fc0[3] = {
-	{"!IFCSTEV", 0, (int) &g_unk0x00975e44[14], 0},
+	{"!IFCSTEV", 0, (intptr_t) &g_unk0x00975e44[14], 0},
 	{"!IFCSTEV02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009120a8[3] = {
-	{"!IFCRICH", 0, (int) &g_unk0x00975e44[15], 0},
+	{"!IFCRICH", 0, (intptr_t) &g_unk0x00975e44[15], 0},
 	{"!IFCRICH02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912190[3] = {
-	{"!IFCROBB", 0, (int) &g_unk0x00975e44[16], 0},
+	{"!IFCROBB", 0, (intptr_t) &g_unk0x00975e44[16], 0},
 	{"!IFCROBB02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912278[3] = {
-	{"!IFCPOST", 0, (int) &g_unk0x00975e44[17], 0},
+	{"!IFCPOST", 0, (intptr_t) &g_unk0x00975e44[17], 0},
 	{"!IFCPOST02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912360[3] = {
-	{"!IFCJACK", 0, (int) &g_unk0x00975e44[18], 0},
+	{"!IFCJACK", 0, (intptr_t) &g_unk0x00975e44[18], 0},
 	{"!IFCJACK02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912448[3] = {
-	{"!IFCCLIK", 0, (int) &g_unk0x00975e44[19], 0},
+	{"!IFCCLIK", 0, (intptr_t) &g_unk0x00975e44[19], 0},
 	{"!IFCCLIK02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912530[3] = {
-	{"!IFCXXX0", 0, (int) &g_unk0x00975e44[20], 0},
+	{"!IFCXXX0", 0, (intptr_t) &g_unk0x00975e44[20], 0},
 	{"!IFCXXX002", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912618[3] = {
-	{"!IFCXXX1", 0, (int) &g_unk0x00975e44[21], 0},
+	{"!IFCXXX1", 0, (intptr_t) &g_unk0x00975e44[21], 0},
 	{"!IFCXXX102", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912700[3] = {
-	{"!IFCXXX2", 0, (int) &g_unk0x00975e44[22], 0},
+	{"!IFCXXX2", 0, (intptr_t) &g_unk0x00975e44[22], 0},
 	{"!IFCXXX202", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009127e8[3] = {
-	{"!IFCMAIL", 0, (int) &g_unk0x00975e44[23], 0},
+	{"!IFCMAIL", 0, (intptr_t) &g_unk0x00975e44[23], 0},
 	{"!IFCMAIL02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009128d0[3] = {
-	{"!IFCSUPE", 0, (int) &g_unk0x00975e44[24], 0},
+	{"!IFCSUPE", 0, (intptr_t) &g_unk0x00975e44[24], 0},
 	{"!IFCSUPE02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x009129b8[3] = {
-	{"!IFCHOGG", 0, (int) &g_unk0x00975e44[25], 0},
+	{"!IFCHOGG", 0, (intptr_t) &g_unk0x00975e44[25], 0},
 	{"!IFCHOGG02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912aa0[3] = {
-	{"!IFCREDG", 0, (int) &g_unk0x00975e44[26], 0},
+	{"!IFCREDG", 0, (intptr_t) &g_unk0x00975e44[26], 0},
 	{"!IFCREDG02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912b88[3] = {
-	{"!IFCSNAP", 0, (int) &g_unk0x00975e44[27], 0},
+	{"!IFCSNAP", 0, (intptr_t) &g_unk0x00975e44[27], 0},
 	{"!IFCSNAP02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912c70[3] = {
-	{"!IFCPETE", 0, (int) &g_unk0x00975e44[28], 0},
+	{"!IFCPETE", 0, (intptr_t) &g_unk0x00975e44[28], 0},
 	{"!IFCPETE02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
 struct sUnk00971600 g_unk0x00912d58[3] = {
-	{"!IFCDARR", 0, (int) &g_unk0x00975e44[29], 0},
+	{"!IFCDARR", 0, (intptr_t) &g_unk0x00975e44[29], 0},
 	{"!IFCDARR02", 0, 0, 0},
 	{"!BACK", 2, 0, 0},
 };
@@ -448,7 +448,7 @@ int FUN_0073c6e2(int a)
 {
 	int res = 0;
 	int option = 3;
-	int item;
+	intptr_t item;
 	int index;
 
 	FUN_008764c0(&option);
@@ -488,13 +488,21 @@ void FUN_0073c858()
 	FUN_00418c3a(g_unk0x05d50844);
 }
 
+// The place on the map that is selected. A save of the original has the address of the actor in this variable, not its index.
+static struct sUnk00401b8e* SelectedActor()
+{
+	int index = FUN_00411495(250);
+
+	return &g_unk0x00975e44[index >= 0 && index < g_unk0x00975e40 ? index : 47];
+}
+
 // FUNCTION: ISLAND2 0x0073c872
 int FUN_0073c872(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00401b8e* actor;
 	struct sUnk0073c872* pThis = (struct sUnk0073c872*) b;
 
-	actor = (struct sUnk00401b8e*) FUN_00411495(250);
+	actor = SelectedActor();
 	if (actor == a) {
 		if (g_unk0x05d50854 || g_unk0x05d5085c)
 			g_unk0x05d3fde0.unk0x68.unk0x04[0] = '\0';
@@ -502,7 +510,7 @@ int FUN_0073c872(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			sprintf(g_unk0x05d3fde0.unk0x68.unk0x04, FUN_00421888(g_unk0x05d5084c, pThis->unk0x1c));
 			if (g_unk0x00975e80 & 1) {
 				if (!memcmp(actor - 1, "PONT", 4)) {
-					FUN_004114b7(250, (int) (actor - 1));
+					FUN_004114b7(250, FUN_00411495(250) - 1);
 					g_unk0x00975e80 = 0;
 					FUN_0042a1b0(g_unk0x05d5087c);
 					FUN_0042a1a0(g_unk0x05d5087c);
@@ -510,7 +518,7 @@ int FUN_0073c872(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			}
 			if (g_unk0x00975e80 & 2) {
 				if (!memcmp(actor + 1, "PONT", 4)) {
-					FUN_004114b7(250, (int) (actor + 1));
+					FUN_004114b7(250, FUN_00411495(250) + 1);
 					g_unk0x00975e80 = 0;
 					FUN_0042a1b0(g_unk0x05d5087c);
 					FUN_0042a1a0(g_unk0x05d5087c);
@@ -539,7 +547,7 @@ int FUN_0073ca39(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	struct sUnk00401b8e* actor;
 	struct sUnk0073c872* pThis = (struct sUnk0073c872*) b;
 
-	actor = (struct sUnk00401b8e*) FUN_00411495(250);
+	actor = SelectedActor();
 	if (actor == a)
 		FUN_0042b080(a, b, c, d);
 	return 1;
@@ -551,7 +559,7 @@ int FUN_0073ca96(struct sUnk0041abfe* a, void** b)
 	struct sUnk0073c872* pThis = (struct sUnk0073c872*) a;
 
 	*b = &pThis->unk0x24;
-	return SAVED_SIZE(struct sUnk0073c872, unk0x24);
+	return SAVED_TO(0x28, 0x24);
 }
 
 // FUNCTION: ISLAND2 0x0073cabb
@@ -559,7 +567,7 @@ int FUN_0073cabb(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0073c872* pThis = (struct sUnk0073c872*) a;
 
-	memcpy(&pThis->unk0x24, b, SAVED_SIZE(struct sUnk0073c872, unk0x24));
+	memcpy(&pThis->unk0x24, b, SAVED_TO(0x28, 0x24));
 	return 1;
 }
 
@@ -759,7 +767,7 @@ int FUN_0073d288(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	struct sUnk00401b8e* pActor;
 	struct sUnk0073cbd3* pThis = (struct sUnk0073cbd3*) b;
 
-	pActor = (struct sUnk00401b8e*) FUN_00411495(250);
+	pActor = SelectedActor();
 	node = pActor->unk0x5c;
 	info = (struct sUnk0073c872*) node->unk0x00;
 	if (pThis->unk0x18 == 2 && FUN_0073c6e2(info->unk0x18)) {
@@ -777,7 +785,7 @@ int FUN_0073d339(struct sUnk0041abfe* a, void** b)
 	struct sUnk0073cbd3* pThis = (struct sUnk0073cbd3*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0073cbd3, unk0x18);
+	return SAVED_TO(0x20, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x0073d35e
@@ -785,7 +793,7 @@ int FUN_0073d35e(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0073cbd3* pThis = (struct sUnk0073cbd3*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0073cbd3, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x20, 0x18));
 	return 1;
 }
 
@@ -812,35 +820,35 @@ struct sUnk0041abfe* FUN_0073d397(struct sUnk00401b8e* a, void* b, struct sUnk00
 	g_unk0x05d50844->unk0x1c = -1;
 	g_unk0x05d50850 = g_unk0x05d50844->unk0x6c;
 	g_unk0x05d3fde0.unk0x68.unk0x00 = g_unk0x05d5084c;
-	g_unk0x05d50844->unk0x64[17].unk0x08->unk0x44 = (int) &g_unk0x00975e44[1];
-	g_unk0x05d50844->unk0x64[18].unk0x08->unk0x44 = (int) &g_unk0x00975e44[2];
-	g_unk0x05d50844->unk0x64[19].unk0x08->unk0x44 = (int) &g_unk0x00975e44[3];
-	g_unk0x05d50844->unk0x64[20].unk0x08->unk0x44 = (int) &g_unk0x00975e44[4];
-	g_unk0x05d50844->unk0x64[21].unk0x08->unk0x44 = (int) &g_unk0x00975e44[5];
-	g_unk0x05d50844->unk0x64[22].unk0x08->unk0x44 = (int) &g_unk0x00975e44[6];
-	g_unk0x05d50844->unk0x64[23].unk0x08->unk0x44 = (int) &g_unk0x00975e44[7];
-	g_unk0x05d50844->unk0x64[24].unk0x08->unk0x44 = (int) &g_unk0x00975e44[8];
-	g_unk0x05d50844->unk0x64[25].unk0x08->unk0x44 = (int) &g_unk0x00975e44[9];
-	g_unk0x05d50844->unk0x64[26].unk0x08->unk0x44 = (int) &g_unk0x00975e44[10];
-	g_unk0x05d50844->unk0x64[27].unk0x08->unk0x44 = (int) &g_unk0x00975e44[11];
-	g_unk0x05d50844->unk0x64[28].unk0x08->unk0x44 = (int) &g_unk0x00975e44[12];
-	g_unk0x05d50844->unk0x64[29].unk0x08->unk0x44 = (int) &g_unk0x00975e44[13];
-	g_unk0x05d50844->unk0x64[30].unk0x08->unk0x44 = (int) &g_unk0x00975e44[14];
-	g_unk0x05d50844->unk0x64[31].unk0x08->unk0x44 = (int) &g_unk0x00975e44[15];
-	g_unk0x05d50844->unk0x64[32].unk0x08->unk0x44 = (int) &g_unk0x00975e44[16];
-	g_unk0x05d50844->unk0x64[33].unk0x08->unk0x44 = (int) &g_unk0x00975e44[17];
-	g_unk0x05d50844->unk0x64[34].unk0x08->unk0x44 = (int) &g_unk0x00975e44[18];
-	g_unk0x05d50844->unk0x64[35].unk0x08->unk0x44 = (int) &g_unk0x00975e44[19];
-	g_unk0x05d50844->unk0x64[36].unk0x08->unk0x44 = (int) &g_unk0x00975e44[20];
-	g_unk0x05d50844->unk0x64[37].unk0x08->unk0x44 = (int) &g_unk0x00975e44[21];
-	g_unk0x05d50844->unk0x64[38].unk0x08->unk0x44 = (int) &g_unk0x00975e44[22];
-	g_unk0x05d50844->unk0x64[39].unk0x08->unk0x44 = (int) &g_unk0x00975e44[23];
-	g_unk0x05d50844->unk0x64[40].unk0x08->unk0x44 = (int) &g_unk0x00975e44[24];
-	g_unk0x05d50844->unk0x64[41].unk0x08->unk0x44 = (int) &g_unk0x00975e44[25];
-	g_unk0x05d50844->unk0x64[42].unk0x08->unk0x44 = (int) &g_unk0x00975e44[26];
-	g_unk0x05d50844->unk0x64[43].unk0x08->unk0x44 = (int) &g_unk0x00975e44[27];
-	g_unk0x05d50844->unk0x64[44].unk0x08->unk0x44 = (int) &g_unk0x00975e44[28];
-	g_unk0x05d50844->unk0x64[45].unk0x08->unk0x44 = (int) &g_unk0x00975e44[29];
+	g_unk0x05d50844->unk0x64[17].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[1];
+	g_unk0x05d50844->unk0x64[18].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[2];
+	g_unk0x05d50844->unk0x64[19].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[3];
+	g_unk0x05d50844->unk0x64[20].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[4];
+	g_unk0x05d50844->unk0x64[21].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[5];
+	g_unk0x05d50844->unk0x64[22].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[6];
+	g_unk0x05d50844->unk0x64[23].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[7];
+	g_unk0x05d50844->unk0x64[24].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[8];
+	g_unk0x05d50844->unk0x64[25].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[9];
+	g_unk0x05d50844->unk0x64[26].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[10];
+	g_unk0x05d50844->unk0x64[27].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[11];
+	g_unk0x05d50844->unk0x64[28].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[12];
+	g_unk0x05d50844->unk0x64[29].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[13];
+	g_unk0x05d50844->unk0x64[30].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[14];
+	g_unk0x05d50844->unk0x64[31].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[15];
+	g_unk0x05d50844->unk0x64[32].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[16];
+	g_unk0x05d50844->unk0x64[33].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[17];
+	g_unk0x05d50844->unk0x64[34].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[18];
+	g_unk0x05d50844->unk0x64[35].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[19];
+	g_unk0x05d50844->unk0x64[36].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[20];
+	g_unk0x05d50844->unk0x64[37].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[21];
+	g_unk0x05d50844->unk0x64[38].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[22];
+	g_unk0x05d50844->unk0x64[39].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[23];
+	g_unk0x05d50844->unk0x64[40].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[24];
+	g_unk0x05d50844->unk0x64[41].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[25];
+	g_unk0x05d50844->unk0x64[42].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[26];
+	g_unk0x05d50844->unk0x64[43].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[27];
+	g_unk0x05d50844->unk0x64[44].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[28];
+	g_unk0x05d50844->unk0x64[45].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[29];
 	return &pThis->unk0x00;
 }
 
@@ -982,7 +990,7 @@ int FUN_0073db40(struct sUnk0041abfe* a, void** b)
 	struct sUnk0073d991* pThis = (struct sUnk0073d991*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0073d991, unk0x18);
+	return SAVED_TO(0x20, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x0073db65
@@ -990,7 +998,7 @@ int FUN_0073db65(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0073d991* pThis = (struct sUnk0073d991*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0073d991, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x20, 0x18));
 	return 1;
 }
 

@@ -18,15 +18,25 @@ struct sUnk0041af55 g_unk0x008a8e60 = {FUN_00453a08, FUN_00453bb9, FUN_00454086,
 unsigned char g_unk0x05d4a308;
 unsigned char g_unk0x05d4a309;
 
+// As the original turns floats into unsigned ints: the low half of a 64-bit number. Actors that are not there are 1.0e38 or a number below 0 away.
+static unsigned int Distance(struct sUnk00401b8e* a)
+{
+	float distance = FUN_0086d3ca(a);
+
+	if (!(distance > -9.0e18f && distance < 9.0e18f))
+		return 0;
+	return (unsigned int) (long long) distance;
+}
+
 // FUNCTION: ISLAND2 0x004535f0
 void FUN_004535f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, int c)
 {
 	struct sUnk004535f0* pThis = (struct sUnk004535f0*) b;
-	unsigned int infoDist = FUN_0086d3ca(&g_unk0x00975e44[124]);
-	unsigned int toLaura = FUN_0086d3ca(&g_unk0x00975e44[120]);
-	unsigned int papa = FUN_0086d3ca(&g_unk0x00975e44[123]);
-	unsigned int distMama = FUN_0086d3ca(&g_unk0x00975e44[126]);
-	unsigned int dNick = FUN_0086d3ca(&g_unk0x00975e44[121]);
+	unsigned int infoDist = Distance(&g_unk0x00975e44[124]);
+	unsigned int toLaura = Distance(&g_unk0x00975e44[120]);
+	unsigned int papa = Distance(&g_unk0x00975e44[123]);
+	unsigned int distMama = Distance(&g_unk0x00975e44[126]);
+	unsigned int dNick = Distance(&g_unk0x00975e44[121]);
 	int volume;
 	int frame;
 
@@ -197,7 +207,7 @@ int FUN_00453bea(struct sUnk0041abfe* a, void** b)
 	struct sUnk004535f0* pThis = (struct sUnk004535f0*) a;
 
 	*b = &pThis->unk0x44;
-	return SAVED_SIZE(struct sUnk004535f0, unk0x44);
+	return SAVED_TO(0x78, 0x44);
 }
 
 // FUNCTION: ISLAND2 0x00453c0f
@@ -205,7 +215,7 @@ int FUN_00453c0f(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk004535f0* pThis = (struct sUnk004535f0*) a;
 
-	memcpy(&pThis->unk0x44, b, SAVED_SIZE(struct sUnk004535f0, unk0x44));
+	memcpy(&pThis->unk0x44, b, SAVED_TO(0x78, 0x44));
 	return 1;
 }
 

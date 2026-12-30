@@ -76,7 +76,7 @@ int FUN_007a87eb()
 // FUNCTION: ISLAND2 0x007a87f3
 int FUN_007a87f3(int* a)
 {
-	int handle;
+	intptr_t handle;
 	int exitCode = 1;
 	int zoneState = 7;
 	float fadeTime = 0.0f;

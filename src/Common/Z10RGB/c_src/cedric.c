@@ -7,6 +7,7 @@
 #include "Common/Z10RGB/c_hdrs/rgbgame.h"
 #include "Common/Z10RGB/c_hdrs/unk005354d0.h"
 #include "Common/Z10RGB/c_hdrs/unk00535600.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "maths.h"
 #include "SDAnim.h"
@@ -280,13 +281,27 @@ int FUN_00558956(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved00557d36[] = {
+	FILE_POINTER(0x18, struct sUnk00557d36, unk0x18[0].unk0x00),
+	FILE_POINTER(0x30, struct sUnk00557d36, unk0x18[1].unk0x00),
+	FILE_POINTER(0x48, struct sUnk00557d36, unk0x18[2].unk0x00),
+	FILE_POINTER(0x60, struct sUnk00557d36, unk0x18[3].unk0x00),
+	FILE_POINTER(0x78, struct sUnk00557d36, unk0x18[4].unk0x00),
+	FILE_POINTER(0x90, struct sUnk00557d36, unk0x18[5].unk0x00),
+	FILE_POINTER(0xa8, struct sUnk00557d36, unk0x18[6].unk0x00),
+	FILE_POINTER(0xc0, struct sUnk00557d36, unk0x18[7].unk0x00),
+	FILE_POINTER(0xd8, struct sUnk00557d36, unk0x18[8].unk0x00),
+	FILE_PART(0xf0, struct sUnk00557d36, unk0xf0)
+};
+
 // FUNCTION: ISLAND2 0x00558992
 int FUN_00558992(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00557d36* pThis = (struct sUnk00557d36*) a;
 
-	*b = pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00557d36, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x124, saved00557d36, PART_COUNT(saved00557d36));
 }
 
 // FUNCTION: ISLAND2 0x005589b7
@@ -294,7 +309,7 @@ int FUN_005589b7(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00557d36* pThis = (struct sUnk00557d36*) a;
 
-	memcpy(pThis->unk0x18, b, SAVED_SIZE(struct sUnk00557d36, unk0x18));
+	LoadLayout(pThis, b, 0x124, saved00557d36, PART_COUNT(saved00557d36));
 	return 1;
 }
 

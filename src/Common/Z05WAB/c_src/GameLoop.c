@@ -92,7 +92,7 @@ int FUN_005c2b9a(int* a)
 	int sound;
 	int i;
 	int info;
-	int handle;
+	intptr_t handle;
 	int prevStatus;
 	int exitCode;
 	int j;

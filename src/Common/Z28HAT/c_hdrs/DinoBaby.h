@@ -20,7 +20,7 @@ struct sUnk0055c7a8 {
 	unsigned char unk0x42;
 	char unk0x43;
 	float unk0x44;
-	int unk0x48;
+	intptr_t unk0x48; // the collision model of the winch, or NOT_SET
 	float unk0x4c;
 	unsigned char unk0x50;
 	char unk0x51;

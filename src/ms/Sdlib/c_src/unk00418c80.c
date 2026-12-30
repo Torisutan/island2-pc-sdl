@@ -19,7 +19,7 @@ struct sUnk008998d8 {
 	int unk0x00; // an index into g_unk0x00975e78, or -1 for an actor
 	int unk0x04;
 	struct sUnk00425a90* unk0x08;
-	int unk0x0c;
+	intptr_t unk0x0c;
 	struct sUnk00425a90* unk0x10;
 	int unk0x14;
 };

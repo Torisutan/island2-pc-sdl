@@ -42,7 +42,7 @@
 struct sUnk00421226* g_unk0x05d4a4c4;
 int g_unk0x05d4a4c8;
 int g_unk0x05d4a4cc;
-int g_unk0x05d4a4f0;
+class cUnk860c80* g_unk0x05d4a4f0;
 
 // FUNCTION: ISLAND2 0x0051dda0
 void FUN_0051dda0()
@@ -159,7 +159,7 @@ int FUN_0051e218(int* a)
 	struct Matrix4 camMatrix;
 	int nextZone;
 	char isDone;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int hasBricks;

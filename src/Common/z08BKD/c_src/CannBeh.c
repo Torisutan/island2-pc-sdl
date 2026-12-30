@@ -5,6 +5,7 @@
 #include "Common/z08BKD/c_hdrs/CannBeh.h"
 #include "Common/z08BKD/c_hdrs/CBallBeh.h"
 #include "Common/z08BKD/c_hdrs/unk00533070.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
@@ -120,13 +121,28 @@ int FUN_005231db(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+static const struct FilePart saved00522eaf[] = {
+	FILE_PART(0x18, struct sUnk00522eaf, unk0x18),
+	FILE_POINTER(0x1c, struct sUnk00522eaf, unk0x1c[0]),
+	FILE_POINTER(0x20, struct sUnk00522eaf, unk0x1c[1]),
+	FILE_POINTER(0x24, struct sUnk00522eaf, unk0x1c[2]),
+	FILE_POINTER(0x28, struct sUnk00522eaf, unk0x1c[3]),
+	FILE_POINTER(0x2c, struct sUnk00522eaf, unk0x1c[4]),
+	FILE_POINTER(0x30, struct sUnk00522eaf, unk0x1c[5]),
+	FILE_POINTER(0x34, struct sUnk00522eaf, unk0x1c[6]),
+	FILE_POINTER(0x38, struct sUnk00522eaf, unk0x1c[7]),
+	FILE_POINTER(0x3c, struct sUnk00522eaf, unk0x1c[8]),
+	FILE_POINTER(0x40, struct sUnk00522eaf, unk0x1c[9])
+};
+
 // FUNCTION: ISLAND2 0x005231f5
 int FUN_005231f5(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00522eaf* pThis = (struct sUnk00522eaf*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00522eaf, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x4c, saved00522eaf, PART_COUNT(saved00522eaf));
 }
 
 // FUNCTION: ISLAND2 0x0052321a
@@ -134,7 +150,7 @@ int FUN_0052321a(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00522eaf* pThis = (struct sUnk00522eaf*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00522eaf, unk0x18));
+	LoadLayout(pThis, b, 0x4c, saved00522eaf, PART_COUNT(saved00522eaf));
 	return 1;
 }
 

@@ -454,6 +454,15 @@ int FUN_0041563c(struct sUnk0086ce26* a, int b)
 	return limit;
 }
 
+// What a line of a page does. FUN_004161f5 asks for eight lines, also of pages that have fewer, and the original then reads the tables behind the page.
+// It finds nothing there that matters, except for the eighth line of g_unk0x00974110: that is the 7 of a page with seven lines.
+static int KindOfLine(struct sUnk009741f8* page, int line)
+{
+	if (line < page->unk0x04)
+		return page->unk0x08[line].unk0x40;
+	return page->unk0x08 == g_unk0x00974110 && line == 7 ? 7 : 0;
+}
+
 // Draws the menu. Returns half its width in tiles.
 // FUNCTION: ISLAND2 0x004161f5
 int FUN_004161f5(struct sUnk0086ce26* a, int b)
@@ -514,7 +523,7 @@ int FUN_004161f5(struct sUnk0086ce26* a, int b)
 				len = 0;
 				continue;
 			}
-			switch (page->unk0x08[i].unk0x40) {
+			switch (KindOfLine(page, i)) {
 			case 7:
 				len = 240;
 				break;
@@ -863,16 +872,17 @@ int FUN_00417c11(struct sUnk0086ce26* a, int b, int c)
 		g_unk0x00899854 = g_unk0x00899750 - 40;
 	FUN_00414e86(a, 2, g_unk0x00899850, g_unk0x00899854);
 	rowNo = (g_unk0x00899854 * 480 / g_unk0x00899750 - top) / TILE + 1;
+	// The original reads the tables first.
+	if (rowNo < 0)
+		return 0;
+	if (rowNo >= nLines)
+		return 0;
 	if (PAGE(a).unk0x00 == 1)
 		item = g_unk0x008997a4[rowNo];
 	else if (PAGE(a).unk0x00 == 2)
 		item = g_unk0x008997f4[rowNo];
 	else
 		item = g_unk0x00899754[rowNo];
-	if (rowNo < 0)
-		return 0;
-	if (rowNo >= nLines)
-		return 0;
 	colNo = (g_unk0x00899850 * 640 / g_unk0x0089974c - 320) / TILE;
 	if (PAGE(a).unk0x00 == 1) {
 		if ((rowNo == 3 || rowNo == 4) && colNo == b - 1 && (pad & 0x10)) {
@@ -1127,7 +1137,7 @@ int FUN_00418514(struct sUnk0086ce26* a, int b, int c)
 
 // Draws the menu and does what the chosen line says. Gives the value of the line, and the page after going back or -1.
 // FUNCTION: ISLAND2 0x004187d5
-int FUN_004187d5(struct sUnk0086ce26* a, int* b, int* c, int d)
+int FUN_004187d5(struct sUnk0086ce26* a, intptr_t* b, int* c, int d)
 {
 	int ret;
 	int limit;

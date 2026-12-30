@@ -111,7 +111,7 @@ void FUN_0055fad2(int a, struct Matrix4* b)
 	oldMode = FUN_0040a6a0();
 	FUN_0040a640(0);
 	g_unk0x00975e44[80].unk0x60 |= 2;
-	FUN_00425b80(g_unk0x00975e44[80].unk0x04, 2, (void*) (digit + 64), 0);
+	FUN_00425b80(g_unk0x00975e44[80].unk0x04, 2, (void*) (intptr_t) (digit + 64), 0);
 	FUN_0042b080(&g_unk0x00975e44[80], 0, b, &g_unk0x009ccb18);
 	FUN_0040a640(oldMode);
 }

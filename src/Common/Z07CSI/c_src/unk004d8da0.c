@@ -46,7 +46,7 @@
 // The data of the behaviour that is made next.
 #define DATA(type) ((struct type*) params)
 
-int g_unk0x05d4a3e4;
+class cUnk860c80* g_unk0x05d4a3e4;
 int g_unk0x05d4a3e8;
 int g_unk0x05d4a3ec;
 int g_unk0x05d4a3f0;

@@ -28,7 +28,7 @@ extern int g_unk0x05d4e490;
 // GLOBAL: ISLAND2 0x05d4e494
 extern struct sUnk00421226* g_unk0x05d4e494;
 // GLOBAL: ISLAND2 0x05d4e498
-extern int g_unk0x05d4e498;
+extern class cUnk860c80* g_unk0x05d4e498;
 // GLOBAL: ISLAND2 0x05d4e49c
 extern int g_unk0x05d4e49c;
 // GLOBAL: ISLAND2 0x05d4e4a4

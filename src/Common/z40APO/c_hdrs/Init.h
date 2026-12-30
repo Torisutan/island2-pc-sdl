@@ -5,7 +5,7 @@
 
 // The music, from FUN_00429eb0.
 // GLOBAL: ISLAND2 0x05d4fd58
-extern int g_unk0x05d4fd58;
+extern class cUnk860c80* g_unk0x05d4fd58;
 // The messages of the zone.
 // GLOBAL: ISLAND2 0x05d4fd5c
 extern struct sUnk00421226* g_unk0x05d4fd5c;

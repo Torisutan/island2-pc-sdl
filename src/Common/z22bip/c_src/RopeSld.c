@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Common/z22bip/c_hdrs/RopeSld.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
@@ -75,13 +76,20 @@ int FUN_0072365b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved007233f0[] = {
+	FILE_PART(0x18, struct sUnk007233f0, unk0x18),
+	FILE_POINTER(0x68, struct sUnk007233f0, unk0x68),
+	FILE_POINTER(0x6c, struct sUnk007233f0, unk0x6c)
+};
+
 // FUNCTION: ISLAND2 0x00723697
 int FUN_00723697(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk007233f0* pThis = (struct sUnk007233f0*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk007233f0, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x108, saved007233f0, PART_COUNT(saved007233f0));
 }
 
 // FUNCTION: ISLAND2 0x007236bc
@@ -89,7 +97,7 @@ int FUN_007236bc(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk007233f0* pThis = (struct sUnk007233f0*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk007233f0, unk0x18));
+	LoadLayout(pThis, b, 0x108, saved007233f0, PART_COUNT(saved007233f0));
 	return 1;
 }
 

@@ -5,6 +5,7 @@
 #include "Common/Z02LGI/c_hdrs/Bunny.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "F_CurveMgr.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "maths.h"
 #include "SDAnim.h"
@@ -366,7 +367,7 @@ int FUN_00454e8b(struct sUnk0041abfe* a, void** b)
 	struct sUnk0045469b* pThis = (struct sUnk0045469b*) a;
 
 	*b = &pThis->unk0x34;
-	return SAVED_SIZE(struct sUnk0045469b, unk0x34);
+	return SAVED_TO(0x50, 0x34);
 }
 
 // FUNCTION: ISLAND2 0x00454eb0
@@ -374,7 +375,7 @@ int FUN_00454eb0(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0045469b* pThis = (struct sUnk0045469b*) a;
 
-	memcpy(&pThis->unk0x34, b, SAVED_SIZE(struct sUnk0045469b, unk0x34));
+	memcpy(&pThis->unk0x34, b, SAVED_TO(0x50, 0x34));
 	return 1;
 }
 
@@ -616,6 +617,11 @@ int FUN_00455915(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved004552d9[] = {
+	FILE_PART(0x34, struct sUnk004552d9, unk0x34),
+	FILE_POINTER(0x4c, struct sUnk004552d9, unk0x4c)
+};
+
 // FUNCTION: ISLAND2 0x00455965
 int FUN_00455965(struct sUnk0041abfe* a, void** b)
 {
@@ -634,7 +640,7 @@ int FUN_00455965(struct sUnk0041abfe* a, void** b)
 	name[3] = 0;
 	total = 0;
 	bytes = 0x28;
-	memcpy(pBuffer, &node->unk0x34, bytes);
+	WriteLayout(pBuffer, node, 0x5c, saved004552d9, PART_COUNT(saved004552d9));
 	total += bytes;
 	pBuffer += bytes;
 	bytes = 4;
@@ -657,7 +663,7 @@ int FUN_00455a3b(struct sUnk0041abfe* a, void* b)
 	char name[5];
 
 	len = 0x28;
-	memcpy(&pThis->unk0x34, pBuffer, len);
+	LoadLayout(pThis, pBuffer, 0x5c, saved004552d9, PART_COUNT(saved004552d9));
 	total += len;
 	pBuffer += len;
 	len = 4;
@@ -789,7 +795,7 @@ int FUN_00455f1d(struct sUnk0041abfe* a, void** b)
 	struct sUnk00455d04* pThis = (struct sUnk00455d04*) a;
 
 	*b = &pThis->unk0x30;
-	return SAVED_SIZE(struct sUnk00455d04, unk0x30);
+	return SAVED_TO(0x80, 0x30);
 }
 
 // FUNCTION: ISLAND2 0x00455f42
@@ -797,7 +803,7 @@ int FUN_00455f42(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00455d04* pThis = (struct sUnk00455d04*) a;
 
-	memcpy(&pThis->unk0x30, b, SAVED_SIZE(struct sUnk00455d04, unk0x30));
+	memcpy(&pThis->unk0x30, b, SAVED_TO(0x80, 0x30));
 	return 1;
 }
 
@@ -1151,7 +1157,7 @@ int FUN_00456d42(struct sUnk0041abfe* a, void** b)
 	struct sUnk00456957* pThis = (struct sUnk00456957*) a;
 
 	*b = &pThis->unk0x20;
-	return SAVED_SIZE(struct sUnk00456957, unk0x20);
+	return SAVED_TO(0x28, 0x20);
 }
 
 // FUNCTION: ISLAND2 0x00456d67
@@ -1159,7 +1165,7 @@ int FUN_00456d67(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00456957* pThis = (struct sUnk00456957*) a;
 
-	memcpy(&pThis->unk0x20, b, SAVED_SIZE(struct sUnk00456957, unk0x20));
+	memcpy(&pThis->unk0x20, b, SAVED_TO(0x28, 0x20));
 	return 1;
 }
 

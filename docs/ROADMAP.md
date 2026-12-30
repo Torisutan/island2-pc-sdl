@@ -6,7 +6,7 @@
 | 2. Reference build: that program runs with the original's DirectX parts and reaches the first island | done with Wine and the files of the German edition: menu, new game, first scenes on the island. Walking and jumping work. All 30 zones start and run for 900 frames with some keys pressed (`tools/zones.sh`); none is played through |
 | 3. Tests: fixed random numbers, scripted input, a hash of the game's state per frame, pictures; compared with the original | works with three scripts, for the island, the menus and the mouse ([TESTING.md](TESTING.md)), also in the retail program: the variables of the game are the same in all frames, and all objects in 1608 of 1802 frames on the island; the rest is one last digit and a -0. The pictures are the same but for a few hundred of 1.3 million pixels, nearly all by one step of brightness |
 | 4. Platform layer with SDL3: window, events, time, files, settings, input | done; DirectX 7 draws into the window of SDL. Names of files are found whatever their case, also on Linux (`tools/filetest.sh`). A game saved in the port loads in the retail program and the other way round. Files that Miles, DirectMusic and DirectShow open themselves wait for step 7. Not tried: a joystick, switching to another program, and the movement of a real mouse (Wine passes none on from the virtual screen, neither to SDL nor to DirectInput) |
-| 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | |
+| 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | done: the three tests give the same states as on Windows, and so do all 30 zones for 900 frames. A save made on either system goes on in the same way on both. The address and undefined sanitizers report nothing in any of these runs |
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | |
 | 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | |
 | 8. First playable release for Linux and Windows | |
@@ -14,11 +14,10 @@
 
 ## Known obstacles
 
-- Text files are opened as `"rt"`; Linux does not turn CR LF into LF there.
-- Clang finds 142 casts between pointers and ints that 64-bit cannot have, 63 of them in `Z04IFC/Map.c`. Handles of files are ints.
-- `SDAnim.c` and `PCDBG_File.c` read structures with pointers in them straight from files.
 - The loops of the zones are copies of each other, some with a wait for 30 frames per second of their own. Only their events are in one place.
-- Reads of variables that were never set ([BUGS.md](BUGS.md)). The original has fixed values there because it was built for debugging.
+- Reads of variables that were never set ([BUGS.md](BUGS.md)). The original has fixed values there because it was built for debugging; on Linux new memory
+  is filled with 0xcd for that.
+- The sanitizers see only what the three tests and the first 900 frames of each zone reach.
 - An assert of the original stops the program (`DEBUG_BREAK`).
 - The retail program runs with Wine and serves for comparison if it gets what it needs: Microsoft's DirectMusic from the folder `directx8` of the disc
   (`dxnt.cab`: dmband, dmcompos, dmime, dmloader, dmstyle, dmsynth, dmusic and dswave, as native DLLs in its own Wine folder), a CD drive with the disc,

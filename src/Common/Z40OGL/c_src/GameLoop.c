@@ -69,7 +69,7 @@ void FUN_00779492(struct Matrix4* a)
 // FUNCTION: ISLAND2 0x007794e1
 int FUN_007794e1(int* a)
 {
-	int handle;
+	intptr_t handle;
 	int res;
 	int count; // not used
 

@@ -2,6 +2,7 @@
 
 #include "Common/Z21FSH/c_hdrs/Shoal.h"
 #include "Common/Z21FSH/c_hdrs/unk0081b930.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "maths.h"
 #include "SDAnim.h"
@@ -112,13 +113,21 @@ int FUN_0080b9bd(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 2;
 }
 
+static const struct FilePart saved0080bb64[] = {
+	FILE_PART(0x18, struct sUnk0080bb64, unk0x18),
+	FILE_POINTER(0x34, struct sUnk0080bb64, unk0x18.unk0x1c),
+	FILE_POINTER(0x5c, struct sUnk0080bb64, unk0x5c),
+	FILE_POINTER(0x60, struct sUnk0080bb64, unk0x60)
+};
+
 // FUNCTION: ISLAND2 0x0080bb06
 int FUN_0080bb06(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0080bb64* pThis = (struct sUnk0080bb64*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0080bb64, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x68, saved0080bb64, PART_COUNT(saved0080bb64));
 }
 
 // FUNCTION: ISLAND2 0x0080bb2b
@@ -126,7 +135,7 @@ int FUN_0080bb2b(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0080bb64* pThis = (struct sUnk0080bb64*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0080bb64, unk0x18));
+	LoadLayout(pThis, b, 0x68, saved0080bb64, PART_COUNT(saved0080bb64));
 	return 1;
 }
 

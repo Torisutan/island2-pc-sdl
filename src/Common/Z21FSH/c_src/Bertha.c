@@ -2,6 +2,7 @@
 
 #include "Common/Z21FSH/c_hdrs/Bertha.h"
 #include "Common/Z21FSH/c_hdrs/unk0081b930.h"
+#include "FileLayout.h"
 #include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -121,6 +122,14 @@ int FUN_0080b083(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0080b200[] = {
+	FILE_PART(0x18, struct sUnk0080b200, unk0x18),
+	FILE_POINTER(0x34, struct sUnk0080b200, unk0x18.unk0x1c),
+	FILE_POINTER(0xc4, struct sUnk0080b200, unk0x50.unk0x74),
+	FILE_POINTER(0xc8, struct sUnk0080b200, unk0x50.unk0x78),
+	FILE_POINTER(0xcc, struct sUnk0080b200, unk0x50.unk0x7c)
+};
+
 // FUNCTION: ISLAND2 0x0080b14f
 int FUN_0080b14f(struct sUnk0041abfe* a, void** b)
 {
@@ -129,8 +138,7 @@ int FUN_0080b14f(struct sUnk0041abfe* a, void** b)
 
 	if (!*b)
 		return -1;
-	memcpy(*b, &pThis->unk0x18, SAVED_SIZE(struct sUnk0080b200, unk0x18));
-	size = SAVED_SIZE(struct sUnk0080b200, unk0x18);
+	size = WriteLayout(*b, pThis, 0x110, saved0080b200, PART_COUNT(saved0080b200));
 	return size;
 }
 
@@ -142,7 +150,7 @@ int FUN_0080b1af(struct sUnk0041abfe* a, void* b)
 	struct Vector3 unused;
 	void* data = b;
 
-	memcpy(&pThis->unk0x18, data, SAVED_SIZE(struct sUnk0080b200, unk0x18));
+	LoadLayout(pThis, data, 0x110, saved0080b200, PART_COUNT(saved0080b200));
 	return 1;
 }
 

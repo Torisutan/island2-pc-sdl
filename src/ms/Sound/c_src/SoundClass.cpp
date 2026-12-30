@@ -515,9 +515,11 @@ void cUnk857f76::FUN_00859482(int a)
 	int channel = unk0x08[a].unk0x05;
 
 	unk0x08[a].unk0x04 = 0;
-	if (channel >= 0)
+	// The original also sets the entry -1.
+	if (channel >= 0) {
 		AIL_end_sample(unk0x1988[channel].unk0x00);
-	unk0x1988[channel].unk0x04 = -1;
+		unk0x1988[channel].unk0x04 = -1;
+	}
 	unk0x08[a].unk0x05 = -1;
 }
 
@@ -527,9 +529,11 @@ void cUnk857f76::FUN_008594e9(int a)
 	int channel = unk0xc88[a].unk0x05;
 
 	unk0xc88[a].unk0x04 = 0;
-	if (channel >= 0)
+	// The original also sets the entry -1.
+	if (channel >= 0) {
 		AIL_end_3D_sample(unk0x1908[channel].unk0x00);
-	unk0x1908[channel].unk0x04 = -1;
+		unk0x1908[channel].unk0x04 = -1;
+	}
 	unk0xc88[a].unk0x05 = -1;
 }
 
@@ -542,7 +546,8 @@ int cUnk857f76::FUN_00859559(int a)
 
 	if (channel != -1)
 		return 0;
-	status = AIL_sample_status(unk0x1988[channel].unk0x00);
+	// The original asks for the entry -1, which is the last one of the array in front.
+	status = AIL_sample_status((HSAMPLE) unk0x1908[15].unk0x00);
 	if (status == SMP_DONE)
 		return 0;
 	return 1;

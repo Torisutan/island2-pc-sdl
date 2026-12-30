@@ -44,14 +44,14 @@
 struct sUnk0044406e* g_unk0x05d4db08;
 int g_unk0x05d4db0c;
 unsigned char g_unk0x05d4db10;
-int g_unk0x05d4db14;
+class cUnk860c80* g_unk0x05d4db14;
 struct sUnk00421226* g_unk0x05d4db18;
-int g_unk0x05d4db50;
+class cUnk860c80* g_unk0x05d4db50;
 unsigned int g_unk0x05d4db54;
-int g_unk0x05d4db8c;
+class cUnk860c80* g_unk0x05d4db8c;
 unsigned int g_unk0x05d4db90;
 float g_unk0x05d4db94;
-int g_unk0x05d4db98;
+class cUnk860c80* g_unk0x05d4db98;
 
 // FUNCTION: ISLAND2 0x00652150
 int FUN_00652150()
@@ -185,7 +185,7 @@ int FUN_00652648(int* a)
 	int nextLevel;
 	unsigned char won;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int got;

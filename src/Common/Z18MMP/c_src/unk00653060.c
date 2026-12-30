@@ -49,7 +49,7 @@ void FUN_00653060()
 			g_unk0x05d4db58[i] = FUN_00426100(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0);
 			g_unk0x05d4db1c[i] = FUN_00426120(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0);
 			FUN_00425af0(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, pActor);
-			FUN_00425b10(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) actor);
+			FUN_00425b10(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) (intptr_t) actor);
 		}
 	}
 	for (loop = 0; loop < 137; loop++) {
@@ -339,7 +339,7 @@ void FUN_006548f7()
 	if (g_unk0x00979ca0) {
 		for (i = 0; i < 12; i++) {
 			FUN_00425af0(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, g_unk0x05d4db58[i]);
-			FUN_00425b10(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) g_unk0x05d4db1c[i]);
+			FUN_00425b10(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) (intptr_t) g_unk0x05d4db1c[i]);
 		}
 	}
 	FUN_0041aa0d(0);

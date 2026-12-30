@@ -107,7 +107,7 @@ int g_unk0x05d504a8;
 void* g_unk0x05d504ac;
 int g_unk0x05d504b0;
 int g_unk0x05d504b8;
-int g_unk0x05d504c0;
+class cUnk860c80* g_unk0x05d504c0;
 struct sUnk00720141 g_unk0x05d504c8;
 int g_unk0x05d504d4;
 struct sUnk00720cfb g_unk0x05d504d8;

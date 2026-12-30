@@ -33,7 +33,7 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z10RGB\\c_src\\Init.c"
 
-int g_unk0x05d4c9e4;
+class cUnk860c80* g_unk0x05d4c9e4;
 struct sUnk00421226* g_unk0x05d4c9f0;
 
 // FUNCTION: ISLAND2 0x00535940

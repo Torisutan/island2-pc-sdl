@@ -150,7 +150,7 @@ int FUN_0070d2bc(int* a)
 	struct Matrix4 camMatrix;
 	int nextLevel;
 	char won;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int count;

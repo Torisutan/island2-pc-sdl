@@ -661,7 +661,7 @@ int FUN_006d17cb(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 			FUN_00422772(&points[j], &local, &g_unk0x05d4e2a0[g_unk0x00900660[j]]);
 		FUN_00861e40(g_unk0x05ca7964, 2, points, 0);
 		FUN_00407ba0(3);
-		FUN_00426140(g_unk0x05ca7964, &g_unk0x05ca7820, (void*) g_unk0x05ca77f8[4], 0);
+		FUN_00426140(g_unk0x05ca7964, &g_unk0x05ca7820, (void*) (intptr_t) g_unk0x05ca77f8[4], 0);
 		FUN_00422929(&local, PI);
 	}
 	FUN_00410e00(&view);
@@ -674,7 +674,7 @@ int FUN_006d1d95(struct sUnk0041abfe* a, void** b)
 	struct sUnk006d0a1e* info = (struct sUnk006d0a1e*) a;
 
 	*b = &info->unk0xf0;
-	return SAVED_SIZE(struct sUnk006d0a1e, unk0xf0);
+	return SAVED_TO(0x19c, 0xf0);
 }
 
 // FUNCTION: ISLAND2 0x006d1dbd
@@ -682,7 +682,7 @@ int FUN_006d1dbd(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk006d0a1e* info = (struct sUnk006d0a1e*) a;
 
-	memcpy(&info->unk0xf0, b, SAVED_SIZE(struct sUnk006d0a1e, unk0xf0));
+	memcpy(&info->unk0xf0, b, SAVED_TO(0x19c, 0xf0));
 	return 1;
 }
 

@@ -22,7 +22,7 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\TextureManager.cpp"
 
-#define NOT_SET 0xbabababa
+#define NOT_SET ((int) 0xbabababa)
 #define VERTEX_FORMAT (D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1)
 
 int g_unk0x008929b8 = 1;
@@ -154,7 +154,7 @@ int g_unk0x00979db4;
 int g_unk0x00979db8;
 struct sUnk00421226* g_unk0x00979dbc;
 int g_unk0x0097a0e8;
-char g_unk0x0097a0ec[4];
+char g_unk0x0097a0ec[128];
 int g_unk0x0097a0f0;
 int g_unk0x0097a1fc;
 
@@ -955,19 +955,23 @@ void FUN_0040c650(struct sUnk0040c0c0* a, char* b, char* c, int d)
 			n = (*in & 0x7f) + 1;
 			in++;
 			if (bytes == 4) {
-				int colour = *(int*) in;
+				int colour = 0;
 
+				memcpy(&colour, in, 4);
 				for (i = 0; i < n; i++) {
-					*(int*) out = colour;
+					memcpy(out, &colour, 4);
 					out += 4;
 					done += 4;
 				}
 				in += 4;
 			} else {
-				int colour = *(int*) in;
-				char red = colour >> 16;
-				char green = colour >> 8;
+				int colour = 0;
+				char red;
+				char green;
 
+				memcpy(&colour, in, 3);
+				red = colour >> 16;
+				green = colour >> 8;
 				for (i = 0; i < n; i++) {
 					*out++ = colour;
 					*out++ = green;

@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "Load.h"
 #include "SDFile.h"
 #include "SDMem2.h"
@@ -9,6 +10,38 @@
 
 // Loads the waypoints of a level.
 
+#define WAYPOINT_SIZE 0x20
+#define AREA_SIZE 0x10
+
+static const struct FilePart waypointParts[] = {
+	FILE_PART(0, struct sUnk05d44070, unk0x00),
+	FILE_POINTER(0x14, struct sUnk05d44070, unk0x14[0]),
+	FILE_POINTER(0x18, struct sUnk05d44070, unk0x14[1]),
+	FILE_POINTER(0x1c, struct sUnk05d44070, unk0x14[2])
+};
+static const struct FilePart areaParts[] = {
+	FILE_PART(0, struct sUnk05d44074, unk0x00),
+	FILE_POINTER(0x08, struct sUnk05d44074, unk0x08)
+};
+
+// Reads count structures. Returns how many bytes of the file that were.
+static unsigned int ReadStructures(intptr_t file, void* to, int count, int size, int fileSize, const struct FilePart* parts, int partCount)
+{
+	char data[WAYPOINT_SIZE];
+	unsigned int total = 0;
+	int i;
+
+	for (i = 0; i < count; i++) {
+		int bytes = FUN_00423da0(file, data, fileSize);
+
+		total += bytes;
+		if (bytes < fileSize)
+			break;
+		ReadLayout((char*) to + i * size, data, fileSize, parts, partCount);
+	}
+	return total;
+}
+
 // FUNCTION: ISLAND2 0x00884370
 void FUN_00884370(int a, char* b)
 {
@@ -16,7 +49,7 @@ void FUN_00884370(int a, char* b)
 	int header[4];
 	unsigned int count;
 	int bytes;
-	int file;
+	intptr_t file;
 	int i;
 
 	g_unk0x05d42160 = 1;
@@ -42,15 +75,15 @@ void FUN_00884370(int a, char* b)
 	g_unk0x05d42178[a].unk0x04 = header[2];
 	g_unk0x05d42178[a].unk0x1efc = (struct sUnk05d44074*) FUN_0041c028(g_unk0x05d42178[a].unk0x04 * sizeof(struct sUnk05d44074), 1, FILE_NAME, 70);
 	g_unk0x05d42178[a].unk0x1ef8 = (struct sUnk05d44070*) FUN_0041c028(g_unk0x05d42178[a].unk0x00 * sizeof(struct sUnk05d44070), 1, FILE_NAME, 71);
-	count = FUN_00423da0(file, g_unk0x05d42178[a].unk0x1ef8, g_unk0x05d42178[a].unk0x00 * sizeof(struct sUnk05d44070));
-	if (count < g_unk0x05d42178[a].unk0x00 * sizeof(struct sUnk05d44070)) {
+	count = ReadStructures(file, g_unk0x05d42178[a].unk0x1ef8, g_unk0x05d42178[a].unk0x00, sizeof(struct sUnk05d44070), WAYPOINT_SIZE, waypointParts, PART_COUNT(waypointParts));
+	if (count < g_unk0x05d42178[a].unk0x00 * WAYPOINT_SIZE) {
 		g_unk0x05d42178[a].unk0x00 = 0;
 		g_unk0x05d42178[a].unk0x04 = 0;
 		FUN_00423e2e(file);
 		return;
 	}
-	count = FUN_00423da0(file, g_unk0x05d42178[a].unk0x1efc, g_unk0x05d42178[a].unk0x04 * sizeof(struct sUnk05d44074));
-	if (count != g_unk0x05d42178[a].unk0x04 * sizeof(struct sUnk05d44074)) {
+	count = ReadStructures(file, g_unk0x05d42178[a].unk0x1efc, g_unk0x05d42178[a].unk0x04, sizeof(struct sUnk05d44074), AREA_SIZE, areaParts, PART_COUNT(areaParts));
+	if (count != g_unk0x05d42178[a].unk0x04 * AREA_SIZE) {
 		g_unk0x05d42178[a].unk0x00 = 0;
 		g_unk0x05d42178[a].unk0x04 = 0;
 		FUN_00423e2e(file);

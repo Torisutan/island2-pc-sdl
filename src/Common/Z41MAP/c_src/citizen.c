@@ -3,6 +3,7 @@
 
 #include "Common/Z41MAP/c_hdrs/citizen.h"
 #include "Common/Z41MAP/c_hdrs/unk0070ed00.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "maths.h"
 #include "SDAnim.h"
@@ -269,13 +270,19 @@ int FUN_0070feea(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0070f8cc[] = {
+	FILE_PART(0x18, struct sUnk0070f8cc, unk0x18),
+	FILE_POINTER(0x24, struct sUnk0070f8cc, unk0x24)
+};
+
 // FUNCTION: ISLAND2 0x0070ffdf
 int FUN_0070ffdf(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0070f8cc* pThis = (struct sUnk0070f8cc*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0070f8cc, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x54, saved0070f8cc, PART_COUNT(saved0070f8cc));
 }
 
 // FUNCTION: ISLAND2 0x00710004
@@ -283,7 +290,7 @@ int FUN_00710004(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0070f8cc* pThis = (struct sUnk0070f8cc*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0070f8cc, unk0x18));
+	LoadLayout(pThis, b, 0x54, saved0070f8cc, PART_COUNT(saved0070f8cc));
 	return 1;
 }
 

@@ -19,7 +19,7 @@
 
 int g_unk0x05d4d440;
 struct sUnk00421226* g_unk0x05d4d444;
-int g_unk0x05d4d448;
+class cUnk860c80* g_unk0x05d4d448;
 
 // Loads the pictures of the display and sets which of them it uses.
 // FUNCTION: ISLAND2 0x005c36c0

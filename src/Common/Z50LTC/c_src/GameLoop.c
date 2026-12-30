@@ -81,7 +81,7 @@ struct sUnk0094c378 g_unk0x0094c378[27] = {
 int g_unk0x05d51720;
 int g_unk0x05d51724;
 int g_unk0x05d51728[27];
-int g_unk0x05d51794;
+class cUnk860c80* g_unk0x05d51794;
 
 // FUNCTION: ISLAND2 0x0081d250
 void FUN_0081d250()
@@ -291,7 +291,7 @@ int FUN_0081d2c1()
 // FUNCTION: ISLAND2 0x0081d8af
 int FUN_0081d8af(int* a)
 {
-	int handle;
+	intptr_t handle;
 	int count; // not used
 	int res;
 

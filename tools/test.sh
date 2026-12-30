@@ -1,6 +1,7 @@
 #!/bin/bash
 # Runs the scripts in tests/ with a copy of the game each, all at the same time, and compares the states of the game with the references.
 # usage: ISLAND2_GAME=<folder of the installed game> tools/test.sh [--update] [names of tests...]
+# ISLAND2_BUILD=build/linux-clang tests another build than build/windows-x86-clang.
 # Pictures, logs and copies stay in ${TEST_OUTPUT:-build/tests}. docs/TESTING.md has the details.
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -8,7 +9,7 @@ cd "$(dirname "$0")/.." || exit 1
 update=0
 [ "${1:-}" = --update ] && update=1 && shift
 output=$(realpath -m "${TEST_OUTPUT:-build/tests}")
-program=build/windows-x86-clang/island2.exe
+build=${ISLAND2_BUILD:-build/windows-x86-clang}
 [ $# -gt 0 ] || set -- $(basename -s .txt tests/*.txt)
 
 run() {
@@ -16,11 +17,11 @@ run() {
 	mkdir -p "$output/$name"
 	[ -d "$folder" ] || cp -r --reflink=auto "$ISLAND2_GAME" "$folder"
 	find "$folder" -maxdepth 1 \( -name 'test*.bmp' -o -name test.log -o -name crash.log \) -delete
-	cp "$program" "$(dirname "$program")/SDL3.dll" "tests/$name.txt" "$folder/"
-	SCREEN=640x480 PICTURES=30 tools/winerun.sh "$folder" "$output/$name" "${SECONDS_LIMIT:-80}" island2.exe /nomutex /nomovies "/test:$name.txt" > /dev/null
+	cp "tests/$name.txt" "$folder/"
+	tools/run.sh "$build" "$folder" "$output/$name" "${SECONDS_LIMIT:-80}" /nomutex /nomovies "/test:$name.txt" > /dev/null
 	if [ -f "$folder/crash.log" ]; then
 		echo "$name: CRASHED"
-		tools/crashlog.sh "$folder/crash.log" "$program" | head -12
+		tools/crashlog.sh "$folder/crash.log" "$build" | head -12
 		return 1
 	fi
 	sed -i 's/\r$//' "$log"

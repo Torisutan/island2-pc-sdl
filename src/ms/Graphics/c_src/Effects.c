@@ -127,6 +127,14 @@ void FUN_00867b30(int a)
 		g_unk0x05d51c20->FUN_0040f8d0();
 }
 
+// Some bricks have the colour -1. The original reads in front of the table for it.
+static struct sUnk009702e0 BrickColour(int number)
+{
+	struct sUnk009702e0 none = { 0.0f, 0.0f };
+
+	return number < 0 ? none : g_unk0x009702e0[number];
+}
+
 // Adds a brick; draws those before it when there is no room.
 // FUNCTION: ISLAND2 0x00867bd0
 void FUN_00867bd0(struct Vector3* a, struct Vector3* b, unsigned short* c, int d, int e, struct Matrix4* f, int* g, unsigned short h, int i)
@@ -153,16 +161,16 @@ void FUN_00867bd0(struct Vector3* a, struct Vector3* b, unsigned short* c, int d
 		vertex->unk0x00.x = a[j].x;
 		vertex->unk0x00.y = a[j].y;
 		vertex->unk0x00.z = a[j].z;
-		vertex->unk0x14[0] = g_unk0x009702e0[g[0]].unk0x00;
-		vertex->unk0x14[1] = g_unk0x009702e0[g[0]].unk0x04;
+		vertex->unk0x14[0] = BrickColour(g[0]).unk0x00;
+		vertex->unk0x14[1] = BrickColour(g[0]).unk0x04;
 		vertex++;
 	}
 	for (; j < d; j++) {
 		vertex->unk0x00.x = a[j].x;
 		vertex->unk0x00.y = a[j].y;
 		vertex->unk0x00.z = a[j].z;
-		vertex->unk0x14[0] = g_unk0x009702e0[g[1]].unk0x00;
-		vertex->unk0x14[1] = g_unk0x009702e0[g[1]].unk0x04;
+		vertex->unk0x14[0] = BrickColour(g[1]).unk0x00;
+		vertex->unk0x14[1] = BrickColour(g[1]).unk0x04;
 		vertex++;
 	}
 	g_unk0x05d51bc8[0]->FUN_00866c00(&g_unk0x05d51bd0);

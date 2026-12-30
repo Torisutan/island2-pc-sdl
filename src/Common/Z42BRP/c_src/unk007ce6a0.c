@@ -25,7 +25,7 @@
 #include "unk00440fe0.h"
 
 int g_unk0x05d50c54;
-int g_unk0x05d50c58;
+class cUnk860c80* g_unk0x05d50c58;
 int g_unk0x05d50c5c[6];
 int g_unk0x05d50c74;
 int g_unk0x05d50c78;

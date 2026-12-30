@@ -666,7 +666,7 @@ int FUN_0077cf89(struct sUnk0041abfe* a, void** b)
 	struct sUnk0077c588* pThis = (struct sUnk0077c588*) a;
 
 	*b = &pThis->unk0x20;
-	return SAVED_SIZE(struct sUnk0077c588, unk0x20);
+	return SAVED_TO(0x30, 0x20);
 }
 
 // FUNCTION: ISLAND2 0x0077cfae
@@ -674,7 +674,7 @@ int FUN_0077cfae(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0077c588* pThis = (struct sUnk0077c588*) a;
 
-	memcpy(&pThis->unk0x20, b, SAVED_SIZE(struct sUnk0077c588, unk0x20));
+	memcpy(&pThis->unk0x20, b, SAVED_TO(0x30, 0x20));
 	return 1;
 }
 
@@ -850,7 +850,7 @@ int FUN_0077d41a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 		width = (float) fogRange;
 	FUN_00422342(&a->unk0x0c, 0.0f, 0.0f, 0.0f, d->unk0x00.x, d->unk0x00.y, d->unk0x00.z, width, width * 0.8f, width);
 	if (g_unk0x0091bcf0) {
-		int light = (int) FUN_0042b1b0();
+		int light = (int) (intptr_t) FUN_0042b1b0();
 
 		FUN_0042b1a0(0);
 		FUN_00429cf0(0, shade, fogRange, density);

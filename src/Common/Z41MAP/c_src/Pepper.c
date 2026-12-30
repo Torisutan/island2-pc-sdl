@@ -5,6 +5,7 @@
 #include "Common/Z41MAP/c_hdrs/Pepper.h"
 #include "Common/Z41MAP/c_hdrs/Topping.h"
 #include "Common/Z41MAP/c_hdrs/unk0070ed00.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
 #include "Material2.h"
@@ -274,13 +275,19 @@ int FUN_00712306(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved00711d62[] = {
+	FILE_PART(0x18, struct sUnk00711d62, unk0x18),
+	FILE_POINTER(0x1c, struct sUnk00711d62, unk0x1c)
+};
+
 // FUNCTION: ISLAND2 0x00712342
 int FUN_00712342(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00711d62* pThis = (struct sUnk00711d62*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00711d62, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x24, saved00711d62, PART_COUNT(saved00711d62));
 }
 
 // FUNCTION: ISLAND2 0x00712367
@@ -288,7 +295,7 @@ int FUN_00712367(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00711d62* pThis = (struct sUnk00711d62*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00711d62, unk0x18));
+	LoadLayout(pThis, b, 0x24, saved00711d62, PART_COUNT(saved00711d62));
 	return 1;
 }
 

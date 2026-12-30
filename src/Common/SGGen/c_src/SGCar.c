@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "maths.h"
 #include "SDAnim.h"
@@ -643,13 +644,22 @@ int FUN_008806af(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0087fb26[] = {
+	FILE_PART(0x18, struct sUnk0087fb26, unk0x18),
+	FILE_POINTER(0x54, struct sUnk0087fb26, unk0x18.unk0x3c),
+	FILE_POINTER(0x58, struct sUnk0087fb26, unk0x18.unk0x40),
+	FILE_POINTER(0x5c, struct sUnk0087fb26, unk0x18.unk0x44),
+	FILE_POINTER(0x60, struct sUnk0087fb26, unk0x18.unk0x48)
+};
+
 // FUNCTION: ISLAND2 0x008808bf
 int FUN_008808bf(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0087fb26* pThis = (struct sUnk0087fb26*) a;
 
-	*b = &pThis->unk0x18;
-	return sizeof(pThis->unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x64, saved0087fb26, PART_COUNT(saved0087fb26));
 }
 
 // FUNCTION: ISLAND2 0x008808dd
@@ -657,7 +667,7 @@ int FUN_008808dd(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0087fb26* pThis = (struct sUnk0087fb26*) a;
 
-	memcpy(&pThis->unk0x18, b, sizeof(pThis->unk0x18));
+	LoadLayout(pThis, b, 0x64, saved0087fb26, PART_COUNT(saved0087fb26));
 	return 1;
 }
 

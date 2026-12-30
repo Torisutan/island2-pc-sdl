@@ -19,7 +19,7 @@
 #include "unk00421f40.h"
 #include "unk0042a870.h"
 
-#define NOT_SET 0xbabababa
+#define NOT_SET ((int) 0xbabababa)
 
 // GLOBAL: ISLAND2 0x008a4810
 int g_unk0x008a4810 = 1;
@@ -417,7 +417,7 @@ void FUN_0042b080(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4
 			lod = FUN_0042ab90(model, a);
 			if (lod >= 0) {
 				mesh = &model->unk0x10[lod];
-				FUN_00861b10(mesh->unk0x08, (void*) mesh->unk0x0c, mesh->unk0x10);
+				FUN_00861b10(mesh->unk0x08, (void*) (intptr_t) mesh->unk0x0c, mesh->unk0x10);
 			}
 		}
 	}
@@ -464,7 +464,7 @@ void FUN_0042b1a0(int a)
 // FUNCTION: ISLAND2 0x0042b1b0
 void* FUN_0042b1b0()
 {
-	return (void*) FUN_0040a6a0();
+	return (void*) (intptr_t) FUN_0040a6a0();
 }
 
 // FUNCTION: ISLAND2 0x0042b1c0

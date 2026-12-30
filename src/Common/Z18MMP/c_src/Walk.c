@@ -6,6 +6,7 @@
 #include "Common/Z18MMP/c_hdrs/unk00654a00.h"
 #include "Common/Z18MMP/c_hdrs/unk0065c2b0.h"
 #include "Common/Z18MMP/c_hdrs/Walk.h"
+#include "FileLayout.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -942,13 +943,20 @@ int FUN_006580fc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved00654f70[] = {
+	FILE_PART(0x18, struct sUnk00654f70, unk0x18),
+	FILE_POINTER(0x30, struct sUnk00654f70, unk0x30),
+	FILE_POINTER(0x34, struct sUnk00654f70, unk0x34)
+};
+
 // FUNCTION: ISLAND2 0x00658138
 int FUN_00658138(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00654f70* pThis = (struct sUnk00654f70*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00654f70, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x40, saved00654f70, PART_COUNT(saved00654f70));
 }
 
 // FUNCTION: ISLAND2 0x0065815d
@@ -956,7 +964,7 @@ int FUN_0065815d(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00654f70* pThis = (struct sUnk00654f70*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00654f70, unk0x18));
+	LoadLayout(pThis, b, 0x40, saved00654f70, PART_COUNT(saved00654f70));
 	return 1;
 }
 

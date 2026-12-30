@@ -92,7 +92,7 @@ int FUN_006cee17(int* a)
 	float fadeTime = 0.0f;
 	int nextLevel;
 	unsigned char won = 0;
-	int handle = FUN_0041c50d("_data\\z36CNT.bob");
+	intptr_t handle = FUN_0041c50d("_data\\z36CNT.bob");
 	int prevStatus;
 	int exitCode;
 	struct Matrix4 camMatrix;

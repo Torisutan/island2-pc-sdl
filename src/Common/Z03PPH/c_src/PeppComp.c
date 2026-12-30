@@ -33,7 +33,7 @@ int FUN_005b79e0()
 {
 	int res = 0;
 	int option = 3;
-	int item;
+	intptr_t item;
 	char zone;
 	char data1;
 	char data2;

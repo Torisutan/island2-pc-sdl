@@ -343,7 +343,7 @@ int FUN_0066ddd4(int* a)
 	int ret;
 	char done;
 	int messageIndex;
-	int zoneHandle;
+	intptr_t zoneHandle;
 	int action = 1;
 	int nextExit = UNSET_INT;
 	// Unused space: one word that is not used.

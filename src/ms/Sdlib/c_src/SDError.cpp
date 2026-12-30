@@ -44,7 +44,7 @@ int g_unk0x008a0674[7] = {1, 0, 0, 0, 0, 0, 0};
 int g_unk0x008a0690 = 1;
 
 // GLOBAL: ISLAND2 0x009cd364
-int g_unk0x009cd364;
+char* g_unk0x009cd364;
 // GLOBAL: ISLAND2 0x009cd368
 void (*g_unk0x009cd368[64])();
 // GLOBAL: ISLAND2 0x009cd468
@@ -81,7 +81,7 @@ BOOL CALLBACK FUN_00420a80(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		rect.left = (desktop.right - rect.right) / 2;
 		rect.top = (desktop.bottom - rect.bottom) / 2;
 		SetWindowPos(hWnd, HWND_TOP, rect.left, rect.top, 0, 0, SWP_NOSIZE);
-		SetWindowText(GetDlgItem(hWnd, 1002), (char*) g_unk0x009cd364);
+		SetWindowText(GetDlgItem(hWnd, 1002), g_unk0x009cd364);
 		sprintf(string, "%d", g_unk0x009cdc6c);
 		SetWindowText(GetDlgItem(hWnd, 1003), string);
 		SetWindowText(GetDlgItem(hWnd, 1004), g_unk0x009cdd98);
@@ -164,7 +164,7 @@ int FUN_00420db0(int type, char* file, int line, char* message)
 	FUN_0041df20(&a, &b, &c, &mode);
 	FUN_0042103c(mode);
 	g_unk0x009cdc68 = type;
-	g_unk0x009cd364 = (int) file;
+	g_unk0x009cd364 = file;
 	g_unk0x009cdc6c = line;
 	if (!g_unk0x008a0268[type].unk0x8c)
 		g_unk0x009cdd98 = message;

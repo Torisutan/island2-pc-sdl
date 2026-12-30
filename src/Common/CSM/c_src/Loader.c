@@ -8,6 +8,7 @@
 #include "Loader.h"
 #include "Manager.h"
 #include "maths.h"
+#include "notset.h"
 #include "SDFile.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -62,7 +63,7 @@ void FUN_004411cf(int index, char* name, char* messages)
 void FUN_0044120a(int index, char* name)
 {
 	int error = 0;
-	int hFile;
+	intptr_t hFile;
 	char fullPath[80];
 	char* pDot;
 	char buffer[80];
@@ -109,7 +110,7 @@ void FUN_0044120a(int index, char* name)
 		}
 		switch (g_unk0x05d39bd8->unk0x58[k].unk0x00) {
 		case SETPOSITION:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk00440058));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -133,7 +134,7 @@ void FUN_0044120a(int index, char* name)
 			}
 			break;
 		case SETTARGET:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk00440058));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -157,7 +158,7 @@ void FUN_0044120a(int index, char* name)
 			}
 			break;
 		case SETVISIBILITY:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(int));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x24 &= 1;
@@ -167,7 +168,7 @@ void FUN_0044120a(int index, char* name)
 		case MOVEPOSITION:
 			g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Waypoint.unk0x00 = -1;
 			g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Waypoint.unk0x04 = -1;
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], sizeof(struct sUnk0043e267));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -200,7 +201,7 @@ void FUN_0044120a(int index, char* name)
 				sprintf(fullPath, "%s%s", g_unk0x00975d38, buffer);
 				if (!pActor) {
 					g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Spline.unk0x00 = FUN_00881fc0(fullPath);
-					if (g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Spline.unk0x00 != 0xbabababa) {
+					if (g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Spline.unk0x00 != NOT_SET) {
 						g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Spline.unk0x04 = 1.0f / FUN_008821c0(g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Spline.unk0x00);
 						g_unk0x05d39bd8->unk0x58[k].unk0x24Move.unk0x14Spline.unk0x08 = 0.0f;
 					}
@@ -218,7 +219,7 @@ void FUN_0044120a(int index, char* name)
 			}
 			break;
 		case FOLLOW:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk004405c0));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -228,7 +229,7 @@ void FUN_0044120a(int index, char* name)
 			}
 			break;
 		case SETANIM:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk004403c8));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -239,7 +240,7 @@ void FUN_0044120a(int index, char* name)
 			g_unk0x05d39bd8->unk0x58[k].unk0x24Anim.unk0x00 = FUN_00440e14(g_unk0x05d3f544, fullPath);
 			break;
 		case SAYTEXT:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk0043ff59));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x24Text.unk0x04 = (char*) FUN_0041c028(g_unk0x05d39bd8->unk0x58[k].unk0x24Text.unk0x00, 1, FILE_NAME, 440);
@@ -248,7 +249,7 @@ void FUN_0044120a(int index, char* name)
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
 			break;
 		case SETSWITCH:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk004404c3));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -259,7 +260,7 @@ void FUN_0044120a(int index, char* name)
 				g_unk0x05d39bd8->unk0x58[k].unk0x24Switch.unk0x00 = FUN_00440e14(g_unk0x0097a364, switchName);
 			break;
 		case MIDI:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk004443c2));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -275,23 +276,23 @@ void FUN_0044120a(int index, char* name)
 			break;
 		case SETMOVESPEED:
 		case SETTARGETSPEED:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk004406bb));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			break;
 		case SETFOV:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(float));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			break;
 		case SETEXPRESSION:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(int));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
 			break;
 		case ATTACH:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(struct sUnk004408d8));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x14 = pActor;
@@ -299,7 +300,7 @@ void FUN_0044120a(int index, char* name)
 			g_unk0x05d39bd8->unk0x58[k].unk0x24Attach.unk0x00 = FUN_00441140(buffer);
 			break;
 		case ENABLEAI:
-			FUN_00423da0(hFile, &g_unk0x05d39bd8->unk0x58[k], COMMAND_SIZE(int));
+			ReadCommand(hFile, &g_unk0x05d39bd8->unk0x58[k]);
 			FUN_00423da0(hFile, &fixedDelay, 4);
 			FUN_00423da0(hFile, &duration2, 4);
 			g_unk0x05d39bd8->unk0x58[k].unk0x24 &= 1;

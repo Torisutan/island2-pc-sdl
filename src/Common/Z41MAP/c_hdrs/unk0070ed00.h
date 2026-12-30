@@ -52,7 +52,7 @@ extern int g_unk0x05d502c8;
 // GLOBAL: ISLAND2 0x05d502e0
 extern int g_unk0x05d502e0;
 // GLOBAL: ISLAND2 0x05d502e4
-extern int g_unk0x05d502e4;
+extern class cUnk860c80* g_unk0x05d502e4;
 // GLOBAL: ISLAND2 0x05d502e8
 extern int g_unk0x05d502e8;
 // GLOBAL: ISLAND2 0x05d502ec

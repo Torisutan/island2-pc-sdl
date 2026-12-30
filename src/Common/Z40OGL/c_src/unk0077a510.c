@@ -63,7 +63,7 @@ int g_unk0x05d50a10;
 int g_unk0x05d50a14;
 int g_unk0x05d50a18;
 int g_unk0x05d50a1c;
-int g_unk0x05d50a20;
+class cUnk860c80* g_unk0x05d50a20;
 int g_unk0x05d50a24;
 int g_unk0x05d50a28;
 int g_unk0x05d50a2c;

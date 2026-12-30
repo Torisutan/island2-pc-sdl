@@ -6,6 +6,7 @@
 #include "Common/Z01BPK/c_hdrs/Init.h"
 #include "Common/Z01BPK/c_hdrs/skate.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "FileLayout.h"
 #include "Manager.h"
 #include "Material2.h"
 #include "maths.h"
@@ -1639,13 +1640,19 @@ int FUN_007eceb0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved007eb09d[] = {
+	FILE_PART(0x18, struct sUnk007eb09d, unk0x18),
+	FILE_POINTER(0xb0, struct sUnk007eb09d, unk0x18.unk0x98)
+};
+
 // FUNCTION: ISLAND2 0x007eceec
 int FUN_007eceec(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk007eb09d* pThis = (struct sUnk007eb09d*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk007eb09d, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0xb4, saved007eb09d, PART_COUNT(saved007eb09d));
 }
 
 // FUNCTION: ISLAND2 0x007ecf11
@@ -1653,7 +1660,7 @@ int FUN_007ecf11(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk007eb09d* pThis = (struct sUnk007eb09d*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk007eb09d, unk0x18));
+	LoadLayout(pThis, b, 0xb4, saved007eb09d, PART_COUNT(saved007eb09d));
 	return 1;
 }
 

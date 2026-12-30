@@ -10,6 +10,7 @@
 #include "Common/Z21FSH/c_hdrs/Shoal.h"
 #include "Common/Z21FSH/c_hdrs/Splash.h"
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
 #include "maths.h"
@@ -790,13 +791,25 @@ int FUN_0080e8ed(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0080e98a[] = {
+	FILE_PART(0x18, struct sUnk0080e98a, unk0x18),
+	FILE_POINTER(0xbc, struct sUnk0080e98a, unk0xbc),
+	FILE_POINTER(0xc4, struct sUnk0080e98a, unk0xc4),
+	FILE_POINTER(0xc8, struct sUnk0080e98a, unk0xc8),
+	FILE_POINTER(0xcc, struct sUnk0080e98a, unk0xcc),
+	FILE_POINTER(0xd0, struct sUnk0080e98a, unk0xd0),
+	FILE_POINTER(0xd4, struct sUnk0080e98a, unk0xd4),
+	FILE_POINTER(0xe8, struct sUnk0080e98a, unk0xe8)
+};
+
 // FUNCTION: ISLAND2 0x0080e929
 int FUN_0080e929(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0080e98a* pThis = (struct sUnk0080e98a*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0080e98a, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0xf8, saved0080e98a, PART_COUNT(saved0080e98a));
 }
 
 // FUNCTION: ISLAND2 0x0080e94e
@@ -804,7 +817,7 @@ int FUN_0080e94e(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0080e98a* pThis = (struct sUnk0080e98a*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0080e98a, unk0x18));
+	LoadLayout(pThis, b, 0xf8, saved0080e98a, PART_COUNT(saved0080e98a));
 	return 1;
 }
 

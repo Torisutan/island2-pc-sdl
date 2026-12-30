@@ -76,7 +76,7 @@ int FUN_007c455e(int* a)
 	int nextLevel;
 	unsigned char won;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int bHit;
 	int frame;

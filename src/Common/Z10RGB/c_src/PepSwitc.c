@@ -8,6 +8,7 @@
 #include "Common/Z10RGB/c_hdrs/unk005354d0.h"
 #include "Common/Z10RGB/c_hdrs/unk00535600.h"
 #include "DrawHUD.h"
+#include "FileLayout.h"
 #include "GSMS_TXT.h"
 #include "Manager.h"
 #include "SD2d.h"
@@ -178,13 +179,23 @@ int FUN_00534007(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved00533b55[] = {
+	FILE_PART(0x18, struct sUnk00533b55, unk0x18),
+	FILE_POINTER(0x70, struct sUnk00533b55, unk0x70[0].unk0x00),
+	FILE_POINTER(0xac, struct sUnk00533b55, unk0x70[1].unk0x00),
+	FILE_POINTER(0xe8, struct sUnk00533b55, unk0x70[2].unk0x00),
+	FILE_POINTER(0x124, struct sUnk00533b55, unk0x70[3].unk0x00),
+	FILE_POINTER(0x160, struct sUnk00533b55, unk0x160)
+};
+
 // FUNCTION: ISLAND2 0x00534043
 int FUN_00534043(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk00533b55* pThis = (struct sUnk00533b55*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00533b55, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x188, saved00533b55, PART_COUNT(saved00533b55));
 }
 
 // FUNCTION: ISLAND2 0x00534068
@@ -192,7 +203,7 @@ int FUN_00534068(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00533b55* pThis = (struct sUnk00533b55*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00533b55, unk0x18));
+	LoadLayout(pThis, b, 0x188, saved00533b55, PART_COUNT(saved00533b55));
 	return 1;
 }
 

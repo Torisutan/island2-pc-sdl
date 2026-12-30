@@ -3,6 +3,7 @@
 
 #include "Common/Z02LGI/c_hdrs/building.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
 #include "maths.h"
@@ -304,6 +305,11 @@ int FUN_004cefa8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved004ce884[] = {
+	FILE_PART(0x20, struct sUnk004ce884, unk0x20),
+	FILE_POINTER(0x40, struct sUnk004ce884, unk0x40)
+};
+
 // FUNCTION: ISLAND2 0x004cf09a
 int FUN_004cf09a(struct sUnk0041abfe* a, void** b)
 {
@@ -324,7 +330,7 @@ int FUN_004cf09a(struct sUnk0041abfe* a, void** b)
 		name[3] = 0;
 		total = 0;
 		n = 68;
-		memcpy(out, &pThis->unk0x20, n);
+		WriteLayout(out, pThis, 0x64, saved004ce884, PART_COUNT(saved004ce884));
 		total += n;
 		out += n;
 		n = 4;
@@ -349,7 +355,7 @@ int FUN_004cf170(struct sUnk0041abfe* a, void* b)
 	source = (char*) b;
 	length = 0;
 	part = 68;
-	memcpy(&pThis->unk0x20, source, part);
+	LoadLayout(pThis, source, 0x64, saved004ce884, PART_COUNT(saved004ce884));
 	length += part;
 	source += part;
 	part = 4;

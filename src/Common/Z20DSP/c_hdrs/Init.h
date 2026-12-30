@@ -51,7 +51,7 @@ extern struct sUnk00671d19 g_unk0x05d4de38;
 extern struct sUnk00670f21 g_unk0x05d4de40;
 // The music.
 // GLOBAL: ISLAND2 0x05d4de48
-extern int g_unk0x05d4de48;
+extern class cUnk860c80* g_unk0x05d4de48;
 // The path of the track.
 // GLOBAL: ISLAND2 0x05d4de4c
 extern int g_unk0x05d4de4c;

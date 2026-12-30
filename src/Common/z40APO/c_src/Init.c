@@ -26,7 +26,7 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z40APO\\c_src\\Init.c"
 
-int g_unk0x05d4fd58;
+class cUnk860c80* g_unk0x05d4fd58;
 struct sUnk00421226* g_unk0x05d4fd5c;
 int g_unk0x05d4fd60;
 

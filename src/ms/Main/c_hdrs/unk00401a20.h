@@ -2,6 +2,7 @@
 #define UNK00401A20_H
 
 #include <stddef.h>
+#include <stdint.h>
 
 #include "vector.h"
 
@@ -40,7 +41,7 @@ struct sUnk00876813 {
 	struct Vector3 unk0x30;
 	int unk0x3c;
 	float unk0x40;
-	int unk0x44; // the actor that was hit, or 1
+	intptr_t unk0x44; // the actor that was hit, or 1
 };
 
 struct sUnk0044406e {
@@ -63,7 +64,7 @@ struct sUnk00401b8e {
 	float unk0x4c;
 	float unk0x50;
 	float unk0x54;
-	int unk0x58;
+	intptr_t unk0x58; // the collision file: struct sUnk00426310*, struct sUnk00429720*
 	struct sUnk0044406e* unk0x5c;
 	short unk0x60;
 	short unk0x62;
@@ -103,6 +104,9 @@ struct sUnk00975e78 {
 
 // What a behaviour saves is the end of its structure, from one member on.
 #define SAVED_SIZE(type, member) (sizeof(type) - offsetof(type, member))
+// The same for a structure that systems with larger pointers make longer: from the offset of the member to that of the end, as in the original.
+// If there are pointers among what is saved, FileLayout.h has to be used.
+#define SAVED_TO(end, offset) ((end) - (offset))
 
 // GLOBAL: ISLAND2 0x00975e40
 extern int g_unk0x00975e40;
@@ -135,7 +139,7 @@ extern int* g_unk0x00975e64;
 // GLOBAL: ISLAND2 0x00975e68
 extern unsigned int g_unk0x00975e68;
 // GLOBAL: ISLAND2 0x00975e6c
-extern int* g_unk0x00975e6c;
+extern intptr_t* g_unk0x00975e6c;
 // GLOBAL: ISLAND2 0x00975e70
 extern int g_unk0x00975e70;
 // GLOBAL: ISLAND2 0x00975e74

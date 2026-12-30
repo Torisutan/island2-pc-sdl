@@ -103,7 +103,7 @@ void FUN_004337c0(int a)
 }
 
 // FUNCTION: ISLAND2 0x00433820
-void FUN_00433820(int a, int b)
+void FUN_00433820(int a, struct sUnk00401b8e* b)
 {
 	if (a == NOT_SET || a - FIRST_SWIRL == NOT_SET)
 		return;

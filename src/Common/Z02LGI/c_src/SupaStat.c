@@ -1211,7 +1211,7 @@ int FUN_004d7b0f(struct sUnk0041abfe* a, void** b)
 	if (!*b)
 		return -1;
 	ptr = (char*) *b;
-	len = SAVED_SIZE(struct sUnk004d6d30, unk0x1c);
+	len = SAVED_TO(0x40, 0x1c);
 	memcpy(ptr, &pThis->unk0x1c, len);
 	ptr += len;
 	total += len;
@@ -1237,7 +1237,7 @@ int FUN_004d7be8(struct sUnk0041abfe* a, void* b)
 	pThis = (struct sUnk004d6d30*) a;
 	total = 0;
 	ptr = (char*) b;
-	len = SAVED_SIZE(struct sUnk004d6d30, unk0x1c);
+	len = SAVED_TO(0x40, 0x1c);
 	memcpy(&pThis->unk0x1c, ptr, len);
 	ptr += len;
 	total += len;

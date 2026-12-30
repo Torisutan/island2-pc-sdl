@@ -25,7 +25,7 @@ int g_unk0x05d50870;
 int g_unk0x05d50874;
 int g_unk0x05d50878;
 int g_unk0x05d5087c;
-int g_unk0x05d50880;
+class cUnk860c80* g_unk0x05d50880;
 int g_unk0x05d50884;
 int g_unk0x05d50888;
 int g_unk0x05d5088c;
@@ -189,7 +189,8 @@ void FUN_0073dd76(int a)
 	FUN_0086d182(&g_unk0x00975e44[48], FUN_0073caf4, &params, 0, 2, 1, 1);
 	FUN_0042b150(&g_unk0x00975e44[48], 255, 1);
 	FUN_0042b2c0(&g_unk0x00975e44[48], 1);
-	FUN_004114b7(250, (int) &g_unk0x00975e44[47]);
+	// The original stores the address of the actor.
+	FUN_004114b7(250, 47);
 	FUN_0086d47c(&g_unk0x00975e44[1]);
 	FUN_0086d507(g_unk0x00975e44[1].unk0x5c, 3);
 	FUN_0086d182(&g_unk0x00975e44[1], FUN_0073d8e7, 0, 0, 2, 1, 1);

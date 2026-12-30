@@ -453,7 +453,7 @@ struct sUnk009741f8 g_unk0x009741f8[] = {
 struct sUnk0086ce26 g_unk0x00974450 = {0, 1, 0, 0, 0, 0, 0, -1, 20, {{0, 0}}, g_unk0x009741f8};
 
 // GLOBAL: ISLAND2 0x05de1c78
-int g_unk0x05de1c78;
+class cUnk860c80* g_unk0x05de1c78;
 // GLOBAL: ISLAND2 0x05de1c88
 int g_unk0x05de1c88;
 
@@ -543,10 +543,11 @@ int FUN_0086bcb8(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 // FUNCTION: ISLAND2 0x0086bcf7
 int FUN_0086bcf7(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 {
-	struct sUnk0089e190* key = FUN_00420142(d);
+	struct sUnk0089e190* key;
 
 	if (d == -1)
 		return -1;
+	key = FUN_00420142(d);
 	b->unk0x44 = key->unk0x24;
 	b->unk0x48 = key->unk0x20;
 	sprintf(b->unk0x00, key->unk0x00);
@@ -576,7 +577,7 @@ int FUN_0086bd92(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 		return -1;
 	text = FUN_004217a0(a->unk0x70, g_unk0x00970a70[d].unk0x04);
 	sprintf(b->unk0x00, text);
-	b->unk0x44 = (int) g_unk0x00970a70[d].unk0x00;
+	b->unk0x44 = (intptr_t) g_unk0x00970a70[d].unk0x00;
 	return g_unk0x00970b24 - d - 1;
 }
 
@@ -712,7 +713,7 @@ void FUN_0086c163()
 
 // Unused space: 4 bytes, here dummy2.
 // FUNCTION: ISLAND2 0x0086c1b4
-int FUN_0086c1b4(int a, int b, int c)
+int FUN_0086c1b4(int a, intptr_t b, int c)
 {
 	int dummy2;
 	int newH;
@@ -867,7 +868,7 @@ int FUN_0086c1b4(int a, int b, int c)
 
 // Unused space: 8 bytes, here spare1 and spare3.
 // FUNCTION: ISLAND2 0x0086c665
-int FUN_0086c665(int a, int b, int c, int d)
+int FUN_0086c665(int a, intptr_t b, int c, int d)
 {
 	char save;
 	char pageNo;
@@ -959,7 +960,7 @@ int FUN_0086c9bc(int* a, int b, int c)
 	int event;
 	int sel;
 	int retVal = 0;
-	int value;
+	intptr_t value;
 
 	if (g_unk0x00974450.unk0x1c == -1) {
 		if (c == 0)
@@ -1000,7 +1001,7 @@ int FUN_0086cacd(int* a, int b)
 	int event;
 	int sel;
 	int retVal = 0;
-	int value;
+	intptr_t value;
 
 	if (g_unk0x00974450.unk0x1c == -1) {
 		g_unk0x00974450.unk0x00 = 0;
@@ -1059,7 +1060,7 @@ int FUN_0086cd11(int* a, int b, int c)
 {
 	int sel;
 	int retVal = 0;
-	int value;
+	intptr_t value;
 
 	if (g_unk0x00974450.unk0x1c == -1) {
 		if (c == 1)

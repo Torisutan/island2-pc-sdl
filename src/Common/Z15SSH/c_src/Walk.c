@@ -4,6 +4,7 @@
 
 #include "DrawHUD.h"
 #include "F_CurveMgr.h"
+#include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "maths.h"
 #include "SD2d.h"
@@ -787,13 +788,20 @@ int FUN_0075d747(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	return 1;
 }
 
+static const struct FilePart saved0075c7e6[] = {
+	FILE_PART(0x18, struct sUnk0075c7e6, unk0x18),
+	FILE_POINTER(0x550, struct sUnk0075c7e6, unk0x550),
+	FILE_POINTER(0x554, struct sUnk0075c7e6, unk0x554)
+};
+
 // FUNCTION: ISLAND2 0x0075d903
 int FUN_0075d903(struct sUnk0041abfe* a, void** b)
 {
 	struct sUnk0075c7e6* pThis = (struct sUnk0075c7e6*) a;
 
-	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk0075c7e6, unk0x18);
+	if (!*b)
+		return -1;
+	return WriteLayout(*b, pThis, 0x59c, saved0075c7e6, PART_COUNT(saved0075c7e6));
 }
 
 // FUNCTION: ISLAND2 0x0075d928
@@ -801,7 +809,7 @@ int FUN_0075d928(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk0075c7e6* pThis = (struct sUnk0075c7e6*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk0075c7e6, unk0x18));
+	LoadLayout(pThis, b, 0x59c, saved0075c7e6, PART_COUNT(saved0075c7e6));
 	return 1;
 }
 

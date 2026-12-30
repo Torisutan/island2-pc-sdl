@@ -19,7 +19,7 @@
 
 // No assert names this file.
 
-int g_unk0x05d50a78;
+class cUnk860c80* g_unk0x05d50a78;
 
 // Gives the actors their behaviours and places the camera.
 // Unproven: the type of person. Its size is right, and only its first 4 bytes are used.

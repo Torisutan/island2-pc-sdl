@@ -2,7 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "FileLayout.h"
 #include "Platform.h"
+#include "notset.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "SDSplit.h"
@@ -79,12 +81,23 @@ void FUN_0041c500(int a)
 	g_unk0x0089dfdc = a;
 }
 
+// At its end the directory of an archive says where its entries and their names are. In the file an entry has the position of its name.
+#define ENTRY_SIZE 16
+
+static const struct FilePart entryParts[] = {
+	FILE_PART(0, struct sUnk0041ca44, unk0x00),
+	FILE_POINTER(0x08, struct sUnk0041ca44, entries),
+	FILE_POINTER(0x0c, struct sUnk0041ca44, unk0x0c)
+};
+
 // FUNCTION: ISLAND2 0x0041c50d
-int FUN_0041c50d(char* a)
+intptr_t FUN_0041c50d(char* a)
 {
 	struct sUnk0041c50d* arc = (struct sUnk0041c50d*) FUN_0041c028(sizeof(struct sUnk0041c50d), g_unk0x0089dfdc, FILE_NAME, 84);
 	FILE* f;
 	int i;
+	int entries, names;
+	char data[ENTRY_SIZE];
 	char name[256];
 
 	if (!g_unk0x009ccc1c) {
@@ -94,11 +107,11 @@ int FUN_0041c50d(char* a)
 		g_unk0x009ccc1c = 1;
 	}
 	if (!arc)
-		return 0xbabababa;
+		return NOT_SET;
 	arc->unk0x10 = PlatformOpen(a, "rb");
 	if (!arc->unk0x10) {
 		FUN_0041c050(arc);
-		return 0xbabababa;
+		return NOT_SET;
 	}
 	strcpy(name, a);
 	i = strlen(name);
@@ -107,46 +120,52 @@ int FUN_0041c50d(char* a)
 	if (!f) {
 		fclose(arc->unk0x10);
 		FUN_0041c050(arc);
-		return 0xbabababa;
+		return NOT_SET;
 	}
 	fseek(f, -16, SEEK_END);
-	fread(arc, 16, 1, f);
-	fseek(f, (long) arc->unk0x08, SEEK_SET);
+	fread(&entries, 4, 1, f);
+	fread(&arc->unk0x04, 4, 1, f);
+	fread(&names, 4, 1, f);
+	fread(&arc->unk0x0c, 4, 1, f);
+	fseek(f, names, SEEK_SET);
 	arc->unk0x08 = (char*) FUN_0041c028(arc->unk0x0c, g_unk0x0089dfdc, FILE_NAME, 122);
 	fread(arc->unk0x08, 1, arc->unk0x0c, f);
-	fseek(f, (long) arc->unk0x00, SEEK_SET);
+	fseek(f, entries, SEEK_SET);
 	arc->unk0x00 = (struct sUnk0041ca44*) FUN_0041c028(arc->unk0x04 * sizeof(struct sUnk0041ca44), g_unk0x0089dfdc, FILE_NAME, 127);
-	fread(arc->unk0x00, sizeof(struct sUnk0041ca44), arc->unk0x04, f);
+	for (i = 0; i < arc->unk0x04; i++) {
+		fread(data, ENTRY_SIZE, 1, f);
+		ReadLayout(&arc->unk0x00[i], data, ENTRY_SIZE, entryParts, PART_COUNT(entryParts));
+	}
 	fclose(f);
 	for (i = 0; i < arc->unk0x04; i++) {
 		if (arc->unk0x00[i].unk0x00 == g_unk0x009ccc14)
-			arc->unk0x00[i].unk0x0c = arc->unk0x08 + (int) arc->unk0x00[i].unk0x0c;
+			arc->unk0x00[i].unk0x0c = arc->unk0x08 + (intptr_t) arc->unk0x00[i].unk0x0c;
 		else if (arc->unk0x00[i].unk0x00 == g_unk0x009ccc18) {
 			arc->unk0x00[i].entries = arc->unk0x00 + arc->unk0x00[i].unk0x08;
-			arc->unk0x00[i].unk0x0c = arc->unk0x08 + (int) arc->unk0x00[i].unk0x0c;
+			arc->unk0x00[i].unk0x0c = arc->unk0x08 + (intptr_t) arc->unk0x00[i].unk0x0c;
 		}
 		else {
 			FUN_0041c050(arc->unk0x08);
 			FUN_0041c050(arc->unk0x00);
 			FUN_0041c050(arc);
-			return 0xbabababa;
+			return NOT_SET;
 		}
 	}
 	FUN_00420620(arc->unk0x08, arc->unk0x18, &arc->unk0x98, "\\/");
 	arc->unk0x14 = g_unk0x009ccc20;
 	g_unk0x009ccc20 = arc;
-	return (int) arc;
+	return (intptr_t) arc;
 }
 
 // FUNCTION: ISLAND2 0x0041c84a
-void FUN_0041c84a(int a)
+void FUN_0041c84a(intptr_t a)
 {
 	struct sUnk0041c50d* prev = g_unk0x009ccc20;
 	struct sUnk0041c50d* arc = (struct sUnk0041c50d*) a;
 
 	if (!a)
 		return;
-	if (a == 0xbabababa)
+	if (a == NOT_SET)
 		return;
 	if (g_unk0x009ccc20 == arc)
 		g_unk0x009ccc20 = arc->unk0x14;
@@ -401,7 +420,7 @@ int FUN_0041cec4(char* name, int mode)
 }
 
 // FUNCTION: ISLAND2 0x0041d19a
-int FUN_0041d19a(int a, char* name)
+intptr_t FUN_0041d19a(intptr_t a, char* name)
 {
 	struct sUnk0041caf4* p = (struct sUnk0041caf4*) a;
 	int i;
@@ -420,7 +439,7 @@ int FUN_0041d19a(int a, char* name)
 }
 
 // FUNCTION: ISLAND2 0x0041d281
-int FUN_0041d281(char* name, char* extension, char* c)
+intptr_t FUN_0041d281(char* name, char* extension, char* c)
 {
 	int pos = 0;
 	char fullpath[256];
@@ -465,7 +484,7 @@ int FUN_0041d281(char* name, char* extension, char* c)
 			find = FUN_0041cb33(arc, arc->unk0x00->entries, &args[pos] + i, argc - pos - i, arc->unk0x00->unk0x04);
 			if (find) {
 				strcpy(find->unk0x04, extension);
-				return FUN_0041d19a((int) find, c);
+				return FUN_0041d19a((intptr_t) find, c);
 			}
 		}
 	}

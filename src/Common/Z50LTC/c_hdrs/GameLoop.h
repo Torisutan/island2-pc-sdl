@@ -27,7 +27,7 @@ extern int g_unk0x05d51724;
 // GLOBAL: ISLAND2 0x05d51728
 extern int g_unk0x05d51728[27];
 // GLOBAL: ISLAND2 0x05d51794
-extern int g_unk0x05d51794;
+extern class cUnk860c80* g_unk0x05d51794;
 
 void FUN_0081d250();
 void FUN_0081d255(int* a);

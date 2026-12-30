@@ -83,7 +83,7 @@ int FUN_005cc2bd(int* a)
 	int nextLevel;
 	char won;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int prevStatus;
 	int zoneState;

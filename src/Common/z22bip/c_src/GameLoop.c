@@ -87,7 +87,7 @@ int FUN_0071b58e(int* a)
 	char won;
 	int k;
 	int soundId;
-	int handle;
+	intptr_t handle;
 	int exitCode;
 	int exitState;
 	int stage;

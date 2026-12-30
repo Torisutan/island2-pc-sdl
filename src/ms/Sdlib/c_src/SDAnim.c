@@ -66,6 +66,12 @@ int g_unk0x009ce7dc;
 
 float g_unk0x008a0854 = 1.0f;
 
+// An animation that does not repeat stops at its length, one behind the last frame, and the original reads on there.
+static int FrameInside(struct sUnk0042336a* anim, int frame)
+{
+	return frame >= anim->unk0x08 && anim->unk0x08 > 0 ? anim->unk0x08 - 1 : frame;
+}
+
 // FUNCTION: ISLAND2 0x00422d50
 void FUN_00422d50(int a)
 {
@@ -110,6 +116,9 @@ void* FUN_00422dff(char* name)
 	struct sUnk00422dff* res;
 	int total;
 	int dataSize;
+	int tableSize;
+	int offset;
+	char* data;
 	int n;
 	FILE* fp;
 
@@ -119,7 +128,7 @@ void* FUN_00422dff(char* name)
 		FUN_0041d640(type, 1, 4, fp);
 		if (memcmp(type, "ABLK", 4) == 0) {
 			FUN_0041d640(&total, 4, 1, fp);
-			p = (struct sUnk00422dff*) FUN_0041c028(total * sizeof(struct sUnk0042336a*) + sizeof(int), 1, FILE_NAME, 129);
+			p = (struct sUnk00422dff*) FUN_0041c028(offsetof(struct sUnk00422dff, unk0x04) + total * sizeof(struct sUnk0042336a*), 1, FILE_NAME, 129);
 			if (p) {
 				p->unk0x00 = total;
 				for (idx = 0; idx < total; idx++) {
@@ -139,12 +148,18 @@ void* FUN_00422dff(char* name)
 			FUN_0041d994(fp, 0, SEEK_END);
 			dataSize = FUN_0041d901(fp);
 			FUN_0041d994(fp, 0, SEEK_SET);
-			p = (struct sUnk00422dff*) FUN_0041c028(dataSize, 1, FILE_NAME, 152);
+			FUN_0041d640(&total, 4, 1, fp);
+			FUN_0041d994(fp, 0, SEEK_SET);
+			// The file has the number of animations and where each is. The pointers to them stand before the whole of it.
+			tableSize = offsetof(struct sUnk00422dff, unk0x04) + total * sizeof(struct sUnk0042336a*);
+			p = (struct sUnk00422dff*) FUN_0041c028(tableSize + dataSize, 1, FILE_NAME, 152);
 			if (p) {
-				FUN_0041d640(p, dataSize, 1, fp);
-				for (n = 0; n < p->unk0x00; n++) {
-					if (p->unk0x04)
-						p->unk0x04[n] = (struct sUnk0042336a*) ((char*) p + (int) p->unk0x04[n]);
+				data = (char*) p + tableSize;
+				FUN_0041d640(data, dataSize, 1, fp);
+				p->unk0x00 = total;
+				for (n = 0; n < total; n++) {
+					memcpy(&offset, data + (n + 1) * sizeof(int), sizeof(int));
+					p->unk0x04[n] = (struct sUnk0042336a*) (data + offset);
 				}
 				res = p;
 			}
@@ -414,7 +429,7 @@ int FUN_0042367a(void* a, struct Matrix4* b)
 	}
 	interp = inst->unk0x10;
 	temp = floor(interp);
-	frameNo = temp;
+	frameNo = FrameInside(anim, temp);
 	size = numBones * sizeof(struct sUnk00424d80) + sizeof(struct Vector3);
 	key0 = (struct sUnk009ce258*) &anim->unk0x0c[frameNo * size];
 	interp -= temp;
@@ -526,7 +541,7 @@ int FUN_004239bd(struct Matrix4* a, void* b, int c)
 		return 0;
 	interp = inst->unk0x10;
 	temp = floor(interp);
-	frameNo = temp;
+	frameNo = FrameInside(anim, temp);
 	size = numBones * sizeof(struct sUnk00424d80) + sizeof(struct Vector3);
 	key0 = (struct sUnk009ce258*) &anim->unk0x0c[frameNo * size];
 	interp -= temp;

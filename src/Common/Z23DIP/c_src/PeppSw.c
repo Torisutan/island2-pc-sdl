@@ -27,7 +27,7 @@ struct sUnk0041af55 g_unk0x008d26c8 = {FUN_00579180, FUN_00579611, FUN_00579d8c,
 struct sUnk0041af55 g_unk0x008d26e0 = {FUN_00579e03, FUN_00579f16, FUN_0057a076, FUN_00579f30, FUN_00579f91, FUN_00579f6c};
 struct sUnk0041af55 g_unk0x008d26f8 = {FUN_0057a0a6, 0, FUN_0057a1ca, 0, 0, 0};
 struct sUnk008d2710 g_unk0x008d2710[1] = {{-1, 0, 0}};
-int g_unk0x05d4d374;
+class cUnk860c80* g_unk0x05d4d374;
 
 // Plays the sounds of the zone.
 // FUNCTION: ISLAND2 0x00579180
@@ -232,7 +232,7 @@ int FUN_00579c41(struct sUnk0041abfe* a, void** b)
 	struct sUnk00579180* pThis = (struct sUnk00579180*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00579180, unk0x18);
+	return SAVED_TO(0x30, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x00579c66
@@ -240,7 +240,7 @@ int FUN_00579c66(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00579180* pThis = (struct sUnk00579180*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00579180, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x30, 0x18));
 	FUN_005b6fa0();
 	return 1;
 }
@@ -335,7 +335,7 @@ int FUN_00579f6c(struct sUnk0041abfe* a, void** b)
 	struct sUnk00579e03* pThis = (struct sUnk00579e03*) a;
 
 	*b = &pThis->unk0x18;
-	return SAVED_SIZE(struct sUnk00579e03, unk0x18);
+	return SAVED_TO(0x20, 0x18);
 }
 
 // FUNCTION: ISLAND2 0x00579f91
@@ -343,7 +343,7 @@ int FUN_00579f91(struct sUnk0041abfe* a, void* b)
 {
 	struct sUnk00579e03* pThis = (struct sUnk00579e03*) a;
 
-	memcpy(&pThis->unk0x18, b, SAVED_SIZE(struct sUnk00579e03, unk0x18));
+	memcpy(&pThis->unk0x18, b, SAVED_TO(0x20, 0x18));
 	return 1;
 }
 

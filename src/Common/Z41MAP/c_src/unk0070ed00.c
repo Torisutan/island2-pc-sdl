@@ -40,7 +40,7 @@ int g_unk0x05d502c4;
 int g_unk0x05d502c8;
 struct sUnk00401b8e* g_unk0x05d502cc[5];
 int g_unk0x05d502e0;
-int g_unk0x05d502e4;
+class cUnk860c80* g_unk0x05d502e4;
 int g_unk0x05d502e8;
 int g_unk0x05d502ec;
 int g_unk0x05d502f0;

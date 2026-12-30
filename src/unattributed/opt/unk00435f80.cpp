@@ -59,7 +59,7 @@ int FUN_00436150(char* extension, char* path)
 	char file[260];
 	char name[32];
 	struct sUnk008613f8* lines;
-	int next;
+	intptr_t next;
 	int count = 0;
 
 	search = PlatformStartSearch(path, extension);
