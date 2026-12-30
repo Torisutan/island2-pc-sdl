@@ -6,6 +6,7 @@
 #include "unk008765e0.h"
 #include "unk008819f0.h"
 #include "unk00881b60.h"
+#include "unset.h"
 
 // GLOBAL: ISLAND2 0x00974c4c
 int g_unk0x00974c4c = 67;
@@ -89,8 +90,8 @@ void FUN_00876813(struct sUnk00401b8e* a, int b)
 	struct sUnk00876813* check;
 	int skip;
 	int found;
-	struct Vector3 hitPos;
-	struct Vector3 norm;
+	struct Vector3 hitPos = UNSET_VECTOR;
+	struct Vector3 norm = UNSET_VECTOR;
 	float level;
 
 	if (!g_unk0x05de1e10)

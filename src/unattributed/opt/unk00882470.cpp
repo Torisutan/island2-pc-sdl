@@ -8,7 +8,7 @@
 #include "unk00882470.h"
 
 // FUNCTION: ISLAND2 0x00882470
-void FUN_00882470(char* a, char* b)
+void FUN_00882470(const char* a, const char* b)
 {
 	char name[128];
 

@@ -9,18 +9,18 @@ int WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, int show)
 
 int main(int argc, char** argv)
 {
-	// WinMain has room for 256 characters, too.
-	static char line[256];
+	static char line[4096];
 	int i;
 
 	for (i = 1; i < argc; i++) {
-		if (strlen(line) + strlen(argv[i]) + 2 > sizeof(line)) {
+		// Only the folder of the game may have spaces.
+		const char* quote = strchr(argv[i], ' ') ? "\"" : "";
+		size_t length = strlen(line);
+
+		if (snprintf(line + length, sizeof(line) - length, "%s%s%s%s", i > 1 ? " " : "", quote, argv[i], quote) >= (int) (sizeof(line) - length)) {
 			fprintf(stderr, "too many options\n");
 			return 2;
 		}
-		if (i > 1)
-			strcat(line, " ");
-		strcat(line, argv[i]);
 	}
 	return WinMain(NULL, NULL, line, 1);
 }
@@ -40,6 +40,8 @@ int MessageBox(HWND, LPCSTR text, LPCSTR title, UINT type)
 extern "C" {
 void* __real_malloc(size_t size);
 void* __real_realloc(void* p, size_t size);
+void* __wrap_malloc(size_t size);
+void* __wrap_realloc(void* old, size_t size);
 
 void* __wrap_malloc(size_t size)
 {

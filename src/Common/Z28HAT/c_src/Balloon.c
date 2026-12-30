@@ -23,6 +23,7 @@
 #include "unk004296d0.h"
 #include "unk0042a870.h"
 #include "unk00881810.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\Balloon.c"
@@ -136,7 +137,7 @@ int FUN_0055fb74(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int joyUp;
 	struct Vector3 winch;
 	struct Vector3 position;
-	float turnAngle;
+	float turnAngle = UNSET_FLOAT;
 	unsigned char turn;
 	struct Vector3 contact;
 	char ready;

@@ -108,7 +108,7 @@ void FUN_00422dcf()
 }
 
 // FUNCTION: ISLAND2 0x00422dff
-void* FUN_00422dff(char* name)
+void* FUN_00422dff(const char* name)
 {
 	int idx;
 	struct sUnk00422dff* p;

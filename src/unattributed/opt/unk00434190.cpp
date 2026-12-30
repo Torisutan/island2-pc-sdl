@@ -96,7 +96,7 @@ void cUnk887150::FUN_00434390(struct sUnk00436bc0* a)
 
 // Starts a source; gives its number.
 // FUNCTION: ISLAND2 0x004343e0
-int cUnk887150::FUN_004343e0(char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g)
+int cUnk887150::FUN_004343e0(const char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g)
 {
 	int i;
 
@@ -117,7 +117,7 @@ int cUnk887150::FUN_004343e0(char* name, struct Matrix4* b, struct Vector3* c, s
 
 // Starts a swirl; gives its number.
 // FUNCTION: ISLAND2 0x00434490
-int cUnk887150::FUN_00434490(char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g)
+int cUnk887150::FUN_00434490(const char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g)
 {
 	int i;
 

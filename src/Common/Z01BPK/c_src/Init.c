@@ -129,7 +129,7 @@ void FUN_007e79f0()
 }
 
 // FUNCTION: ISLAND2 0x007e7a01
-void FUN_007e7a01(char* a)
+void FUN_007e7a01(const char* a)
 {
 	int endTex;
 	int* texList;
@@ -176,7 +176,7 @@ void FUN_007e7a01(char* a)
 }
 
 // FUNCTION: ISLAND2 0x007e7bf7
-void FUN_007e7bf7(char* a)
+void FUN_007e7bf7(const char* a)
 {
 	g_unk0x05d50dfc = FUN_00421226(a);
 }

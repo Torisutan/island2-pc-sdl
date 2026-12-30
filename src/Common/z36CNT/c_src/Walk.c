@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "BrickFX_Manager.h"
+#include "compiler.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
 #include "maths.h"
@@ -425,6 +426,7 @@ int FUN_006d0a1e(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			else
 				FUN_004114b7(134, 0);
 		}
+		FALLTHROUGH;
 	case 6:
 		if (FUN_00411495(155) >= 2000)
 			g_unk0x05d4e268 = 1;

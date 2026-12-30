@@ -8,7 +8,7 @@
 class cUnk887150* g_unk0x05d2d15c;
 
 // FUNCTION: ISLAND2 0x00433530
-int FUN_00433530(char* a, char* b)
+int FUN_00433530(char* a, const char* b)
 {
 	g_unk0x05d2d15c = new (FILE_NAME, 30) cUnk887150(a, b, 0);
 	return 1;

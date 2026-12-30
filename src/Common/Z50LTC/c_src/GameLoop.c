@@ -46,6 +46,7 @@
 #include "Common/Z50LTC/c_hdrs/People.h"
 #include "Common/Z50LTC/c_hdrs/pepswitc.h"
 #include "Common/Z50LTC/c_hdrs/unk0081e100.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z50LTC\\c_src\\GameLoop.c"
 
@@ -112,7 +113,7 @@ void FUN_0081d272(struct Matrix4* a)
 int FUN_0081d2c1()
 {
 	int exitCode = 1;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int zoneState = 7;
 	int menuRes;
 	float fadeTime = 0.0f;
@@ -385,7 +386,7 @@ void FUN_0081dbc8()
 		FUN_0086d182(&g_unk0x00975e44[g_unk0x0094c378[person].unk0x04], FUN_0081ec52, info, count++, 2, 0, 0);
 		g_unk0x00975e44[g_unk0x0094c378[person].unk0x04].unk0x60 |= 0x40;
 	}
-	for (person = 1; person < g_unk0x00975e40; person++) {
+	for (person = 1; person < (unsigned int) g_unk0x00975e40; person++) {
 		if (!g_unk0x00975e44[person].unk0x5c && g_unk0x00975e44[person].unk0x00[0] == 'G')
 			FUN_00429780(&g_unk0x00975e44[person]);
 	}

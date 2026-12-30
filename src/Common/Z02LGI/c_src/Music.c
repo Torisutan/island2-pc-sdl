@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Common/Z02LGI/c_hdrs/Music.h"
+#include "compiler.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -176,6 +177,7 @@ int FUN_00453a08(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_004535f0(a, b, d);
 			break;
 		}
+		FALLTHROUGH;
 	case 0:
 		if (pThis->unk0x60 == 56 && !FUN_00441102()) {
 			FUN_00429ee0(pThis->unk0x40);

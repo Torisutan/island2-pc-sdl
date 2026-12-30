@@ -17,19 +17,19 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\NewFont.c"
 
 struct sUnk0097a208 g_unk0x00895418[NUM_COLOURS] = {
-	{ 0xffffff00, 0xffffff00, 0xffffff00, 0xffffff00 },
-	{ 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff },
-	{ 0xff0000ff, 0xff0000ff, 0xff0000ff, 0xff0000ff },
-	{ 0xff00ff00, 0xff00ff00, 0xff00ff00, 0xff00ff00 },
-	{ 0xffff0000, 0xffff0000, 0xffff0000, 0xffff0000 },
-	{ 0xffff0000, 0xff00ff00, 0xff0000ff, 0xffffffff },
-	{ 0xffff0000, 0xffff0000, 0xffff0000, 0xffffffff },
-	{ 0xffff0000, 0xffff0000, 0xff220000, 0xff220000 },
-	{ 0xff000000, 0xff000000, 0xff000000, 0xff000000 },
-	{ 0xff3f3f3f, 0xff3f3f3f, 0xff3f3f3f, 0xff3f3f3f },
+	{ (int) 0xffffff00, (int) 0xffffff00, (int) 0xffffff00, (int) 0xffffff00 },
+	{ (int) 0xffffffff, (int) 0xffffffff, (int) 0xffffffff, (int) 0xffffffff },
+	{ (int) 0xff0000ff, (int) 0xff0000ff, (int) 0xff0000ff, (int) 0xff0000ff },
+	{ (int) 0xff00ff00, (int) 0xff00ff00, (int) 0xff00ff00, (int) 0xff00ff00 },
+	{ (int) 0xffff0000, (int) 0xffff0000, (int) 0xffff0000, (int) 0xffff0000 },
+	{ (int) 0xffff0000, (int) 0xff00ff00, (int) 0xff0000ff, (int) 0xffffffff },
+	{ (int) 0xffff0000, (int) 0xffff0000, (int) 0xffff0000, (int) 0xffffffff },
+	{ (int) 0xffff0000, (int) 0xffff0000, (int) 0xff220000, (int) 0xff220000 },
+	{ (int) 0xff000000, (int) 0xff000000, (int) 0xff000000, (int) 0xff000000 },
+	{ (int) 0xff3f3f3f, (int) 0xff3f3f3f, (int) 0xff3f3f3f, (int) 0xff3f3f3f },
 	{ 0x3f000000, 0x3f000000, 0x3f000000, 0x3f000000 },
 };
-char* g_unk0x008954c8[NUM_FONTS] = {"_data\\fonts\\Balloon12", "_data\\fonts\\Balloon24"};
+const char* g_unk0x008954c8[NUM_FONTS] = {"_data\\fonts\\Balloon12", "_data\\fonts\\Balloon24"};
 // Nothing uses it. The value is 1.5 * 2^19.
 float g_unk0x008954d0 = 786432.0f;
 // The size of the letters.
@@ -86,7 +86,7 @@ char FUN_0040e8c0()
 }
 
 // FUNCTION: ISLAND2 0x0040e990
-struct sUnk0040e990* FUN_0040e990(char* a)
+struct sUnk0040e990* FUN_0040e990(const char* a)
 {
 	char name[256];
 	FILE* fp;
@@ -133,7 +133,7 @@ struct sUnk0040e990* FUN_0040e990(char* a)
 }
 
 // FUNCTION: ISLAND2 0x0040eb40
-int FUN_0040eb40(char* a)
+int FUN_0040eb40(const char* a)
 {
 	struct sUnk0040e990** fonts;
 
@@ -150,7 +150,7 @@ int FUN_0040eb40(char* a)
 }
 
 // FUNCTION: ISLAND2 0x0040ebc0
-int FUN_0040ebc0(char* a)
+int FUN_0040ebc0(const char* a)
 {
 	int i;
 
@@ -260,7 +260,7 @@ inline void FUN_0040f2d0(struct sUnk0040e990* a, int b, float c, float d, float 
 }
 
 // FUNCTION: ISLAND2 0x0040ee10
-int FUN_0040ee10(int a, int b, char* c, ...)
+int FUN_0040ee10(int a, int b, const char* c, ...)
 {
 	unsigned char text[256];
 	unsigned char* p;
@@ -312,7 +312,7 @@ int FUN_0040ee10(int a, int b, char* c, ...)
 }
 
 // FUNCTION: ISLAND2 0x0040f5e0
-void FUN_0040f5e0(int* a, int* b, int c, char* d, ...)
+void FUN_0040f5e0(int* a, int* b, int c, const char* d, ...)
 {
 	unsigned char text[256];
 	struct sUnk0040e990* font;

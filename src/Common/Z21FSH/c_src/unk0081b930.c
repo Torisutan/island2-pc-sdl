@@ -93,7 +93,7 @@ void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk004
 	float h;
 	struct Vector3 side;
 	float wave;
-	struct Vector3 camera;
+	struct Vector3 camera = UNSET_VECTOR;
 	float dist = UNSET_FLOAT;
 	float scale;
 

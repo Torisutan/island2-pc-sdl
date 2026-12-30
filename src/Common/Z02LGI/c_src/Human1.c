@@ -153,7 +153,7 @@ int FUN_00458772(struct sUnk00401b8e* a, struct sUnk0044406e* b, struct sUnk0045
 	if (c->unk0x14[c->unk0x2a].unk0x05 == 4)
 		a->unk0x60 &= ~2;
 	else if (c->unk0x14[c->unk0x2a].unk0x05 != 0) {
-		if (c->unk0x14[c->unk0x2a].unk0x05 == 1 || c->unk0x14[c->unk0x2a].unk0x05 == 2 && !(a->unk0x60 & 1)) {
+		if (c->unk0x14[c->unk0x2a].unk0x05 == 1 || (c->unk0x14[c->unk0x2a].unk0x05 == 2 && !(a->unk0x60 & 1))) {
 			a->unk0x54 = 0.0f;
 			a->unk0x4c = 0.0f;
 			FUN_004460cf(b->unk0x10, c->unk0x14[c->unk0x2a].unk0x00, a);
@@ -214,7 +214,7 @@ int FUN_0045889f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	dest = FUN_00446ac6(c->unk0x10);
 	if (pThis->unk0x00.unk0x08 != g_unk0x009ccafc && pThis->unk0x19)
 		pThis->unk0x2a = 0;
-	if (pThis->unk0x00.unk0x08 != g_unk0x009ccafc || pThis->unk0x18 > 0 && dest != pThis->unk0x14[pThis->unk0x2a].unk0x00 || start) {
+	if (pThis->unk0x00.unk0x08 != g_unk0x009ccafc || (pThis->unk0x18 > 0 && dest != pThis->unk0x14[pThis->unk0x2a].unk0x00) || start) {
 		if (pThis->unk0x18 > 0) {
 			FUN_00458772(a, c, pThis);
 			dest = pThis->unk0x14[pThis->unk0x2a].unk0x00;

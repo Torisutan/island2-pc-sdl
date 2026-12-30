@@ -26,7 +26,7 @@ void FUN_00600049(struct sUnk00401b8e* a)
 	int j; // not used
 	struct sUnk0042ca50 pieces;
 
-	for (i = 0; i < g_unk0x00975e40; i++)
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++)
 		g_unk0x00975e44[i].unk0x64 = 0;
 	FUN_00600030();
 	for (i = 0; g_unk0x008e7838[i].unk0x00 != -1; i++)

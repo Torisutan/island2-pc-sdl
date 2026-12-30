@@ -29,7 +29,7 @@ extern float g_unk0x05d2d158;
 // VTABLE: ISLAND2 0x00887150
 class cUnk887150 {
 public:
-	cUnk887150(char* a, char* b, int c);
+	cUnk887150(char* a, const char* b, int c);
 	virtual ~cUnk887150();
 
 	void FUN_00433d60();
@@ -43,8 +43,8 @@ public:
 	int FUN_00434190(int a, struct sUnk00868de0* b, struct sUnk00868f30* c);
 	void FUN_00434360();
 	void FUN_00434390(struct sUnk00436bc0* a);
-	int FUN_004343e0(char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g);
-	int FUN_00434490(char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g);
+	int FUN_004343e0(const char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g);
+	int FUN_00434490(const char* name, struct Matrix4* b, struct Vector3* c, struct Vector3* d, int e, int f, int g);
 	void FUN_00434520(int a, struct Matrix4* b);
 	void FUN_004345d0(int a, int b, short c, short d);
 	void FUN_004346b0(int a);

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z39ASB/c_hdrs/GameLoop.h"
@@ -35,6 +36,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z39ASB\\c_src\\GameLoop.c"
@@ -131,7 +133,7 @@ int FUN_006e0f56(int* a)
 	int soundId;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int ending;
 	int loop;
 	int zoneState;
@@ -173,6 +175,7 @@ restart:
 		switch (zoneState) {
 		case 2:
 			FUN_0041abfe(&g_unk0x00975e44[0], g_unk0x00975e40);
+			FALLTHROUGH;
 		default:
 			FUN_006e0bf9(&camMatrix);
 			switch (zoneState) {

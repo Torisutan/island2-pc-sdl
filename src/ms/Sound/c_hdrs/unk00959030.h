@@ -3,7 +3,7 @@
 
 // A sound effect.
 struct sUnk00959030 {
-	char* unk0x00;		   // file
+	const char* unk0x00;		   // file
 	unsigned int unk0x04;  // volume, in percent
 	int unk0x08;		   // how often it plays, 0 for ever
 	float unk0x0c;		   // distance up to which it has its full volume
@@ -15,17 +15,17 @@ struct sUnk00959030 {
 
 // The music of a zone.
 struct sUnk0096ed68 {
-	char* unk0x00;	// name
-	char* unk0x04;	// folder
-	char* unk0x08;	// segment
-	char* unk0x0c;	// instruments
+	const char* unk0x00;	// name
+	const char* unk0x04;	// folder
+	const char* unk0x08;	// segment
+	const char* unk0x0c;	// instruments
 };
 
 // Background sounds that play as MIDI.
 struct sUnk0096eff8 {
-	char* unk0x00;	// name
-	char* unk0x04;	// file
-	char* unk0x08;	// instruments
+	const char* unk0x00;	// name
+	const char* unk0x04;	// file
+	const char* unk0x08;	// instruments
 	int unk0x0c;	// volume, in percent
 };
 
@@ -33,7 +33,7 @@ struct sUnk0096eff8 {
 extern struct sUnk00959030 g_unk0x00959030[902];
 // Names of the files with speech.
 // GLOBAL: ISLAND2 0x00968148
-extern char* g_unk0x00968148[1732];
+extern const char* g_unk0x00968148[1732];
 // GLOBAL: ISLAND2 0x0096ed68
 extern struct sUnk0096ed68 g_unk0x0096ed68[41];
 // GLOBAL: ISLAND2 0x0096eff8

@@ -34,6 +34,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z14OSD\\c_src\\GameLoop.c"
 
@@ -79,7 +80,7 @@ int FUN_00600520()
 	struct Matrix4 camMatrix;
 	unsigned char won;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int zoneState;
 
 	exitCode = 1;

@@ -101,7 +101,7 @@ int FUN_00881e20(struct Vector3* a, int b, int c, int d)
 
 // Makes a curve from the positions of an animation.
 // FUNCTION: ISLAND2 0x00881fc0
-int FUN_00881fc0(char* name)
+int FUN_00881fc0(const char* name)
 {
 	struct sUnk00425c70* animation;
 	struct Vector3* points;

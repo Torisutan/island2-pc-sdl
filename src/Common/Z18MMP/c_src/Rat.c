@@ -3,6 +3,7 @@
 
 #include "Common/Z18MMP/c_hdrs/Rat.h"
 #include "Common/Z18MMP/c_hdrs/unk00654a00.h"
+#include "compiler.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00420990.h"
@@ -41,9 +42,11 @@ int FUN_006582f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		case 0:
 			if (pThis->unk0x2c > 20)
 				done = 1;
+			FALLTHROUGH;
 		case 2:
 			if (pThis->unk0x2c > 40)
 				done = 1;
+			FALLTHROUGH;
 		case 1:
 			done = 1;
 		}

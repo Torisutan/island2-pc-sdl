@@ -14,10 +14,10 @@ char* FUN_0041bed1(int size);
 char* FUN_0041bf3f(int size);
 char* FUN_0041bf80(int size);
 char* FUN_0041bfee(int size, int heap);
-void* FUN_0041c028(int size, int heap, char* file, int line);
+void* FUN_0041c028(int size, int heap, const char* file, int line);
 void FUN_0041c050(void* p);
 void* FUN_0041c061(void* p, int size, int heap);
-void* FUN_0041c0b0(void* p, int size, int heap, char* file, int line);
+void* FUN_0041c0b0(void* p, int size, int heap, const char* file, int line);
 void FUN_0041c1a7(int heap, int b);
 void FUN_0041c1ee(int a);
 int FUN_0041c318();
@@ -33,11 +33,11 @@ void FUN_0041c443();
 
 void* operator new(size_t size);
 void* operator new[](size_t size);
-void* operator new(size_t size, char* file, int line);
-void* operator new[](size_t size, char* file, int line);
+void* operator new(size_t size, const char* file, int line);
+void* operator new[](size_t size, const char* file, int line);
 void operator delete(void* p);
 void operator delete[](void* p);
-void operator delete(void* p, char* file, int line);
-void operator delete[](void* p, char* file, int line);
+void operator delete(void* p, const char* file, int line);
+void operator delete[](void* p, const char* file, int line);
 
 #endif

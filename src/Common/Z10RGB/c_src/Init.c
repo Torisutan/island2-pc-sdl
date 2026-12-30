@@ -213,7 +213,7 @@ void FUN_00535eb0(struct sUnk0055970f* a)
 }
 
 // FUNCTION: ISLAND2 0x005362be
-void FUN_005362be(char* a)
+void FUN_005362be(const char* a)
 {
 	int endTex;
 	int* texList;

@@ -1,4 +1,4 @@
-// What the game takes from the headers of Windows, for systems that lack them. Only the names it uses, with the values and the layout they have there.
+// What the game takes from the headers of Windows, for all programs but the 32-bit one for Windows. Only the names it uses, with the values and the layout they have there.
 // The dialogs of the original, which are for its developers, do nothing here. The constants were read from the headers of Wine.
 #ifndef COMPAT_WINDOWS_H
 #define COMPAT_WINDOWS_H
@@ -6,7 +6,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef _MSC_VER
 #include <unistd.h>
+#endif
 
 typedef void VOID;
 typedef int BOOL;
@@ -39,13 +41,14 @@ typedef struct HBITMAP__* HBITMAP;
 typedef struct HMONITOR__* HMONITOR;
 
 #define CALLBACK
+#undef WINAPI
 #define WINAPI
 #define TRUE 1
 #define FALSE 0
-#define SUCCEEDED(result) ((HRESULT) (result) >= 0)
-#define FAILED(result) ((HRESULT) (result) < 0)
-#define S_OK ((HRESULT) 0)
-#define S_FALSE ((HRESULT) 1)
+#define SUCCEEDED(result) ((result) >= 0)
+#define FAILED(result) ((result) < 0)
+#define S_OK 0
+#define S_FALSE 1
 #define E_FAIL ((HRESULT) 0x80004005)
 #define E_NOINTERFACE ((HRESULT) 0x80004002)
 #define E_INVALIDARG ((HRESULT) 0x80070057)
@@ -215,14 +218,14 @@ inline void InitCommonControls() {}
 
 inline DWORD GetLastError() { return 0; }
 inline HANDLE GetCurrentProcess() { return NULL; }
-inline BOOL TerminateProcess(HANDLE, UINT code) { _exit(code); }
+inline BOOL TerminateProcess(HANDLE, UINT code) { _exit((int) code); }
 inline HANDLE CreateMutex(SECURITY_ATTRIBUTES*, BOOL, LPCSTR) { return NULL; }
 inline UINT GetDriveType(LPCSTR) { return 0; }
 inline void GlobalMemoryStatus(MEMORYSTATUS*) {}
 inline HRESULT CoInitialize(void*) { return S_OK; }
 inline void CoUninitialize() {}
 // With FORMAT_MESSAGE_ALLOCATE_BUFFER: gives a new text.
-inline DWORD FormatMessage(DWORD, const void*, DWORD, DWORD, LPTSTR text, DWORD, void*) { *(char**) text = strdup(""); return 0; }
+inline DWORD FormatMessage(DWORD, const void*, DWORD, DWORD, LPTSTR text, DWORD, void*) { *(char**) (void*) text = strdup(""); return 0; }
 inline HANDLE LocalFree(HANDLE memory) { free(memory); return NULL; }
 // The names of files for DirectMusic.
 inline int MultiByteToWideChar(UINT, DWORD, LPCSTR from, int, WCHAR* to, int size)
@@ -235,7 +238,7 @@ inline int MultiByteToWideChar(UINT, DWORD, LPCSTR from, int, WCHAR* to, int siz
 	return i + 1;
 }
 
-// In src/platform/linux/Runtime.cpp: they write to the standard error output.
+// In src/platform/linux/Runtime.cpp, where they write to the standard error output, and src/platform/windows64/Runtime.cpp.
 void OutputDebugString(LPCSTR text);
 int MessageBox(HWND owner, LPCSTR text, LPCSTR title, UINT type);
 #define OutputDebugStringA OutputDebugString

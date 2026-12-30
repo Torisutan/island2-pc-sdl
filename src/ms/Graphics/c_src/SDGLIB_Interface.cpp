@@ -15,7 +15,7 @@
 int g_unk0x00892a24 = 1;
 
 // FUNCTION: ISLAND2 0x008619e0
-void* FUN_008619e0(char* name, int b)
+void* FUN_008619e0(const char* name, int b)
 {
 	FILE* fp = FUN_0041db33(name, "rb", FILE_NAME, 68);
 	class cUnk8620c0* mesh;

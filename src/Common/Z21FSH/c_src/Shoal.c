@@ -94,10 +94,10 @@ int FUN_0080b9bd(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 {
 	struct sUnk0080bb64* pThis = (struct sUnk0080bb64*) b;
 	struct Matrix4 matrix = {
-		0.5f, 0.0f, 0.0f, 0.0f,
-		0.0f, 0.5f, 0.0f, 0.0f,
-		0.0f, 0.0f, 0.5f, 0.0f,
-		0.0f, 0.0f, 0.0f, 1.0f
+		{{{0.5f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.5f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.5f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 1.0f}}}
 	};
 	int i;
 	struct sUnk0081bd1e* item;

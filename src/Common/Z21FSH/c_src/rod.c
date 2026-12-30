@@ -58,10 +58,10 @@ int FUN_0080f004(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	struct Matrix4* pBone;
 	struct Matrix4 rodMtx;
 	struct Matrix4 identity = {
-		1.0f, 0.0f, 0.0f, 0.0f,
-		0.0f, 1.0f, 0.0f, 0.0f,
-		0.0f, 0.0f, 1.0f, 0.0f,
-		0.0f, 0.0f, 0.0f, 1.0f
+		{{{1.0f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 1.0f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 1.0f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 1.0f}}}
 	};
 
 	upDir.x = 0.0f;

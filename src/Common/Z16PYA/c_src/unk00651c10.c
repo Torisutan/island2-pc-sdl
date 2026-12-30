@@ -25,7 +25,7 @@ void FUN_00651c33(struct sUnk00401b8e* a)
 	int j;
 	unsigned int i;
 
-	for (i = 0; i < g_unk0x00975e40; i++)
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++)
 		g_unk0x00975e44[i].unk0x64 = 0;
 	for (i = 0; g_unk0x008f5d98[i] != -1; i++) {
 		FUN_0042b150(&g_unk0x00975e44[g_unk0x008f5d98[i]], 255, 1);

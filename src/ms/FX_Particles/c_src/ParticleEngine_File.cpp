@@ -40,7 +40,7 @@ int FUN_00434860()
 
 // The .par file with a name.
 // FUNCTION: ISLAND2 0x00434870
-class cUnk43b4e0* FUN_00434870(char* name)
+class cUnk43b4e0* FUN_00434870(const char* name)
 {
 	int i;
 
@@ -100,7 +100,7 @@ int FUN_00434a40()
 
 // The .swl file with a name.
 // FUNCTION: ISLAND2 0x00434a50
-class cUnk436260* FUN_00434a50(char* name)
+class cUnk436260* FUN_00434a50(const char* name)
 {
 	int i;
 
@@ -186,7 +186,7 @@ void FUN_00434df0(char* path)
 
 	search = PlatformStartSearch(path, "app");
 	while ((found = PlatformNextFile(search))) {
-		FUN_00434eb0(path, (char*) found, i);
+		FUN_00434eb0(path, found, i);
 		i++;
 	}
 	PlatformEndSearch(search);
@@ -201,7 +201,7 @@ void FUN_00434df0(char* path)
 }
 
 // FUNCTION: ISLAND2 0x00434eb0
-void FUN_00434eb0(char* path, char* name, int c)
+void FUN_00434eb0(char* path, const char* name, int c)
 {
 	char file[260];
 	struct sUnk008613f8* lines;
@@ -305,7 +305,7 @@ void FUN_004351e0(char* path)
 
 	search = PlatformStartSearch(path, "mov");
 	while ((found = PlatformNextFile(search))) {
-		FUN_004352a0(path, (char*) found, i);
+		FUN_004352a0(path, found, i);
 		i++;
 	}
 	PlatformEndSearch(search);
@@ -320,7 +320,7 @@ void FUN_004351e0(char* path)
 }
 
 // FUNCTION: ISLAND2 0x004352a0
-void FUN_004352a0(char* path, char* name, int c)
+void FUN_004352a0(char* path, const char* name, int c)
 {
 	char file[260];
 	struct sUnk008613f8* lines;
@@ -401,7 +401,7 @@ void FUN_00435550(char* path)
 
 	search = PlatformStartSearch(path, "emi");
 	while ((found = PlatformNextFile(search))) {
-		FUN_00435610(path, (char*) found, i);
+		FUN_00435610(path, found, i);
 		i++;
 	}
 	PlatformEndSearch(search);
@@ -416,7 +416,7 @@ void FUN_00435550(char* path)
 }
 
 // FUNCTION: ISLAND2 0x00435610
-void FUN_00435610(char* path, char* name, int c)
+void FUN_00435610(char* path, const char* name, int c)
 {
 	char file[260];
 	struct sUnk008613f8* lines;
@@ -487,7 +487,7 @@ void FUN_004357f0(char* path)
 
 	search = PlatformStartSearch(path, "par");
 	while ((found = PlatformNextFile(search))) {
-		FUN_004358b0(path, (char*) found, i);
+		FUN_004358b0(path, found, i);
 		i++;
 	}
 	PlatformEndSearch(search);
@@ -503,7 +503,7 @@ void FUN_004357f0(char* path)
 }
 
 // FUNCTION: ISLAND2 0x004358b0
-void FUN_004358b0(char* path, char* name, int c)
+void FUN_004358b0(char* path, const char* name, int c)
 {
 	char file[260];
 
@@ -532,7 +532,7 @@ void FUN_00435950(class cUnk43b4e0* a)
 	float time;
 	int i;
 
-	memset(a, 0, sizeof(*a));
+	memset((void*) a, 0, sizeof(*a));
 	strcpy(a->unk0x00, lines->unk0x110[0]);
 	for (i = 1; i < lines->unk0x108; i++) {
 		if (sscanf(lines->unk0x110[i], "%s %s %f %s", word, word, &time, file) == 4 && 0.0f == time) {
@@ -640,7 +640,7 @@ void FUN_00435ec0(char* path)
 
 	search = PlatformStartSearch(path, "swl");
 	while ((found = PlatformNextFile(search))) {
-		FUN_00435f80(path, (char*) found, i);
+		FUN_00435f80(path, found, i);
 		i++;
 	}
 	PlatformEndSearch(search);

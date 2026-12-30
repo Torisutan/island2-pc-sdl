@@ -20,8 +20,8 @@ public:
 	HRESULT FUN_0085a693();
 	HRESULT FUN_0085a7f1();
 	HRESULT FUN_0085a86f();
-	cUnk8610a2* FUN_0085a8a9(char* a);
-	cUnk860c80* FUN_0085a991(char* a);
+	cUnk8610a2* FUN_0085a8a9(const char* a);
+	cUnk860c80* FUN_0085a991(const char* a);
 	HRESULT FUN_0085aa50();
 	HRESULT FUN_0085aa94();
 	HRESULT FUN_0085aadc();
@@ -29,8 +29,8 @@ public:
 	void FUN_0085abb6();
 	void FUN_0085ac5d();
 	void FUN_0085ad46();
-	void FUN_0085ae50(char* a, int b);
-	cUnk860c80* FUN_0085aefb(char* a, char* b);
+	void FUN_0085ae50(const char* a, int b);
+	cUnk860c80* FUN_0085aefb(const char* a, const char* b);
 	unsigned char FUN_0085b038();
 	HRESULT FUN_0085b07b(cUnk860c80* a);
 	HRESULT FUN_0085b12a(unsigned char a);
@@ -39,7 +39,7 @@ public:
 	HRESULT FUN_0085b2ba(char* a);
 	HRESULT FUN_0085b38b(cUnk860c80* a);
 	HRESULT FUN_0085b43a(cUnk860c80* a);
-	void FUN_0085b470(char* a, HRESULT b);
+	void FUN_0085b470(const char* a, HRESULT b);
 	int FUN_0085b480();
 
 	IDirectMusic* unk0x00;

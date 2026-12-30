@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z01BPK/c_hdrs/GameLoop.h"
@@ -37,6 +38,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z01BPK\\c_src\\GameLoop.c"
@@ -208,7 +210,7 @@ int FUN_007e6e1f(int* a)
 	unsigned char won;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	float dist;
 	struct Vector3 diff;
 	int stage;
@@ -247,6 +249,7 @@ restart:
 		case 2:
 			FUN_004410d2();
 			FUN_0041abfe(&g_unk0x00975e44[0], g_unk0x00975e40);
+			FALLTHROUGH;
 		default:
 			FUN_007e6de7(&camMatrix);
 			switch (stage) {

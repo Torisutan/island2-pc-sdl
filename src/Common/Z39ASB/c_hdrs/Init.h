@@ -70,6 +70,6 @@ void FUN_006e1dd0();
 void FUN_006e1de1();
 void FUN_006e1ea1();
 void FUN_006e1ecb();
-void FUN_006e1f08(char* a);
+void FUN_006e1f08(const char* a);
 
 #endif

@@ -30,7 +30,7 @@ class cUnk436260 {
 public:
 	cUnk436260();
 	~cUnk436260();
-	void FUN_004362d0(char* name, struct Vector3* b, struct Vector3* c);
+	void FUN_004362d0(const char* name, struct Vector3* b, struct Vector3* c);
 	void FUN_00436430();
 	void FUN_004364c0();
 	void FUN_00436bc0(struct sUnk00436bc0* a, struct Matrix4* b);

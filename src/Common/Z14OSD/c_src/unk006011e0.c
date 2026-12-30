@@ -37,6 +37,7 @@
 #include "Common/Z14OSD/c_hdrs/unk006011e0.h"
 #include "Common/Z14OSD/c_hdrs/unk00604410.h"
 #include "Common/Z14OSD/c_hdrs/unk00604d90.h"
+#include "unset.h"
 
 // No assert names this file.
 
@@ -159,7 +160,7 @@ void FUN_0060179f(void* a)
 	int flag;
 
 	flag = 1;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'G' && g_unk0x00975e44[i].unk0x00[1] == 'E' && g_unk0x00975e44[i].unk0x00[2] == 'M') {
 			FUN_0086d47c(&g_unk0x00975e44[i]);
 			FUN_0086d182(&g_unk0x00975e44[i], FUN_00600e30, 0, 0, 29, flag, 0);
@@ -199,7 +200,9 @@ void FUN_00601bb8(struct sUnk00456da0* a)
 	unsigned int i;
 
 	a->unk0x00 = 1;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	// The original does not set it: the seagulls stay at the height they have, and do not look for the ground.
+	a->unk0x04 = UNSET_INT;
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'G' && g_unk0x00975e44[i].unk0x00[1] == 'U' && g_unk0x00975e44[i].unk0x00[2] == 'L') {
 			FUN_0086d47c(&g_unk0x00975e44[i]);
 			FUN_0086d182(&g_unk0x00975e44[i], FUN_00456da0, a, 0, 2, 1, 1);

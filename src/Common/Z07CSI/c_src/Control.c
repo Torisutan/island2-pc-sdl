@@ -5,6 +5,7 @@
 #include "Common/Z07CSI/c_hdrs/Control.h"
 #include "Common/Z07CSI/c_hdrs/unk004d8da0.h"
 #include "Common/Z07CSI/c_hdrs/unk005188b0.h"
+#include "compiler.h"
 #include "DrawHUD.h"
 #include "Manager.h"
 #include "SDAnim.h"
@@ -176,6 +177,7 @@ int FUN_004dfd6e(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	switch (status & 0xfff) {
 	case 0x401:
 		i = 1;
+		FALLTHROUGH;
 	case 1:
 		if (g_unk0x00975e80 & 0x10 && g_unk0x009749b8 != 1 && g_unk0x009749b8 != 2 && g_unk0x009749b8 != 87 && g_unk0x009749b8 != 31 && g_unk0x009749b8 != 56 && FUN_0042332b(a->unk0x08) != 99 && FUN_0042332b(a->unk0x08) != 98 && !g_unk0x05de1e80) {
 			i = 4;
@@ -265,7 +267,7 @@ int FUN_004dfd6e(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		FUN_004232a3(a->unk0x08, k, 0.0f);
 	}
 	if (i)
-		FUN_004114b7(pThis->unk0x00.unk0x00, i | status & 0x1000);
+		FUN_004114b7(pThis->unk0x00.unk0x00, i | (status & 0x1000));
 	return 1;
 }
 

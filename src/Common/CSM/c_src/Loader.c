@@ -37,7 +37,7 @@ struct sUnk00401b8e* FUN_00441140(char* name)
 }
 
 // FUNCTION: ISLAND2 0x00441198
-char* FUN_00441198(struct sUnk0043e267* a)
+const char* FUN_00441198(struct sUnk0043e267* a)
 {
 	if (!a->unk0x14)
 		return "CMRA";
@@ -63,7 +63,7 @@ void FUN_004411cf(int index, char* name, char* messages)
 void FUN_0044120a(int index, char* name)
 {
 	int error = 0;
-	intptr_t hFile;
+	intptr_t hFile = 0;
 	char fullPath[80];
 	char* pDot;
 	char buffer[80];
@@ -85,7 +85,7 @@ void FUN_0044120a(int index, char* name)
 	if (!strnicmp(pDot, ".txt", 4))
 		hFile = FUN_0043e916(name);
 	else if (!strnicmp(pDot, ".cut", 4))
-		hFile = FUN_00423bb7((unsigned char*) name);
+		hFile = FUN_00423bb7((const unsigned char*) name);
 	else {
 		error = 1;
 		goto failed;

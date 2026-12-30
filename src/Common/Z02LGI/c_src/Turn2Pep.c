@@ -36,7 +36,7 @@ int FUN_004ca120(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float tilt;
 	float pitch;
 	float height;
-	int wanted;
+	int wanted = UNSET_INT;
 
 	ok = 0;
 	nIndex = 0;
@@ -68,7 +68,7 @@ int FUN_004ca120(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	if (!ok) {
 		pitch = a->unk0x50;
 		COPY_POSITION(dir, a);
-		if ((!(d & 0x400) && d & 0x100 || pThis->unk0x2a && d & 0x200) && pThis->unk0x28) {
+		if (((!(d & 0x400) && d & 0x100) || (pThis->unk0x2a && d & 0x200)) && pThis->unk0x28) {
 			FUN_00447612(c->unk0x10, pThis->unk0x24);
 			nIndex = 1;
 		}

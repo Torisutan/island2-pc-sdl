@@ -8,6 +8,7 @@
 #include "Common/Z01BPK/c_hdrs/skate.h"
 #include "Common/Z02LGI/c_hdrs/SupaStat.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "compiler.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
 #include "maths.h"
@@ -72,7 +73,7 @@ void FUN_004d44c0()
 }
 
 // FUNCTION: ISLAND2 0x004d4541
-void FUN_004d4541(struct sUnk00401b8e* a, struct sUnk004d5453* b)
+DIVIDES_BY_ZERO void FUN_004d4541(struct sUnk00401b8e* a, struct sUnk004d5453* b)
 {
 	float distance;
 	float s;
@@ -579,6 +580,7 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_004d5223(&g_unk0x009ccb18, a, &g_unk0x008ba438, 0.01f);
 			break;
 		}
+		FALLTHROUGH;
 	case 11:
 		FUN_004114b7(94, 128);
 		FUN_004478a9(0, pThis->unk0x48, &loc);
@@ -729,6 +731,7 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		else
 			return 0;
+		FALLTHROUGH;
 	case 2:
 	case 3:
 		if (pThis->unk0x3b) {

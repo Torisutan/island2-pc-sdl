@@ -80,7 +80,7 @@ void FUN_0040465d()
 }
 
 // FUNCTION: ISLAND2 0x00404855
-void FUN_00404855(int stop, char* message, char* file, int line)
+void FUN_00404855(int stop, const char* message, const char* file, int line)
 {
 	DWORD err;
 	char string[1024];
@@ -90,7 +90,7 @@ void FUN_00404855(int stop, char* message, char* file, int line)
 	err = GetLastError();
 	FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM, NULL, err, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
 		(LPTSTR) &lpMsgBuf, 0, NULL);
-	sprintf(string, "Error(0x%x) %s\n%s", err, lpMsgBuf, message);
+	sprintf(string, "Error(0x%x) %s\n%s", (unsigned int) err, (char*) lpMsgBuf, message);
 	sprintf(title, "File: %s(%d):", file, line);
 	MessageBox(NULL, string, title, MB_OK | MB_ICONINFORMATION);
 	LocalFree(lpMsgBuf);

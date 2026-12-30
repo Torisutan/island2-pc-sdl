@@ -34,6 +34,7 @@
 #include "Common/z36CNT/c_hdrs/Init.h"
 #include "Common/z36CNT/c_hdrs/Walk.h"
 #include "Common/z36CNT/c_hdrs/unk006cf530.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z36CNT\\c_src\\GameLoop.c"
 
@@ -93,7 +94,7 @@ int FUN_006cee17(int* a)
 	int nextLevel;
 	unsigned char won = 0;
 	intptr_t handle = FUN_0041c50d("_data\\z36CNT.bob");
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int exitCode;
 	struct Matrix4 camMatrix;
 

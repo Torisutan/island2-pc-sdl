@@ -41,7 +41,7 @@ void FUN_00440ff1()
 }
 
 // FUNCTION: ISLAND2 0x00441036
-void FUN_00441036(char* a, char* b)
+void FUN_00441036(const char* a, const char* b)
 {
 	strcpy(g_unk0x05d3f51c, a);
 	strcpy(g_unk0x05d3f530, b);
@@ -49,7 +49,7 @@ void FUN_00441036(char* a, char* b)
 }
 
 // FUNCTION: ISLAND2 0x00441067
-void FUN_00441067(int index, char* name, char* messages)
+void FUN_00441067(int index, const char* name, const char* messages)
 {
 	if (!g_unk0x05d3fd48)
 		return;

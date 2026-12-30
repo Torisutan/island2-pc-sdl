@@ -7,9 +7,9 @@
 | 3. Tests: fixed random numbers, scripted input, a hash of the game's state per frame, pictures; compared with the original | works with three scripts, for the island, the menus and the mouse ([TESTING.md](TESTING.md)), also in the retail program: the variables of the game are the same in all frames, and all objects in 1608 of 1802 frames on the island; the rest is one last digit and a -0. The pictures are the same but for a few hundred of 1.3 million pixels, nearly all by one step of brightness |
 | 4. Platform layer with SDL3: window, events, time, files, settings, input | done; DirectX 7 draws into the window of SDL. Names of files are found whatever their case, also on Linux (`tools/filetest.sh`). A game saved in the port loads in the retail program and the other way round. Files that Miles, DirectMusic and DirectShow open themselves wait for step 7. Not tried: a joystick, switching to another program, and the movement of a real mouse (Wine passes none on from the virtual screen, neither to SDL nor to DirectInput) |
 | 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | done: the three tests give the same states as on Windows, and so do all 30 zones for 900 frames. A save made on either system goes on in the same way on both. The address and undefined sanitizers report nothing in any of these runs |
-| 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux, see below. The Windows program still draws with DirectX 7, which the pictures are compared with |
-| 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | all three work on Linux, see below. The Windows program still uses Miles, DirectShow and DirectMusic |
-| 8. First playable release for Linux and Windows | |
+| 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux and 64-bit Windows, see below. The 32-bit Windows program still draws with DirectX 7, which the pictures are compared with |
+| 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | all three work on Linux and 64-bit Windows, see below. The 32-bit Windows program still uses Miles, DirectShow and DirectMusic |
+| 8. First playable release for Linux and Windows | the 64-bit Windows program is there, with the same parts as on Linux, but has only run in Wine. Clang and GCC compile everything with strict warnings as errors, and the strict sanitizers find nothing in the tests. The scripts for the packages are there. Next: Visual C++ and the packages in the CI, and a try on real Windows |
 | 9. Widescreen, more than 30 frames per second, other systems | |
 
 ## Renderer (step 6)
@@ -24,7 +24,7 @@ As in [racers2-pc-sdl](https://github.com/Torisutan/racers2-pc-sdl): no SDL_GPU,
 - [x] OpenGL 3.3, ES 3.0 and Vulkan 1.1 on Linux: the states of the game stay the same, and the pictures are those of DirectX ([TESTING.md](TESTING.md))
 - [ ] Full screen, other sizes from the menu, and the photo of the game, tried on a real screen
 - [ ] Vulkan in a window on a real graphics card; so far with one only without a window, and in a window with a processor that draws
-- [ ] OpenGL for the Windows program, beside DirectX
+- [x] OpenGL and Vulkan for Windows, in a 64-bit program of its own; the 32-bit one stays with DirectX for comparisons
 - The game draws only with one texture at a time and calculates its lights itself, so a renderer needs neither more stages nor lights.
 
 ## Sound (step 7)
@@ -38,7 +38,7 @@ As in [racers2-pc-sdl](https://github.com/Torisutan/racers2-pc-sdl): no SDL_GPU,
 - [x] Music: `src/ms/Sound/c_src/DirectMusic.cpp` runs unchanged with the objects of `src/platform/sound/DirectMusic.cpp`. `Performer.cpp` makes notes of the
   segments and styles, `Synth.cpp` plays them with the DLS files. Both know only what the files of the game have ([TESTING.md](TESTING.md))
 - [x] The background sounds that play as MIDI: `Sequence.cpp`, with the same synthesizer
-- [ ] The same for the Windows program, beside Miles, DirectShow and DirectMusic
+- [x] The same in the 64-bit Windows program
 
 ## Known obstacles
 

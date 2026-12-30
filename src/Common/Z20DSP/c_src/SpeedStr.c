@@ -220,7 +220,7 @@ void FUN_006723f8(struct Vector3* a, struct sUnk006725c7* b, float c, struct Vec
 // FUNCTION: ISLAND2 0x006724e8
 void FUN_006724e8(int a)
 {
-	char* names[5] = {"ADSGDS10", "ADSGDS07", "ADSGDS11", "ADSGDS09", "ADSGDS06"};
+	const char* names[5] = {"ADSGDS10", "ADSGDS07", "ADSGDS11", "ADSGDS09", "ADSGDS06"};
 
 	if (g_unk0x05d4e064 == 0) {
 		if (a == -1)
@@ -249,7 +249,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 point[3];
 	float hitHeight;
 	float newSpeed;
-	struct Vector3 trackAxis;
+	struct Vector3 trackAxis = UNSET_VECTOR;
 	float curveTime;
 	float realTime;
 	struct Vector3 below;
@@ -268,7 +268,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int message;
 	struct Vector3 newPosition;
 	int i;
-	struct sUnk006a33a2 playback;
+	struct sUnk006a33a2 playback = {UNSET_INT, UNSET_INT, UNSET_INT};
 	int slip;
 	float floorY;
 	int state;
@@ -811,7 +811,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pOther = FUN_00428210(a, pStart, &path, &wallNorm, &contact, 3, 1.6f, 0.8f);
 			}
 			if (pOther)
-				printf(g_unk0x05d4e068);
+				printf("%s", g_unk0x05d4e068);
 		}
 	}
 	if (pOther && strncmp(pOther->unk0x00, "LAND", 4) != 0) {

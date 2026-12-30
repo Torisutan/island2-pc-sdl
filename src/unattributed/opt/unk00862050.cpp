@@ -19,8 +19,9 @@
 #include "unk0040f790.h"
 #include "unk0042b6c0.h"
 #include "unk00862050.h"
+#include "unset.h"
 
-struct Matrix4 g_unk0x00970118 = {1.0f, 0, 0, 0, 0, 1.0f, 0, 0, 0, 0, 1.0f, 0, 0, 0, 0, 1.0f};
+struct Matrix4 g_unk0x00970118 = {{{{1.0f, 0, 0, 0}, {0, 1.0f, 0, 0}, {0, 0, 1.0f, 0}, {0, 0, 0, 1.0f}}}};
 int g_unk0x00970158 = 1;
 float g_unk0x0097015c = 0.6f;
 float g_unk0x00970160 = 0.6f;
@@ -59,7 +60,7 @@ cUnk88d95c::~cUnk88d95c()
 // FUNCTION: ISLAND2 0x008620c0
 void cUnk8620c0::FUN_008620c0(int a, float b, float c)
 {
-	int u, v, u2, v2, size;
+	int u = UNSET_INT, v = UNSET_INT, u2 = UNSET_INT, v2 = UNSET_INT, size = UNSET_INT;
 	int i;
 	char* vertices;
 	char* vertex;
@@ -96,7 +97,7 @@ void cUnk8620c0::FUN_008620c0(int a, float b, float c)
 // FUNCTION: ISLAND2 0x008621d0
 void cUnk8620c0::FUN_008621d0(int a, float b, float c)
 {
-	int u, v, u2, v2, size;
+	int u = UNSET_INT, v = UNSET_INT, u2 = UNSET_INT, v2 = UNSET_INT, size = UNSET_INT;
 	int i;
 	char* vertices;
 	char* vertex;
@@ -410,7 +411,7 @@ void FUN_00862c60(float a)
 	struct Vector3 pos;
 	struct Vector3 light;
 	struct Vector3 way;
-	int old;
+	int old = UNSET_INT;
 	float range;
 	int cut[NUM_CORNERS];
 	struct sUnk00970178 floor;
@@ -548,7 +549,7 @@ void FUN_00863150(int a, int b, int c)
 // FUNCTION: ISLAND2 0x008631b0
 void FUN_008631b0(float a, float b)
 {
-	int old;
+	int old = UNSET_INT;
 	struct Vector3 pos;
 	float depth;
 	struct Vector3 screen;
@@ -665,7 +666,7 @@ int FUN_008635e0(int a, struct sUnk00970178* b, int* c, struct sUnk00863530* d, 
 {
 	struct sUnk00863530** from = &d;
 	struct sUnk00863530** to = &e;
-	int count;
+	int count = UNSET_INT;
 	int i;
 	int j;
 	int last;

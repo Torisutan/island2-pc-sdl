@@ -34,6 +34,7 @@
 #include "Common/CSM/c_hdrs/Manager.h"
 #include "Common/CSM/c_hdrs/unk00440fe0.h"
 #include "Common/HUD/c_hdrs/DrawHUD.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGMFIG.c"
 
@@ -84,7 +85,7 @@ int g_unk0x05de20ec;
 float g_unk0x05de20f0;
 
 // FUNCTION: ISLAND2 0x0087b720
-void FUN_0087b720(char* a)
+void FUN_0087b720(const char* a)
 {
 	g_unk0x05de2080 = FUN_00421226(a);
 }
@@ -258,7 +259,7 @@ void FUN_0087bc66(struct sUnk00401b8e* a, struct sUnk0087d84e* b, int c)
 
 	info = a->unk0x5c;
 	if (info->unk0x0c & 64) {
-		for (i = 0; i < g_unk0x00975e40; i++) {
+		for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 			if (!(g_unk0x00975e44[i].unk0x60 & 64)) {
 				other = g_unk0x00975e44[i].unk0x5c;
 				if (other && other->unk0x0c & 64 && other != info) {
@@ -462,7 +463,7 @@ int FUN_0087c534(struct Matrix4** a, struct sUnk00401b8e* b)
 {
 	int gameFlags;
 	struct sUnk0044406e* target;
-	int found;
+	int found = UNSET_INT;
 	struct sUnk0044406e* pAi;
 	struct Vector3 loc;
 	unsigned int i;
@@ -561,7 +562,7 @@ int FUN_0087c534(struct Matrix4** a, struct sUnk00401b8e* b)
 			found = 0;
 	}
 	else {
-		for (i = 0; i < g_unk0x00975e40; i++) {
+		for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 			if (!(g_unk0x00975e44[i].unk0x60 & 2))
 				continue;
 			if (!g_unk0x00975e44[i].unk0x5c)

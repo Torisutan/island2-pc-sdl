@@ -268,7 +268,7 @@ char* FUN_0041bfee(int size, int heap)
 }
 
 // FUNCTION: ISLAND2 0x0041c028
-void* FUN_0041c028(int size, int heap, char* file, int line)
+void* FUN_0041c028(int size, int heap, const char* file, int line)
 {
 	void* p = FUN_0041bfee(size, heap);
 
@@ -296,7 +296,7 @@ void* FUN_0041c061(void* p, int size, int heap)
 }
 
 // FUNCTION: ISLAND2 0x0041c0b0
-void* FUN_0041c0b0(void* p, int size, int heap, char* file, int line)
+void* FUN_0041c0b0(void* p, int size, int heap, const char* file, int line)
 {
 	char* mem;
 
@@ -470,14 +470,14 @@ void* operator new[](size_t size)
 }
 
 // FUNCTION: ISLAND2 0x0041c478
-void* operator new(size_t size, char* file, int line)
+void* operator new(size_t size, const char* file, int line)
 {
 	void* p = FUN_0041bfee(size, 1);
 	return p;
 }
 
 // FUNCTION: ISLAND2 0x0041c494
-void* operator new[](size_t size, char* file, int line)
+void* operator new[](size_t size, const char* file, int line)
 {
 	void* p = FUN_0041bfee(size, 1);
 	return p;
@@ -496,13 +496,13 @@ void operator delete[](void* p)
 }
 
 // FUNCTION: ISLAND2 0x0041c4d2
-void operator delete(void* p, char* file, int line)
+void operator delete(void* p, const char* file, int line)
 {
 	FUN_0041c050(p);
 }
 
 // FUNCTION: ISLAND2 0x0041c4e3
-void operator delete[](void* p, char* file, int line)
+void operator delete[](void* p, const char* file, int line)
 {
 	FUN_0041c050(p);
 }

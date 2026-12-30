@@ -25,6 +25,7 @@
 #include "Common/z40APO/c_hdrs/Rockmon.h"
 #include "Common/z40APO/c_hdrs/unk006fb810.h"
 #include "Common/z40APO/c_hdrs/unk006fba60.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z40APO\\c_src\\Parogel.c"
 
@@ -90,14 +91,14 @@ int FUN_006fdce7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 jumpVec;
 	struct sUnk00424c9c* pCam;
 	int animPos;
-	float distLarge;
+	float distLarge = UNSET_FLOAT;
 	float airSpeed;
 	struct Vector3 rocketPos;
-	float midRingDist;
+	float midRingDist = UNSET_FLOAT;
 	int i;
 	char touched;
 	char curAnim;
-	float lastDist;
+	float lastDist = UNSET_FLOAT;
 	char wasTarget;
 	char* hitText;
 	struct Vector3 facing;

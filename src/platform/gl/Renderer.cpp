@@ -249,10 +249,10 @@ static void SetColor(GLint uniform, unsigned int color)
 {
 	float parts[4];
 
-	parts[0] = (color >> 16 & 0xff) / 255.0f;
-	parts[1] = (color >> 8 & 0xff) / 255.0f;
-	parts[2] = (color & 0xff) / 255.0f;
-	parts[3] = (color >> 24) / 255.0f;
+	parts[0] = (float) (color >> 16 & 0xff) / 255.0f;
+	parts[1] = (float) (color >> 8 & 0xff) / 255.0f;
+	parts[2] = (float) (color & 0xff) / 255.0f;
+	parts[3] = (float) (color >> 24) / 255.0f;
 	gl.glUniform4fv(uniform, 1, parts);
 }
 
@@ -262,10 +262,10 @@ static void Clear(struct RendererImage* target, int clearColor, unsigned int col
 
 	knownState = 0;
 	gl.glBindFramebuffer(GL_FRAMEBUFFER, target->framebuffer);
-	parts[0] = (color >> 16 & 0xff) / 255.0f;
-	parts[1] = (color >> 8 & 0xff) / 255.0f;
-	parts[2] = (color & 0xff) / 255.0f;
-	parts[3] = (color >> 24) / 255.0f;
+	parts[0] = (float) (color >> 16 & 0xff) / 255.0f;
+	parts[1] = (float) (color >> 8 & 0xff) / 255.0f;
+	parts[2] = (float) (color & 0xff) / 255.0f;
+	parts[3] = (float) (color >> 24) / 255.0f;
 	if (clearColor)
 		gl.glClearBufferfv(GL_COLOR, 0, parts);
 	if (clearDepth) {
@@ -319,7 +319,7 @@ static void Apply(struct RendererImage* target, const struct RendererState* stat
 	gl.glUniform1f(uniforms.fogStart, state->fogStart);
 	gl.glUniform1f(uniforms.fogEnd, state->fogEnd);
 	gl.glUniform1i(uniforms.alphaFunction, state->alphaTest ? state->alphaFunction : 8);
-	gl.glUniform1f(uniforms.alphaReference, state->alphaReference / 255.0f);
+	gl.glUniform1f(uniforms.alphaReference, (float) state->alphaReference / 255.0f);
 	gl.glBindTexture(GL_TEXTURE_2D, state->texture ? state->texture->texture : 0);
 	gl.glBindSampler(0, samplers[state->linearMin][state->linearMag][state->wrapU][state->wrapV]);
 	Switch(GL_BLEND, state->blend);
@@ -327,9 +327,9 @@ static void Apply(struct RendererImage* target, const struct RendererState* stat
 	Switch(GL_DEPTH_TEST, state->depthTest);
 	gl.glDepthMask(state->depthWrite != 0);
 	// Both count the comparisons in the same order, OpenGL from GL_NEVER, Direct3D from 1.
-	gl.glDepthFunc(GL_NEVER + state->depthFunction - 1);
+	gl.glDepthFunc((GLenum) (GL_NEVER + state->depthFunction - 1));
 	if (gl.glDepthRange)
-		gl.glDepthRange(state->minZ, state->maxZ);
+		gl.glDepthRange((GLdouble) state->minZ, (GLdouble) state->maxZ);
 	else
 		gl.glDepthRangef(state->minZ, state->maxZ);
 	// 1 none, 2 clockwise, 3 counterclockwise. The picture is upside down, which turns that round.
@@ -356,7 +356,7 @@ static int Send(struct Stream* stream, const void* data, int size)
 	memory = gl.glMapBufferRange(stream->kind, place, size, GL_MAP_WRITE_BIT | GL_MAP_INVALIDATE_RANGE_BIT | GL_MAP_UNSYNCHRONIZED_BIT);
 	if (!memory)
 		Fail("no memory for vertices");
-	memcpy(memory, data, size);
+	memcpy(memory, data, (size_t) size);
 	gl.glUnmapBuffer(stream->kind);
 	stream->used = (place + size + 3) & ~3;
 	return place;
@@ -365,11 +365,11 @@ static int Send(struct Stream* stream, const void* data, int size)
 static void SetPart(int part, int numbers, GLenum type, int size, int place, float otherwise)
 {
 	if (place < 0) {
-		gl.glDisableVertexAttribArray(part);
-		gl.glVertexAttrib4f(part, otherwise, otherwise, otherwise, otherwise);
+		gl.glDisableVertexAttribArray((GLuint) part);
+		gl.glVertexAttrib4f((GLuint) part, otherwise, otherwise, otherwise, otherwise);
 	} else {
-		gl.glEnableVertexAttribArray(part);
-		gl.glVertexAttribPointer(part, numbers, type, type == GL_UNSIGNED_BYTE, size, (const void*) (size_t) place);
+		gl.glEnableVertexAttribArray((GLuint) part);
+		gl.glVertexAttribPointer((GLuint) part, numbers, type, type == GL_UNSIGNED_BYTE, size, (const void*) (size_t) place);
 	}
 }
 
@@ -391,7 +391,7 @@ static void Draw(struct RendererImage* target, const struct RendererState* state
 	SetPart(COORDS, 2, GL_FLOAT, vertices->size, PLACE(vertices->coords), 0.0f);
 #undef PLACE
 	if (indices) {
-		int first = Send(&indexStream, indices, numIndices * sizeof(*indices));
+		int first = Send(&indexStream, indices, (int) ((size_t) numIndices * sizeof(*indices)));
 
 		gl.glDrawElements(kinds[kind], numIndices, GL_UNSIGNED_SHORT, (const void*) (size_t) first);
 	}

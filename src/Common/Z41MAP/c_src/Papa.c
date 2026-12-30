@@ -107,7 +107,7 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			nextAngle += 2 * PI;
 		else if (nextAngle > PI)
 			nextAngle -= 2 * PI;
-		if ((nextAngle < 0.0f && pThis->unk0x34 >= 0.0f || nextAngle >= 0.0f && pThis->unk0x34 < 0.0f) && !((int) FUN_004209ae(FUN_0041df61()) & 1)) {
+		if (((nextAngle < 0.0f && pThis->unk0x34 >= 0.0f) || (nextAngle >= 0.0f && pThis->unk0x34 < 0.0f)) && !((int) FUN_004209ae(FUN_0041df61()) & 1)) {
 			pThis->unk0x18 = 3;
 			pThis->unk0x78 = 1;
 		}
@@ -128,7 +128,7 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				nextAngle += 2 * PI;
 			else if (nextAngle > PI)
 				nextAngle -= 2 * PI;
-			if (nextAngle < 0.0f && pThis->unk0x34 >= 0.0f || nextAngle >= 0.0f && pThis->unk0x34 < 0.0f) {
+			if ((nextAngle < 0.0f && pThis->unk0x34 >= 0.0f) || (nextAngle >= 0.0f && pThis->unk0x34 < 0.0f)) {
 				pThis->unk0x18 = 2;
 				pThis->unk0x78 = 0;
 				break;

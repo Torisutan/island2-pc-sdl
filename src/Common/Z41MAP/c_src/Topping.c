@@ -26,7 +26,7 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\Topping.c"
 
 struct sUnk0041af55 g_unk0x0090a0c0 = {FUN_00710d76, FUN_00711511, FUN_007116f4, FUN_0071152b, FUN_007115de, FUN_007115b9};
-struct Matrix4 g_unk0x0090a0d8 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.094f, -0.429f, 0.135f, 1.0f};
+struct Matrix4 g_unk0x0090a0d8 = {{{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.094f, -0.429f, 0.135f, 1.0f}}}};
 struct sUnk00710d76* g_unk0x05d50330;
 int g_unk0x05d50334;
 

@@ -43,7 +43,7 @@ static unsigned int ReadStructures(intptr_t file, void* to, int count, int size,
 }
 
 // FUNCTION: ISLAND2 0x00884370
-void FUN_00884370(int a, char* b)
+void FUN_00884370(int a, const char* b)
 {
 	char name[256];
 	int header[4];
@@ -58,7 +58,7 @@ void FUN_00884370(int a, char* b)
 		strcat(name, "_X.wpt");
 	else
 		strcat(name, "_C.wpt");
-	file = FUN_00423bb7((unsigned char*) name);
+	file = FUN_00423bb7((const unsigned char*) name);
 	if (!file)
 		return;
 	FUN_00423da0(file, header, 8);
@@ -76,14 +76,14 @@ void FUN_00884370(int a, char* b)
 	g_unk0x05d42178[a].unk0x1efc = (struct sUnk05d44074*) FUN_0041c028(g_unk0x05d42178[a].unk0x04 * sizeof(struct sUnk05d44074), 1, FILE_NAME, 70);
 	g_unk0x05d42178[a].unk0x1ef8 = (struct sUnk05d44070*) FUN_0041c028(g_unk0x05d42178[a].unk0x00 * sizeof(struct sUnk05d44070), 1, FILE_NAME, 71);
 	count = ReadStructures(file, g_unk0x05d42178[a].unk0x1ef8, g_unk0x05d42178[a].unk0x00, sizeof(struct sUnk05d44070), WAYPOINT_SIZE, waypointParts, PART_COUNT(waypointParts));
-	if (count < g_unk0x05d42178[a].unk0x00 * WAYPOINT_SIZE) {
+	if (count < (unsigned int) (g_unk0x05d42178[a].unk0x00 * WAYPOINT_SIZE)) {
 		g_unk0x05d42178[a].unk0x00 = 0;
 		g_unk0x05d42178[a].unk0x04 = 0;
 		FUN_00423e2e(file);
 		return;
 	}
 	count = ReadStructures(file, g_unk0x05d42178[a].unk0x1efc, g_unk0x05d42178[a].unk0x04, sizeof(struct sUnk05d44074), AREA_SIZE, areaParts, PART_COUNT(areaParts));
-	if (count != g_unk0x05d42178[a].unk0x04 * AREA_SIZE) {
+	if (count != (unsigned int) (g_unk0x05d42178[a].unk0x04 * AREA_SIZE)) {
 		g_unk0x05d42178[a].unk0x00 = 0;
 		g_unk0x05d42178[a].unk0x04 = 0;
 		FUN_00423e2e(file);
@@ -128,7 +128,7 @@ void FUN_00884370(int a, char* b)
 		return;
 	}
 	count = FUN_00423da0(file, g_unk0x05d42178[a].unk0x1f00, header[0]);
-	if (count < header[0]) {
+	if (count < (unsigned int) header[0]) {
 		g_unk0x05d42178[a].unk0x00 = 0;
 		g_unk0x05d42178[a].unk0x04 = 0;
 		FUN_00423e2e(file);

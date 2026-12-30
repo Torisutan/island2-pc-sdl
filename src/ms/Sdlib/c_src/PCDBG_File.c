@@ -91,7 +91,7 @@ static const struct FilePart entryParts[] = {
 };
 
 // FUNCTION: ISLAND2 0x0041c50d
-intptr_t FUN_0041c50d(char* a)
+intptr_t FUN_0041c50d(const char* a)
 {
 	struct sUnk0041c50d* arc = (struct sUnk0041c50d*) FUN_0041c028(sizeof(struct sUnk0041c50d), g_unk0x0089dfdc, FILE_NAME, 84);
 	FILE* f;
@@ -268,11 +268,11 @@ struct sUnk0041caf4* FUN_0041cb33(struct sUnk0041c50d* arc, struct sUnk0041ca44*
 
 // The program names the folder of its texts "English". In editions for other languages that folder is "Data", and so it is in their programs.
 // Writes the other name and returns 1 if there is one.
-static int OtherLanguage(char* out, char* name)
+static int OtherLanguage(char* out, const char* name)
 {
 	static const char english[] = "english";
 	const int length = sizeof(english) - 1;
-	char* p;
+	const char* p;
 
 	for (p = name; *p; p++) {
 		if ((*p == '/' || *p == '\\') && !strnicmp(p + 1, english, length) && (p[1 + length] == '/' || p[1 + length] == '\\')) {
@@ -306,7 +306,7 @@ int IsEnglishEdition()
 }
 
 // FUNCTION: ISLAND2 0x0041cbef
-FILE* FUN_0041cbef(char* name, char* mode)
+FILE* FUN_0041cbef(const char* name, const char* mode)
 {
 	int pos = 0;
 	struct sUnk0041c8f5* cur;
@@ -427,8 +427,7 @@ intptr_t FUN_0041d19a(intptr_t a, char* name)
 	if (!a)
 		return 0;
 	for (i = p->unk0x24; i < p->unk0x00->unk0x04; i++) {
-		if (!p->unk0x04 ||
-			!stricmp(p->unk0x00->entries[i].unk0x0c + strlen(p->unk0x00->entries[i].unk0x0c) - strlen(p->unk0x04), p->unk0x04)) {
+		if (!stricmp(p->unk0x00->entries[i].unk0x0c + strlen(p->unk0x00->entries[i].unk0x0c) - strlen(p->unk0x04), p->unk0x04)) {
 			p->unk0x24 = i + 1;
 			strcpy(name, p->unk0x00->entries[i].unk0x0c);
 			return a;
@@ -439,7 +438,7 @@ intptr_t FUN_0041d19a(intptr_t a, char* name)
 }
 
 // FUNCTION: ISLAND2 0x0041d281
-intptr_t FUN_0041d281(char* name, char* extension, char* c)
+intptr_t FUN_0041d281(char* name, const char* extension, char* c)
 {
 	int pos = 0;
 	char fullpath[256];
@@ -535,9 +534,9 @@ size_t FUN_0041d640(void* b, size_t size, size_t count, FILE* fp)
 	if (g_unk0x009ccc24 != h)
 		g_unk0x009ccc24 = h;
 	left = h->unk0x08->unk0x08 + h->unk0x08->unk0x04 - h->unk0x04;
-	if (size > left)
+	if (size > (size_t) left)
 		return 0;
-	while (size * count > left)
+	while (size * count > (size_t) left)
 		count--;
 	fseek(h->unk0x0c->unk0x10, h->unk0x04, SEEK_SET);
 	nRead = fread(b, size, count, h->unk0x0c->unk0x10);
@@ -648,7 +647,7 @@ int FUN_0041da95(FILE* fp)
 }
 
 // FUNCTION: ISLAND2 0x0041db33
-FILE* FUN_0041db33(char* name, char* mode, char* file, int line)
+FILE* FUN_0041db33(const char* name, const char* mode, const char* file, int line)
 {
 	FILE* fp;
 	char string[128];
@@ -671,7 +670,7 @@ FILE* FUN_0041db33(char* name, char* mode, char* file, int line)
 
 // Evidence: the extra jmp of an empty branch, for a file that is closed already.
 // FUNCTION: ISLAND2 0x0041dbd9
-void FUN_0041dbd9(FILE* fp, char* file, int line)
+void FUN_0041dbd9(FILE* fp, const char* file, int line)
 {
 	int found = 0;
 	struct sUnk0041db33* p;

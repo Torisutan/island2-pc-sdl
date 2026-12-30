@@ -11,12 +11,13 @@
 #include "assembly.h"
 #include "unk0040f790.h"
 #include "unk00865370.h"
+#include "unset.h"
 
 // Changes the vertices of the mesh in the way that a says.
 // FUNCTION: ISLAND2 0x00865370
 void cUnk8620c0::FUN_00865370(int a, float* b, float* c)
 {
-	int x, y, z, color, u, v, size;
+	int x = UNSET_INT, y = UNSET_INT, z = UNSET_INT, color = UNSET_INT, u = UNSET_INT, v = UNSET_INT, size = UNSET_INT;
 	char* vertices;
 	char* vertex;
 	float value;
@@ -166,7 +167,7 @@ void cUnk8620c0::FUN_00865370(int a, float* b, float* c)
 				READ_NUMBER(value, vertex, x)
 				break;
 			}
-			alpha = (int) ((1.0f - (value - low) / range) * c[0] * 255.0f) << 24;
+			alpha = (int) ((unsigned int) (int) ((1.0f - (value - low) / range) * c[0] * 255.0f) << 24);
 			READ_NUMBER(number, vertex, color)
 			number = (number & 0xffffff) | alpha;
 			WRITE_NUMBER(vertex, color, number)
@@ -206,28 +207,28 @@ void cUnk8620c0::FUN_00865370(int a, float* b, float* c)
 		break;
 	case 5698: {
 		struct sUnk008620c0* part = &unk0x28[(int) b[0]];
-		char* vertex;
-		float value;
+		char* to;
+		float moved;
 
 		for (j = 0; j < unk0x24; j++) {
 			for (i = part->unk0x08; i < part->unk0x08 + part->unk0x0c; i++) {
-				vertex = vertices + i * size;
-				READ_NUMBER(value, vertex, v)
-				value += c[0];
-				WRITE_NUMBER(vertex, v, value)
+				to = vertices + i * size;
+				READ_NUMBER(moved, to, v)
+				moved += c[0];
+				WRITE_NUMBER(to, v, moved)
 			}
 		}
 		break;
 	}
 	case 101: {
-		float value, value2;
+		float across, down;
 
 		count = unk0x0c->unk0x00;
 		for (i = 0; i < count; i++) {
-			value = ((struct sUnk00970060*) unk0x20)[i].unk0x00;
-			value2 = ((struct sUnk00970060*) unk0x20)[i].unk0x04;
-			WRITE_NUMBER(vertex, u, value)
-			WRITE_NUMBER(vertex, v, value2)
+			across = ((struct sUnk00970060*) unk0x20)[i].unk0x00;
+			down = ((struct sUnk00970060*) unk0x20)[i].unk0x04;
+			WRITE_NUMBER(vertex, u, across)
+			WRITE_NUMBER(vertex, v, down)
 			vertex += size;
 		}
 		break;

@@ -80,6 +80,6 @@ int FUN_00425b30(struct sUnk00425a90* a, int b);
 void FUN_00425b50(struct sUnk00425a90* a, int b, int c);
 void FUN_00425b70(struct sUnk00425a90* a, int b);
 void FUN_00425c50(struct sUnk00425c70* a);
-struct sUnk00425c70* FUN_00425c70(char* name);
+struct sUnk00425c70* FUN_00425c70(const char* name);
 
 #endif

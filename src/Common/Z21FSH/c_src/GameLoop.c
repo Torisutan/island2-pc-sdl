@@ -36,6 +36,7 @@
 #include "unk008765e0.h"
 #include "unk00881af0.h"
 #include "unk008825b0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z21FSH\\c_src\\GameLoop.c"
 
@@ -83,7 +84,7 @@ int FUN_00809041(int* a)
 	int soundId;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int i;
 	int loop;
 	int count;

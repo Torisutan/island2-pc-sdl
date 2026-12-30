@@ -40,10 +40,10 @@
 
 float g_unk0x00949c80 = 0.01f;
 struct Matrix4 g_unk0x00949c88 = {
-	1.0f, 0.0f, 0.0f, 0.0f,
-	0.0f, 1.0f, 0.0f, 0.0f,
-	0.0f, 0.0f, 1.0f, 0.0f,
-	0.0f, 0.0f, 0.0f, 1.0f
+	{{{1.0f, 0.0f, 0.0f, 0.0f},
+	{0.0f, 1.0f, 0.0f, 0.0f},
+	{0.0f, 0.0f, 1.0f, 0.0f},
+	{0.0f, 0.0f, 0.0f, 1.0f}}}
 };
 struct sUnk0041af55 g_unk0x00949cc8 = {FUN_0080c95b, FUN_0080e8d3, FUN_0080eb82, FUN_0080e8ed, FUN_0080e94e, FUN_0080e929};
 struct Vector3 g_unk0x05d515f0;
@@ -113,16 +113,16 @@ void FUN_0080c0bc(struct sUnk0080e98a* a)
 void FUN_0080c18b(struct sUnk0080e98a* a, struct sUnk00401b8e* b)
 {
 	struct Matrix4 top = {
-		0.5f, 0.0f, 0.0f, 0.0f,
-		0.0f, 0.5f, 0.0f, 0.0f,
-		0.0f, 0.0f, 0.5f, 0.0f,
-		0.0f, 0.0f, 0.0f, 1.0f
+		{{{0.5f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.5f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.5f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 1.0f}}}
 	};
 	struct Matrix4 relMat = {
-		0.5f, 0.0f, 0.0f, 0.0f,
-		0.0f, 0.5f, 0.0f, 0.0f,
-		0.0f, 0.0f, 0.5f, 0.0f,
-		0.0f, 0.0f, 0.0f, 1.0f
+		{{{0.5f, 0.0f, 0.0f, 0.0f},
+		{0.0f, 0.5f, 0.0f, 0.0f},
+		{0.0f, 0.0f, 0.5f, 0.0f},
+		{0.0f, 0.0f, 0.0f, 1.0f}}}
 	};
 	struct Vector3 pos;
 	struct Vector3 start;
@@ -733,7 +733,7 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00421cc4(g_unk0x05d50fd8, g_unk0x05d50ef0, "ADSGFI04", 1, 0, 320, 200, 30);
 		}
 		if (g_unk0x00975e80) {
-			if (FUN_00411495(56) < pThis->unk0xa0) {
+			if ((unsigned int) FUN_00411495(56) < pThis->unk0xa0) {
 				FUN_004114b7(56, pThis->unk0xa0);
 				if (pThis->unk0xa0 >= 7000)
 					FUN_004114b7(136, 3);

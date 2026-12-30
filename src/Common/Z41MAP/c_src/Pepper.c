@@ -5,6 +5,7 @@
 #include "Common/Z41MAP/c_hdrs/Pepper.h"
 #include "Common/Z41MAP/c_hdrs/Topping.h"
 #include "Common/Z41MAP/c_hdrs/unk0070ed00.h"
+#include "compiler.h"
 #include "FileLayout.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
@@ -61,6 +62,7 @@ void FUN_00711a20(struct Matrix4* a, int b, int c)
 			g_unk0x008929ac = 3.0f;
 			return;
 		}
+		FALLTHROUGH;
 	case 1:
 		g_unk0x008929ac = 1.0f;
 		break;

@@ -41,7 +41,7 @@ void FUN_004335e0()
 }
 
 // FUNCTION: ISLAND2 0x004335f0
-int FUN_004335f0(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
+int FUN_004335f0(const char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
 {
 	struct Vector3 pos;
 	struct Vector3 rot;
@@ -56,7 +56,7 @@ int FUN_004335f0(char* name, struct Matrix4* b, float c, float d, float e, float
 }
 
 // FUNCTION: ISLAND2 0x00433660
-int FUN_00433660(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
+int FUN_00433660(const char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
 {
 	struct Vector3 pos;
 	struct Vector3 rot;
@@ -113,7 +113,7 @@ void FUN_00433820(int a, struct sUnk00401b8e* b)
 }
 
 // FUNCTION: ISLAND2 0x00433880
-int FUN_00433880(char* name, float b, float c, float d, float e, float f, float g, int h, int i, int j)
+int FUN_00433880(const char* name, float b, float c, float d, float e, float f, float g, int h, int i, int j)
 {
 	return NOT_SET;
 }

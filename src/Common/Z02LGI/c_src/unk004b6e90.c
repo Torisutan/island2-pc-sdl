@@ -35,7 +35,7 @@ void FUN_004b6eb3(struct sUnk00401b8e* a)
 	unsigned int i;
 	struct sUnk0042ca50 pieces;
 
-	for (i = 0; i < g_unk0x00975e40; i++)
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++)
 		g_unk0x00975e44[i].unk0x64 = 0;
 	for (i = 0; g_unk0x008b8f18[i] != -1; i++) {
 		FUN_0042b150(&g_unk0x00975e44[g_unk0x008b8f18[i]], 255, 1);

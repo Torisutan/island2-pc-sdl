@@ -9,6 +9,6 @@ extern struct sUnk00425c70* g_unk0x05de2134;
 // GLOBAL: ISLAND2 0x05de2138
 extern int g_unk0x05de2138;
 
-int FUN_008824f0(char* name);
+int FUN_008824f0(const char* name);
 
 #endif

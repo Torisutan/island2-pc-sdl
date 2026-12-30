@@ -108,7 +108,7 @@ void FUN_00444558(int a, int b, int c, int d, int e, int f)
 }
 
 // FUNCTION: ISLAND2 0x00444607
-void FUN_00444607(int a, int b, int c, char* d, int e, int f, int g)
+void FUN_00444607(int a, int b, int c, const char* d, int e, int f, int g)
 {
 	switch (b) {
 	case -1:
@@ -143,7 +143,7 @@ void FUN_00444756(int a, int b, int c)
 	int color = -1;
 	struct sUnk0086ce26* menu = &g_unk0x00974450;
 	int y = 0;
-	char* msg;
+	const char* msg;
 	int n;
 
 	FUN_00444410(menu->unk0x74, pic + 15, -limit - 2, y, ypos, color);
@@ -185,7 +185,7 @@ void FUN_00444756(int a, int b, int c)
 }
 
 // FUNCTION: ISLAND2 0x00444c21
-char* FUN_00444c21(struct sUnk00421226* a, int b, char** c, unsigned char* d)
+const char* FUN_00444c21(struct sUnk00421226* a, int b, char** c, unsigned char* d)
 {
 	// Static, because c gets it if there is no such text.
 	static char label[16];
@@ -257,7 +257,7 @@ void FUN_00444e42(struct sUnk00421226* a, int b)
 void FUN_00444e62(struct sUnk00421226* a, int b)
 {
 	struct sUnk0086ce26* menu = &g_unk0x00974450;
-	char* button;
+	const char* button;
 	int smallfont = menu->unk0x6c;
 	int offset = (480 - (b + 7) * TILE) / 2;
 	unsigned char plus = 0;

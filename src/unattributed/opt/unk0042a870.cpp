@@ -28,7 +28,7 @@ float g_unk0x008a4814[5] = {1.0f, 0.8f, 0.6f, 0.4f, 0.2f};
 // GLOBAL: ISLAND2 0x008a4890
 float g_unk0x008a4890 = 3.0f;
 // GLOBAL: ISLAND2 0x008a4898
-struct Matrix4 g_unk0x008a4898 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+struct Matrix4 g_unk0x008a4898 = {{{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}}};
 // GLOBAL: ISLAND2 0x008a48d8
 struct Matrix4* g_unk0x008a48d8 = &g_unk0x008a4898;
 // GLOBAL: ISLAND2 0x008a48dc

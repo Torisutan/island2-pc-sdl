@@ -549,8 +549,8 @@ void cUnk865de0::FUN_00867200(int a, struct sUnk008669f0* vertices, struct Vecto
 		}
 		SCALE_COLOR(scale, r, g, b, ir, ig, ib)
 		SCALE_COLOR(scale2, r2, g2, b2, ir2, ig2, ib2)
-		vertices->unk0x0c = ((((0xff << 8) + ir) << 8) + ig << 8) + ib;
-		vertices->unk0x10 = ((((0xff << 8) + ir2) << 8) + ig2 << 8) + ib2;
+		vertices->unk0x0c = (((((0xff << 8) + ir) << 8) + ig) << 8) + ib;
+		vertices->unk0x10 = (((((0xff << 8) + ir2) << 8) + ig2) << 8) + ib2;
 		vertices++;
 		normals++;
 	}
@@ -601,8 +601,8 @@ void cUnk865de0::FUN_00867440(int a, struct sUnk008669f0* vertices, struct Vecto
 		}
 		SCALE_COLOR(scale, r, g, b, ir, ig, ib)
 		SCALE_COLOR(scale2, r2, g2, b2, ir2, ig2, ib2)
-		vertices->unk0x0c = ((((0xff << 8) + ir) << 8) + ig << 8) + ib;
-		vertices->unk0x10 = ((((0xff << 8) + ir2) << 8) + ig2 << 8) + ib2;
+		vertices->unk0x0c = (((((0xff << 8) + ir) << 8) + ig) << 8) + ib;
+		vertices->unk0x10 = (((((0xff << 8) + ir2) << 8) + ig2) << 8) + ib2;
 		vertices++;
 		normals++;
 	}

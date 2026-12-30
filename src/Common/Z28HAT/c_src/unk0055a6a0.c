@@ -221,7 +221,7 @@ void FUN_0055a6f0(int a)
 	FUN_0086d182(&g_unk0x00975e44[152], FUN_008763db, &buffer.sign, 0, 1, 0, 0);
 	g_unk0x00975e44[152].unk0x60 |= 0x10;
 	g_unk0x00975e44[152].unk0x60 &= ~2;
-	for (loop = 0; loop <= g_unk0x00975e40; loop++) {
+	for (loop = 0; loop <= (unsigned int) g_unk0x00975e40; loop++) {
 		if (!strncmp(g_unk0x00975e44[loop].unk0x00, "G0", 2) && strncmp(g_unk0x00975e44[loop].unk0x00, "G000", 4))
 			g_unk0x00975e44[loop].unk0x60 = 0;
 	}
@@ -259,7 +259,7 @@ void FUN_0055a6f0(int a)
 }
 
 // FUNCTION: ISLAND2 0x0055b4e7
-void FUN_0055b4e7(char* a)
+void FUN_0055b4e7(const char* a)
 {
 	g_unk0x05d3fde0.unk0x00 = FUN_00445fab(a);
 }

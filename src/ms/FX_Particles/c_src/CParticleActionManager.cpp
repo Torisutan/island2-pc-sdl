@@ -373,7 +373,7 @@ NO_NULL_CHECK void cUnk4393b0::FUN_0043a420(struct sUnk008613f8* a, class cUnk43
 			break;
 		case 41:	// SetEmiPrimitive
 			sscanf(a->unk0x110[i], "%s %s %f %f %s %s %f %f %f %f %f %f %f %f", which, name, &time, &length, shape, setting, &values[0],
-				&values[1], &values[2], &values[3], &values[4], &values[5], &values[6], &values[7], &values[8]);
+				&values[1], &values[2], &values[3], &values[4], &values[5], &values[6], &values[7]);
 			action = FUN_0043cc50(b, &unk0x0c->unk0x050.unk0x78, which, name, &time, &length, shape, setting, values);
 			if (!action)
 				action = FUN_0043cc50(b, &unk0x0c->unk0x050.unk0x78, which, name, &time, &length, shape, setting, values);

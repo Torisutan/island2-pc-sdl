@@ -39,7 +39,7 @@ float g_unk0x05d2d158;
 int g_unk0x05d2d160;
 
 // FUNCTION: ISLAND2 0x00433930
-cUnk887150::cUnk887150(char* a, char* b, int c)
+cUnk887150::cUnk887150(char* a, const char* b, int c)
 {
 	char path[260];
 	char textures[260];

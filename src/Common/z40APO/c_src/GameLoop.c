@@ -38,6 +38,7 @@
 #include "Common/z40APO/c_hdrs/Init.h"
 #include "Common/z40APO/c_hdrs/unk006fb810.h"
 #include "Common/z40APO/c_hdrs/unk006fba60.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z40APO\\c_src\\GameLoop.c"
 
@@ -93,7 +94,7 @@ int FUN_006fa489(int* a)
 	unsigned char won;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int i; // not used
 	int started;
 	int zoneState;

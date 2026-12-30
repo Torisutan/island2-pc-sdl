@@ -1,5 +1,6 @@
 #include <windows.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z10RGB/c_hdrs/GameLoop.h"
@@ -36,6 +37,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z10RGB\\c_src\\GameLoop.c"
@@ -94,7 +96,7 @@ int FUN_0053331b(int* a)
 	char won;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int zoneState;
 
 	exitCode = 1;
@@ -138,6 +140,7 @@ restart:
 		case 4:
 			FUN_00538121();
 			FUN_0041abfe(&g_unk0x00975e44[0], g_unk0x00975e40);
+			FALLTHROUGH;
 		default:
 			FUN_00533295(&g_unk0x05d4c890);
 			switch (zoneState) {

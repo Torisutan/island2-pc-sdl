@@ -3042,7 +3042,7 @@ void FUN_0061e5f5()
 {
 	g_unk0x00975e40 = 212;
 	g_unk0x00975e44 = (struct sUnk00401b8e*) FUN_0041c028(212 * sizeof(struct sUnk00401b8e), 1, FILE_NAME, 9410);
-	if (g_unk0x00975e40 != g_unk0x00975e48) {
+	if ((unsigned int) g_unk0x00975e40 != g_unk0x00975e48) {
 	}
 	memset(g_unk0x00975e44, 0, 212 * sizeof(struct sUnk00401b8e));
 	g_unk0x00975e48 = 212;

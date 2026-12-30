@@ -142,7 +142,7 @@ int FUN_00603d13(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		FUN_004232a3(a->unk0x08, n, 0.0f);
 	}
 	if (loop)
-		FUN_004114b7(pThis->unk0x00.unk0x00, loop | status & 0x1000);
+		FUN_004114b7(pThis->unk0x00.unk0x00, loop | (status & 0x1000));
 	if (pThis->unk0x18 != pThis->unk0x1c) {
 		index = pThis->unk0x18 - 3;
 		FUN_00429f30(index);

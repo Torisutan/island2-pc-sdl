@@ -20,7 +20,7 @@ int g_unk0x00896c90[319] = {
 };
 
 // GLOBAL: ISLAND2 0x0089718c
-char* g_unk0x0089718c[319] = {
+const char* g_unk0x0089718c[319] = {
 	"SWITCH_NS_CS_TEXT_ON",
 	"SWITCH_NS_OFF",
 	"SWITCH_NS_ON",
@@ -363,7 +363,7 @@ unsigned char g_unk0x00899268[319] = {
 };
 
 // FUNCTION: ISLAND2 0x00411490
-void FUN_00411490(int a, int b, char* c)
+void FUN_00411490(int a, int b, const char* c)
 {
 }
 
@@ -473,7 +473,7 @@ void FUN_0041170d()
 void FUN_00411740()
 {
 	int size = (235 - 15) * sizeof(int);
-	intptr_t handle = FUN_00423c62((unsigned char*) "_data\\sw.dat");
+	intptr_t handle = FUN_00423c62((const unsigned char*) "_data\\sw.dat");
 	if (!handle)
 		return;
 	FUN_00423dce(handle, &g_unk0x00896c90[15], size);
@@ -484,7 +484,7 @@ void FUN_00411740()
 void FUN_0041178a()
 {
 	int size = (235 - 15) * sizeof(int);
-	intptr_t handle = FUN_00423bb7((unsigned char*) "_data\\sw.dat");
+	intptr_t handle = FUN_00423bb7((const unsigned char*) "_data\\sw.dat");
 	if (!handle)
 		return;
 	FUN_00423da0(handle, &g_unk0x00896c90[15], size);
@@ -520,7 +520,7 @@ void FUN_00411876()
 }
 
 // FUNCTION: ISLAND2 0x00411889
-char* FUN_00411889(int a)
+const char* FUN_00411889(int a)
 {
 	return g_unk0x0089718c[a];
 }

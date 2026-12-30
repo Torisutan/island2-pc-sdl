@@ -108,14 +108,14 @@ int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		collided = FUN_00428210(a, &start, &ray, &norm, &hitPos, 3, 0.4f, 0.4f);
 		if (collided) {
 			struct Vector3 wall;
-			float d;
+			float dot;
 
 			wall.x = ray.x;
 			wall.y = 0.0f;
 			wall.z = ray.z;
-			d = norm.x * wall.x + norm.y * wall.y + norm.z * wall.z;
-			vel.x -= norm.x * d;
-			vel.z -= norm.z * d;
+			dot = norm.x * wall.x + norm.y * wall.y + norm.z * wall.z;
+			vel.x -= norm.x * dot;
+			vel.z -= norm.z * dot;
 			start = from;
 			start.y += 3.6f;
 			ray.x = vel.x;

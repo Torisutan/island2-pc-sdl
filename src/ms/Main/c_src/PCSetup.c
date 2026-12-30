@@ -162,7 +162,7 @@ int FUN_0040343f(char* string, int id)
 	int index;
 
 	index = SendDlgItemMessage(g_unk0x00975508, id, CB_FINDSTRINGEXACT, -1, (LPARAM) string);
-	if (index == CB_ERR)
+	if (index == (int) CB_ERR)
 		return 0;
 	return index;
 }

@@ -72,7 +72,7 @@ int g_unk0x0089e598[3] = {KEY(KEYBOARD, DIK_ESCAPE), KEY(KEYBOARD, DIK_F10), -1}
 
 struct sUnk0089e5a8 {
 	int unk0x00;
-	char* unk0x04;
+	const char* unk0x04;
 };
 
 // GLOBAL: ISLAND2 0x0089e5a8
@@ -793,7 +793,7 @@ static void NameKeys()
 }
 
 // The name as the German program returns it: with a sign that has it looked up in the texts.
-static char* KeyName(char* name)
+static const char* KeyName(const char* name)
 {
 	if (IsEnglishEdition())
 		return name;
@@ -802,7 +802,7 @@ static char* KeyName(char* name)
 }
 
 // FUNCTION: ISLAND2 0x004204e2
-char* FUN_004204e2(int a)
+const char* FUN_004204e2(int a)
 {
 	static int named;
 	int kind = a >> 16;
@@ -835,7 +835,7 @@ char* FUN_004204e2(int a)
 
 // The name of the key for a button.
 // FUNCTION: ISLAND2 0x004205c1
-char* FUN_004205c1(int a)
+const char* FUN_004205c1(int a)
 {
 	int i;
 

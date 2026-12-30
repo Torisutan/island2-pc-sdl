@@ -1,3 +1,4 @@
+#include "compiler.h"
 #include "Platform.h"
 #include "TextureManager.h"
 
@@ -16,6 +17,7 @@
 #include "unk0040f790.h"
 #include "unk00421f40.h"
 #include "unk00426290.h"
+#include "unset.h"
 
 #include <stdlib.h>
 #include <string.h>
@@ -290,10 +292,10 @@ void cUnk40a960::FUN_0040aa70()
 	}
 	if (unk0x8c) {
 		struct sUnk0040aa70 quad[4] = {
-			{ g_unk0x00976090.x1, g_unk0x00976090.y1, 0.0001f, 0.0001f, colour, 0.0f, 1.0f },
-			{ g_unk0x00976090.x2 - 1, g_unk0x00976090.y1, 0.0001f, 0.0001f, colour, 1.0f, 1.0f },
-			{ g_unk0x00976090.x2 - 1, g_unk0x00976090.y2 - 1, 0.0001f, 0.0001f, colour, 1.0f, 0.0f },
-			{ g_unk0x00976090.x1, g_unk0x00976090.y2 - 1, 0.0001f, 0.0001f, colour, 0.0f, 0.0f },
+			{ (float) g_unk0x00976090.x1, (float) g_unk0x00976090.y1, 0.0001f, 0.0001f, colour, 0.0f, 1.0f },
+			{ (float) (g_unk0x00976090.x2 - 1), (float) g_unk0x00976090.y1, 0.0001f, 0.0001f, colour, 1.0f, 1.0f },
+			{ (float) (g_unk0x00976090.x2 - 1), (float) (g_unk0x00976090.y2 - 1), 0.0001f, 0.0001f, colour, 1.0f, 0.0f },
+			{ (float) g_unk0x00976090.x1, (float) (g_unk0x00976090.y2 - 1), 0.0001f, 0.0001f, colour, 0.0f, 0.0f },
 		};
 
 		FUN_0040a8f0(g_unk0x00976078->SetTexture(0, unk0x250.unk0xb8));
@@ -318,8 +320,8 @@ void cUnk40a960::FUN_0040aa70()
 		FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, cull));
 		if (IsEnglishEdition()) {
 			FUN_0040ed70(0xffffff00, -1.0f, 1);
-			FUN_0040f5e0(&g_unk0x00979db8, &g_unk0x00979db4, 1, unk0x04);
-			FUN_0040ee10(g_unk0x00979cac - g_unk0x00979db8 / 2, g_unk0x00976090.y2 - 40, unk0x04);
+			FUN_0040f5e0(&g_unk0x00979db8, &g_unk0x00979db4, 1, "%s", unk0x04);
+			FUN_0040ee10(g_unk0x00979cac - g_unk0x00979db8 / 2, g_unk0x00976090.y2 - 40, "%s", unk0x04);
 		}
 		else {
 			// The German program (0x40b47d) gives pixels to a function that takes them for those of a picture 640 wide.
@@ -481,10 +483,10 @@ void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sU
 	float blue;
 	float alpha;
 	float count;
-	unsigned char r8;
-	unsigned char g8;
-	unsigned char b8;
-	unsigned char a8;
+	unsigned char r8 = UNSET_CHAR;
+	unsigned char g8 = UNSET_CHAR;
+	unsigned char b8 = UNSET_CHAR;
+	unsigned char a8 = UNSET_CHAR;
 	int x;
 	int y;
 	int px;
@@ -771,13 +773,13 @@ void FUN_0040c0c0(struct sUnk0040c0c0* a, char** b, char* c)
 	int height = a->unk0x10;
 	char* old = *b;
 
-	if (a->unk0x0e > g_unk0x009760a0.dwMaxTextureWidth)
+	if ((unsigned int) a->unk0x0e > g_unk0x009760a0.dwMaxTextureWidth)
 		width = g_unk0x009760a0.dwMaxTextureWidth;
-	if (a->unk0x10 > g_unk0x009760a0.dwMaxTextureHeight)
+	if ((unsigned int) a->unk0x10 > g_unk0x009760a0.dwMaxTextureHeight)
 		height = g_unk0x009760a0.dwMaxTextureHeight;
-	if (a->unk0x0e < g_unk0x009760a0.dwMinTextureWidth)
+	if ((unsigned int) a->unk0x0e < g_unk0x009760a0.dwMinTextureWidth)
 		width = g_unk0x009760a0.dwMinTextureWidth;
-	if (a->unk0x10 < g_unk0x009760a0.dwMinTextureHeight)
+	if ((unsigned int) a->unk0x10 < g_unk0x009760a0.dwMinTextureHeight)
 		height = g_unk0x009760a0.dwMinTextureHeight;
 	if (width != a->unk0x0e || height != a->unk0x10) {
 		pixels = (char*) FUN_0041c028((a->unk0x12 >> 3) * height * width, 1, FILE_NAME, 520);
@@ -1054,7 +1056,7 @@ char FUN_0040c760(char* a, class cUnk887040* b)
 
 // Unproven: the empty if. The registers show a test between reading the format and the last call of FUN_0040b560; what it tested is lost.
 // FUNCTION: ISLAND2 0x0040ca40
-void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
+void cUnk40dae0::FUN_0040ca40(const char* a, struct sUnk0040ca40* b, char c)
 {
 	struct sUnk0040c0c0 head;
 	DDSURFACEDESC2 desc;
@@ -1066,8 +1068,8 @@ void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
 	FILE* fp;
 	unsigned char alpha;
 	int mode = 0;
-	int first;
-	int second;
+	int first = UNSET_INT;
+	int second = UNSET_INT;
 	int format;
 	int width;
 	int height;
@@ -1158,6 +1160,7 @@ void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
 					second = alpha;
 					mode = 2;
 				}
+				FALLTHROUGH;
 			case 2:
 				if (first != alpha && second != alpha)
 					mode++;
@@ -1363,7 +1366,7 @@ void cUnk40dae0::FUN_0040d460(int a, int b, int c, int d)
 }
 
 // FUNCTION: ISLAND2 0x0040d4c0
-char cUnk40dae0::FUN_0040d4c0(char* a, struct sUnk0040ca40* b, char c)
+char cUnk40dae0::FUN_0040d4c0(const char* a, struct sUnk0040ca40* b, char c)
 {
 	char name[256];
 	char text[128];

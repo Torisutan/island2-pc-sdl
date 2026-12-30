@@ -28,7 +28,7 @@ int FUN_0041487e(int a);
 int FUN_004148ab();
 void FUN_004148d5();
 int FUN_00414944(int a, int* b, int* c, int* d);
-char* FUN_00414b24(int a, struct sUnk00421226* b);
+const char* FUN_00414b24(int a, struct sUnk00421226* b);
 int FUN_00414ba5();
 void FUN_00414c87();
 int FUN_00414c96(int a);

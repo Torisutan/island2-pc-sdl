@@ -81,7 +81,7 @@ int FUN_004572ab(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	moved = 0;
 	pThis->unk0x28 += PER_FRAME(1.0f);
 	pThis->unk0x34 += PER_FRAME(1.0f);
-	if ((pThis->unk0x34 > info->unk0x00 || g_unk0x00975e80 & 0x10000 && c->unk0x18 < 256.0f) && FUN_0042cb40(pThis->unk0x20) == 2) {
+	if ((pThis->unk0x34 > info->unk0x00 || (g_unk0x00975e80 & 0x10000 && c->unk0x18 < 256.0f)) && FUN_0042cb40(pThis->unk0x20) == 2) {
 		if (d >= 7)
 			FUN_004114b7(pThis->unk0x00.unk0x00, 0);
 		else

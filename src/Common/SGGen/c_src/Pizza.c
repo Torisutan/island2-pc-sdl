@@ -22,6 +22,7 @@
 #include "unk00881810.h"
 #include "Common/CSM/c_hdrs/unk00440fe0.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\Pizza.c"
 
@@ -87,7 +88,7 @@ void FUN_00873e90(float a, float b)
 	int mask;
 	int i;
 	int oldest;
-	int oldBit;
+	int oldBit = UNSET_INT;
 	int flag;
 
 	mask = FUN_00411495(99);
@@ -143,7 +144,7 @@ float FUN_0087402e(struct sUnk00401b8e* a, struct Vector3* b, struct sUnk00401b8
 	found = NULL;
 	bestDist = 40000.0f;
 	COPY_POSITION(ownPos, a);
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (!(g_unk0x00975e44[i].unk0x60 & 2))
 			continue;
 		info = g_unk0x00975e44[i].unk0x5c;
@@ -236,7 +237,7 @@ struct sUnk00401b8e* FUN_0087437f(struct sUnk00401b8e* a, struct Vector3* b, str
 	ray.unk0x04 = c;
 	ray.unk0x00 = b;
 	least = 1e38f;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		info = g_unk0x00975e44[i].unk0x5c;
 		if (info && info->unk0x0c & 64 && FUN_00428ab0(&g_unk0x00975e44[i], &ray, 0)) {
 			vec.x = hit.x - b->x;
@@ -765,7 +766,7 @@ int FUN_00875843(struct sUnk00401b8e* a, float* b)
 	struct Vector3 vec;
 	struct Vector3 to;
 	struct Vector3 flight;
-	struct Vector3 ownPos;
+	struct Vector3 ownPos = UNSET_VECTOR;
 	float t;
 	struct Vector3 hit;
 

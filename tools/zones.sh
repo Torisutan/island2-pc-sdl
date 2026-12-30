@@ -31,6 +31,9 @@ work() {
 			if [ -f "$folder/crash.log" ]; then
 				echo "zone $zone: CRASHED after $(tail -n 1 "$log" | cut -d' ' -f1)"
 				tools/crashlog.sh "$folder/crash.log" "$build" | head -9
+			elif compgen -G "$output/wine$worker/sanitizer.*" > /dev/null; then
+				echo "zone $zone: SANITIZER, $(grep -hE 'runtime error|ERROR: AddressSanitizer' "$output/wine$worker"/sanitizer.* | wc -l) reports"
+				for report in "$output/wine$worker"/sanitizer.*; do cp "$report" "$output/zone$(printf %02d "$zone").$(basename "$report")"; done
 			elif [ "$(tail -n 1 "$log" | tr -d '\r')" = end ]; then
 				echo "zone $zone: ok$(grep -q "^2\." "$log" && echo ", went on to another zone")"
 			else
@@ -54,4 +57,4 @@ done
 wait
 cat "$output"/zone??.txt
 # Fails if a zone did.
-! grep -qE "^zone [0-9]+: (CRASHED|DID NOT END)" "$output"/zone??.txt
+! grep -qE "^zone [0-9]+: (CRASHED|DID NOT END|SANITIZER)" "$output"/zone??.txt

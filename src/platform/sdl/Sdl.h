@@ -6,7 +6,7 @@ union SDL_Event;
 
 // Looks for joysticks that come and go.
 void InputEvent(const union SDL_Event* event);
-#ifdef _WIN32
+#ifdef ISLAND2_DIRECTX
 // In src/platform/windows/Messages.cpp.
 void StartWindowsMessages();
 #endif

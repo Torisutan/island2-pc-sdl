@@ -430,7 +430,7 @@ void FUN_00445ecf()
 }
 
 // FUNCTION: ISLAND2 0x00445fab
-int FUN_00445fab(char* a)
+int FUN_00445fab(const char* a)
 {
 	int before;
 	int i;

@@ -35,7 +35,7 @@ struct TestEvent {
 // The names of the keys in SDPad.cpp.
 struct sUnk0089e5a8 {
 	int unk0x00;
-	char* unk0x04;
+	const char* unk0x04;
 };
 // src/probe has them at the addresses of the retail program.
 #ifndef PROBE
@@ -61,6 +61,11 @@ static FILE* trace;
 static int traceRandom;
 
 static void FindRandomEvent();
+
+void SetTestMode()
+{
+	testing = 1;
+}
 
 int IsTestMode()
 {
@@ -323,8 +328,8 @@ static void DumpObjects()
 		struct sUnk00401b8e* object = &g_unk0x00975e44[i];
 
 		fprintf(trace, "  %d %.4s %08x %.9g %.9g %.9g  %.9g %.9g %.9g  %x %x\n", i, object->unk0x00, Hash(0, &object->unk0x0c, sizeof(object->unk0x0c)),
-			object->unk0x0c.x, object->unk0x0c.y, object->unk0x0c.z, object->unk0x4c, object->unk0x50, object->unk0x54,
-			object->unk0x60, object->unk0x62);
+			(double) object->unk0x0c.x, (double) object->unk0x0c.y, (double) object->unk0x0c.z, (double) object->unk0x4c, (double) object->unk0x50, (double) object->unk0x54,
+			(unsigned int) object->unk0x60, (unsigned int) object->unk0x62);
 	}
 }
 
@@ -337,7 +342,7 @@ static void DumpScene()
 		struct sUnk0043e267* command = &g_unk0x05d39bd8->unk0x58[i];
 
 		fprintf(trace, "  command %d kind %d %.4s state %d waits %.9g lasts %.9g %d\n", i, command->unk0x00,
-			command->unk0x14 ? command->unk0x14->unk0x00 : "-", command->unk0x04, command->unk0x0c, command->unk0x10, command->unk0x18);
+			command->unk0x14 ? command->unk0x14->unk0x00 : "-", command->unk0x04, (double) command->unk0x0c, (double) command->unk0x10, command->unk0x18);
 	}
 }
 
@@ -366,8 +371,8 @@ static void SavePicture()
 		memset(&file, 0, sizeof(file));
 		memset(&info, 0, sizeof(info));
 		info.biSize = sizeof(info);
-		info.biWidth = surface.dwWidth;
-		info.biHeight = surface.dwHeight;
+		info.biWidth = (LONG) surface.dwWidth;
+		info.biHeight = (LONG) surface.dwHeight;
 		info.biPlanes = 1;
 		info.biBitCount = 32;
 		file.bfType = 0x4d42;
@@ -375,7 +380,7 @@ static void SavePicture()
 		file.bfSize = file.bfOffBits + surface.dwWidth * surface.dwHeight * 4;
 		fwrite(&file, sizeof(file), 1, out);
 		fwrite(&info, sizeof(info), 1, out);
-		for (y = surface.dwHeight - 1; y >= 0; y--)
+		for (y = (int) (surface.dwHeight - 1); y >= 0; y--)
 			fwrite((char*) surface.lpSurface + y * surface.lPitch, 4, surface.dwWidth, out);
 	}
 	if (out)
@@ -385,10 +390,10 @@ static void SavePicture()
 }
 
 // Writes the places that led to the number: most come through one helper. Both programs keep the frame pointers.
-void TestModeRandom(void* const* frame)
+void TestModeRandom(void* const* caller)
 {
 	if (traceRandom)
-		fprintf(trace, "  random %08x for %p %p\n", g_randomState, frame[1], ((void* const*) frame[0])[1]);
+		fprintf(trace, "  random %08x for %p %p\n", g_randomState, caller[1], ((void* const*) caller[0])[1]);
 }
 
 static void FindRandomEvent()
@@ -410,7 +415,7 @@ void TestModeZone()
 	zone++;
 	frame = 0;
 	extra = 0;
-	srand(zone);
+	srand((unsigned int) zone);
 	FindRandomEvent();
 }
 
@@ -427,8 +432,8 @@ int TestModeFrame()
 		fprintf(trace, "  FPU control %04x\n", control = FpuControl());
 	fprintf(trace, "%d.%d vars %08x objects %d %08x", zone, frame, Hash(2166136261u, g_unk0x00896c90, NUM_VARIABLES * sizeof(int)), g_unk0x00975e40, HashObjects());
 	if (g_unk0x009ccb00)
-		fprintf(trace, " player %.4s %.3f %.3f %.3f", g_unk0x009ccb00->unk0x00, g_unk0x009ccb00->unk0x0c.x, g_unk0x009ccb00->unk0x0c.y,
-			g_unk0x009ccb00->unk0x0c.z);
+		fprintf(trace, " player %.4s %.3f %.3f %.3f", g_unk0x009ccb00->unk0x00, (double) g_unk0x009ccb00->unk0x0c.x, (double) g_unk0x009ccb00->unk0x0c.y,
+			(double) g_unk0x009ccb00->unk0x0c.z);
 	fprintf(trace, " random %08x\n", g_randomState);
 	for (i = 0; i < NUM_VARIABLES; i++) {
 		if (g_unk0x00896c90[i] != before[i])

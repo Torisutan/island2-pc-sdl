@@ -15,7 +15,7 @@ struct sUnk00411420;
 // An error of DirectDraw and its text.
 struct sUnk0040a8f0 {
 	HRESULT unk0x00;
-	char* unk0x04;
+	const char* unk0x04;
 };
 
 // A corner on the screen, as Direct3D reads it: D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1.
@@ -140,11 +140,11 @@ public:
 	cUnk40dae0();
 	~cUnk40dae0();
 
-	void FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c);
+	void FUN_0040ca40(const char* a, struct sUnk0040ca40* b, char c);
 	void FUN_0040d310(struct sUnk0040ca40* a);
 	void FUN_0040d420();
 	void FUN_0040d460(int a, int b, int c, int d);
-	char FUN_0040d4c0(char* a, struct sUnk0040ca40* b, char c);
+	char FUN_0040d4c0(const char* a, struct sUnk0040ca40* b, char c);
 	void FUN_0040da40();
 	void FUN_0040db10(int a, char** b, char* c);
 	int FUN_0040dbb0(int a);

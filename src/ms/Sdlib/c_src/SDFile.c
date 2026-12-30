@@ -36,7 +36,7 @@ void FUN_00423bb2()
 }
 
 // FUNCTION: ISLAND2 0x00423bb7
-intptr_t FUN_00423bb7(unsigned char* name)
+intptr_t FUN_00423bb7(const unsigned char* name)
 {
 	intptr_t handle;
 	int len;
@@ -57,7 +57,7 @@ intptr_t FUN_00423bb7(unsigned char* name)
 }
 
 // FUNCTION: ISLAND2 0x00423c62
-intptr_t FUN_00423c62(unsigned char* name)
+intptr_t FUN_00423c62(const unsigned char* name)
 {
 	intptr_t handle;
 	char fullpath[256];
@@ -76,7 +76,7 @@ intptr_t FUN_00423c62(unsigned char* name)
 }
 
 // FUNCTION: ISLAND2 0x00423cec
-int FUN_00423cec(unsigned char* name)
+int FUN_00423cec(const unsigned char* name)
 {
 	int len;
 	char fullpath[256];

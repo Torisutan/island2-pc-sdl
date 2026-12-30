@@ -284,7 +284,7 @@ int FUN_006e2e3d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_006e1943(1);
 		else
 			FUN_006e1943(0);
-		if (speed.x > 0.0f && a->unk0x0c.x <= 16.0f || speed.x < 0.0f && a->unk0x0c.x >= -16.0f) {
+		if ((speed.x > 0.0f && a->unk0x0c.x <= 16.0f) || (speed.x < 0.0f && a->unk0x0c.x >= -16.0f)) {
 			a->unk0x0c.x += PER_FRAME(speed.x);
 			fuel -= PER_FRAME(1.0f);
 			if ((int) fuel < pThis->unk0x288) {
@@ -295,7 +295,7 @@ int FUN_006e2e3d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			}
 			pThis->unk0x2a8.x += dx;
 		}
-		if (speed.y > 0.0f && a->unk0x0c.y <= 12.0f || speed.y < 0.0f && a->unk0x0c.y >= -12.0f) {
+		if ((speed.y > 0.0f && a->unk0x0c.y <= 12.0f) || (speed.y < 0.0f && a->unk0x0c.y >= -12.0f)) {
 			a->unk0x0c.y += PER_FRAME(speed.y);
 			fuel -= PER_FRAME(1.0f);
 			if ((int) fuel < pThis->unk0x288) {

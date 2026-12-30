@@ -206,7 +206,7 @@ void FUN_0044566f(char* a, struct sUnk00421226* b, int c);
 void FUN_004456b5();
 void FUN_00445973();
 void FUN_00445b84(int a, int b, int c, struct sUnk00445b84* d);
-int FUN_00445fab(char* a);
+int FUN_00445fab(const char* a);
 void FUN_00446081();
 void FUN_00446090();
 int FUN_00446195(int a, struct sUnk00401b8e* b, int c);

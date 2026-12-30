@@ -23,6 +23,6 @@ void FUN_00535c29(struct sUnk0055970f* a);
 void FUN_00535d7f(struct sUnk0055970f* a);
 void FUN_00535e34(struct sUnk0055970f* a);
 void FUN_00535eb0(struct sUnk0055970f* a);
-void FUN_005362be(char* a);
+void FUN_005362be(const char* a);
 
 #endif

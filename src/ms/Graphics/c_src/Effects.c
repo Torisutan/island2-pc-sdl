@@ -13,6 +13,7 @@
 #include "unk0040f790.h"
 #include "unk00421f40.h"
 #include "unk00868f30.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\Effects.c"
 
@@ -301,7 +302,7 @@ void FUN_00868240(int a, int b)
 	DWORD factor;
 	int count;
 	int kind;
-	int visible;
+	int visible = UNSET_INT;
 	int i;
 
 	if (!g_unk0x00979c98) {

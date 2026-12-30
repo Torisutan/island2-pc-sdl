@@ -4,6 +4,7 @@
 
 #include "BrickFX_Manager.h"
 #include "Common/CSM/c_hdrs/TDict.h"
+#include "compiler.h"
 #include "maths.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
@@ -13,6 +14,7 @@
 #include "unk004327b0.h"
 #include "unk004330e0.h"
 #include "unk0042b6c0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Bricks\\c_src\\TBrickModel.c"
 #define LINE_SIZE 260
@@ -33,8 +35,8 @@ struct sUnk00432240* FUN_00432240(char* name)
 	int haveHigh = 0;
 	struct sUnk00432240* model = (struct sUnk00432240*) FUN_0041c028(sizeof(struct sUnk00432240), 1, FILE_NAME, 32);
 	struct sUnk00431e40* brick;
-	struct Vector3 low;
-	struct Vector3 high;
+	struct Vector3 low = UNSET_VECTOR;
+	struct Vector3 high = UNSET_VECTOR;
 	struct Vector3 place;
 	struct Vector3 angles;
 	int kind;
@@ -78,6 +80,7 @@ struct sUnk00432240* FUN_00432240(char* name)
 			switch (sscanf(line, "%s %s %f %f %f %f %f %f %s %s", part, word, &place.x, &place.y, &place.z, &angles.x, &angles.y, &angles.z, colour, secondColour)) {
 			case 9:
 				secondColour[0] = 0;
+				FALLTHROUGH;
 			case 10:
 				SCALE(place);
 				brick = FUN_004333f0(word, &place, &angles, colour, secondColour);

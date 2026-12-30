@@ -1,0 +1,136 @@
+// Finds the folder of the game, before anything else is read or written.
+#define SDL_MAIN_HANDLED
+#include <SDL3/SDL.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#ifdef _WIN32
+#include <direct.h>
+#include <wchar.h>
+#else
+#include <unistd.h>
+#endif
+
+#include "Platform.h"
+
+#define OPTION "/game:"
+#define A_FILE_OF_THE_GAME "_data\\BrickMorph.bob"
+// The room that the game has for its options.
+#define MAX_OPTIONS 256
+
+// The name is in UTF-8, as SDL gives it.
+static int Enter(const char* folder)
+{
+#ifdef _WIN32
+	wchar_t* wide = (wchar_t*) (void*) SDL_iconv_string("UTF-16LE", "UTF-8", folder, strlen(folder) + 1);
+	int done = wide && !_wchdir(wide);
+
+	SDL_free(wide);
+	return done;
+#else
+	return !chdir(folder);
+#endif
+}
+
+static int IsGameFolder(const char* folder)
+{
+	return Enter(folder) && PlatformExists(A_FILE_OF_THE_GAME);
+}
+
+// Takes /game:<folder> out of the options. A folder with spaces stands in quotes: "/game:C:\My Games" or /game:"C:\My Games".
+static char* TakeOption(char* commandLine)
+{
+	char* start = commandLine;
+	char* from;
+	char* to;
+	char* folder;
+	int quoted;
+
+	for (;; start++) {
+		start = strchr(start, '/');
+		if (!start)
+			return NULL;
+		if (!SDL_strncasecmp(start, OPTION, strlen(OPTION)) && (start == commandLine || strchr(" \t\"", start[-1])))
+			break;
+	}
+	from = start + strlen(OPTION);
+	quoted = start > commandLine && start[-1] == '"';
+	if (quoted)
+		start--;
+	else if (*from == '"') {
+		quoted = 1;
+		from++;
+	}
+	to = from + strcspn(from, quoted ? "\"" : " \t");
+#ifdef _WIN32
+	// WinMain gets its options in the code page of the system.
+	{
+		char* wide = (char*) malloc((size_t) (to - from) * sizeof(wchar_t) + sizeof(wchar_t));
+		size_t length = 0;
+
+		if (!wide)
+			return NULL;
+		for (const char* p = from; p < to;) {
+			wchar_t letter = 0;
+			int size = mbtowc(&letter, p, (size_t) (to - p));
+
+			if (size <= 0) {
+				letter = (wchar_t) (unsigned char) *p;
+				size = 1;
+			}
+			memcpy(wide + length, &letter, sizeof(letter));
+			length += sizeof(letter);
+			p += size;
+		}
+		memset(wide + length, 0, sizeof(wchar_t));
+		folder = SDL_iconv_string("UTF-8", "UTF-16LE", wide, length + sizeof(wchar_t));
+		free(wide);
+	}
+#else
+	folder = SDL_strndup(from, (size_t) (to - from));
+#endif
+	if (quoted && *to)
+		to++;
+	memmove(start, to, strlen(to) + 1);
+	return folder;
+}
+
+void PlatformEnterGameFolder(char* commandLine)
+{
+	char* option = TakeOption(commandLine);
+	const char* image = SDL_getenv("APPIMAGE");
+	const char* program = SDL_GetBasePath();
+	char* before = SDL_GetCurrentDirectory();
+	char text[2048];
+
+	// A test shows no messages that somebody would have to close.
+	if (strstr(commandLine, "/test:"))
+		SetTestMode();
+	if (strlen(commandLine) >= MAX_OPTIONS)
+		PlatformFail("There are too many options.");
+	if (option) {
+		if (!IsGameFolder(option)) {
+			snprintf(text, sizeof(text), "This is not the folder of LEGO Island 2, it has no _data/BrickMorph.bob:\n%s", option);
+			PlatformFail(text);
+		}
+	}
+	else {
+		int found = 0;
+
+		// An AppImage shows its content as a folder of its own; the game is beside the file.
+		if (image && strrchr(image, '/')) {
+			char* beside = SDL_strndup(image, (size_t) (strrchr(image, '/') - image + 1));
+
+			found = beside && IsGameFolder(beside);
+			SDL_free(beside);
+		}
+		if (!found && !(program && IsGameFolder(program)) && !(before && IsGameFolder(before))) {
+			snprintf(text, sizeof(text),
+				"The files of LEGO Island 2 are missing. Put this program into the folder of the installed game, the one with the folder _data, "
+				"or start it with the option\n/game:<folder>");
+			PlatformFail(text);
+		}
+	}
+	SDL_free(option);
+	SDL_free(before);
+}

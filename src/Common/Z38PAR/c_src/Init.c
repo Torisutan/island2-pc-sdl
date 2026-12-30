@@ -32,7 +32,7 @@ class cUnk860c80* g_unk0x05d4e300;
 
 // Loads the pictures of the display.
 // FUNCTION: ISLAND2 0x006d6ce0
-void FUN_006d6ce0(char* path)
+void FUN_006d6ce0(const char* path)
 {
 	int startTex;
 	int endTex;

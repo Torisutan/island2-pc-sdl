@@ -15,13 +15,8 @@ struct sUnk0041af55 g_unk0x0090d728 = {FUN_00724bb0, FUN_00724bfa, FUN_00724d12,
 int FUN_00724bb0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00724bb0* pThis = (struct sUnk00724bb0*) b;
-	int state;
-
-	state = FUN_00411495(250);
-	switch (state) {
-	default:
-		break;
-	}
+	// The original has a switch here without a case.
+	FUN_00411495(250);
 	return 2;
 }
 

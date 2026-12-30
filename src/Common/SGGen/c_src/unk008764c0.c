@@ -6,6 +6,7 @@
 #include "unk00401a20.h"
 #include "unk00414d00.h"
 #include "unk008764c0.h"
+#include "unset.h"
 
 int g_unk0x05de1e0c;
 float g_unk0x05de1f30;
@@ -15,7 +16,7 @@ float g_unk0x05de1f30;
 int FUN_008764c0(int* a)
 {
 	struct Vector3 vec;
-	int retVal;
+	int retVal = UNSET_INT;
 
 	g_unk0x00975e84 = g_unk0x00975e7c;
 	g_unk0x00975e7c = FUN_0041f9c9(0, &g_unk0x00975e88);

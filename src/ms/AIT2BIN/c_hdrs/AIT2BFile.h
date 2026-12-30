@@ -23,7 +23,7 @@ class cUnk860c80 {
 public:
 	cUnk860c80();
 	~cUnk860c80();
-	HRESULT FUN_00860cc6(IDirectMusicLoader* a, char* b);
+	HRESULT FUN_00860cc6(IDirectMusicLoader* a, const char* b);
 	HRESULT FUN_00860d70(IDirectMusicCollection* a);
 	IDirectMusicSegment* FUN_0085b500();
 
@@ -64,7 +64,7 @@ class cUnk8610a2 {
 public:
 	cUnk8610a2();
 	~cUnk8610a2();
-	HRESULT FUN_008610f1(IDirectMusicLoader* a, char* b);
+	HRESULT FUN_008610f1(IDirectMusicLoader* a, const char* b);
 	IDirectMusicCollection* FUN_0085b4c0();
 
 	IDirectMusicCollection* unk0x00;

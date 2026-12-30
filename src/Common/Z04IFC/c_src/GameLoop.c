@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "compiler.h"
 #include "unk00404210.h"
 #include "Platform.h"
 #include "DrawHUD.h"
@@ -33,6 +34,7 @@
 #include "Common/Z04IFC/c_hdrs/GameLoop.h"
 #include "Common/Z04IFC/c_hdrs/Map.h"
 #include "Common/Z04IFC/c_hdrs/unk0073dc60.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z04IFC\\c_src\\GameLoop.c"
@@ -68,7 +70,7 @@ void FUN_0073a822(struct Matrix4* a)
 int FUN_0073a85a(int* a)
 {
 	int nextLevel;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	intptr_t handle;
 	int delta;
 	int menuResult;
@@ -164,6 +166,7 @@ int FUN_0073a85a(int* a)
 				nextLevel = -1;
 				prevStatus = 0;
 				zoneState = 8;
+				FALLTHROUGH;
 			case -3:
 				nextLevel = FUN_00404b87();
 				prevStatus = 4;

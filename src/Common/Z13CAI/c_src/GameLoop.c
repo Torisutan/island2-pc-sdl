@@ -37,6 +37,7 @@
 #include "Common/Z13CAI/c_hdrs/GameLoop.h"
 #include "Common/Z13CAI/c_hdrs/unk005f3890.h"
 #include "Common/Z13CAI/c_hdrs/unk005f47e0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z13CAI\\c_src\\GameLoop.c"
 
@@ -72,7 +73,7 @@ void FUN_005f3062(struct Matrix4* a)
 int FUN_005f30b1()
 {
 	int exitCode = 1;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int zoneState = 7;
 	int menuRes;
 	float fadeTime = 0.0f;

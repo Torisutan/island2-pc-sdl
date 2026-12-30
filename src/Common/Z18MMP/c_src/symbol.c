@@ -193,11 +193,11 @@ int FUN_0065ad96(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 	}
 	else if (pThis->unk0x22 == 6) {
-		struct Vector3 from;
+		struct Vector3 place;
 
-		COPY_POSITION(from, FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20)));
+		COPY_POSITION(place, FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20)));
 		FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20))->unk0x50 += DEGREES(10.0f);
-		FUN_004221e4(&FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20))->unk0x0c, 0.0f, FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20))->unk0x50, 0.0f, from.x, from.y, from.z);
+		FUN_004221e4(&FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20))->unk0x0c, 0.0f, FUN_0065c35b(FUN_0065c2b0(pThis->unk0x20))->unk0x50, 0.0f, place.x, place.y, place.z);
 		vPos.y -= PER_FRAME(0.32f);
 		pThis->unk0x21--;
 		if (!pThis->unk0x21) {

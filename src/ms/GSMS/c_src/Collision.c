@@ -12,6 +12,7 @@
 #include "unk00401a20.h"
 #include "unk0041aa00.h"
 #include "unk00421f40.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\GSMS\\c_src\\Collision.c"
@@ -103,7 +104,7 @@ struct sUnk00401b8e* g_unk0x009d0d04;
 int g_unk0x009d0d08;
 
 // FUNCTION: ISLAND2 0x00426310
-intptr_t FUN_00426310(char* name)
+intptr_t FUN_00426310(const char* name)
 {
 	FILE* fp;
 	struct sUnk00426310* p;
@@ -183,7 +184,7 @@ intptr_t FUN_00426310(char* name)
 }
 
 // FUNCTION: ISLAND2 0x004266a0
-intptr_t FUN_004266a0(char* name)
+intptr_t FUN_004266a0(const char* name)
 {
 	FILE* fp;
 	struct sUnk00426310* p;
@@ -735,7 +736,7 @@ struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, str
 {
 	struct sUnk00401b8e* actor;
 	struct sUnk00426310* col;
-	struct sUnk00427ca0 hit;
+	struct sUnk00427ca0 hit = {};
 	struct Vector3 middle, to, start, end, position, box, corner, half, center, first, last;
 	int low[3], high[3];
 	int x, y, z;
@@ -748,6 +749,7 @@ struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, str
 		radius = g;
 	else
 		radius = h;
+	UNSET_STRUCT(hit);
 	hit.unk0x20 = 1e30f;
 	hit.unk0x2c = 0;
 	hit.unk0x04 = h;
@@ -758,7 +760,7 @@ struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, str
 	g_unk0x008a0ba4 = 4.0f;
 	hit.unk0x24 = 0;
 	hit.unk0x00 = g;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x009d0cfc && &g_unk0x00975e44[i] == g_unk0x009d0cf8)
 			continue;
 		actor = &g_unk0x00975e44[i];
@@ -906,7 +908,7 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 {
 	struct sUnk00426310* col;
 	struct Matrix4* matrix;
-	struct sUnk00427ca0 hit;
+	struct sUnk00427ca0 hit = {};
 	struct Vector3 middle, to, start, end, position, box, corner, half, center, first, last;
 	struct Vector3 point, normal;
 	int low[3], high[3];
@@ -924,6 +926,7 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 	normal.z = 0;
 	ADD_VECTOR(to, *b->unk0x00, *b->unk0x04);
 	g_unk0x008a0ba4 = 4.0f;
+	UNSET_STRUCT(hit);
 	hit.unk0x04 = b->unk0x18;
 	hit.unk0x20 = 1e30f;
 	hit.unk0x24 = 0;

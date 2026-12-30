@@ -20,6 +20,7 @@
 #include "unk00426290.h"
 #include "unk00440fe0.h"
 #include "unk004431f0.h"
+#include "unset.h"
 
 // Runs the commands that belong to an actor.
 
@@ -209,9 +210,9 @@ int FUN_0044358d(struct sUnk0043e267* a)
 		follow->unk0x08 += PER_FRAME(follow->unk0x04);
 		arrived = follow->unk0x08 >= 1.0f ? 1 : 0;
 		if (arrived) {
-			struct sUnk0043dc76* info = FUN_0043dda0(man);
+			struct sUnk0043dc76* state = FUN_0043dda0(man);
 
-			info->unk0x1c = 1;
+			state->unk0x1c = 1;
 		}
 		break;
 	}
@@ -325,7 +326,7 @@ int FUN_00443be4(struct sUnk0043e267* a)
 // FUNCTION: ISLAND2 0x00443cf0
 int FUN_00443cf0(struct sUnk0043e267* a)
 {
-	int state;
+	int state = UNSET_INT;
 	int playing;
 
 	if (!a->unk0x18) {

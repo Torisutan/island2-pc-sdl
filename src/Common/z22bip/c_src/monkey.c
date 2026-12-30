@@ -42,7 +42,7 @@ void FUN_00723950(struct sUnk00723dc3* a)
 	n = 0;
 	for (k = 0; k < 10; k++) {
 		if (pFruit->unk0x54 == 1) {
-			if (step->unk0x398 > pFruit->unk0x50 + 50)
+			if (step->unk0x398 > (unsigned int) (pFruit->unk0x50 + 50))
 				pFruit->unk0x54 = 0;
 			else {
 				pFruit->unk0x00.x += pFruit->unk0x40.x * 4.0f;
@@ -181,7 +181,7 @@ int FUN_00723dc3(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00429ff0(g_unk0x05d50510, &a->unk0x0c.x);
 			break;
 		}
-		if (nFrame >= 15.0f && nFrame < 16.0f || nFrame >= 35.0f && nFrame < 36.0f || nFrame >= 54.0f && nFrame < 55.0f)
+		if ((nFrame >= 15.0f && nFrame < 16.0f) || (nFrame >= 35.0f && nFrame < 36.0f) || (nFrame >= 54.0f && nFrame < 55.0f))
 			FUN_00723c4e((struct sUnk00723dc3*) b, a);
 	}
 	else if (pThis->unk0x39c == 2) {

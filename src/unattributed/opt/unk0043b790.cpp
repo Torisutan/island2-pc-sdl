@@ -67,12 +67,12 @@ int cUnk43b800::FUN_0043b800(class cUnk43b750* a, class cUnk436970* b, struct sU
 		g_unk0x008a75b8.unk0x08 = &normal;
 		g_unk0x008a75b8.unk0x18 = g_unk0x008a75b8.unk0x14 = size;
 		found = FUN_00428ab0(p->unk0x00, &g_unk0x008a75b8, 1);
-		if (*(int*) "bubb" == *(int*) unk0x00 && unk0xac.y > 87.0f) {
+		if (*(const int*) "bubb" == *(int*) unk0x00 && unk0xac.y > 87.0f) {
 			c->unk0x2f4 = 0;
 			return 0;
 		}
 		if (found) {
-			if (*(int*) "PCOL" == *(int*) p->unk0x00->unk0x00) {
+			if (*(const int*) "PCOL" == *(int*) p->unk0x00->unk0x00) {
 				c->unk0x2f4 = 0;
 				return 0;
 			}

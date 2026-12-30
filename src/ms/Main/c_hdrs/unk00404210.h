@@ -17,6 +17,6 @@ void FUN_004042b3(HINSTANCE instance, char* cmdLine);
 int FUN_00404560();
 void FUN_004045e7();
 void FUN_0040465d();
-void FUN_00404855(int stop, char* message, char* file, int line);
+void FUN_00404855(int stop, const char* message, const char* file, int line);
 
 #endif

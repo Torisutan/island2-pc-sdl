@@ -83,7 +83,7 @@ void FUN_0062f752(void* a)
 {
 	unsigned int i;
 
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'T' && g_unk0x00975e44[i].unk0x00[1] == 'U' && g_unk0x00975e44[i].unk0x00[2] == 'M') {
 			if (g_unk0x00975e44[i].unk0x00[3] >= '0' && g_unk0x00975e44[i].unk0x00[3] <= '9') {
 				FUN_0086d47c(&g_unk0x00975e44[i]);
@@ -120,7 +120,7 @@ void FUN_0062fac8(void* a)
 	int flag;
 
 	flag = 1;
-	for (i = 0; i < g_unk0x00975e40; i++) {
+	for (i = 0; i < (unsigned int) g_unk0x00975e40; i++) {
 		if (g_unk0x00975e44[i].unk0x00[0] == 'G' && g_unk0x00975e44[i].unk0x00[1] == 'E' && g_unk0x00975e44[i].unk0x00[2] == 'M') {
 			FUN_0086d47c(&g_unk0x00975e44[i]);
 			FUN_0086d182(&g_unk0x00975e44[i], FUN_00600e30, 0, 0, 222, flag, 0);

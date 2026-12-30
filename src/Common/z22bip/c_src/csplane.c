@@ -66,7 +66,7 @@ int FUN_007224f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	FUN_004225e5(&a->unk0x0c, &transform, &matrix);
 	COPY_POSITION(delta, a);
 	FUN_00429ff0(g_unk0x05d50540, &delta.x);
-	sprintf(text, "%6.3f", from);
+	sprintf(text, "%6.3f", from.x);
 	a->unk0x0c.y += 5.0f;
 	return 1;
 }

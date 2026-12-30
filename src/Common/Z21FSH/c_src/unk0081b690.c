@@ -11,7 +11,7 @@ int g_unk0x05d516e0;
 
 // Chooses the pictures of the display. a is the folder they are in, or NULL if they are loaded.
 // FUNCTION: ISLAND2 0x0081b690
-void FUN_0081b690(char* a)
+void FUN_0081b690(const char* a)
 {
 	int i;
 

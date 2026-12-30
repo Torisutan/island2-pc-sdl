@@ -3,6 +3,7 @@
 
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "Common/Z07CSI/c_hdrs/Rattus.h"
+#include "compiler.h"
 #include "Manager.h"
 #include "notset.h"
 #include "SDAnim.h"
@@ -49,9 +50,11 @@ int FUN_004dbd20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		case 0:
 			if (pThis->unk0x2c > 20)
 				done = 1;
+			FALLTHROUGH;
 		case 2:
 			if (pThis->unk0x2c > 40)
 				done = 1;
+			FALLTHROUGH;
 		case 1:
 			done = 1;
 		}
@@ -129,12 +132,12 @@ int FUN_004dbd20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	if (pThis->unk0x24 == 0 || pThis->unk0x24 == 2) {
 		struct Vector3 ray;
-		struct Vector3 from;
+		struct Vector3 above;
 
-		from.x = from.z = ray.x = ray.z = 0.0f;
+		above.x = above.z = ray.x = ray.z = 0.0f;
 		ray.y = -16.0f;
-		from.y = 8.0f;
-		FUN_008765f4(c, &from, &ray, 3, 80);
+		above.y = 8.0f;
+		FUN_008765f4(c, &above, &ray, 3, 80);
 	}
 	return 1;
 }

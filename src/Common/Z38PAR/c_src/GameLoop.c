@@ -37,6 +37,7 @@
 #include "Common/Z38PAR/c_hdrs/Init.h"
 #include "Common/Z38PAR/c_hdrs/unk006d70f0.h"
 #include "Common/Z38PAR/c_hdrs/unk006d7510.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z38PAR\\c_src\\GameLoop.c"
 
@@ -96,7 +97,7 @@ int FUN_006d5ed9(int* a)
 	int exitCode;
 	int zoneState;
 	float fadeTime;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	struct Vector3 offset;
 	int pressed;
 	struct Matrix4* follow;

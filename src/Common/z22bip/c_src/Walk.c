@@ -286,7 +286,7 @@ void FUN_0071dbf8(struct sUnk0071e94c* a)
 	range = 0;
 	state = g_unk0x00975e68;
 	actor = g_unk0x00975e44;
-	for (n = 0; n < g_unk0x00975e40; n++) {
+	for (n = 0; n < (unsigned int) g_unk0x00975e40; n++) {
 		if (!strncmp(actor[n].unk0x00, "MNK", 3)) {
 			ape = (struct sUnk00723dc3*) FUN_0086d629(actor[n].unk0x5c);
 			if (ape->unk0x39c == 1) {
@@ -328,7 +328,7 @@ void FUN_0071dbf8(struct sUnk0071e94c* a)
 			}
 		}
 	}
-	for (n = 0; n < g_unk0x00975e40; n++) {
+	for (n = 0; n < (unsigned int) g_unk0x00975e40; n++) {
 		pItem = &g_unk0x00975e44[n];
 		what = 0;
 		if (!strncmp(pItem->unk0x00, "BANT", 4))
@@ -364,7 +364,7 @@ void FUN_0071dbf8(struct sUnk0071e94c* a)
 							unsigned int other;
 
 							name[3] = pItem->unk0x00[3];
-							for (other = 1; other < g_unk0x00975e40; other++) {
+							for (other = 1; other < (unsigned int) g_unk0x00975e40; other++) {
 								pItem = &g_unk0x00975e44[other];
 								if (!strnicmp(name, pItem->unk0x00, 4)) {
 									rope = (struct sUnk007233f0*) FUN_0086d629(pItem->unk0x5c);

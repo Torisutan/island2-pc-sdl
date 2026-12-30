@@ -30,17 +30,17 @@ static const GUID deviceId = {0xf5049e78, 0x4861, 0x11d2, {0xa4, 0x07, 0x00, 0xa
 // Counts who uses an object, and frees it.
 template <class Interface> class Object : public Interface {
 public:
-	Object() : count(1) {}
+	Object() : references(1) {}
 	virtual ~Object() {}
 	virtual HRESULT QueryInterface(REFIID, void** object)
 	{
 		*object = NULL;
 		return E_NOINTERFACE;
 	}
-	virtual ULONG AddRef() { return ++count; }
+	virtual ULONG AddRef() { return ++references; }
 	virtual ULONG Release()
 	{
-		ULONG left = --count;
+		ULONG left = --references;
 
 		if (!left)
 			delete this;
@@ -48,7 +48,7 @@ public:
 	}
 
 private:
-	ULONG count;
+	ULONG references;
 };
 
 static DDPIXELFORMAT Format(DWORD flags, DWORD bits, DWORD red, DWORD green, DWORD blue, DWORD alpha)
@@ -110,7 +110,7 @@ public:
 		if (!(desc.dwFlags & DDSD_PIXELFORMAT))
 			desc.ddpfPixelFormat = SCREEN_FORMAT;
 		desc.dwFlags |= DDSD_WIDTH | DDSD_HEIGHT | DDSD_PIXELFORMAT;
-		desc.lPitch = (desc.dwWidth * desc.ddpfPixelFormat.dwRGBBitCount / 8 + 3) & ~3;
+		desc.lPitch = (LONG) ((desc.dwWidth * desc.ddpfPixelFormat.dwRGBBitCount / 8 + 3) & ~3u);
 	}
 	virtual ~Surface()
 	{
@@ -163,7 +163,7 @@ public:
 	virtual HRESULT Lock(RECT*, DDSURFACEDESC2* out, DWORD flags, HANDLE)
 	{
 		if (!pixels)
-			pixels = (unsigned char*) calloc(desc.dwHeight, desc.lPitch);
+			pixels = (unsigned char*) calloc(desc.dwHeight, (size_t) desc.lPitch);
 		if (isTarget) {
 			renderer->ReadImage(Image(), pixels);
 			SwapRedAndBlue();
@@ -187,7 +187,7 @@ public:
 	struct RendererImage* Image()
 	{
 		if (!image)
-			image = renderer->CreateImage(desc.dwWidth, desc.dwHeight, isTarget);
+			image = renderer->CreateImage((int) desc.dwWidth, (int) desc.dwHeight, isTarget);
 		if (changed && pixels)
 			Send();
 		changed = 0;
@@ -217,10 +217,10 @@ private:
 		DWORD y;
 
 		for (y = 0; y < desc.dwHeight; y++) {
-			const unsigned char* in = pixels + y * desc.lPitch;
+			const unsigned char* in = pixels + y * (DWORD) desc.lPitch;
 
 			for (x = 0; x < desc.dwWidth; x++, out += 4) {
-				DWORD pixel = format.dwRGBBitCount == 32 ? ((const DWORD*) in)[x] : ((const WORD*) in)[x];
+				DWORD pixel = format.dwRGBBitCount == 32 ? ((const DWORD*) (const void*) in)[x] : ((const WORD*) (const void*) in)[x];
 
 				out[0] = Channel(pixel, format.dwRBitMask);
 				out[1] = Channel(pixel, format.dwGBitMask);
@@ -273,7 +273,7 @@ static RendererVertices Layout(DWORD format, const void* data, DWORD count)
 		break;
 	}
 	vertices.data = data;
-	vertices.count = count;
+	vertices.count = (int) count;
 	vertices.normal = vertices.diffuse = vertices.specular = vertices.coords = -1;
 	if (format & D3DFVF_NORMAL) {
 		vertices.normal = size;
@@ -289,13 +289,13 @@ static RendererVertices Layout(DWORD format, const void* data, DWORD count)
 	}
 	if (format >> 8 & 0xf)
 		vertices.coords = size;
-	vertices.size = size + (format >> 8 & 0xf) * 8;
+	vertices.size = (int) ((DWORD) size + (format >> 8 & 0xf) * 8);
 	return vertices;
 }
 
 class VertexBuffer : public Object<IDirect3DVertexBuffer7> {
 public:
-	VertexBuffer(const D3DVERTEXBUFFERDESC& desc) : format(desc.dwFVF), vertexSize(Layout(desc.dwFVF, NULL, 0).size), numVertices(desc.dwNumVertices)
+	VertexBuffer(const D3DVERTEXBUFFERDESC& desc) : format(desc.dwFVF), vertexSize((DWORD) Layout(desc.dwFVF, NULL, 0).size), numVertices(desc.dwNumVertices)
 	{
 		vertices = (char*) calloc(numVertices, vertexSize);
 	}
@@ -495,7 +495,7 @@ public:
 				if (fabsf(distance) < radii[i])
 					results[i] |= STATUS_UNION << j;
 				if (distance < -radii[i])
-					results[i] |= (STATUS_UNION | STATUS_INTERSECTION) << j;
+					results[i] |= (DWORD) ((STATUS_UNION | STATUS_INTERSECTION) << j);
 			}
 		}
 		return D3D_OK;
@@ -588,8 +588,8 @@ public:
 		float z = in[0] * m._13 + in[1] * m._23 + in[2] * m._33 + m._43;
 		float w = in[0] * m._14 + in[1] * m._24 + in[2] * m._34 + m._44;
 
-		out[0] = x / w * viewport.dwWidth / 2 + viewport.dwWidth / 2 + viewport.dwX;
-		out[1] = -y / w * viewport.dwHeight / 2 + viewport.dwHeight / 2 + viewport.dwY;
+		out[0] = x / w * (float) viewport.dwWidth / 2 + (float) viewport.dwWidth / 2 + (float) viewport.dwX;
+		out[1] = -y / w * (float) viewport.dwHeight / 2 + (float) viewport.dwHeight / 2 + (float) viewport.dwY;
 		out[2] = z / w * (viewport.dvMaxZ - viewport.dvMinZ) + viewport.dvMinZ;
 		out[3] = 1 / w;
 	}
@@ -645,7 +645,7 @@ private:
 		int i;
 
 		for (i = 1; i < vertices.count; i++) {
-			if (((const float*) (vertex + i * vertices.size))[3] != ((const float*) vertex)[3])
+			if (((const float*) (const void*) (vertex + i * vertices.size))[3] != ((const float*) (const void*) vertex)[3])
 				return 0;
 		}
 		return 1;
@@ -690,8 +690,8 @@ private:
 		state.wrapU = stage[D3DTSS_ADDRESSU] == D3DTADDRESS_WRAP;
 		state.wrapV = stage[D3DTSS_ADDRESSV] == D3DTADDRESS_WRAP;
 		for (i = 0; i < 3; i++) {
-			state.colorOperation[i] = stage[D3DTSS_COLOROP + i];
-			state.alphaOperation[i] = stage[D3DTSS_ALPHAOP + i];
+			state.colorOperation[i] = (int) stage[D3DTSS_COLOROP + i];
+			state.alphaOperation[i] = (int) stage[D3DTSS_ALPHAOP + i];
 		}
 		state.factor = renderStates[D3DRENDERSTATE_TEXTUREFACTOR];
 		state.specular = renderStates[D3DRENDERSTATE_SPECULARENABLE] != 0;
@@ -701,16 +701,16 @@ private:
 		state.fogStart = Float(renderStates[D3DRENDERSTATE_FOGSTART]);
 		state.fogEnd = Float(renderStates[D3DRENDERSTATE_FOGEND]);
 		state.alphaTest = renderStates[D3DRENDERSTATE_ALPHATESTENABLE] != 0;
-		state.alphaFunction = renderStates[D3DRENDERSTATE_ALPHAFUNC];
+		state.alphaFunction = (int) renderStates[D3DRENDERSTATE_ALPHAFUNC];
 		state.alphaReference = renderStates[D3DRENDERSTATE_ALPHAREF] & 0xff;
 		state.blend = renderStates[D3DRENDERSTATE_ALPHABLENDENABLE] != 0;
-		state.sourceBlend = renderStates[D3DRENDERSTATE_SRCBLEND];
-		state.targetBlend = renderStates[D3DRENDERSTATE_DESTBLEND];
+		state.sourceBlend = (int) renderStates[D3DRENDERSTATE_SRCBLEND];
+		state.targetBlend = (int) renderStates[D3DRENDERSTATE_DESTBLEND];
 		state.depthTest = renderStates[D3DRENDERSTATE_ZENABLE] != D3DZB_FALSE;
 		state.depthWrite = renderStates[D3DRENDERSTATE_ZWRITEENABLE] != 0;
-		state.depthFunction = renderStates[D3DRENDERSTATE_ZFUNC];
-		state.cull = renderStates[D3DRENDERSTATE_CULLMODE];
-		renderer->Draw(((Surface*) target)->Image(), &state, type, &vertices, indices, numIndices);
+		state.depthFunction = (int) renderStates[D3DRENDERSTATE_ZFUNC];
+		state.cull = (int) renderStates[D3DRENDERSTATE_CULLMODE];
+		renderer->Draw(((Surface*) target)->Image(), &state, (int) type, &vertices, indices, (int) numIndices);
 	}
 
 	IDirectDrawSurface7* target;
@@ -731,7 +731,7 @@ HRESULT VertexBuffer::ProcessVertices(DWORD, DWORD to, DWORD count, IDirect3DVer
 	if (to + count > numVertices || first + count > source->numVertices)
 		return DDERR_INVALIDPARAMS;
 	for (i = 0; i < count; i++)
-		((Device*) device)->Project((float*) (source->vertices + (first + i) * source->vertexSize), (float*) (vertices + (to + i) * vertexSize));
+		((Device*) device)->Project((float*) (void*) (source->vertices + (first + i) * source->vertexSize), (float*) (void*) (vertices + (to + i) * vertexSize));
 	return D3D_OK;
 }
 
@@ -758,9 +758,12 @@ public:
 		const char* problem;
 
 		renderer = StartRenderer(&problem);
+		// The game would go on without a picture, and crash.
 		if (problem) {
-			fprintf(stderr, "No picture: %s\n", problem);
-			return DDERR_NO3D;
+			char text[512];
+
+			snprintf(text, sizeof(text), "No picture: %s", problem);
+			PlatformFail(text);
 		}
 		*result = new Device(target);
 		return D3D_OK;
@@ -818,8 +821,8 @@ public:
 				continue;
 			memset(&mode, 0, sizeof(mode));
 			mode.dwSize = sizeof(mode);
-			mode.dwWidth = sizes[i][0];
-			mode.dwHeight = sizes[i][1];
+			mode.dwWidth = (DWORD) sizes[i][0];
+			mode.dwHeight = (DWORD) sizes[i][1];
 			mode.dwRefreshRate = 60;
 			mode.ddpfPixelFormat = SCREEN_FORMAT;
 			callback(&mode, context);

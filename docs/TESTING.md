@@ -38,6 +38,12 @@ about whether a zone is right; the pictures in `build/tests/zones` are for looki
 
 The logs stay there too, as `zone<number>.log`, so two builds can be compared.
 
+## 64-bit Windows
+
+`ISLAND2_BUILD=build/windows-x64` tests that program in Wine, with OpenGL calculated by the processor. State on 2026-12-30: the three tests and all zones have the same states as on
+Linux and with DirectX in all frames, the three tests also with `ISLAND2_OPTIONS="/renderer vulkan"`. In the pictures of the tests at most 265 of 1.3 million pixels differ by more than 8 from those of DirectX, in the
+zones at most 959. Wine takes a virtual screen for one of 1280 x 1024 whatever its size, so look at full screen with `SCREEN=1280x1024 tools/winerun.sh`.
+
 ## Linux and the sanitizers
 
 `ISLAND2_BUILD=build/linux-clang` tests another build, and `TEST_OUTPUT=build/tests-linux` keeps its copies of the game apart. The references are the same as
@@ -56,8 +62,29 @@ A test shows only the frames that it takes pictures of, and those are read befor
     cmake --preset linux-sanitize && cmake --build --preset linux-sanitize
     ISLAND2_GAME=<folder> ISLAND2_BUILD=build/linux-sanitize TEST_OUTPUT=build/tests-linux tools/test.sh
 
-That build looks for wrong uses of memory and undefined behaviour. It goes on after a report; the reports are in files `sanitizer.<number>` in the output
-folder, whatever the test itself says.
+That build looks for wrong uses of memory and undefined behaviour with everything that Clang can check: also numbers that become too large, division of
+floats by zero, floats that do not fit into an int, addresses that are not aligned, and variables of functions that have ended. It goes on after a report, so that
+one run finds them all, but `tools/test.sh` and `tools/zones.sh` fail if there is one. The reports are in files `sanitizer.<number>` in the output folder;
+`tools/sanitizer.py <folder>` counts them by their place in the sources. Memory that is never given back is not reported: the game leaves that to the end of the program.
+
+Neither the sanitizers nor the compilers see every variable that is read before it is set, such as a struct that a function fills in only in part. Two builds that fill
+all variables of functions differently show them: `cmake --preset linux-clang -B build/fill-zero -DCMAKE_CXX_FLAGS=-ftrivial-auto-var-init=zero`, the same with `pattern`,
+and then `tools/test.sh` and `tools/zones.sh` with both. Their logs have to be the same as those of the usual build.
+
+## Strict compilers
+
+Every build has the strict warnings of its compiler, as errors (`cmake/Strict.cmake`, off with `-DISLAND2_STRICT=OFF`): Clang and GCC on Linux
+(`linux-clang`, `linux-gcc`) Clang for both Windows programs, and Visual C++ in the CI (`windows-msvc`). Our own code in `src/platform` has all of them. The decompiled code goes without those that
+would change its look for no gain:
+
+- Conversions between numbers, and variables that are not used: the original is full of them. The sanitizers look at the numbers while the game runs.
+- Alignment of pointers and the sizes of texts: the sanitizers look at both.
+- Warnings about mistakes of the original that stay as they are ([BUGS.md](BUGS.md)).
+
+## Packages
+
+`tools/packagetest.sh <file>` looks whether a package is complete and has nothing of the game, and starts its program without the game. The workflow `packages.yml` does
+that for the AppImage and, on Windows, for the zip. A tag such as `v0.1.0` also makes a draft of a release, which only the owners see (`tools/release.sh`).
 
 ## Sound
 

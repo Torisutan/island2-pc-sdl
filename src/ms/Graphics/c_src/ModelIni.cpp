@@ -11,6 +11,7 @@
 #include "unk0040f790.h"
 #include "unk00421f40.h"
 #include "unk00862050.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\ModelIni.cpp"
 
@@ -25,7 +26,7 @@
 const struct FilePart g_meshParts[2] = {FILE_PART(0, struct sUnk008620c0, unk0x00), FILE_POINTER(0x10, struct sUnk008620c0, unk0x10)};
 
 struct Matrix4 g_unk0x008929d0 = {
-	1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f
+	{{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}}
 };
 
 // A mesh from arrays that exist.
@@ -60,10 +61,10 @@ cUnk8620c0::cUnk8620c0(int a, char** b)
 	int read;
 	int tag;
 	int n;
-	int vertices;
-	int first;
-	int indices;
-	int weights;
+	int vertices = 0;
+	int first = UNSET_INT;
+	int indices = 0;
+	int weights = 0;
 	struct sUnk00869bd0* from;
 	struct sUnk00863530* vertex;
 	unsigned short* list;
@@ -254,7 +255,7 @@ inline int Pack(unsigned char r, unsigned char g, unsigned char b, int a)
 // A mesh from its file.
 // Unproven: the opaque alpha as a local with a first value. With the constant in the call, nine addresses have their operands the other way round.
 // FUNCTION: ISLAND2 0x00869bd0
-cUnk8620c0::cUnk8620c0(FILE* a, char* b)
+cUnk8620c0::cUnk8620c0(FILE* a, const char* b)
 {
 	char text[256];
 	int read;

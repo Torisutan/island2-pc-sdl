@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "BrickFX_Manager.h"
+#include "compiler.h"
 #include "notset.h"
 #include "SDAnim.h"
 #include "TBrickModel.h"
@@ -121,6 +122,7 @@ void FUN_0042ee50()
 							break;
 						case 0:
 							morph->unk0x1704->unk0x60 &= ~2;
+							FALLTHROUGH;
 						default:
 							morph->unk0x1704->unk0x60 &= ~0x4000;
 							morph->unk0x1704->unk0x60 &= 0x7fff;

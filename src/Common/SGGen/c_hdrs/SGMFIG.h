@@ -81,7 +81,7 @@ extern char g_unk0x05de1f7c[252];
 extern struct sUnk00401b8e* g_unk0x05de207c;
 // GLOBAL: ISLAND2 0x05de20ec
 extern int g_unk0x05de20ec;
-void FUN_0087b720(char* a);
+void FUN_0087b720(const char* a);
 void FUN_0087b736();
 void FUN_0087b75c(int a);
 void FUN_0087b769(int a, int b, int c, int d, int e, float f);

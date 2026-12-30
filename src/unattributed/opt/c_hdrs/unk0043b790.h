@@ -14,7 +14,7 @@ struct sUnk00436bc0;
 class cUnk887180 {
 public:
 	cUnk887180(float a, float b);
-	~cUnk887180();
+	virtual ~cUnk887180();
 	virtual void FUN_0043c100() = 0;
 	virtual void FUN_0043c110() = 0;
 	virtual void FUN_0043c150() = 0;

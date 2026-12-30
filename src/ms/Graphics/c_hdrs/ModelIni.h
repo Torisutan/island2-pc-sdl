@@ -69,7 +69,7 @@ class cUnk8620c0 {
 public:
 	cUnk8620c0(struct sUnk008620c0* a, D3DVERTEX* b, unsigned short* c, int d, int e, int f, struct Vector3* g, int* h, int* i, char* j);
 	cUnk8620c0(int a, char** b);
-	cUnk8620c0(FILE* a, char* b);
+	cUnk8620c0(FILE* a, const char* b);
 	cUnk8620c0();
 	~cUnk8620c0();
 

@@ -29,7 +29,7 @@ static void WriteImage(struct RendererImage*, const unsigned char*) {}
 
 static void ReadImage(struct RendererImage* image, unsigned char* pixels)
 {
-	memset(pixels, 0, image->size);
+	memset(pixels, 0, (size_t) image->size);
 }
 
 static void Clear(struct RendererImage*, int, unsigned int, int, float) {}

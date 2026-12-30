@@ -34,6 +34,7 @@
 #include "unk008765e0.h"
 #include "unk00881af0.h"
 #include "unk008825b0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z27TRX\\c_src\\GameLoop.c"
@@ -133,7 +134,7 @@ int FUN_006a37d2(int* a)
 	int msgFirst;
 	intptr_t handle;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int place;
 	int prize;
 	int count;

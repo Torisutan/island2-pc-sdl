@@ -7,8 +7,8 @@
 struct sUnk0094c378 {
 	int unk0x00;
 	int unk0x04; // the number of the actor, or -1 at the end
-	char* unk0x08;
-	char* unk0x0c;
+	const char* unk0x08;
+	const char* unk0x0c;
 	short unk0x10;
 	short unk0x12;
 	short unk0x14;

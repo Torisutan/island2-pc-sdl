@@ -1,5 +1,6 @@
 #include <windows.h>
 
+#include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/Z16PYA/c_hdrs/GameLoop.h"
@@ -34,6 +35,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z16PYA\\c_src\\GameLoop.c"
@@ -80,7 +82,7 @@ int FUN_0062ec00()
 	struct Matrix4 camMatrix;
 	unsigned char won;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int zoneState;
 
 	exitCode = 1;
@@ -109,6 +111,7 @@ int FUN_0062ec00()
 		case 6:
 			FUN_004410d2();
 			FUN_0041abfe(&g_unk0x00975e44[0], g_unk0x00975e40);
+			FALLTHROUGH;
 		default:
 			FUN_0062ebb1(&camMatrix);
 			switch (zoneState) {

@@ -216,6 +216,7 @@ typedef struct _DDCAPS {
 } DDCAPS;
 
 struct IUnknown {
+	virtual ~IUnknown() {}
 	virtual HRESULT QueryInterface(REFIID id, void** object) = 0;
 	virtual ULONG AddRef() = 0;
 	virtual ULONG Release() = 0;

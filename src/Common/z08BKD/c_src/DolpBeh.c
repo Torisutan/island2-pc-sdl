@@ -24,7 +24,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 {
 	struct sUnk00524a20* pThis = (struct sUnk00524a20*) b;
 	struct Vector3 dir;
-	struct Vector3 wanted;
+	struct Vector3 wanted = UNSET_VECTOR;
 	int bSteer;
 	int turnDir;
 	float frame;

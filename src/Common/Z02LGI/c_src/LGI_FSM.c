@@ -2,6 +2,7 @@
 
 #include "Common/Z02LGI/c_hdrs/LGI_FSM.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "compiler.h"
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "maths.h"
@@ -279,6 +280,7 @@ int FUN_0044f09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x30[1] = (float) res * 0.1f;
 			FUN_00429ff0(g_unk0x05d49dc0, &g_unk0x00975e44[124].unk0x0c.x);
 			FUN_004114b7(262, 2);
+			FALLTHROUGH;
 		case 2:
 			for (i = 0; i < 2; i++) {
 				pThis->unk0x28[i] += PER_FRAME(pThis->unk0x30[i]);
@@ -324,7 +326,7 @@ int FUN_0044f09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			res &= ~0x1000;
 			FUN_004114b7(272, res);
 		}
-		int i;
+		int n;
 		int map[6];
 
 		map[0] = 0;
@@ -333,14 +335,14 @@ int FUN_0044f09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		map[3] = 0;
 		map[4] = 0;
 		map[5] = 0;
-		for (i = 0; i < 8; i++) {
+		for (n = 0; n < 8; n++) {
 			int index;
 			int start;
 			int mask;
 
 			index = 0;
 			start = 0;
-			mask = (int) pow(2.0, i);
+			mask = (int) pow(2.0, n);
 			switch (res & mask) {
 			case 1:
 				index = 11;
@@ -526,6 +528,7 @@ int FUN_0044f09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x20 = 0.0f;
 			pThis->unk0x24 = 0.1f;
 			FUN_004114b7(308, 2);
+			FALLTHROUGH;
 		case 2:
 			pThis->unk0x20 += PER_FRAME(pThis->unk0x24);
 			if ((float) fabs(pThis->unk0x20) > 1.8f) {

@@ -29,8 +29,9 @@ struct PlatformSearch;
 struct PlatformSearch* PlatformStartSearch(const char* folder, const char* extension);
 const char* PlatformNextFile(struct PlatformSearch* search);
 void PlatformEndSearch(struct PlatformSearch* search);
-// Makes the folder of the program the current one.
-void PlatformEnterGameFolder();
+// Makes the folder of the game the current one: that of the option /game:<folder>, which it takes out of the options, or the one beside the program.
+// Without the game it shows a message and ends the program.
+void PlatformEnterGameFolder(char* commandLine);
 
 // The window. It has no border until PlatformShowInWindow, because DirectDraw fills the screen with it.
 void PlatformOpenWindow(const char* title, int width, int height);
@@ -38,9 +39,11 @@ void PlatformWindowTitle(const char* title);
 void PlatformShowInWindow(int width, int height);
 void PlatformMinimize();
 void PlatformRestore();
-// The HWND on Windows, for DirectX.
+// Shows a message and ends the program, if the game cannot start.
+void PlatformFail(const char* text);
+// The HWND in the 32-bit Windows program, for DirectX.
 void* PlatformNativeWindow();
-// Not on Windows, where DirectX draws. A window over the whole screen, with the resolution the screen has.
+// From here to PlatformCheckVulkan: not in that program. A window over the whole screen, with the resolution the screen has.
 void PlatformFillScreen();
 void PlatformWindowPixels(int* width, int* height);
 // What to draw with: /renderer opengl (which is used without the option), vulkan or none. /opengles is OpenGL too, but always ES.
@@ -95,6 +98,7 @@ int PlatformStartZone();
 // Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan, /recordsound and /size from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
+void SetTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.
 void TestModeKeys(unsigned char* keys);
 // The same for the mouse, as PlatformMouse gives it.

@@ -36,7 +36,7 @@ float g_unk0x05d4e284;
 
 // Loads the pictures of the display and sets which of them it uses.
 // FUNCTION: ISLAND2 0x006cf760
-void FUN_006cf760(char* path)
+void FUN_006cf760(const char* path)
 {
 	int startTex = FUN_0042b6c0();
 	int endTex = 0;

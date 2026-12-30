@@ -38,7 +38,7 @@ extern struct sUnk0080e98a* g_unk0x05d51570;
 extern int g_unk0x05d51574;
 
 void FUN_0080a3c0();
-void FUN_0080a3f9(char* a, int b, int c, int d, int e, int f);
+void FUN_0080a3f9(const char* a, int b, int c, int d, int e, int f);
 void FUN_0080a4e3(struct sUnk0080ad16* a);
 void FUN_0080a690(struct sUnk0080ad16* a);
 int FUN_0080a695();

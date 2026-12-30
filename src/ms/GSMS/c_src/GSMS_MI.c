@@ -209,7 +209,7 @@ void FUN_00425c50(struct sUnk00425c70* a)
 }
 
 // FUNCTION: ISLAND2 0x00425c70
-struct sUnk00425c70* FUN_00425c70(char* name)
+struct sUnk00425c70* FUN_00425c70(const char* name)
 {
 	FILE* fp = FUN_0041db33(name, "rb", FILE_NAME, 229);
 	struct sUnk00425c70* p;
@@ -371,7 +371,7 @@ void FUN_00426170(struct sUnk00425a90* a, int b, int c, int* d, int e)
 		if (!a->unk0x0c[b].unk0x00)
 			return;
 	}
-	if (c < p->unk0x04)
+	if ((unsigned int) c < p->unk0x04)
 		return;
 	if (a->unk0x14) {
 		a->unk0x14->FUN_00861fb0(p, d);

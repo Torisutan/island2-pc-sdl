@@ -938,7 +938,7 @@ cUnk860c80::~cUnk860c80()
 }
 
 // FUNCTION: ISLAND2 0x00860cc6
-HRESULT cUnk860c80::FUN_00860cc6(IDirectMusicLoader* a, char* b)
+HRESULT cUnk860c80::FUN_00860cc6(IDirectMusicLoader* a, const char* b)
 {
 	HRESULT hr;
 	DMUS_OBJECTDESC desc;
@@ -1079,7 +1079,7 @@ cUnk8610a2::~cUnk8610a2()
 
 // Loads a collection, or if that fails the instruments every PC has.
 // FUNCTION: ISLAND2 0x008610f1
-HRESULT cUnk8610a2::FUN_008610f1(IDirectMusicLoader* a, char* b)
+HRESULT cUnk8610a2::FUN_008610f1(IDirectMusicLoader* a, const char* b)
 {
 	HRESULT hr;
 	DMUS_OBJECTDESC desc;
