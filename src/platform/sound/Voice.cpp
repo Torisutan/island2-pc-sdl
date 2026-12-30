@@ -7,7 +7,9 @@
 
 #include <SDL3/SDL.h>
 
+#include "Performer.h"
 #include "Platform.h"
+#include "Sequence.h"
 #include "Voice.h"
 
 #define MINIMP3_IMPLEMENTATION
@@ -294,6 +296,33 @@ static void MixVoice(struct Voice* voice, float* sum, int count)
 	}
 }
 
+// The music and the MIDI files have half the rate of the mixer; every other frame is between two of it.
+static void MixMusic(float* sum, int count)
+{
+	static float last[2];
+	static float next[2];
+	static int isBetween;
+	float music[PART_FRAMES + 2];
+	int frames = (count + !isBetween) / 2;
+	int at = 0;
+	int i;
+
+	memset(music, 0, sizeof(music));
+	PerformerMix(music, frames);
+	SequencesMix(music, frames);
+	for (i = 0; i < count; i++) {
+		if (!isBetween) {
+			last[0] = next[0];
+			last[1] = next[1];
+			next[0] = music[at++];
+			next[1] = music[at++];
+		}
+		sum[i * 2] += isBetween ? (last[0] + next[0]) / 2 : last[0];
+		sum[i * 2 + 1] += isBetween ? (last[1] + next[1]) / 2 : last[1];
+		isBetween = !isBetween;
+	}
+}
+
 // The next frames, at most PART_FRAMES. Too loud is cut off, as Miles does.
 static void Mix(short* out, int count)
 {
@@ -306,6 +335,7 @@ static void Mix(short* out, int count)
 		if (voice->state == VOICE_PLAYING)
 			MixVoice(voice, sum, count);
 	}
+	MixMusic(sum, count);
 	for (i = 0; i < count * 2; i++)
 		out[i] = (short) (sum[i] > 32767.0f ? 32767.0f : sum[i] < -32768.0f ? -32768.0f : sum[i]);
 }

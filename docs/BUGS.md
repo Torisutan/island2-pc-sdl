@@ -17,7 +17,10 @@ Found while porting. "Kept" means that the port still has the bug.
 | `CSM/Convert.c` | `sscanf` with `%i` writes four bytes into variables of one and two | Kept: harmless only on little-endian computers and if the bytes behind them are set later |
 | `FUN_0044120a` (`CSM/Loader.c`), `fullPath[80]` | Has no room for the path of a spline if the folder of the game has a long name | Fixed: paths are relative to that folder |
 | `FUN_008588a1` (`SoundClass.cpp`) | Uses a MIDI driver that could not be opened | Fixed |
-| `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept |
+| `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept: Miles does not need the size |
+| `FUN_00859cda` (`SoundClass.cpp`) | Frees the MIDI file, but keeps the pointers and would free them again if no other file is loaded before | Fixed |
+| `g_unk0x0096ed68` (`unk00959030.c`), `Z02LGIB` | Asks for `Lego Town Bridge.sgt`, but the file is called `Town Bridge.sgt`: there is no music at the bridge | Kept |
+| `WakaSnake1.sgt` | The part that is repeated has no notes: the music plays once, then it is silent | Kept with the files of the game |
 | German program only, `0x42ff8e` | The first speech after the start waits for six frames, but the cutscene takes that for its end: the mouth does not move during the first line | Kept with the files of that edition |
 | `FUN_004d5453` (`SupaStat.c`) | What carries the player up overshoots its height by up to 0.8 | As in the edition: the German program has it fixed |
 | `cUnk8620c0::FUN_0086a900` (`unk0086a6b0.cpp`) | Reads `kinds[2]` of an array of 2. The original finds a pointer there, which is never equal; another compiler can draw parts of a model twice, and the shadow of the skateboard was too dark | Fixed |

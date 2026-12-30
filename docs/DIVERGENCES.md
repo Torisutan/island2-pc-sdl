@@ -45,7 +45,10 @@
 | Linux | DirectShow plays the movies, 640 x 480 pixels in the middle of the screen | `src/platform/movie`. The renderer shows the pictures, in full screen as large as they fit | Yes: larger |
 | Linux | A movie on a slow computer | Pictures that are more than 60 ms late are left out, at most five in a row | Hardly |
 | Linux, test mode | Plays the movies | Leaves them out, so that a test is the same with and without them | Only in tests |
-| Linux | | No music yet (`src/platform/null`), and no background sounds that play as MIDI | Yes |
+| Linux | DirectMusic plays the music | `src/platform/sound`, with rules measured from Microsoft's DirectMusic in Wine | Hardly: 36 of 39 pieces have the same notes for two minutes. In `bbotsM` and `bbotsV` eight or nine notes are missing where the loop begins, in `Z01BPK` other variations play after 109 seconds, and fades of the volume have more and smaller steps in `Hotep` and `Z02LGIT` |
+| Linux | `Stop` for all music (`FUN_0085b18f`) does nothing in the DirectMusic it was measured with (5.1.2258.400) | Stops the music, as the documentation of DirectMusic says | Perhaps, when a zone ends |
+| Linux | If a file of instruments is missing, the loader gives those that every PC has | There are none, so that music is silent | Only with a damaged installation |
+| Linux | Miles plays the background sounds that are MIDI files | `src/platform/sound/Sequence.cpp` | Not known in full: volume and pan agree where they could be compared ([TESTING.md](TESTING.md)) |
 | Start on Linux | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
