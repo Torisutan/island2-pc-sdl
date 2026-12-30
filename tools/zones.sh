@@ -3,6 +3,7 @@
 # usage: ISLAND2_GAME=<folder of the installed game> tools/zones.sh [numbers of zones...]
 # WORKERS=4 run at the same time, each with a copy of the game and of WINEPREFIX_TEMPLATE (optional), in ${TEST_OUTPUT:-build/tests}/zones.
 # ISLAND2_BUILD=build/linux-clang tests another build than build/windows-x86-clang.
+# ISLAND2_OPTIONS="/renderer vulkan" gives the game more options.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 : "${ISLAND2_GAME:?set it to the folder of the installed game}"
@@ -17,14 +18,15 @@ rm -f "$output"/zone*
 work() {
 	local worker=$1 folder=$output/game$1 zone log
 	shift
-	[ -d "$folder" ] || cp -r --reflink=auto "$ISLAND2_GAME" "$folder"
+	# Under another name first: half a copy, if this is stopped, would be missing files without anybody noticing.
+	[ -d "$folder" ] || { rm -rf "$folder.part" && cp -r --reflink=auto "$ISLAND2_GAME" "$folder.part" && mv "$folder.part" "$folder"; } || return
 	mkdir -p "$output/wine$worker"
 	[ -z "${WINEPREFIX_TEMPLATE:-}" ] || [ -d "$output/wine$worker/prefix" ] || cp -r "$WINEPREFIX_TEMPLATE" "$output/wine$worker/prefix"
 	cp tools/zones.txt "$folder/"
 	for zone; do
 		find "$folder" -maxdepth 1 \( -name 'test*.bmp' -o -name test.log -o -name crash.log \) -delete
 		log=$folder/test.log
-		tools/run.sh "$build" "$folder" "$output/wine$worker" "${SECONDS_LIMIT:-60}" /nomutex /nomovies "/zone:$zone" /test:zones.txt > /dev/null 2>&1
+		tools/run.sh "$build" "$folder" "$output/wine$worker" "${SECONDS_LIMIT:-60}" /nomutex /nomovies ${ISLAND2_OPTIONS:-} "/zone:$zone" /test:zones.txt > /dev/null 2>&1
 		{
 			if [ -f "$folder/crash.log" ]; then
 				echo "zone $zone: CRASHED after $(tail -n 1 "$log" | cut -d' ' -f1)"

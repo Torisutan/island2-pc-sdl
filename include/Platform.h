@@ -43,8 +43,8 @@ void* PlatformNativeWindow();
 // Not on Windows, where DirectX draws. A window over the whole screen, with the resolution the screen has.
 void PlatformFillScreen();
 void PlatformWindowPixels(int* width, int* height);
-// What to draw with: /renderer opengl (which is used without the option) or none. /opengles is OpenGL too, but always ES.
-enum { PLATFORM_NO_RENDERER, PLATFORM_OPENGL, PLATFORM_OPENGLES };
+// What to draw with: /renderer opengl (which is used without the option), vulkan or none. /opengles is OpenGL too, but always ES.
+enum { PLATFORM_NO_RENDERER, PLATFORM_OPENGL, PLATFORM_OPENGLES, PLATFORM_VULKAN };
 int PlatformRenderer();
 // Whether /size:<width>x<height> asks for one of the sizes of the game.
 int PlatformWantedSize(int* width, int* height);
@@ -52,6 +52,12 @@ int PlatformWantedSize(int* width, int* height);
 void* PlatformGLFunction(const char* name);
 int PlatformIsGLES();
 void PlatformShowGL();
+// Vulkan, for src/platform/vulkan: its first function, or NULL; which extensions an instance needs for the window; the VkSurfaceKHR of the window for a
+// VkInstance, or 0 if there is none. /checkvulkan switches on the checks of Vulkan.
+void* PlatformVulkanFunctions();
+const char* const* PlatformVulkanExtensions(unsigned int* count);
+int PlatformVulkanSurface(void* instance, void* surface);
+int PlatformCheckVulkan();
 // Hides the mouse pointer and keeps it in the window; only its movement counts then.
 void PlatformCaptureMouse(int capture);
 
@@ -83,7 +89,7 @@ int PlatformJoystick(int* axes, unsigned char* buttons);
 // The zone given with /zone:<number>, to start there and not in the main menu; or -1.
 int PlatformStartZone();
 
-// Reads /test:<script>, /zone:<number>, /renderer, /opengles and /size from the command line. The other functions work without it.
+// Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan and /size from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
 // Sets the bytes of the keys that the script holds down, numbered as DirectInput does.

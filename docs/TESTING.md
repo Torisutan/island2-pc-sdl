@@ -45,8 +45,11 @@ for Windows. The game draws with OpenGL without a window (the driver `offscreen`
 `tools/pictures.py build/tests/island/game build/tests-linux/island/game` compares its pictures with those of DirectX.
 
 Pictures are never the same to the last digit: graphics cards filter textures a little differently. With 1.3 million pixels per picture, the ones that differ by
-more than 8 of 255 count. On 2026-12-30, with Mesa on a Radeon, that was at most 262 in the three tests. In the zones it was at most 5704: the dust in zone 12, where many
+more than 8 of 255 count. On 2026-12-30, with Mesa on a Radeon, that was at most 262 in the three tests with OpenGL and 301 with Vulkan. In the zones it was at most 5708: the dust in zone 12, where many
 faint layers lie on each other. A few hundred at the edges of things are normal; a whole object that is missing or in front of the wrong one is a mistake.
+
+`ISLAND2_OPTIONS="/renderer vulkan /checkvulkan" tools/zones.sh` plays the zones with Vulkan and prints what its validation layer says (the package
+vulkan-validation-layers) into `run.log`. It has to say nothing, also with `VK_LAYER_VALIDATE_SYNC=1`.
 
 A test shows only the frames that it takes pictures of, and those are read before they get into the window. For the window itself, start the game without `/test`.
 
