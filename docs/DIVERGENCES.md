@@ -34,7 +34,11 @@
 | `DrawHUD.c`, 60 entries of saves | Pointers to variables of the program | Written with the addresses of the original | No |
 | `Z04IFC/Map.c`, variable 250 | Holds the address of an actor | Holds its number | No |
 | `rand` | At most 0x7fff | The same on Linux, whose own goes further: `RAND_MAX` is set to 0x7fff | No |
-| Linux | | No picture, no sound, no movies and no music yet (`src/platform/null`). Speech lasts as long as with Miles, so the story goes on at the same time | Yes |
+| Linux | DirectX 7 | OpenGL 3.3 or OpenGL ES 3.0 (`src/platform/gl`), behind the same interface (`src/platform/direct3d`). Light, fog, blending and filters are calculated as DirectX does it in Wine | Hardly: single pixels at edges, and steps of brightness that depend on the graphics card |
+| Linux | `D3DRENDERSTATE_WRAP0`: textures that go round an object the short way | Not there, as in Wine. The game switches it on only for a moment at the start | No |
+| Linux, full screen | The screen changes to the size of the game's picture | It keeps its size, and the picture is made larger, always 4:3 | Yes: a bit softer |
+| Start on Linux | | `/renderer opengl` or `none`, `/opengles`, `/size:<width>x<height>` for one of the four sizes of the game | Only with the options |
+| Linux | | No sound, no movies and no music yet (`src/platform/null`). Speech lasts as long as with Miles, so the story goes on at the same time | Yes |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |

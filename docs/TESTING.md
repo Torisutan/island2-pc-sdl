@@ -41,7 +41,14 @@ The logs stay there too, as `zone<number>.log`, so two builds can be compared.
 ## Linux and the sanitizers
 
 `ISLAND2_BUILD=build/linux-clang` tests another build, and `TEST_OUTPUT=build/tests-linux` keeps its copies of the game apart. The references are the same as
-for Windows. The pictures are empty.
+for Windows. The game draws with OpenGL without a window (the driver `offscreen` of SDL), 1280 x 1024 pixels as the Windows build does in Wine; `SIZE` changes that.
+`tools/pictures.py build/tests/island/game build/tests-linux/island/game` compares its pictures with those of DirectX.
+
+Pictures are never the same to the last digit: graphics cards filter textures a little differently. With 1.3 million pixels per picture, the ones that differ by
+more than 8 of 255 count. On 2026-12-30, with Mesa on a Radeon, that was at most 262 in the three tests. In the zones it was at most 5704: the dust in zone 12, where many
+faint layers lie on each other. A few hundred at the edges of things are normal; a whole object that is missing or in front of the wrong one is a mistake.
+
+A test shows only the frames that it takes pictures of, and those are read before they get into the window. For the window itself, start the game without `/test`.
 
     cmake --preset linux-sanitize && cmake --build --preset linux-sanitize
     ISLAND2_GAME=<folder> ISLAND2_BUILD=build/linux-sanitize TEST_OUTPUT=build/tests-linux tools/test.sh

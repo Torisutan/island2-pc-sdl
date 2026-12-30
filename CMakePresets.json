@@ -10,7 +10,7 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
     },
     {
-      "name": "linux-clang", "displayName": "Linux, 64 bit, without picture and sound",
+      "name": "linux-clang", "displayName": "Linux, 64 bit, with OpenGL, without sound",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_CXX_COMPILER": "clang++" }

@@ -10,6 +10,10 @@
 
 static SDL_Window* window;
 static int quit;
+#ifndef _WIN32
+static SDL_GLContext context;
+static int isGLES;
+#endif
 
 static void Fail(const char* what)
 {
@@ -20,31 +24,98 @@ static void Fail(const char* what)
 	exit(1);
 }
 
-void PlatformOpenWindow(const char* title, int width, int height)
+static SDL_Window* CreateWindow(const char* title, int width, int height, const char* graphics)
 {
-	SDL_PropertiesID properties;
+	SDL_PropertiesID properties = SDL_CreateProperties();
+	SDL_Window* created;
 
-	SDL_SetMainReady();
-	if (!SDL_Init(SDL_INIT_VIDEO))
-		Fail("SDL does not start");
-	properties = SDL_CreateProperties();
 	SDL_SetStringProperty(properties, SDL_PROP_WINDOW_CREATE_TITLE_STRING, title);
 	SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, width);
 	SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, height);
 	SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_X_NUMBER, SDL_WINDOWPOS_CENTERED);
 	SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_Y_NUMBER, SDL_WINDOWPOS_CENTERED);
 	SDL_SetBooleanProperty(properties, SDL_PROP_WINDOW_CREATE_BORDERLESS_BOOLEAN, true);
-	// DirectX draws into it.
-	SDL_SetBooleanProperty(properties, SDL_PROP_WINDOW_CREATE_EXTERNAL_GRAPHICS_CONTEXT_BOOLEAN, true);
-	window = SDL_CreateWindowWithProperties(properties);
+	if (graphics)
+		SDL_SetBooleanProperty(properties, graphics, true);
+	created = SDL_CreateWindowWithProperties(properties);
 	SDL_DestroyProperties(properties);
+	return created;
+}
+
+#ifndef _WIN32
+// The kind of OpenGL has to be known before the window is there.
+static int CreateGLWindow(const char* title, int width, int height, int gles)
+{
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, gles ? SDL_GL_CONTEXT_PROFILE_ES : SDL_GL_CONTEXT_PROFILE_CORE);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, gles ? 0 : 3);
+	// The picture has a depth buffer of its own.
+	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
+	window = CreateWindow(title, width, height, SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN);
+	if (window && (context = SDL_GL_CreateContext(window))) {
+		isGLES = gles;
+		// Tests do not wait for the screen.
+		SDL_GL_SetSwapInterval(IsTestMode() ? 0 : 1);
+		return 1;
+	}
+	if (window)
+		SDL_DestroyWindow(window);
+	window = NULL;
+	return 0;
+}
+#endif
+
+void PlatformOpenWindow(const char* title, int width, int height)
+{
+	SDL_SetMainReady();
+	if (!SDL_Init(SDL_INIT_VIDEO))
+		Fail("SDL does not start");
+#ifdef _WIN32
+	// DirectX draws into it.
+	window = CreateWindow(title, width, height, SDL_PROP_WINDOW_CREATE_EXTERNAL_GRAPHICS_CONTEXT_BOOLEAN);
 	if (!window)
 		Fail("No window");
+#else
+	if (PlatformRenderer() == PLATFORM_NO_RENDERER)
+		window = CreateWindow(title, width, height, NULL);
+	else if (PlatformRenderer() == PLATFORM_OPENGLES || !CreateGLWindow(title, width, height, 0))
+		CreateGLWindow(title, width, height, 1);
+	if (!window)
+		Fail("No window with OpenGL 3.3 or OpenGL ES 3.0");
+#endif
 	SDL_RaiseWindow(window);
 #ifdef _WIN32
 	StartWindowsMessages();
 #endif
 }
+
+#ifndef _WIN32
+void* PlatformGLFunction(const char* name)
+{
+	return (void*) SDL_GL_GetProcAddress(name);
+}
+
+int PlatformIsGLES()
+{
+	return isGLES;
+}
+
+void PlatformShowGL()
+{
+	SDL_GL_SwapWindow(window);
+}
+
+void PlatformWindowPixels(int* width, int* height)
+{
+	SDL_GetWindowSizeInPixels(window, width, height);
+}
+
+void PlatformFillScreen()
+{
+	SDL_SetWindowFullscreen(window, true);
+	SDL_SyncWindow(window);
+}
+#endif
 
 void* PlatformNativeWindow()
 {

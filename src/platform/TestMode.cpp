@@ -44,6 +44,9 @@ extern int g_unk0x00896c90[NUM_VARIABLES];
 #endif
 
 static int startZone = -1;
+static int renderer = PLATFORM_OPENGL;
+static int wantedWidth;
+static int wantedHeight;
 static int testing;
 // The number of zones entered so far, and the frame in this one.
 static int zone;
@@ -134,6 +137,18 @@ static int KeyNamed(const char* name)
 	return 0;
 }
 
+int PlatformRenderer()
+{
+	return renderer;
+}
+
+int PlatformWantedSize(int* width, int* height)
+{
+	*width = wantedWidth;
+	*height = wantedHeight;
+	return wantedWidth != 0;
+}
+
 int PlatformStartZone()
 {
 	return startZone;
@@ -150,6 +165,12 @@ void StartTestMode(const char* commandLine)
 
 	if (strstr(commandLine, "/zone:"))
 		startZone = atoi(strstr(commandLine, "/zone:") + 6);
+	if (strstr(commandLine, "/renderer none"))
+		renderer = PLATFORM_NO_RENDERER;
+	if (strstr(commandLine, "/opengles"))
+		renderer = PLATFORM_OPENGLES;
+	if (strstr(commandLine, "/size:") && sscanf(strstr(commandLine, "/size:"), "/size:%dx%d", &wantedWidth, &wantedHeight) != 2)
+		wantedWidth = 0;
 	if (!option || sscanf(option + 6, "%255s", name) != 1)
 		return;
 	script = fopen(name, "r");
