@@ -1,24 +1,30 @@
 # island2-pc-sdl
 
-The beginning of a platform independent port of *LEGO Island 2: The Brickster's Revenge* (PC, Silicon Dreams, 2001) for modern compilers, with SDL in
-place of the Windows and DirectX parts.
+A platform independent port of *LEGO Island 2: The Brickster's Revenge* (PC, Silicon Dreams, 2001) for modern compilers, with SDL in place of the Windows and
+DirectX 7 parts.
 
-It is a fork of [Island-2](https://github.com/Shank-Mods/Island-2), a byte-matching decompilation by Shank-Mods. That project keeps the code
-identical with the original; this one is free to change it. The commit it is based on is in `UPSTREAM`.
+It is a fork of [Island-2](https://github.com/Shank-Mods/Island-2), a byte-matching decompilation by Shank-Mods (the commit is in `UPSTREAM`). That project keeps
+the code identical with the original; this one is free to change it.
 
 You need your own copy of the game. This repository contains no game data and no executables.
 
-## Status
+![Pepper on LEGO Island](docs/images/island.jpg)
 
-**Not finished yet.** The game builds as a 64-bit program for Linux and Windows that draws with OpenGL or Vulkan and has sound effects, speech, music and movies.
-Window, time and input come from SDL 3. A 32-bit Windows program still uses the original's DirectX 7, DirectMusic, DirectShow and Miles; the others are compared with it.
-With the files of the German edition the menu, a new game and the first scenes on the island work, and all 30 zones start. The Windows programs have only run in Wine so far. No zone has been
-played through. In a scripted test the game does the same as the retail program, to the last bit, for the menu and nearly all of a minute on the island. Other
-editions have not been tried. What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md).
+| | |
+|---|---|
+| ![The joust at the castle](docs/images/castle.jpg) | ![The race through the canyon](docs/images/canyon.jpg) |
+| ![The flight in the biplane](docs/images/plane.jpg) | ![The ride on a dinosaur](docs/images/dinosaurs.jpg) |
+| ![The asteroids](docs/images/asteroids.jpg) | ![The main menu](docs/images/menu.jpg) |
+
+Pictures of the port on Linux with OpenGL, from its tests with the German edition. The game in them belongs to its owners.
+
+- `src/`, `include/`: the game's code
+- `src/platform/`: what is new: window, input, files, renderers, sound, music and movies
+- `cmake/Sources.cmake`: the source files in the order of the original link, which is the order global objects are constructed in
 
 ## Building
 
-For 64-bit Linux, with Clang, CMake, Ninja and SDL 3 (`linux-gcc` takes GCC instead):
+On 64-bit Linux. Needed: Clang, CMake, Ninja and SDL 3. The preset `linux-gcc` takes GCC instead.
 
 ```
 cmake --preset linux-clang
@@ -33,32 +39,75 @@ cmake --preset windows-x64
 cmake --build --preset windows-x64
 ```
 
-On Windows itself the preset `windows-msvc` is for Visual C++. So far it is only tried in the CI.
+On Windows itself there is the preset `windows-msvc` for Visual C++. So far it is only tried in the CI.
 
-`island2` from `build/linux-clang`, or `island2.exe` and `SDL3.dll` from `build/windows-x64`, belong in the folder of the installed game, the one with `_data`; an AppImage too. Elsewhere, `/game:<folder>` says where the game is. The movies are found in the folder `Movies` of the disc,
-if that is copied beside `_data`. `/nomovies` starts it in a window, `/renderer vulkan` draws with Vulkan 1.1 and not OpenGL 3.3 or ES 3.0. The preset `linux-sanitize` adds the sanitizers of Clang.
+`tools/appimage.sh` makes a package for Linux, meant for every system since Ubuntu 22.04. `tools/windowspackage.sh` makes the zip for Windows. GitHub Actions does both
+for each pull request and keeps the results with the run.
 
-`tools/appimage.sh` and `tools/windowspackage.sh` make the packages of a release.
-
-The 32-bit Windows program for comparisons needs Clang, LLD and the other LLVM tools, and Wine with its headers and 32-bit import libraries (on Arch Linux the packages
-`clang lld llvm cmake ninja wine`). It needs the `mss32.dll` of the game beside it:
+A 32-bit Windows program with the original's DirectX 7, DirectMusic, DirectShow and Miles is there for comparisons. It needs Clang, LLD and the other LLVM tools, Wine
+with its headers and 32-bit import libraries (on Arch Linux the packages `clang lld llvm cmake ninja wine`), and the `mss32.dll` of the game beside it:
 
 ```
 cmake --preset windows-x86-clang
 cmake --build --preset windows-x86-clang
 ```
 
-[docs/TESTING.md](docs/TESTING.md) tells how to run it.
+## Playing
 
-## Documents
+Put `island2` or the AppImage, or on Windows `island2.exe` and `SDL3.dll`, into the folder of the installed game, the one with `_data`, and start it there. If the folder of the
+program has none of the game's files, it looks in the current one.
 
-- [docs/ROADMAP.md](docs/ROADMAP.md): the steps and their state
-- [docs/DIVERGENCES.md](docs/DIVERGENCES.md): every difference from the retail game
-- [docs/BUGS.md](docs/BUGS.md): bugs of the original
-- [docs/DECOMPILATION.md](docs/DECOMPILATION.md): errors of the decompilation, and differences between the editions
-- [CONTRIBUTING.md](CONTRIBUTING.md): rules for the code
+The program can also be in another folder than the game: `island2 "/game:/home/me/LEGO Island 2"`.
 
-The other files in `docs/`, and `tools/`, `reccmp/`, `research/` and `calibration/`, are those of the decompilation. They stay so that its changes can be merged, but
-they describe the matching code and not this port.
+For the movies, copy the folder `Movies` of the disc beside `_data`.
 
-LGPL-3.0, like the decompilation.
+| Option | |
+|---|---|
+| `/game:<folder>` | where the game is |
+| `/renderer vulkan` | draws with Vulkan 1.1 and not OpenGL 3.3 |
+| `/opengles` | draws with OpenGL ES 3.0 |
+| `/nomovies` | leaves the movies out and starts in a window |
+
+Saved games (`Save00.lgo` and so on) and the settings (`Settings.set`) are in `_data`, as in the original, so the folder has to be writable. Saved games work in the
+port and in the original.
+
+If the game crashes, `crash.log` in the folder of the game says where. Please add it to the issue.
+
+Differences from the retail game are listed in [docs/DIVERGENCES.md](docs/DIVERGENCES.md).
+
+## Status
+
+**Not finished yet, and there is no release.**
+
+- The game runs on 64-bit Linux and as a 64-bit Windows program, with sound effects, speech, music and movies. On real Windows only its start without the game has been tested; the rest was in Wine.
+- The menu, a new game and the first scenes on the island work, and all 30 zones start. It is tested by programs and pictures more than by playing: nobody has played
+  a zone through.
+- In a scripted test the game does the same as the retail program, to the last bit, in the menu and nearly all of a minute on the island.
+- The renderers with OpenGL and Vulkan look the same as DirectX 7, but for a few pixels.
+- Only the German edition has been tried. A joystick has not.
+- Widescreen, more than 30 pictures per second and other systems come later.
+
+Details: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Contributing
+
+One branch for each feature, finished there, then a pull request into `main`: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Bugs of the original are in [docs/BUGS.md](docs/BUGS.md), errors of the decompilation and differences between the editions in
+[docs/DECOMPILATION.md](docs/DECOMPILATION.md). The other files in `docs/`, most of `tools/`, and `reccmp/`, `research/` and `calibration/` are those of the
+decompilation. They stay so that its changes can be merged, but they describe the matching code and not this port.
+
+## Tests
+
+How to run them is in [docs/TESTING.md](docs/TESTING.md). The first three need the files of the game.
+
+- `tools/test.sh`: plays the scripts in `tests/` and compares the state of the game in each frame with the references
+- `tools/zones.sh`: starts each of the 30 zones, presses some keys and reports which crash
+- `tools/pictures.py`: compares the pictures of two runs, such as those of OpenGL and DirectX 7
+- `tools/filetest.sh`: files and their names in upper and lower case
+- `tools/packagetest.sh FILE`: whether a package is complete, has nothing of the game, and starts
+- The preset `linux-sanitize`: the game with the address and undefined behaviour sanitizers of Clang
+
+## Licence
+
+LGPL-3.0, like the decompilation. The code of other projects in `third_party/` has its own licences ([third_party/README.md](third_party/README.md)).

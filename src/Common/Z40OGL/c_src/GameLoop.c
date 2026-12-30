@@ -35,6 +35,7 @@
 #include "unk008764c0.h"
 #include "unk008765e0.h"
 #include "unk00881af0.h"
+#include "unset.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z40OGL\\c_src\\GameLoop.c"
 
@@ -120,7 +121,7 @@ int FUN_0077963f()
 	unsigned char won;
 	int nextLevel;
 	int exitCode;
-	int prevStatus;
+	int prevStatus = UNSET_INT;
 	int zoneState;
 	int level;
 
