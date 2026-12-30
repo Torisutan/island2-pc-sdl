@@ -10,7 +10,7 @@ cmake --build "$build"
 tools=$PWD/build/llvm-mingw/bin; package=$build/package; name=island2-$version-Windows-x64
 rm -rf "$package" "$out/$name.zip" "$out/$name-symbols.zip"; mkdir -p "$package/licenses"
 "$tools/llvm-strip" -o "$package/island2.exe" "$build/island2.exe"
-cp "$build/SDL3.dll" "$package/"
+cp "$build/SDL3.dll" recomplauncher.json "$package/"      # the latter tells RecompLauncher how to start the game
 cp LICENSE "$package/licenses/island2.txt"
 cp third_party/README.md "$package/licenses/third_party.txt"
 cp "$build/_deps/sdl3-src/LICENSE.txt" "$package/licenses/SDL3.txt"

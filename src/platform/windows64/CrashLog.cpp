@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "CrashLog.h"
+#include "Platform.h"
 
 static void WriteAddress(FILE* file, DWORD64 address)
 {
@@ -53,7 +54,7 @@ static void WriteCalls(FILE* file, CONTEXT context)
 static LONG WINAPI Crashed(EXCEPTION_POINTERS* exception)
 {
 	const EXCEPTION_RECORD* record = exception->ExceptionRecord;
-	FILE* file = fopen("crash.log", "w");
+	FILE* file = PlatformOpen("crash.log", "w");
 
 	if (file) {
 		fprintf(file, "exception %08lx, address %llx\n", record->ExceptionCode, record->NumberParameters > 1 ? record->ExceptionInformation[1] : 0);
@@ -65,7 +66,7 @@ static LONG WINAPI Crashed(EXCEPTION_POINTERS* exception)
 
 static void Aborted(int)
 {
-	FILE* file = fopen("crash.log", "w");
+	FILE* file = PlatformOpen("crash.log", "w");
 	CONTEXT context;
 
 	if (file) {
@@ -82,7 +83,7 @@ void StartCrashLog()
 	// For a crash because the stack is full.
 	ULONG size = 65536;
 
-	remove("crash.log");
+	PlatformRemove("crash.log");
 	SetThreadStackGuarantee(&size);
 	SetUnhandledExceptionFilter(Crashed);
 	signal(SIGABRT, Aborted);

@@ -68,7 +68,7 @@ void FUN_005b71c2(struct Matrix4* a)
 // FUNCTION: ISLAND2 0x005b71fa
 int FUN_005b71fa(int* a)
 {
-	int nextLevel;
+	int nextLevel = UNSET_INT;
 	int menuRes;
 	int prevStatus = UNSET_INT;
 	intptr_t handle;

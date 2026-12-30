@@ -1,0 +1,19 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "LEGO Island 2: The Brickster's Revenge",
+  "wikidata": "Q2132221",
+  "system": "PC (Windows)",
+  "type": "port",
+  "project": "island2-pc-sdl",
+  "status": "released",
+  "targets": ["Windows", "Linux"],
+  "toolchain": "SDL 3",
+  "approach": "Built from the decompiled source code; SDL 3 with OpenGL or Vulkan in place of the Windows and DirectX 7 parts, the state of the game as in the original",
+  "links": [
+    { "label": "Decompilation", "url": "https://github.com/Shank-Mods/Island-2" },
+    { "label": "Roadmap", "url": "https://github.com/Torisutan/island2-pc-sdl/blob/main/docs/ROADMAP.md" }
+  ],
+  "launchers": [{ "path": "recomplauncher.json", "in": "repo", "format": "RecompLauncher" }],
+  "help": ["Playing it from start to finish", "Trying editions other than the German one", "Joysticks"],
+  "notes": "An early version. All 30 zones start, on Windows and Linux with 64 bits. Tested by programs, not by playing it through."
+}

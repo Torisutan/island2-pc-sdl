@@ -22,6 +22,12 @@ void SystemSleep(int milliseconds);
 // Files, named as on Windows: \ or / between the folders, no difference between upper and lower case. Names are relative to the folder of the game.
 FILE* PlatformOpen(const char* name, const char* mode);
 int PlatformExists(const char* name);
+// The folder that the saved games, settings, photos and logs go into, whatever folder the game names them with. The name is in UTF-8. Returns 0 if it cannot
+// be made. Without this call they go beside the files of the game, as in the original.
+int PlatformSetDataFolder(const char* folder);
+// Where a file of that name goes.
+void PlatformUserPath(char* path, size_t size, const char* name);
+void PlatformRemove(const char* name);
 // In a folder for this user, if the one of the game cannot be written to.
 FILE* PlatformOpenUserFile(const char* name, const char* mode);
 // The names of all files in a folder with an extension, sorted. PlatformNextFile returns NULL after the last one.
@@ -30,7 +36,7 @@ struct PlatformSearch* PlatformStartSearch(const char* folder, const char* exten
 const char* PlatformNextFile(struct PlatformSearch* search);
 void PlatformEndSearch(struct PlatformSearch* search);
 // Makes the folder of the game the current one: that of the option /game:<folder>, which it takes out of the options, or the one beside the program.
-// Without the game it shows a message and ends the program.
+// It also takes out /data:<folder>. Without the game it shows a message and ends the program with PLATFORM_NO_GAME.
 void PlatformEnterGameFolder(char* commandLine);
 
 // The window. It has no border until PlatformShowInWindow, because DirectDraw fills the screen with it.
@@ -41,6 +47,9 @@ void PlatformMinimize();
 void PlatformRestore();
 // Shows a message and ends the program, if the game cannot start.
 void PlatformFail(const char* text);
+// recomplauncher.json has this number: RecompLauncher then shows a message of its own.
+#define PLATFORM_NO_GAME 20
+void PlatformFailWith(const char* text, int result);
 // The HWND in the 32-bit Windows program, for DirectX.
 void* PlatformNativeWindow();
 // From here to PlatformCheckVulkan: not in that program. A window over the whole screen, with the resolution the screen has.

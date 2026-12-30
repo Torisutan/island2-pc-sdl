@@ -13,7 +13,6 @@
 
 #include "Platform.h"
 
-#define OPTION "/game:"
 #define A_FILE_OF_THE_GAME "_data\\BrickMorph.bob"
 // The room that the game has for its options.
 #define MAX_OPTIONS 256
@@ -37,8 +36,8 @@ static int IsGameFolder(const char* folder)
 	return Enter(folder) && PlatformExists(A_FILE_OF_THE_GAME);
 }
 
-// Takes /game:<folder> out of the options. A folder with spaces stands in quotes: "/game:C:\My Games" or /game:"C:\My Games".
-static char* TakeOption(char* commandLine)
+// Takes an option such as /game:<folder> out of the others. A folder with spaces stands in quotes: "/game:C:\My Games" or /game:"C:\My Games".
+static char* TakeOption(char* commandLine, const char* option)
 {
 	char* start = commandLine;
 	char* from;
@@ -50,10 +49,10 @@ static char* TakeOption(char* commandLine)
 		start = strchr(start, '/');
 		if (!start)
 			return NULL;
-		if (!SDL_strncasecmp(start, OPTION, strlen(OPTION)) && (start == commandLine || strchr(" \t\"", start[-1])))
+		if (!SDL_strncasecmp(start, option, strlen(option)) && (start == commandLine || strchr(" \t\"", start[-1])))
 			break;
 	}
-	from = start + strlen(OPTION);
+	from = start + strlen(option);
 	quoted = start > commandLine && start[-1] == '"';
 	if (quoted)
 		start--;
@@ -95,23 +94,66 @@ static char* TakeOption(char* commandLine)
 	return folder;
 }
 
+// The folder for what the game writes: that of the option, or that of RecompLauncher. Returns 0 if there is none.
+static int UseDataFolder(const char* option, const char* before)
+{
+	const char* folder = option ? option : SDL_getenv("RECOMPLAUNCHER_DATA");
+	char* whole = NULL;
+	char text[2048];
+
+	if (!folder || (!option && !*folder))
+		return 0;
+	// The current folder becomes another one.
+	if (before && *folder && *folder != '/' && *folder != '\\' && folder[1] != ':') {
+		SDL_asprintf(&whole, "%s%s", before, folder);
+		folder = whole;
+	}
+	if (!folder || !PlatformSetDataFolder(folder)) {
+		snprintf(text, sizeof(text), "This folder for saved games and settings cannot be used:\n%s", folder ? folder : "");
+		PlatformFail(text);
+	}
+	SDL_free(whole);
+	return 1;
+}
+
+// Otherwise it is one in the documents, beside that of racers2-pc-sdl. A test, and the program with DirectX that others are compared with, use the places of the
+// original; so does everybody else if the folder cannot be made.
+static void UseDocuments()
+{
+#ifndef ISLAND2_DIRECTX
+	const char* documents = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
+	char* folder = NULL;
+
+	if (IsTestMode())
+		return;
+	if (!documents)
+		documents = SDL_GetUserFolder(SDL_FOLDER_HOME);
+	if (documents && SDL_asprintf(&folder, "%sGames/LEGO Island 2", documents) >= 0)
+		PlatformSetDataFolder(folder);
+	SDL_free(folder);
+#endif
+}
+
 void PlatformEnterGameFolder(char* commandLine)
 {
-	char* option = TakeOption(commandLine);
+	char* option = TakeOption(commandLine, "/game:");
+	char* data = TakeOption(commandLine, "/data:");
 	const char* image = SDL_getenv("APPIMAGE");
 	const char* program = SDL_GetBasePath();
 	char* before = SDL_GetCurrentDirectory();
 	char text[2048];
+	int hasData;
 
 	// A test shows no messages that somebody would have to close.
 	if (strstr(commandLine, "/test:"))
 		SetTestMode();
+	hasData = UseDataFolder(data, before);
 	if (strlen(commandLine) >= MAX_OPTIONS)
 		PlatformFail("There are too many options.");
 	if (option) {
 		if (!IsGameFolder(option)) {
 			snprintf(text, sizeof(text), "This is not the folder of LEGO Island 2, it has no _data/BrickMorph.bob:\n%s", option);
-			PlatformFail(text);
+			PlatformFailWith(text, PLATFORM_NO_GAME);
 		}
 	}
 	else {
@@ -128,9 +170,12 @@ void PlatformEnterGameFolder(char* commandLine)
 			snprintf(text, sizeof(text),
 				"The files of LEGO Island 2 are missing. Put this program into the folder of the installed game, the one with the folder _data, "
 				"or start it with the option\n/game:<folder>");
-			PlatformFail(text);
+			PlatformFailWith(text, PLATFORM_NO_GAME);
 		}
 	}
+	if (!hasData)
+		UseDocuments();
 	SDL_free(option);
+	SDL_free(data);
 	SDL_free(before);
 }

@@ -86,6 +86,11 @@ would change its look for no gain:
 `tools/packagetest.sh <file>` looks whether a package is complete and has nothing of the game, and starts its program without the game. The workflow `packages.yml` does
 that for the AppImage and, on Windows, for the zip. A tag such as `v0.1.0` also makes a draft of a release, which only the owners see (`tools/release.sh`).
 
+`tools/launchertest.py` checks `recomplauncher.json` and `.recomp.json` against the schemas of RecompLauncher and recomp.fyi and against the options the game knows.
+`tools/launcherstart.py <unpacked package> <folder of the game>` starts a package as the launcher does; with `WINE=1` that for Windows.
+
+A test keeps saved games, settings and logs in the copy of the game, not in the documents. `/data:<folder>` works in a test, too.
+
 ## Sound
 
 In test mode nothing is heard, but the sounds take as long as they would by the clock of the test. On Linux `/recordsound` writes all of it to `test.wav`,
