@@ -2,6 +2,7 @@
 # Runs the scripts in tests/ with a copy of the game each, all at the same time, and compares the states of the game with the references.
 # usage: ISLAND2_GAME=<folder of the installed game> tools/test.sh [--update] [names of tests...]
 # ISLAND2_BUILD=build/linux-clang tests another build than build/windows-x86-clang.
+# ISLAND2_OPTIONS="/renderer vulkan" gives the game more options.
 # Pictures, logs and copies stay in ${TEST_OUTPUT:-build/tests}. docs/TESTING.md has the details.
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -18,7 +19,7 @@ run() {
 	[ -d "$folder" ] || cp -r --reflink=auto "$ISLAND2_GAME" "$folder"
 	find "$folder" -maxdepth 1 \( -name 'test*.bmp' -o -name test.log -o -name crash.log \) -delete
 	cp "tests/$name.txt" "$folder/"
-	tools/run.sh "$build" "$folder" "$output/$name" "${SECONDS_LIMIT:-80}" /nomutex /nomovies "/test:$name.txt" > /dev/null
+	tools/run.sh "$build" "$folder" "$output/$name" "${SECONDS_LIMIT:-80}" /nomutex /nomovies ${ISLAND2_OPTIONS:-} "/test:$name.txt" > /dev/null
 	if [ -f "$folder/crash.log" ]; then
 		echo "$name: CRASHED"
 		tools/crashlog.sh "$folder/crash.log" "$build" | head -12

@@ -7,7 +7,12 @@
 #include <windows.h>
 #include <mmsystem.h>
 
+// Only the 32-bit Windows program takes them from the mss32.dll of the game.
+#ifdef ISLAND2_DIRECTX
 #define MILES(type) extern "C" __declspec(dllimport) type __stdcall
+#else
+#define MILES(type) extern "C" type __stdcall
+#endif
 
 typedef struct _DIG_DRIVER* HDIGDRIVER;
 typedef struct _MDI_DRIVER* HMDIDRIVER;

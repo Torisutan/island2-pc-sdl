@@ -38,9 +38,11 @@ void PlatformWindowTitle(const char* title);
 void PlatformShowInWindow(int width, int height);
 void PlatformMinimize();
 void PlatformRestore();
-// The HWND on Windows, for DirectX.
+// Shows a message and ends the program, if the game cannot start.
+void PlatformFail(const char* text);
+// The HWND in the 32-bit Windows program, for DirectX.
 void* PlatformNativeWindow();
-// Not on Windows, where DirectX draws. A window over the whole screen, with the resolution the screen has.
+// From here to PlatformCheckVulkan: not in that program. A window over the whole screen, with the resolution the screen has.
 void PlatformFillScreen();
 void PlatformWindowPixels(int* width, int* height);
 // What to draw with: /renderer opengl (which is used without the option), vulkan or none. /opengles is OpenGL too, but always ES.

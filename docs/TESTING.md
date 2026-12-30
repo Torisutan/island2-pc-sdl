@@ -38,6 +38,12 @@ about whether a zone is right; the pictures in `build/tests/zones` are for looki
 
 The logs stay there too, as `zone<number>.log`, so two builds can be compared.
 
+## 64-bit Windows
+
+`ISLAND2_BUILD=build/windows-x64` tests that program in Wine, with OpenGL calculated by the processor. State on 2026-12-30: the three tests and all zones have the same states as on
+Linux and with DirectX in all frames, the three tests also with `ISLAND2_OPTIONS="/renderer vulkan"`. In the pictures of the tests at most 265 of 1.3 million pixels differ by more than 8 from those of DirectX, in the
+zones at most 959. Wine takes a virtual screen for one of 1280 x 1024 whatever its size, so look at full screen with `SCREEN=1280x1024 tools/winerun.sh`.
+
 ## Linux and the sanitizers
 
 `ISLAND2_BUILD=build/linux-clang` tests another build, and `TEST_OUTPUT=build/tests-linux` keeps its copies of the game apart. The references are the same as

@@ -4,8 +4,11 @@ set(CMAKE_CXX_STANDARD 98)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-if(WIN32 AND NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "On Windows only 32 bits work so far: cmake --preset windows-x86-clang (docs/ROADMAP.md)")
+# The 32-bit Windows program is the reference: it uses the original's DirectX and Miles. All others have parts of our own instead.
+if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
+    set(directx ON)
+else()
+    set(directx OFF)
 endif()
 
 include(cmake/Sources.cmake)
@@ -13,13 +16,18 @@ include(cmake/SDL3.cmake)
 
 set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Input.cpp
     src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp)
-if(WIN32)
+if(directx)
     list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp
         src/platform/windows/Start.cpp)
 else()
     # sound is for Miles and DirectMusic, movie for DirectShow.
     list(REMOVE_ITEM ISLAND2_SOURCES src/ms/DX8Movie/c_src/MSFMV.cpp)
-    list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp src/platform/direct3d/Direct3D.cpp
+    if(WIN32)
+        list(APPEND platform_sources src/platform/windows64/Runtime.cpp)
+    else()
+        list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp)
+    endif()
+    list(APPEND platform_sources src/platform/direct3d/Direct3D.cpp
         src/platform/gl/Renderer.cpp src/platform/movie/Movie.cpp src/platform/null/Renderer.cpp
         src/platform/Renderer.cpp src/platform/sound/DirectMusic.cpp src/platform/sound/Miles.cpp src/platform/sound/Performer.cpp
         src/platform/sound/Sequence.cpp src/platform/sound/Synth.cpp src/platform/sound/Voice.cpp src/platform/vulkan/Renderer.cpp)
@@ -56,22 +64,37 @@ target_compile_options(island2 PRIVATE -x c++ -fdeclspec -msse2 -mfpmath=sse -ff
     -fno-delete-null-pointer-checks -fwrapv -fno-exceptions -fno-rtti
     "SHELL:-Xclang -fwritable-strings" -Wno-everything -Werror=return-type -Werror=array-bounds)
 
-if(NOT WIN32)
-    option(ISLAND2_SANITIZE "Look for wrong uses of memory and undefined behaviour while the game runs" OFF)
+if(NOT directx)
     # compat: what the game takes from the headers of Windows. Frame pointers: for TestModeRandom.
     target_include_directories(island2 BEFORE PRIVATE src/platform/compat third_party third_party/khronos)
     target_compile_options(island2 PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h" -fno-omit-frame-pointer)
+    target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand)
+    if(WIN32)
+        # The only file with the real headers of Windows.
+        add_library(windows64 OBJECT src/platform/windows64/CrashLog.cpp)
+        target_include_directories(windows64 PRIVATE include)
+        target_compile_options(windows64 PRIVATE -fno-exceptions -fno-rtti)
+        # Without the C++ library: its math.h has functions for floats, and sin(x) with a float has to be the one for doubles.
+        target_compile_options(island2 PRIVATE -nostdinc++ -fno-threadsafe-statics)
+        target_link_options(island2 PRIVATE -nostdlib++ -static)
+        target_link_libraries(island2 PRIVATE windows64 SDL3::SDL3)
+        # The program needs it beside itself.
+        add_custom_command(TARGET island2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SDL3_LIBRARY_FILE} $<TARGET_FILE_DIR:island2> VERBATIM)
+        return()
+    endif()
+
+    option(ISLAND2_SANITIZE "Look for wrong uses of memory and undefined behaviour while the game runs" OFF)
     if(ISLAND2_SANITIZE)
         target_compile_options(island2 PRIVATE -fsanitize=address,undefined -fsanitize-recover=address)
         target_link_options(island2 PRIVATE -fsanitize=address,undefined)
     endif()
-    target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand
-        -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)
+    target_link_options(island2 PRIVATE -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)
     set_property(TARGET island2 APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/linux.map)
     target_link_libraries(island2 PRIVATE SDL3::SDL3 m)
     return()
 endif()
 
+target_compile_definitions(island2 PRIVATE ISLAND2_DIRECTX)
 # The Miles Sound System is a file of the game; only what is needed to link against it is made here.
 set(mss32 ${CMAKE_CURRENT_BINARY_DIR}/libmss32.a)
 add_custom_command(OUTPUT ${mss32} COMMAND llvm-dlltool -m i386 -d ${CMAKE_CURRENT_SOURCE_DIR}/cmake/mss32.def -l ${mss32}

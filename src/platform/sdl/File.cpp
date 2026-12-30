@@ -5,7 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 #ifdef _WIN32
-#include <windows.h>
+#include <direct.h>
+#include <wchar.h>
 #else
 #include <unistd.h>
 #endif
@@ -165,7 +166,7 @@ void PlatformEnterGameFolder()
 	Uint16* wide = (Uint16*) SDL_iconv_string("UTF-16LE", "UTF-8", folder, strlen(folder) + 1);
 
 	if (wide)
-		SetCurrentDirectoryW((LPCWSTR) wide);
+		_wchdir((const wchar_t*) wide);
 	SDL_free(wide);
 #else
 	if (chdir(folder))

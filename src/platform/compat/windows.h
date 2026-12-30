@@ -1,4 +1,4 @@
-// What the game takes from the headers of Windows, for systems that lack them. Only the names it uses, with the values and the layout they have there.
+// What the game takes from the headers of Windows, for all programs but the 32-bit one for Windows. Only the names it uses, with the values and the layout they have there.
 // The dialogs of the original, which are for its developers, do nothing here. The constants were read from the headers of Wine.
 #ifndef COMPAT_WINDOWS_H
 #define COMPAT_WINDOWS_H
@@ -235,7 +235,7 @@ inline int MultiByteToWideChar(UINT, DWORD, LPCSTR from, int, WCHAR* to, int siz
 	return i + 1;
 }
 
-// In src/platform/linux/Runtime.cpp: they write to the standard error output.
+// In src/platform/linux/Runtime.cpp, where they write to the standard error output, and src/platform/windows64/Runtime.cpp.
 void OutputDebugString(LPCSTR text);
 int MessageBox(HWND owner, LPCSTR text, LPCSTR title, UINT type);
 #define OutputDebugStringA OutputDebugString

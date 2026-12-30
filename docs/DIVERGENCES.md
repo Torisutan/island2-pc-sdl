@@ -1,5 +1,7 @@
 # Differences from the retail game
 
+"Not DirectX" means the 64-bit programs for Linux and Windows; the 32-bit Windows program still has the original's DirectX, Miles, DirectShow and DirectMusic.
+
 | Where | Original | Here | Can it be noticed? |
 |---|---|---|---|
 | `FUN_00401067`, `FUN_0040108d` | Look for memory leaks with the debug runtime | Empty | No |
@@ -33,25 +35,26 @@
 | Saves | Hold pointers, which are of no use after loading | Have the same form on all systems (`include/FileLayout.h`). A pointer in a save is not used: the present one stays | No |
 | `DrawHUD.c`, 60 entries of saves | Pointers to variables of the program | Written with the addresses of the original | No |
 | `Z04IFC/Map.c`, variable 250 | Holds the address of an actor | Holds its number | No |
-| `rand` | At most 0x7fff | The same on Linux, whose own goes further: `RAND_MAX` is set to 0x7fff | No |
-| Linux | DirectX 7 | OpenGL 3.3, OpenGL ES 3.0 (`src/platform/gl`) or Vulkan 1.1 (`src/platform/vulkan`), behind the same interface (`src/platform/direct3d`). Light, fog, blending and filters are calculated as DirectX does it in Wine | Hardly: single pixels at edges, and steps of brightness that depend on the graphics card |
-| Linux | `D3DRENDERSTATE_WRAP0`: textures that go round an object the short way | Not there, as in Wine. The game switches it on only for a moment at the start | No |
-| Linux, full screen | The screen changes to the size of the game's picture | It keeps its size, and the picture is made larger, always 4:3 | Yes: a bit softer |
-| Start on Linux | | `/renderer opengl` (as without it), `vulkan` or `none`, `/opengles`, `/checkvulkan` for the messages of the validation layer, `/size:<width>x<height>` for one of the four sizes of the game | Only with the options |
-| Linux | Miles, for sounds with a place in the world through DirectSound | `src/platform/sound`, with the volumes, the pan and the distances measured from Miles in Wine | Hardly, but see the next two |
-| Linux | Sounds without a place in the world and speech are mixed at 22050 Hz | All at 44100 Hz | Yes: they are clearer |
-| Linux | Asks DirectSound for its filter for headphones ("Full HRTF"), which lets the direction be heard, also behind and above | Only left and right, as DirectSound does it without the filter | With headphones |
-| Linux | | `AIL_open_stream` reads the whole file, not parts while it plays | No |
-| Linux | DirectShow plays the movies, 640 x 480 pixels in the middle of the screen | `src/platform/movie`. The renderer shows the pictures, in full screen as large as they fit | Yes: larger |
-| Linux | A movie on a slow computer | Pictures that are more than 60 ms late are left out, at most five in a row | Hardly |
-| Linux, test mode | Plays the movies | Leaves them out, so that a test is the same with and without them | Only in tests |
-| Linux | DirectMusic plays the music | `src/platform/sound`, with rules measured from Microsoft's DirectMusic in Wine | Hardly: 36 of 39 pieces have the same notes for two minutes. In `bbotsM` and `bbotsV` eight or nine notes are missing where the loop begins, in `Z01BPK` other variations play after 109 seconds, and fades of the volume have more and smaller steps in `Hotep` and `Z02LGIT` |
-| Linux | `Stop` for all music (`FUN_0085b18f`) does nothing in the DirectMusic it was measured with (5.1.2258.400) | Stops the music, as the documentation of DirectMusic says | Perhaps, when a zone ends |
-| Linux | If a file of instruments is missing, the loader gives those that every PC has | There are none, so that music is silent | Only with a damaged installation |
-| Linux | Miles plays the background sounds that are MIDI files | `src/platform/sound/Sequence.cpp` | Not known in full: volume and pan agree where they could be compared ([TESTING.md](TESTING.md)) |
-| Start on Linux | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
+| `rand` | At most 0x7fff | The same everywhere. That of Linux goes further, so `RAND_MAX` is set to 0x7fff | No |
+| Not DirectX | DirectX 7 | OpenGL 3.3, OpenGL ES 3.0 (`src/platform/gl`) or Vulkan 1.1 (`src/platform/vulkan`), behind the same interface (`src/platform/direct3d`). Light, fog, blending and filters are calculated as DirectX does it in Wine | Hardly: single pixels at edges, and steps of brightness that depend on the graphics card |
+| Not DirectX | `D3DRENDERSTATE_WRAP0`: textures that go round an object the short way | Not there, as in Wine. The game switches it on only for a moment at the start | No |
+| Not DirectX, full screen | The screen changes to the size of the game's picture | It keeps its size, and the picture is made larger, always 4:3 | Yes: a bit softer |
+| Start, not DirectX | | `/renderer opengl` (as without it), `vulkan` or `none`, `/opengles`, `/checkvulkan` for the messages of the validation layer, `/size:<width>x<height>` for one of the four sizes of the game | Only with the options |
+| Not DirectX | Miles, for sounds with a place in the world through DirectSound | `src/platform/sound`, with the volumes, the pan and the distances measured from Miles in Wine | Hardly, but see the next two |
+| Not DirectX | Sounds without a place in the world and speech are mixed at 22050 Hz | All at 44100 Hz | Yes: they are clearer |
+| Not DirectX | Asks DirectSound for its filter for headphones ("Full HRTF"), which lets the direction be heard, also behind and above | Only left and right, as DirectSound does it without the filter | With headphones |
+| Not DirectX | | `AIL_open_stream` reads the whole file, not parts while it plays | No |
+| Not DirectX | DirectShow plays the movies, 640 x 480 pixels in the middle of the screen | `src/platform/movie`. The renderer shows the pictures, in full screen as large as they fit | Yes: larger |
+| Not DirectX | A movie on a slow computer | Pictures that are more than 60 ms late are left out, at most five in a row | Hardly |
+| Not DirectX, test mode | Plays the movies | Leaves them out, so that a test is the same with and without them | Only in tests |
+| Not DirectX | DirectMusic plays the music | `src/platform/sound`, with rules measured from Microsoft's DirectMusic in Wine | Hardly: 36 of 39 pieces have the same notes for two minutes. In `bbotsM` and `bbotsV` eight or nine notes are missing where the loop begins, in `Z01BPK` other variations play after 109 seconds, and fades of the volume have more and smaller steps in `Hotep` and `Z02LGIT` |
+| Not DirectX | `Stop` for all music (`FUN_0085b18f`) does nothing in the DirectMusic it was measured with (5.1.2258.400) | Stops the music, as the documentation of DirectMusic says | Perhaps, when a zone ends |
+| Not DirectX | If a file of instruments is missing, the loader gives those that every PC has | There are none, so that music is silent | Only with a damaged installation |
+| Not DirectX | Miles plays the background sounds that are MIDI files | `src/platform/sound/Sequence.cpp` | Not known in full: volume and pan agree where they could be compared ([TESTING.md](TESTING.md)) |
+| Start, not DirectX | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
+| No renderer starts | | A message, and the program ends | Yes |
 | Start | | Writes `crash.log` if the program crashes | No |
 
 ## Arithmetic

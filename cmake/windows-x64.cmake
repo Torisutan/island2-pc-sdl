@@ -1,0 +1,15 @@
+# Builds 64-bit Windows programs on Linux with llvm-mingw: Clang, LLD and the headers and libraries of MinGW. tools/llvm-mingw.sh downloads it.
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR AMD64)
+set(ISLAND2_LLVM_MINGW ${CMAKE_CURRENT_LIST_DIR}/../build/llvm-mingw CACHE PATH "The folder of llvm-mingw")
+list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES ISLAND2_LLVM_MINGW)
+if(NOT EXISTS ${ISLAND2_LLVM_MINGW}/bin/x86_64-w64-mingw32-clang++)
+    message(FATAL_ERROR "llvm-mingw is missing in ${ISLAND2_LLVM_MINGW}: start tools/llvm-mingw.sh")
+endif()
+
+set(CMAKE_CXX_COMPILER ${ISLAND2_LLVM_MINGW}/bin/x86_64-w64-mingw32-clang++)
+set(CMAKE_RC_COMPILER ${ISLAND2_LLVM_MINGW}/bin/x86_64-w64-mingw32-windres)
+set(CMAKE_FIND_ROOT_PATH ${ISLAND2_LLVM_MINGW}/x86_64-w64-mingw32)
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

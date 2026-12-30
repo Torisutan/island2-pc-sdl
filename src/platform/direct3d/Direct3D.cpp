@@ -758,9 +758,12 @@ public:
 		const char* problem;
 
 		renderer = StartRenderer(&problem);
+		// The game would go on without a picture, and crash.
 		if (problem) {
-			fprintf(stderr, "No picture: %s\n", problem);
-			return DDERR_NO3D;
+			char text[512];
+
+			snprintf(text, sizeof(text), "No picture: %s", problem);
+			PlatformFail(text);
 		}
 		*result = new Device(target);
 		return D3D_OK;

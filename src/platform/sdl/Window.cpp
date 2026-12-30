@@ -12,18 +12,26 @@
 static SDL_Window* window;
 static int quit;
 static int keyPressed;
-#ifndef _WIN32
+#ifndef ISLAND2_DIRECTX
 static SDL_GLContext context;
 static int isGLES;
 #endif
+
+void PlatformFail(const char* text)
+{
+	fprintf(stderr, "%s\n", text);
+	// Nobody could close it in a test.
+	if (!IsTestMode())
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "LEGO Island 2", text, window);
+	exit(1);
+}
 
 static void Fail(const char* what)
 {
 	char text[512];
 
 	snprintf(text, sizeof(text), "%s: %s", what, SDL_GetError());
-	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "LEGO Island 2", text, window);
-	exit(1);
+	PlatformFail(text);
 }
 
 static SDL_Window* CreateWindow(const char* title, int width, int height, const char* graphics)
@@ -44,7 +52,7 @@ static SDL_Window* CreateWindow(const char* title, int width, int height, const 
 	return created;
 }
 
-#ifndef _WIN32
+#ifndef ISLAND2_DIRECTX
 // The kind of OpenGL has to be known before the window is there.
 static int CreateGLWindow(const char* title, int width, int height, int gles)
 {
@@ -72,7 +80,7 @@ void PlatformOpenWindow(const char* title, int width, int height)
 	SDL_SetMainReady();
 	if (!SDL_Init(SDL_INIT_VIDEO))
 		Fail("SDL does not start");
-#ifdef _WIN32
+#ifdef ISLAND2_DIRECTX
 	// DirectX draws into it.
 	window = CreateWindow(title, width, height, SDL_PROP_WINDOW_CREATE_EXTERNAL_GRAPHICS_CONTEXT_BOOLEAN);
 	if (!window)
@@ -91,12 +99,12 @@ void PlatformOpenWindow(const char* title, int width, int height)
 		Fail("No window with OpenGL 3.3 or OpenGL ES 3.0");
 #endif
 	SDL_RaiseWindow(window);
-#ifdef _WIN32
+#ifdef ISLAND2_DIRECTX
 	StartWindowsMessages();
 #endif
 }
 
-#ifndef _WIN32
+#ifndef ISLAND2_DIRECTX
 void* PlatformGLFunction(const char* name)
 {
 	return (void*) SDL_GL_GetProcAddress(name);
@@ -141,7 +149,7 @@ void PlatformFillScreen()
 
 void* PlatformNativeWindow()
 {
-#ifdef _WIN32
+#ifdef ISLAND2_DIRECTX
 	return SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, NULL);
 #else
 	return NULL;

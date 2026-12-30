@@ -8,6 +8,8 @@ shift 4
 mkdir -p "$out"
 if [ -f "$build/island2.exe" ]; then
 	cp "$build/island2.exe" "$build/SDL3.dll" "$game/"
+	# Only the 64-bit program knows it; the other one ignores it.
+	set -- "/size:${SIZE:-1280x1024}" "$@"
 	SCREEN=640x480 PICTURES=30 exec "$tools/winerun.sh" "$game" "$out" "$seconds" island2.exe "$@"
 fi
 cp "$build/island2" "$game/"

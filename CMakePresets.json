@@ -10,7 +10,14 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
     },
     {
-      "name": "linux-clang", "displayName": "Linux, 64 bit, with OpenGL, without sound",
+      "name": "windows-x64", "displayName": "Windows, 64 bit, built on Linux with llvm-mingw",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/windows-x64.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-clang", "displayName": "Linux, 64 bit",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "CMAKE_CXX_COMPILER": "clang++" }
@@ -23,6 +30,7 @@
   ],
   "buildPresets": [
     { "name": "windows-x86-clang", "configurePreset": "windows-x86-clang" },
+    { "name": "windows-x64", "configurePreset": "windows-x64" },
     { "name": "linux-clang", "configurePreset": "linux-clang" },
     { "name": "linux-sanitize", "configurePreset": "linux-sanitize" }
   ]
