@@ -757,18 +757,7 @@ public:
 	{
 		const char* problem;
 
-		switch (PlatformRenderer()) {
-		case PLATFORM_NO_RENDERER:
-			renderer = &noRenderer;
-			break;
-		case PLATFORM_VULKAN:
-			renderer = &vulkanRenderer;
-			break;
-		default:
-			renderer = &openGLRenderer;
-		}
-		problem = renderer->Start();
-
+		renderer = StartRenderer(&problem);
 		if (problem) {
 			fprintf(stderr, "No picture: %s\n", problem);
 			return DDERR_NO3D;

@@ -65,6 +65,11 @@ In test mode nothing is heard, but the sounds take as long as they would by the 
 44100 Hz: `ffmpeg -i test.wav -lavfi showspectrumpic picture.png` shows it. Without a test, `SDL_AUDIO_DRIVER=disk SDL_AUDIO_DISK_OUTPUT_FILE=<file>` makes SDL
 write what it would play.
 
+## Movies
+
+They are left out in test mode. Without `/nomovies` the game shows them at the start, in full screen, from `_data/fmv` or `Movies` beside `_data`. Any key ends
+the second and third one.
+
 ## Names of files
 
 `tools/filetest.sh` builds `src/platform/sdl/File.cpp` for Linux with the address and undefined sanitizers and tries names in the wrong case, `\`, searches and

@@ -60,6 +60,7 @@ int PlatformVulkanSurface(void* instance, void* surface);
 int PlatformCheckVulkan();
 // Hides the mouse pointer and keeps it in the window; only its movement counts then.
 void PlatformCaptureMouse(int capture);
+void PlatformShowPointer(int show);
 
 enum {
 	PLATFORM_NOTHING,
@@ -70,6 +71,8 @@ enum {
 };
 // Takes the next event. After PLATFORM_QUIT it always returns that.
 int PlatformNextEvent();
+// Whether a key was pressed since the last call, or goes on being pressed. It counts the events that PlatformNextEvent has taken.
+int PlatformKeyPressed();
 // Waits for an event, at most a tenth of a second.
 void PlatformWaitEvent();
 

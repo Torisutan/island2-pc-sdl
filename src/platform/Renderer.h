@@ -88,6 +88,9 @@ extern const struct Renderer vulkanRenderer;
 // Draws nothing, for /renderer none.
 extern const struct Renderer noRenderer;
 
+// The one that the options ask for, ready to use. The problem is NULL, or why it does not work.
+const struct Renderer* StartRenderer(const char** problem);
+
 // Where a picture goes in a window: in the middle, as large as possible.
 void RendererFit(int width, int height, int windowWidth, int windowHeight, int* left, int* top, int* shownWidth, int* shownHeight);
 

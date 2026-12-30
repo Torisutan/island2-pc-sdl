@@ -11,6 +11,7 @@
 
 static SDL_Window* window;
 static int quit;
+static int keyPressed;
 #ifndef _WIN32
 static SDL_GLContext context;
 static int isGLES;
@@ -192,6 +193,22 @@ void PlatformCaptureMouse(int capture)
 		SDL_SetWindowRelativeMouseMode(window, capture != 0);
 }
 
+void PlatformShowPointer(int show)
+{
+	if (show)
+		SDL_ShowCursor();
+	else
+		SDL_HideCursor();
+}
+
+int PlatformKeyPressed()
+{
+	int pressed = keyPressed;
+
+	keyPressed = 0;
+	return pressed;
+}
+
 int PlatformNextEvent()
 {
 	SDL_Event event;
@@ -204,6 +221,11 @@ int PlatformNextEvent()
 		case SDL_EVENT_QUIT:
 			quit = 1;
 			return PLATFORM_QUIT;
+		case SDL_EVENT_KEY_DOWN:
+			// As with WM_KEYDOWN: not those together with Alt, and not F10.
+			if (!(event.key.mod & SDL_KMOD_ALT) && event.key.key != SDLK_F10)
+				keyPressed = 1;
+			break;
 		// A test must not depend on what happens on the screen.
 		case SDL_EVENT_WINDOW_FOCUS_GAINED:
 			if (!IsTestMode())

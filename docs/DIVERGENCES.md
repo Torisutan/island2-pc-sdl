@@ -42,7 +42,10 @@
 | Linux | Sounds without a place in the world and speech are mixed at 22050 Hz | All at 44100 Hz | Yes: they are clearer |
 | Linux | Asks DirectSound for its filter for headphones ("Full HRTF"), which lets the direction be heard, also behind and above | Only left and right, as DirectSound does it without the filter | With headphones |
 | Linux | | `AIL_open_stream` reads the whole file, not parts while it plays | No |
-| Linux | | No movies and no music yet (`src/platform/null`), and no background sounds that play as MIDI | Yes |
+| Linux | DirectShow plays the movies, 640 x 480 pixels in the middle of the screen | `src/platform/movie`. The renderer shows the pictures, in full screen as large as they fit | Yes: larger |
+| Linux | A movie on a slow computer | Pictures that are more than 60 ms late are left out, at most five in a row | Hardly |
+| Linux, test mode | Plays the movies | Leaves them out, so that a test is the same with and without them | Only in tests |
+| Linux | | No music yet (`src/platform/null`), and no background sounds that play as MIDI | Yes |
 | Start on Linux | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |

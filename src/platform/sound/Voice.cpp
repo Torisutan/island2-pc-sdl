@@ -11,7 +11,6 @@
 #include "Voice.h"
 
 #define MINIMP3_IMPLEMENTATION
-#define MINIMP3_ONLY_MP3
 #include "minimp3/minimp3.h"
 
 #define MIXER_RATE 44100
@@ -73,6 +72,28 @@ int ReadWaveFile(struct WaveFile* wave, const void* file, unsigned int size)
 	return 0;
 }
 
+static int NeedDecoder(struct Voice* voice)
+{
+	if (!voice->mp3)
+		voice->mp3 = (struct Mp3*) malloc(sizeof(struct Mp3));
+	return voice->mp3 != NULL;
+}
+
+int VoiceSetMpeg(struct Voice* voice, const void* sound, unsigned int size, int rate)
+{
+	voice->state = VOICE_DONE;
+	voice->data = NULL;
+	if (!NeedDecoder(voice))
+		return 0;
+	voice->data = (const unsigned char*) sound;
+	voice->size = size;
+	voice->rate = rate;
+	voice->loops = 1;
+	voice->volume = 127;
+	voice->pan = 64;
+	return 1;
+}
+
 int VoiceSetFile(struct Voice* voice, const void* file, unsigned int size)
 {
 	struct WaveFile wave;
@@ -82,9 +103,7 @@ int VoiceSetFile(struct Voice* voice, const void* file, unsigned int size)
 	if (!ReadWaveFile(&wave, file, size) || wave.channels < 1 || wave.channels > 2)
 		return 0;
 	if (wave.format == 0x55) {
-		if (!voice->mp3)
-			voice->mp3 = (struct Mp3*) malloc(sizeof(struct Mp3));
-		if (!voice->mp3)
+		if (!NeedDecoder(voice))
 			return 0;
 	} else {
 		if (wave.format != 1 || wave.bits != 8 && wave.bits != 16)
@@ -360,12 +379,12 @@ static void WriteHeader(unsigned int size)
 	fwrite(riff, 1, sizeof(riff), record);
 }
 
-void VoicesStart()
+int VoicesStart()
 {
 	const SDL_AudioSpec format = {SDL_AUDIO_S16, 2, MIXER_RATE};
 
 	if (output)
-		return;
+		return 0;
 	mixedUntil = Now();
 	mixedFrames = 0;
 	if (IsTestMode()) {
@@ -373,16 +392,17 @@ void VoicesStart()
 			record = fopen("test.wav", "wb");
 		if (record)
 			WriteHeader(0);
-		return;
+		return 0;
 	}
 	if (SDL_InitSubSystem(SDL_INIT_AUDIO)) {
 		output = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &format, FillOutput, NULL);
 		if (output && SDL_ResumeAudioStreamDevice(output))
-			return;
+			return 1;
 		SDL_DestroyAudioStream(output);
 		output = NULL;
 	}
 	fprintf(stderr, "no sound: %s\n", SDL_GetError());
+	return 0;
 }
 
 void VoicesStop()
