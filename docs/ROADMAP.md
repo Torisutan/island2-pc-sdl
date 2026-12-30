@@ -9,7 +9,7 @@
 | 5. 64-bit Linux without picture and sound; files read field by field; sanitizers | done: the three tests give the same states as on Windows, and so do all 30 zones for 900 frames. A save made on either system goes on in the same way on both. The address and undefined sanitizers report nothing in any of these runs |
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux and 64-bit Windows, see below. The 32-bit Windows program still draws with DirectX 7, which the pictures are compared with |
 | 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | all three work on Linux and 64-bit Windows, see below. The 32-bit Windows program still uses Miles, DirectShow and DirectMusic |
-| 8. First playable release for Linux and Windows | `v0.1.0`: an AppImage and a zip for 64-bit Windows, with support for RecompLauncher. Clang and GCC compile everything with strict warnings as errors, and the strict sanitizers find nothing in the tests. The game itself has run only in Wine, not on real Windows. Open: Visual C++ in the CI |
+| 8. First playable release for Linux and Windows | `v0.1.0`: an AppImage and a zip for 64-bit Windows, with support for RecompLauncher. Clang, GCC and Visual C++ compile everything with strict warnings as errors, and the strict sanitizers find nothing in the tests. The game itself has run only in Wine, not on real Windows. Open: a try on real Windows |
 | 9. Widescreen, more than 30 frames per second, other systems | |
 
 ## Renderer (step 6)

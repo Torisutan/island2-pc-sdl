@@ -41,7 +41,7 @@ cmake --preset windows-x64
 cmake --build --preset windows-x64
 ```
 
-On Windows itself there is the preset `windows-msvc` for Visual C++. So far it is only tried in the CI.
+On Windows itself there is the preset `windows-msvc` for Visual C++. The CI builds it with strict warnings, but nobody has played with that program yet; the packages come from llvm-mingw.
 
 `tools/appimage.sh` makes a package for Linux, meant for every system since Ubuntu 22.04. `tools/windowspackage.sh` makes the zip for Windows. GitHub Actions does both
 for each pull request and keeps the results with the run.
