@@ -23,6 +23,7 @@
 #define AT(type, address) (*(type*) (address))
 
 #define PROBE
+#define EXTRA_FIRST_FRAMES 2
 #define g_unk0x00975e40 AT(int, 0x976140)
 #define g_unk0x00975e44 AT(struct sUnk00401b8e*, 0x976144)
 #define g_unk0x009ccb00 AT(struct sUnk00401b8e*, 0x9ccf10)
