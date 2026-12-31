@@ -203,7 +203,7 @@ int FUN_00602d20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				v.x = g_unk0x009ccb00->unk0x0c.x - a->unk0x0c.x;
 				v.y = g_unk0x009ccb00->unk0x0c.y - a->unk0x0c.y;
 				v.z = g_unk0x009ccb00->unk0x0c.z - a->unk0x0c.z;
-				a->unk0x50 = ((float) atan2(v.x, v.z)) + PI;
+				a->unk0x50 = (float) (atan2(v.x, v.z) + PI);
 				pThis->unk0x20 = 5.0f;
 				if (a->unk0x50 < -PI)
 					a->unk0x50 += 2 * PI;

@@ -1727,8 +1727,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				float current;
 
 				current = a->unk0x50;
-				wanted = atan2(step.x, step.z);
-				wanted -= current;
+				wanted = (float) (atan2(step.x, step.z) - current);
 				if (PER_FRAME(0.349064f) > wanted)
 					part = FABS(wanted);
 				else if (PER_FRAME(0.349064f) <= wanted)

@@ -75,8 +75,9 @@ The game sets no FPU mode and does not pass `DDSCL_FPUPRESERVE` to `SetCooperati
 `src/probe` sets the 24 bits for comparisons. Real Windows has not been measured.
 
 - With that, all variables and all random numbers of `tests/island.txt` are the same as in the retail program, and so are all objects to the last bit in the
-  menu and in 1608 of 1802 frames on the island. In two frames the thrown pizza (`PIZ0`) differs in the last digit; from frame 1573 on an angle is -0 and not
-  0, which the hash of the objects shows. Open.
+  menu and in 1615 of 1802 frames on the island. In two frames the thrown pizza (`PIZ0`) differs in the last digit; from frame 1573 on an angle is -0 and not
+  0, which the hash of the objects shows: `FUN_004d4541` calls `atan2` with -0 in both programs, and the result of the original is 0, probably because of its
+  library. Nothing of it can be seen. Kept.
 - The functions `sin`, `cos`, `atan2`, `acos` and `pow` of the original's library give more digits than a float has, and the original goes on with all of
   them. So a cast to `float` belongs round the next operation: `(float) (sin(x) * y)`. `sqrt` is rounded to 24 bits.
 - In a calculation with `double` each step has a cast to `float`, because the original's FPU rounds each step.
