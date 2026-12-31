@@ -85,6 +85,7 @@ extern int g_unk0x05d50e80;
 extern unsigned char g_unk0x05d50ed8;
 
 void FUN_007e7710();
+void LoadTrickSounds();
 void FUN_007e79f0();
 void FUN_007e7a01(const char* a);
 void FUN_007e7bf7(const char* a);

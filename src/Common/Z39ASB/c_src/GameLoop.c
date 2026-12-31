@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "Restored.h"
 #include "compiler.h"
 #include "Platform.h"
 #include "unk00404210.h"
@@ -227,8 +228,11 @@ restart:
 					}
 				}
 				else {
+					static const char* const salvos[] = {"OGSGAB05"};
+
 					FUN_00421c4d(g_unk0x05d4e494, "OGSGAB04", &soundId);
 					FUN_0041dd01(soundId, -1);
+					RestoredTalk(g_unk0x05d4e494, salvos, 1);
 				}
 			}
 			break;
@@ -302,8 +306,11 @@ restart:
 			break;
 		case 9:
 			if (g_unk0x00975e80) {
+				static const char* const radio[] = {"OGSGAB08", "OGSGAB09", "OGSGAB10", "OGSGAB11"};
+
 				zoneState = 2;
 				FUN_00429ee0(g_unk0x05d4e498);
+				RestoredTalk(g_unk0x05d4e494, radio, 4);
 			}
 			FUN_00444e42(g_unk0x05d4e494, 4);
 			break;

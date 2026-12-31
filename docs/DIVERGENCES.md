@@ -64,8 +64,26 @@
 | Loading | Shows the turning picture after each part it loads, and waits for the screen each time: about a minute for the island at 60 Hz | Shows it at most every 30 milliseconds (`FUN_0042a870`) | Yes: a few seconds |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | No renderer starts | | A message, and the program ends | Yes |
+| Start | | `/levels` shows the list of levels in the main menu that the original shows after a cheat (`FUN_0086c017`). `FUN_00412de7` then writes no saves of the player | Only with the option |
+| Start | | `/harder`: stingrays 12 to 15 in the diving game (`FUN_0051f400` and after) and pterodactyl 12 at the parachute training (`Bird.c`), which the original hides, are there. The way of the pterodactyl is ours | Only with the option |
 | Start | | Writes `crash.log` if the program crashes | No |
 | `CSM/Convert.c` | Numbers of commands that do not fit are written over the next variable, which is set afterwards | They are cut off | Not in the tests; whether a script has such a number has not been checked |
+
+## Restored content
+
+Content of the game files that the original never uses. All of it depends on `PlatformRestores()`: `/norestored` turns it off, and in test mode it is off without `/restored`, so that the
+tests compare with the original. [RESTORED.md](RESTORED.md) has the reasons and what was left out.
+
+| Where | Original | Here |
+|---|---|---|
+| `LGI_FSM.c` | Only the cheat `SDREAMS` opens the portal to zone 34, the room of the developers | It also opens from step 68 of the story on, its end |
+| `Z50LTC/GameLoop.c` | The room says it is zone 27, so a game saved in it goes on on Ogel Island | It is zone 34 |
+| `FUN_00453a08`, `DirectMusic.cpp` | `Z02LGIB` has a wrong file name and is never played | In turn with the first piece of LEGO Island |
+| `skate.c` | On the island all tricks have the sound 81 | Each has its own one, from the skate park |
+| `Z04IFC/Map.c`, `FUN_004153f4` | The pages of the people begin with the job | They begin with the age |
+| `SoundClass.cpp` | `MAN_1c`, `MAN_2c` and `MAN_3c` are not there | `MAN_1b`, `MAN_2b` and `MAN_3b` |
+| `Restored.cpp` and its callers | 42 recorded lines and 9 messages are never used | They are. A line is only said if nobody speaks, and stops if the original wants to say something |
+| `Z14OSD` | Object 62, a dolphin, is hidden | It swims round its place. The way is ours |
 
 ## Arithmetic
 

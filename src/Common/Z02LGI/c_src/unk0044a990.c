@@ -1,4 +1,6 @@
+#include "Common/Z01BPK/c_hdrs/Init.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "Platform.h"
 #include "unk00418c80.h"
 #include "unk0041dcc0.h"
 #include "unk004296d0.h"
@@ -419,4 +421,6 @@ void FUN_0044b666()
 	g_unk0x05de1d58 = FUN_0042a180(752);
 	g_unk0x05de1ce0 = FUN_0042a180(753);
 	g_unk0x05d50e6c = 0;
+	if (PlatformRestores())
+		LoadTrickSounds();
 }

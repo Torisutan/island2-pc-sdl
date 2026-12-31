@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include "Platform.h"
 #include "SoundClass.h"
 #include "AIT2BFile.h"
 #include "Common/CSM/c_hdrs/TDict.h"
@@ -690,7 +691,16 @@ class cUnk85b523*cUnk857f76::FUN_008598d0(char* a)
 // FUNCTION: ISLAND2 0x00859975
 void cUnk857f76::FUN_00859975(int a, char* b)
 {
-	sprintf(b, "_Data/sounds/speech/English/%s.mp3", g_unk0x00968148[a]);
+	const char* name = g_unk0x00968148[a];
+
+	// The original asks for three files that are not there; those of the same speakers with a "b" are, and nothing else plays them.
+	if (PlatformRestores() && !strcmp(name, "MAN_1c"))
+		name = "MAN_1b";
+	else if (PlatformRestores() && !strcmp(name, "MAN_2c"))
+		name = "MAN_2b";
+	else if (PlatformRestores() && !strcmp(name, "MAN_3c"))
+		name = "MAN_3b";
+	sprintf(b, "_Data/sounds/speech/English/%s.mp3", name);
 }
 
 // Opens a piece of speech.

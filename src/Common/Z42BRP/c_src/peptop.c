@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "Restored.h"
 #include "Collision.h"
 #include "Common/Z42BRP/c_hdrs/bottop.h"
 #include "Common/Z42BRP/c_hdrs/brickst.h"
@@ -127,9 +128,15 @@ int FUN_007cf234(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	if (g_unk0x0093df18 == 1) {
 		memcpy(&a->unk0x0c, &pThis->unk0x28, sizeof(struct Matrix4));
+		static const char* const father[] = {"OGSGBP21", "OGSGBP22", "OGSGBP23", "OGSGBP24", "OGSGBP25"};
+
+		RestoredTalk(g_unk0x05d50d00, father, 5);
 		g_unk0x0093df18 = 0;
 	}
 	if (g_unk0x05d50d50) {
+		static const char* const falls[] = {"OGSGBP14", "OGSGBP19"};
+
+		RestoredSay(g_unk0x05d50d00, falls, 2);
 		g_unk0x05d50d50 = 0;
 		memcpy(&a->unk0x0c, &pThis->unk0x28, sizeof(struct Matrix4));
 		pThis->unk0xb8 = -1;

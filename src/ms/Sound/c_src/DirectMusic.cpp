@@ -4,6 +4,7 @@
 #include <string.h>
 #include "DirectMusic.h"
 #include "Miles.h"
+#include "Platform.h"
 #include "SDMem2.h"
 #include "SoundClass.h"
 #include "unk00403e10.h"
@@ -282,7 +283,11 @@ cUnk860c80* cUnk85a160::FUN_0085a991(const char* a)
 		if (stricmp(a, g_unk0x0096ed68[i].unk0x00) == 0) {
 			FUN_0085b12a(0);
 			FUN_0085ae50(g_unk0x0096ed68[i].unk0x04, 1);
-			seg = FUN_0085aefb(g_unk0x0096ed68[i].unk0x08, g_unk0x0096ed68[i].unk0x0c);
+			// The original asks for "Lego Town Bridge.sgt", which is not there.
+			if (PlatformRestores() && !strcmp(a, "Z02LGIB"))
+				seg = FUN_0085aefb("Town Bridge.sgt", g_unk0x0096ed68[i].unk0x0c);
+			else
+				seg = FUN_0085aefb(g_unk0x0096ed68[i].unk0x08, g_unk0x0096ed68[i].unk0x0c);
 			g_unk0x05d51b1c[g_unk0x05d51b14] = seg;
 			g_unk0x05d51b14++;
 			return seg;

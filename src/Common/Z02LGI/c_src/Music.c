@@ -3,6 +3,7 @@
 #include "Common/Z02LGI/c_hdrs/Music.h"
 #include "compiler.h"
 #include "PCDBG_File.h"
+#include "Platform.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -172,7 +173,11 @@ int FUN_00453a08(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			break;
 		case 1:
 			if (pThis->unk0x70 && pThis->unk0x54) {
-				FUN_00429ee0(pThis->unk0x30);
+				// Every other time the town band plays its bridge, which goes on from the theme and ends with it. The original loads it, but never plays it.
+				static int bridge;
+
+				bridge = PlatformRestores() && !bridge;
+				FUN_00429ee0(bridge ? pThis->unk0x34 : pThis->unk0x30);
 				pThis->unk0x6c = 0;
 				pThis->unk0x54 = 0;
 				FUN_00429f30(0);

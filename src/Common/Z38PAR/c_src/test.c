@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "Platform.h"
 #include "Collision.h"
 #include "Material2.h"
 #include "maths.h"
@@ -648,7 +649,8 @@ struct sUnk0041abfe* FUN_006daac6(struct sUnk00401b8e* a, void* b, struct sUnk00
 	g_unk0x00975e44[5].unk0x60 &= ~2;
 	g_unk0x00975e44[7].unk0x60 &= ~2;
 	g_unk0x00975e44[6].unk0x60 &= ~2;
-	g_unk0x00975e44[12].unk0x60 &= ~2;
+	if (!PlatformIsHarder())
+		g_unk0x00975e44[12].unk0x60 &= ~2;
 	return &pThis->unk0x00;
 }
 

@@ -1,3 +1,4 @@
+#include "Platform.h"
 #include "Common/Z02LGI/c_hdrs/SeaAmin.h"
 #include "Common/z08BKD/c_hdrs/AGobs.h"
 #include "Common/z08BKD/c_hdrs/AnchBeh.h"
@@ -183,6 +184,21 @@ void FUN_0051f400(int a)
 	g_unk0x00975e44[13].unk0x60 &= ~2;
 	g_unk0x00975e44[14].unk0x60 &= ~2;
 	g_unk0x00975e44[15].unk0x60 &= ~2;
+	if (PlatformIsHarder()) {
+		// Four more stingrays, in the gaps between the others.
+		static const float places[] = {0.16f, 0.6f, 0.16f, 0.5f};
+		int i;
+
+		for (i = 0; i < 4; i++) {
+			g_unk0x00975e44[12 + i].unk0x60 |= 2;
+			FUN_00520540(&g_unk0x00975e44[12 + i], 2, &g_unk0x05d4a658);
+			FUN_0086d47c(&g_unk0x00975e44[12 + i]);
+			path.unk0x00 = i < 2 ? 2 : 3;
+			path.unk0x04 = 0;
+			path.unk0x08 = places[i];
+			FUN_0086d182(&g_unk0x00975e44[12 + i], FUN_00522562, &path, 0, 2, 1, 1);
+		}
+	}
 	FUN_0051ea90();
 }
 

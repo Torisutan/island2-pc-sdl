@@ -2,6 +2,7 @@
 #include <string.h>
 #include <windows.h>
 
+#include "Platform.h"
 #include "Material2.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -699,6 +700,8 @@ void FUN_0086c0ce()
 	g_unk0x009cc4e8 = FUN_00421226("_data/messages/FE/English/pause.str");
 	g_unk0x009cc4ec = FUN_00421226("_data/messages/FE/English/ifc.str");
 	g_unk0x00974450.unk0x74 = FUN_0086c026("_data/menu/mOverlays/");
+	if (PlatformShowsLevels())
+		FUN_0086c017();
 	FUN_0044a990();
 }
 

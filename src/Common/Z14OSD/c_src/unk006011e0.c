@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Platform.h"
 #include "Collision.h"
 #include "DrawHUD.h"
 #include "Load.h"
@@ -180,7 +181,9 @@ void FUN_0060179f(void* a)
 			g_unk0x00975e44[i].unk0x60 &= ~2;
 		else if (g_unk0x00975e44[i].unk0x00[0] == 'S' && g_unk0x00975e44[i].unk0x00[1] == 'F')
 			g_unk0x00975e44[i].unk0x60 &= ~2;
-		g_unk0x00975e44[62].unk0x60 &= ~2;
+		// A dolphin in the sea.
+		if (!PlatformRestores())
+			g_unk0x00975e44[62].unk0x60 &= ~2;
 		g_unk0x00975e44[112].unk0x60 |= 0x10;
 		FUN_00429780(&g_unk0x00975e44[68]);
 		FUN_00429780(&g_unk0x00975e44[69]);

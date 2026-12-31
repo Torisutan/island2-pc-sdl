@@ -1,7 +1,7 @@
 # island2-pc-sdl as it is right now on the branch main, a nightly build: makepkg -si. Each call takes the newest state
 # Maintainer: Torisutan (https://github.com/Torisutan)
 pkgname=island2-pc-sdl-git
-pkgver=0.2.0.r0.g0000000
+pkgver=0.3.0.r0.g0000000
 pkgrel=1
 pkgdesc="Port of LEGO Island 2 (PC, 2001) with SDL 3, the newest state of the development. Needs the files of the game"
 arch=('x86_64')

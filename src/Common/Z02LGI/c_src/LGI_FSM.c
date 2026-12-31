@@ -7,6 +7,7 @@
 #include "GSMS_MI.h"
 #include "maths.h"
 #include "Pizza.h"
+#include "Platform.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGMFIG.h"
@@ -406,6 +407,11 @@ int FUN_0044f09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	else if (state >= 61) {
 		var = 13;
 		res = FUN_00411495(13);
+		// The way to the developers' room. In the original only a cheat opens it.
+		if (PlatformRestores() && state >= 68 && !res) {
+			FUN_004114b7(13, 1);
+			res = 1;
+		}
 	}
 	else {
 		var = 0;

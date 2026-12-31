@@ -122,6 +122,27 @@ void FUN_007e7710()
 	g_unk0x05d50e6c = 1;
 }
 
+// The sounds of the tricks, for the island. Its own list of sounds asks for them in a folder "IsleStunts" that is not there; these are the same ones.
+void LoadTrickSounds()
+{
+	g_unk0x05d50dd8 = FUN_00429fb0(426);
+	g_unk0x05d50e60 = FUN_00429fb0(427);
+	g_unk0x05d50e78 = FUN_00429fb0(428);
+	g_unk0x05d50e00 = FUN_00429fb0(429);
+	g_unk0x05d50e24 = FUN_00429fb0(430);
+	g_unk0x05d50e08 = FUN_0042a180(431);
+	g_unk0x05d50df0 = FUN_0042a180(432);
+	g_unk0x05d50de0 = FUN_0042a180(434);
+	g_unk0x05d50e34 = FUN_0042a180(435);
+	g_unk0x05d50de8 = FUN_0042a180(436);
+	g_unk0x05d50e80 = FUN_0042a180(437);
+	g_unk0x05d50e18 = FUN_0042a180(438);
+	g_unk0x05d50dd4 = FUN_0042a180(439);
+	g_unk0x05d50e10 = FUN_0042a180(440);
+	g_unk0x05d50df8 = FUN_0042a180(442);
+	g_unk0x05d50ddc = FUN_0042a180(443);
+}
+
 // FUNCTION: ISLAND2 0x007e79f0
 void FUN_007e79f0()
 {

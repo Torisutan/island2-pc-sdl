@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "DrawHUD.h"
+#include "Platform.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -797,6 +798,19 @@ int FUN_0073d35e(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// The texts have the age of everybody, but the original begins with the one after it, the job.
+static void AddAges()
+{
+	int i;
+
+	for (i = 17; i < 46; i++) {
+		struct sUnk00971600* lines = g_unk0x00912e40[i].unk0x08;
+
+		// Only the Infomaniac's is spelt in another way.
+		sprintf(lines[1].unk0x00, "%s01", strcmp(lines[0].unk0x00, "!IFCINFO") ? lines[0].unk0x00 : "!IFCINF");
+	}
+}
+
 // FUNCTION: ISLAND2 0x0073d397
 struct sUnk0041abfe* FUN_0073d397(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
@@ -849,6 +863,8 @@ struct sUnk0041abfe* FUN_0073d397(struct sUnk00401b8e* a, void* b, struct sUnk00
 	g_unk0x05d50844->unk0x64[43].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[27];
 	g_unk0x05d50844->unk0x64[44].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[28];
 	g_unk0x05d50844->unk0x64[45].unk0x08->unk0x44 = (intptr_t) &g_unk0x00975e44[29];
+	if (PlatformRestores())
+		AddAges();
 	return &pThis->unk0x00;
 }
 

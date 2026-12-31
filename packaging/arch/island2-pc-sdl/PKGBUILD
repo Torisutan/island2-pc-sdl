@@ -1,7 +1,7 @@
 # island2-pc-sdl, the newest release: makepkg -si
 # Maintainer: Torisutan (https://github.com/Torisutan)
 pkgname=island2-pc-sdl
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc="Port of LEGO Island 2 (PC, 2001) with SDL 3, the newest release. Needs the files of the game"
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cmake' 'ninja')
 optdepends=('vulkan-icd-loader: for /renderer vulkan')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('c919047df0656571d848904f507a2cc6b54ccd3e30b58c85c017eaf1f2574170')
+sha256sums=('SKIP')
 
 build() {
 	# The game has to calculate the same to the last bit everywhere, so the compiler gets the flags of the project and not those of makepkg.conf.

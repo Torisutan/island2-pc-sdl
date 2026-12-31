@@ -10,6 +10,9 @@
 #include "Platform.h"
 #include "SDMode.h"
 #include "unk00401a20.h"
+#ifndef PROBE
+#include "unattributed/od/c_hdrs/unk00404a40.h"
+#endif
 #include "unk00404fb0.h"
 #include "unk00411490.h"
 #include "unk0041aa00.h"
@@ -32,6 +35,7 @@ struct TestEvent {
 	int length;
 	int right;
 	int down;
+	float place[3];
 };
 
 // The names of the keys in SDPad.cpp.
@@ -56,6 +60,9 @@ static int wantedDown;
 static double wantedShape;
 static int wantedBetween = -1;
 static int showsBetween = 1;
+static int restores;
+static int harder;
+static int levels;
 static int testing;
 // The number of zones entered so far, and the frame in this one.
 static int zone;
@@ -200,6 +207,21 @@ int PlatformWantedBetween()
 	return wantedBetween;
 }
 
+int PlatformRestores()
+{
+	return restores;
+}
+
+int PlatformIsHarder()
+{
+	return harder;
+}
+
+int PlatformShowsLevels()
+{
+	return levels;
+}
+
 double PlatformWantedShape()
 {
 	return wantedShape;
@@ -228,6 +250,9 @@ void StartTestMode(const char* commandLine)
 	if (strstr(commandLine, "/renderer vulkan"))
 		renderer = PLATFORM_VULKAN;
 	showsBetween = strstr(commandLine, "/nobetween") == NULL;
+	restores = !strstr(commandLine, "/norestored") && (!option || strstr(commandLine, "/restored"));
+	harder = strstr(commandLine, "/harder") != NULL;
+	levels = strstr(commandLine, "/levels") != NULL;
 	checkVulkan = strstr(commandLine, "/checkvulkan") != NULL;
 	recordSound = strstr(commandLine, "/recordsound") != NULL;
 	if (strstr(commandLine, "/opengles"))
@@ -261,6 +286,16 @@ void StartTestMode(const char* commandLine)
 		else if (!strcmp(event->what, "mouse")) {
 			if (sscanf(key, "%d,%d", &event->right, &event->down) != 2)
 				Fail("mouse needs two numbers", line);
+		} else if (!strcmp(event->what, "set")) {
+			if (sscanf(key, "%d,%d", &event->right, &event->down) != 2 || event->right < 0 || event->right >= NUM_VARIABLES)
+				Fail("set needs a variable and its value", line);
+		} else if (!strcmp(event->what, "place")) {
+			if (sscanf(key, "%f,%f,%f", &event->place[0], &event->place[1], &event->place[2]) != 3)
+				Fail("place needs three numbers", line);
+		} else if (!strcmp(event->what, "story")) {
+			event->right = atoi(key);
+			if (event->right < 0 || event->right > 71)
+				Fail("the story has the steps 0 to 71", line);
 		} else if (!strcmp(event->what, "button"))
 			event->key = atoi(key) & 7;
 		else if (strcmp(event->what, "picture") && strcmp(event->what, "dump") && strcmp(event->what, "random") && strcmp(event->what, "scene") && strcmp(event->what, "quit"))
@@ -331,6 +366,12 @@ static struct {
 	int zone;
 	int end;
 } streams[64];
+
+void TestModeNote(const char* what, const char* name)
+{
+	if (trace)
+		fprintf(trace, "  %s %s\n", what, name);
+}
 
 void TestModeStartStream(void* stream, int length)
 {
@@ -517,6 +558,17 @@ int TestModeFrame()
 			DumpObjects();
 		else if (!strcmp(events[i].what, "scene"))
 			DumpScene();
+		else if (!strcmp(events[i].what, "set"))
+			g_unk0x00896c90[events[i].right] = events[i].down;
+		else if (!strcmp(events[i].what, "place") && g_unk0x009ccb00) {
+			g_unk0x009ccb00->unk0x0c.x = events[i].place[0];
+			g_unk0x009ccb00->unk0x0c.y = events[i].place[1];
+			g_unk0x009ccb00->unk0x0c.z = events[i].place[2];
+		}
+#ifndef PROBE
+		else if (!strcmp(events[i].what, "story"))
+			FUN_00404ba7(events[i].right);
+#endif
 		else if (!strcmp(events[i].what, "quit")) {
 			fprintf(trace, "end\n");
 			fclose(trace);

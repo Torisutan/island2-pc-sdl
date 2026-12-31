@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "Restored.h"
 #include "Collision.h"
 #include "FileLayout.h"
 #include "maths.h"
@@ -254,6 +255,17 @@ struct sUnk00401b8e* FUN_0087437f(struct sUnk00401b8e* a, struct Vector3* b, str
 	return victim;
 }
 
+// Pizzas thrown at the bots of the island. The file has more lines, which are about a certain bot or a part of the story.
+static void CommentThrow(struct sUnk00401b8e* bot, int hit)
+{
+	static const char* const hits[] = {"LEBBPH02", "LEBBPH04", "LEBBPH05", "LEBBPH06", "LEBBPH07", "LEBBPH08", "LEBBPH09", "LEBBPH10", "LEBBPH11", "LEBBPH12"};
+	static const char* const misses[] = {"LEBBPM01", "LEBBPM02", "LEBBPM03", "LEBBPM04", "LEBBPM05", "LEBBPM06", "LEBBPM07"};
+
+	if (!bot || FUN_00411495(89) != 2 || (strncmp(bot->unk0x00, "BB", 2) && strncmp(bot->unk0x00, "RBT", 3)))
+		return;
+	RestoredSayFrom("_data/messages/LI/English/LGIPIZZA.str", hit ? hits : misses, hit ? 10 : 7);
+}
+
 // Unproven: the empty if. The registers show a test there; what it tested is lost.
 // FUNCTION: ISLAND2 0x008744c2
 int FUN_008744c2(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -336,6 +348,7 @@ int FUN_008744c2(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x44 += PER_FRAME(4.0f);
 		if (pThis->unk0x44 > 144.0f) {
 			pThis->unk0x42 = 4;
+			CommentThrow(pThis->unk0x2c, 0);
 			goto end;
 		}
 		delta.x = PER_FRAME(4.0f) * pThis->unk0x20.x;
@@ -361,6 +374,7 @@ int FUN_008744c2(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (pThis->unk0x30) {
 			COPY_VECTOR(a->unk0x0c, hit);
 			pThis->unk0x42 = 6;
+			CommentThrow(pThis->unk0x30, 1);
 		}
 		else {
 			FUN_00876719(c, &start, &vec, &zero, 3, 1.0f, 0.1f, 0x108);
