@@ -15,5 +15,5 @@
   ],
   "launchers": [{ "path": "recomplauncher.json", "in": "repo", "format": "RecompLauncher" }],
   "help": ["Playing it from start to finish", "Trying editions other than the German one", "Joysticks"],
-  "notes": "An early version. All 30 zones start, on Windows and Linux with 64 bits. Tested by programs, not by playing it through."
+  "notes": "An early version, with widescreen and smooth movement. All 30 zones start, on Windows and Linux with 64 bits. Tested by programs, not by playing it through."
 }

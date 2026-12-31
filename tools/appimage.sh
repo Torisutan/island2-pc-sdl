@@ -51,14 +51,7 @@ cp "$source/icon.png" $app/island2.png
 cp "$source/recomplauncher.json" $app/      # tells RecompLauncher how to start the game
 ln -s island2.png $app/.DirIcon
 ln -s usr/bin/island2 $app/AppRun
-cat > $app/island2.desktop << 'END'
-[Desktop Entry]
-Type=Application
-Name=island2-pc-sdl
-Exec=island2
-Icon=island2
-Categories=Game;
-END
+cp "$source/packaging/island2.desktop" $app/
 
 # Only the C library may be asked of the system, and not a newer one than that of Ubuntu 22.04.
 readelf -d $app/usr/bin/island2 | sed -n 's/.*NEEDED.*\[\(.*\)\]/\1/p' | sort > needed.txt

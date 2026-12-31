@@ -1,0 +1,39 @@
+# island2-pc-sdl, the newest release: makepkg -si
+# Maintainer: Torisutan (https://github.com/Torisutan)
+pkgname=island2-pc-sdl
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Port of LEGO Island 2 (PC, 2001) with SDL 3, the newest release. Needs the files of the game"
+arch=('x86_64')
+url="https://github.com/Torisutan/island2-pc-sdl"
+license=('LGPL-3.0-only' 'MIT' 'CC0-1.0' 'Apache-2.0 OR MIT')
+depends=('sdl3' 'gcc-libs' 'glibc' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja')
+optdepends=('vulkan-icd-loader: for /renderer vulkan')
+options=('!lto')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP') # filled in after the release, docs/RELEASING.md
+
+build() {
+	# The game has to calculate the same to the last bit everywhere, so the compiler gets the flags of the project and not those of makepkg.conf.
+	unset CFLAGS CXXFLAGS LDFLAGS
+	cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DISLAND2_STRICT=OFF
+	cmake --build build
+}
+
+check() {
+	# Without the game it says so and ends with 20.
+	local result=0
+	SDL_VIDEO_DRIVER=dummy SDL_AUDIO_DRIVER=dummy build/island2 /test:none || result=$?
+	[ $result = 20 ]
+}
+
+package() {
+	install -Dm755 build/island2 -t "$pkgdir/usr/bin"
+	cd "$pkgname-$pkgver"
+	install -Dm644 packaging/island2.desktop -t "$pkgdir/usr/share/applications"
+	install -Dm644 icon.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/island2.png"
+	install -Dm644 README.md docs/DIVERGENCES.md -t "$pkgdir/usr/share/doc/$pkgname"
+	install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+	install -Dm644 third_party/README.md "$pkgdir/usr/share/licenses/$pkgname/third_party.md"
+}

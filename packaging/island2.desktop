@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LEGO Island 2 (island2-pc-sdl)
+Comment=Port of the PC game of 2001. Needs its files
+Exec=island2
+Icon=island2
+Categories=Game;
