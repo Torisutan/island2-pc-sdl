@@ -50,6 +50,11 @@ The decompiled program is another one than that of the German edition, against w
 | Title of the window | `Lego Island (c)2001 LEGO Company` | The name comes from the texts | The same, a moment later |
 | `FUN_007e6941` (`0x7fc8e1`, `Z01BPK/GameLoop.c`) | | Stops the sound of the board when the score is shown | The same. Read from the machine code, not seen in the game |
 | `FUN_0042e8c0` (`0x444110`, `BrickFX_Manager.c`) | Builds the bricks anew if their step has changed | Also if `unk0x1724` is set | The same. Read from the machine code, not seen in the game |
+| `FUN_0077ad91` (`0x790cb1`, `Z40OGL`) | The hologram `HOLO` stands beside its place | Walks | The same. In zone 27 all objects are the same as in the retail program then |
+| `FUN_00414819` (`0x414e69`, `unk00412d60.c`) | | Forgets what the objects of the game before looked like when a save is loaded | The same. Read from the machine code, not seen in the game |
+| `FUN_0041a64e` (`0x41c12e`, `unk00418c80.c`) | Hangs one model on a figure | Also a second one, as `FUN_00419854` does in both | The same. Read from the machine code, not seen in the game |
+| `FUN_0044da05` (`0x463a35`, `Z02LGI/unk0044b7b0.c`) | | Clears `g_unk0x05de1e50`, the places that the helicopter passes over | The same. Read from the machine code, not seen in the game |
+| `FUN_00453987` (`0x4699a4`, `Z02LGI/Music.c`) | Switches the sounds of the birds and the gulls | Empty | The same |
 | `FUN_0040aa70` (`0x40adbe`, `TextureManager.cpp`) | Writes the text for loading itself, centred, 40 pixels above the edge | Uses `FUN_00421cc4`, 100 above the edge, and then writes all waiting texts | The same |
 | `FUN_004061e0` (`0x406260`) | | Frees four objects more when the mode of the screen changes | As in the decompiled program; the renderer is to be replaced |
 | `FUN_0041cbef`, `FUN_0041cec4`, `FUN_0085999e` | Folder `English` | Folder `Data` | The one that is there |
@@ -61,7 +66,5 @@ The sizes of the functions of both programs were compared: 3939 of 4620 are the 
 change that keeps the size does not show. These have another size and are still to be read (addresses of the decompiled program):
 
 - Pictures and window: `0x405640`, `0x408120`, `0x4083d0` (finds the movies), `0x4085f0`, `0x4087b0`, the rest of `0x40a930`
-- Files, objects: `0x414819`, `0x414ccb`, `0x41a64e`, `0x41a928`
-- Zones: `0x44da05` (`unk0044b7b0.c`), `0x453987` (`Music.c`), `0x51e218` (`z08BKD/GameLoop.c`), `0x77ad91` (`Z40OGL`)
 - Sound: `0x429e30` to `0x42a230`, `0x85abb6`, `0x85b470`
 - In another order in the German program, so not compared yet: `SGGen`, `skate.c`, `0x4431f0` to `0x444410`, most of `unk0042b6c0.cpp` and the splines

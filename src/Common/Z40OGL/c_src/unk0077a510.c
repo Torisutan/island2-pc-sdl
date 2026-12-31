@@ -5,6 +5,7 @@
 #include "Load.h"
 #include "Manager.h"
 #include "Material2.h"
+#include "PCDBG_File.h"
 #include "SDAnim.h"
 #include "SGGen.h"
 #include "SGMFIG.h"
@@ -261,6 +262,21 @@ void FUN_0077ad91(int a)
 	FUN_0086d507(g_unk0x00975e44[5].unk0x5c, 131);
 	FUN_0086d182(&g_unk0x00975e44[5], FUN_0077dcf2, 0, 0, 2, 1, 1);
 	FUN_0086d182(&g_unk0x00975e44[5], FUN_0087e961, 0, 1, 98, 0, 0);
+	// Only in the German program.
+	if (!IsEnglishEdition()) {
+		struct sUnk0087d84eB figure;
+
+		memset(&figure, 0, sizeof(figure));
+		figure.unk0x04 = 0.75f;
+		figure.unk0x08 = 0.75f;
+		figure.unk0x10 = 1;
+		figure.unk0x14 = -1;
+		figure.unk0x18 = 136;
+		figure.unk0x1c = 'A';
+		figure.unk0x1e = 'C';
+		figure.unk0x20 = -1;
+		FUN_0086d182(&g_unk0x00975e44[5], FUN_0087d84e, &figure, 2, 1, 1, 1);
+	}
 	FUN_0086d47c(&g_unk0x00975e44[0]);
 	FUN_0086d507(g_unk0x00975e44[0].unk0x5c, 131);
 	FUN_0086d182(&g_unk0x00975e44[0], FUN_0077d5d8, &data, 0, 2, 1, 1);

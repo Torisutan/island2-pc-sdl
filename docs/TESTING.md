@@ -144,6 +144,7 @@ the keys of the test mode, and writes the same log and pictures. It changes the 
 German edition (`LEGO Insel 2.exe`, 6406196 bytes); it refuses other programs.
 
     WINEPREFIX=<prefix> tools/original.sh <folder> 'I:\LEGO Insel 2.exe' tests/island.txt <output>
+    ORIGINAL_OPTIONS=/zone:27 WINEPREFIX=<prefix> tools/original.sh ... (one zone on its own)
     tools/states.py <output>/original.log <log of the port>
     tools/pictures.py <folder of the retail game> <folder of the port> [<folder for the differences>]
 
@@ -161,4 +162,5 @@ with the same 550 lines of log. The retail program loads both too, and all objec
 371 frames after it.
 
 State on 2026-12-30 for saves: each program loaded a save that the other one had made on the island. In the 371 frames after it all variables, random numbers
-and positions are the same. For 21 frames the flag 0x4000 of two objects (`BML1`, `BML3`) differs. Open.
+and positions are the same. For 21 frames the flag 0x4000 of two objects (`BML1`, `BML3`)
+differed, because the brick models were looked for in the folder of the other program. Since 2026-12-31 everything is the same.

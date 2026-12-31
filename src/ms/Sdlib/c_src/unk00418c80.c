@@ -1,6 +1,7 @@
 // No assert names this file.
 #include <string.h>
 
+#include "PCDBG_File.h"
 #include "Collision.h"
 #include "GSMS_MI.h"
 #include "notset.h"
@@ -1608,6 +1609,17 @@ void FUN_0041a64e(int a)
 		}
 		else {
 			FUN_004258d0(g_unk0x00975e44[g_unk0x0089cc08[i].unk0x00].unk0x04, g_unk0x0089c9b0[g_unk0x009cc500[i].unk0x00].unk0x04[g_unk0x009cc500[i].unk0x01].unk0x08, g_unk0x0089c9b0[g_unk0x009cc500[i].unk0x00].unk0x08, g_unk0x0089c9b0[g_unk0x009cc500[i].unk0x00].unk0x0c);
+		}
+		// Only in the German program. FUN_00419854 does the same in both.
+		if (!IsEnglishEdition()) {
+			const struct sUnk0089c9b0* kind = &g_unk0x0089c9b0[g_unk0x009cc500[i].unk0x00];
+			const struct sUnk008998d8* block = &kind->unk0x04[g_unk0x009cc500[i].unk0x01];
+			struct sUnk00425a90* model = g_unk0x00975e44[g_unk0x0089cc08[i].unk0x00].unk0x04;
+
+			if (kind->unk0x10 != -1)
+				FUN_00425910(model, kind->unk0x10);
+			if (block->unk0x10 != (struct sUnk00425a90*) NOT_SET)
+				FUN_004258d0(model, block->unk0x10, block->unk0x14, kind->unk0x10);
 		}
 	}
 }

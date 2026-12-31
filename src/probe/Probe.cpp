@@ -47,6 +47,7 @@ void SystemSleep(int milliseconds) { Sleep(milliseconds); }
 #define PRESENT 0x40a825	   // in FUN_0040a510, after EndScene
 #define PRESENTED 0x40a8b5	   // the same, after Flip or Blt
 #define LOADING_PICTURE 0x43e1a0 // FUN_0042a870
+#define FIRST_ZONE 0x404de6	   // in FUN_00404d69, the call of FUN_00404b87
 #define ZONE_START 0x4301b1	   // FUN_0041df51
 #define RANDOM 0x857ed0	   // rand
 #define SEED 0x432e8b
@@ -302,7 +303,9 @@ extern "C" __declspec(dllexport) HRESULT WINAPI DirectInput8Create(HINSTANCE, DW
 	Seed();
 	WriteJump(ZONE_START, 0xe9, (void*) ZoneStart);
 	WriteJump(PRESENT, 0xe8, (void*) PresentHook);
-	if (startZone < 0)
+	if (startZone >= 0)
+		WriteJump(FIRST_ZONE, 0xe8, (void*) PlatformStartZone);
+	else
 		CreateThread(NULL, 0, SkipMovies, NULL, 0, NULL);
 	return DI_OK;
 }

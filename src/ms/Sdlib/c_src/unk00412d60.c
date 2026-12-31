@@ -607,6 +607,9 @@ int FUN_00414819(int a)
 {
 	if (FUN_00413aba(a) == -1)
 		return 0;
+	// Only the German program forgets here what the objects of the game before looked like.
+	if (!IsEnglishEdition())
+		FUN_0041a928(1);
 	g_unk0x009cc158 = 2;
 	g_unk0x009cc160 = 2;
 	g_unk0x009cc161 = 2;
