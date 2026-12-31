@@ -21,7 +21,8 @@ void cUnk88da78::FUN_00883f70()
 		unk0x04[i].unk0x00.x = normal.x;
 		unk0x04[i].unk0x00.y = normal.y;
 		unk0x04[i].unk0x00.z = normal.z;
-		unk0x04[i].unk0x0c = normal.x * unk0x18[i].x + normal.y * unk0x18[i].y + normal.z * unk0x18[i].z;
+		// In the order of the machine code, on which the last digit depends.
+		unk0x04[i].unk0x0c = (normal.z * unk0x18[i].z + normal.y * unk0x18[i].y) + normal.x * unk0x18[i].x;
 	}
 }
 

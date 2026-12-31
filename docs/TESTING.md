@@ -154,7 +154,7 @@ game as a drive of its own, because the program has too little room for long pat
 Speech lasts as many frames as its file is long in test mode, because the story waits for its end. Two runs of the original are the same then.
 
 State on 2026-12-29 with `tests/island.txt`: all variables of the game are the same in all 1884 frames. All objects are the same to the last bit in the menu
-and in 1608 of 1802 frames on the island. What is left are a last digit and a -0; see `DIVERGENCES.md`.
+and in 1608 of 1802 frames on the island. Since 2026-12-31 they are the same in all frames.
 With `tests/menu.txt` and `tests/mouse.txt` everything is the same in all frames. In the pictures of all three at most 0.13 % of the pixels differ, nearly all by 1 of 255.
 
 State on 2026-12-30 for Linux: the three tests and all zones have the same states as the Windows build in all frames. Saves of both were loaded in both,
@@ -166,5 +166,5 @@ and positions are the same. For 21 frames the flag 0x4000 of two objects (`BML1`
 differed, because the brick models were looked for in the folder of the other program. Since 2026-12-31 everything is the same.
 
 State on 2026-12-31 for the zones: each of the 30 was started on its own in both programs, with the keys of `tools/zones.txt`, up to frame 380 or the next
-zone. The random numbers are the same in all of them, and so are the variables, except that zone 4 keeps an address of the original in number 250. In 25 zones
-all objects are the same in all frames. In the zones 2, 7, 12 and 16 some objects differ in the last digits in some frames, in zone 30 in a -0.
+zone. The random numbers are the same in all of them, and so are the variables, except that zone 4 keeps an address of the original in number 250. All objects
+are the same, too, in all frames of all zones.

@@ -74,10 +74,10 @@ The game sets no FPU mode and does not pass `DDSCL_FPUPRESERVE` to `SetCooperati
 24 bits, so that every step is rounded to a float. SSE with floats does the same. Under Wine the FPU stays at 53 bits (measured, control word 027f), so
 `src/probe` sets the 24 bits for comparisons. Real Windows has not been measured.
 
-- With that, all variables and all random numbers of `tests/island.txt` are the same as in the retail program, and so are all objects to the last bit in the
-  menu and in 1615 of 1802 frames on the island. In two frames the thrown pizza (`PIZ0`) differs in the last digit; from frame 1573 on an angle is -0 and not
-  0, which the hash of the objects shows: `FUN_004d4541` calls `atan2` with -0 in both programs, and the result of the original is 0, probably because of its
-  library. Nothing of it can be seen. Kept.
+- With that, all variables, random numbers and objects of `tests/island.txt` are the same as in the retail program, to the last bit and in all frames of
+  the menu and of the island.
+- `asin`, `acos` and `atan2` of the original's library give other results than those of today: the first two round the steps inside to 24 bits, and `atan2`
+  gives 0 and not -0 for a y of -0. `include/original_math.h` has them and is included before every file.
 - The functions `sin`, `cos`, `atan2`, `acos` and `pow` of the original's library give more digits than a float has, and the original goes on with all of
   them. So a cast to `float` belongs round the next operation: `(float) (sin(x) * y)`. `sqrt` is rounded to 24 bits.
 - In a calculation with `double` each step has a cast to `float`, because the original's FPU rounds each step.
