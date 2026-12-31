@@ -44,6 +44,15 @@ The logs stay there too, as `zone<number>.log`, so two builds can be compared.
 Linux and with DirectX in all frames, the three tests also with `ISLAND2_OPTIONS="/renderer vulkan"`. In the pictures of the tests at most 265 of 1.3 million pixels differ by more than 8 from those of DirectX, in the
 zones at most 959. Wine takes a virtual screen for one of 1280 x 1024 whatever its size, so look at full screen with `SCREEN=1280x1024 tools/winerun.sh`.
 
+## Widescreen
+
+A test has a picture of 4:3, whatever the screen. `ISLAND2_OPTIONS=/aspect:16:9` makes it wide. The states then differ from the references, because more is in view
+([DIVERGENCES.md](DIVERGENCES.md)); in `island.txt` the player still walks the same way in all frames.
+`/pixels:1920x1080` draws a test as for a screen of that size; it must not change the log.
+
+Xvfb tells SDL that its screen has 1280 x 1024 pixels, whatever its size. gamescope has a true one, also for full screen:
+`gamescope --backend headless -W 2560 -H 1080 -- ./island2 /nomutex`, with `SDL_VIDEO_DRIVER=x11`; `gamescopectl screenshot <file>` inside takes a picture.
+
 ## Linux and the sanitizers
 
 `ISLAND2_BUILD=build/linux-clang` tests another build, and `TEST_OUTPUT=build/tests-linux` keeps its copies of the game apart. The references are the same as

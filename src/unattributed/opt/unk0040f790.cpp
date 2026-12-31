@@ -442,6 +442,8 @@ void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c)
 	struct Vector3 corner2;
 	struct Vector3 corner3;
 	float scale;
+	// Not in the original: more at the sides in a wide picture.
+	float wide = 0.7f * PlatformStretch(g_unk0x00976738);
 
 	g_unk0x0097a2c0 = *c;
 	corners[0] = *a;
@@ -457,9 +459,9 @@ void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c)
 	center.x = view.x + a->x;
 	center.y = view.y + a->y;
 	center.z = view.z + a->z;
-	right.x *= 0.7f;
-	right.y *= 0.7f;
-	right.z *= 0.7f;
+	right.x *= wide;
+	right.y *= wide;
+	right.z *= wide;
 	up.x *= 0.7f;
 	up.y *= 0.7f;
 	up.z *= 0.7f;

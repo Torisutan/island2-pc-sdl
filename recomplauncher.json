@@ -32,6 +32,17 @@
       ]
     },
     {
+      "id": "aspect",
+      "label": "Shape of the picture",
+      "help": "On a wide screen you see more of the world at both sides.",
+      "group": "Picture",
+      "in": "args",
+      "choices": [
+        { "label": "Like the screen", "args": [] },
+        { "label": "4:3, as in the original", "args": ["/aspect:4:3"] }
+      ]
+    },
+    {
       "id": "renderer",
       "label": "Graphics",
       "help": "Both look the same. Try the other one if the picture is wrong.",

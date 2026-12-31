@@ -81,6 +81,31 @@ static const struct Renderer* renderer = &noRenderer;
 // The size of the screen, from SetDisplayMode.
 static DWORD screenWidth = 640;
 static DWORD screenHeight = 480;
+static int fillsScreen;
+
+// How many pixels the picture has: in full screen as many as are shown of it, however few the game calculates with. In a window, and with /size, those of the game.
+static void PicturePixels(DWORD* width, DWORD* height)
+{
+	int gameWidth;
+	int gameHeight;
+	int windowWidth;
+	int windowHeight;
+	int left;
+	int top;
+	int shownWidth;
+	int shownHeight;
+
+	if (!PlatformWantedPixels(&windowWidth, &windowHeight)) {
+		if (!fillsScreen || PlatformWantedSize(&gameWidth, &gameHeight))
+			return;
+		PlatformWindowPixels(&windowWidth, &windowHeight);
+	}
+	RendererFit(0, 0, PlatformShape(), windowWidth, windowHeight, &left, &top, &shownWidth, &shownHeight);
+	if (shownWidth > 0 && shownHeight > 0) {
+		*width = (DWORD) shownWidth;
+		*height = (DWORD) shownHeight;
+	}
+}
 
 // The bits of a pixel that belong to the mask, as a number up to 255. Without a mask it is 255.
 static unsigned char Channel(DWORD pixel, DWORD mask)
@@ -100,12 +125,21 @@ static unsigned char Channel(DWORD pixel, DWORD mask)
 // or the next use copies back.
 class Surface : public Object<IDirectDrawSurface7> {
 public:
-	Surface(const DDSURFACEDESC2& wanted) : desc(wanted), attached(NULL), pixels(NULL), image(NULL), changed(1), readOnly(0)
+	Surface(const DDSURFACEDESC2& wanted) : side(0), across(1.0f), down(1.0f), desc(wanted), attached(NULL), pixels(NULL), image(NULL), changed(1), readOnly(0)
 	{
 		isTarget = (desc.ddsCaps.dwCaps & (DDSCAPS_3DDEVICE | DDSCAPS_PRIMARYSURFACE)) != 0;
 		if (!(desc.dwFlags & DDSD_WIDTH)) {
 			desc.dwWidth = screenWidth;
 			desc.dwHeight = screenHeight;
+		}
+		if (isTarget) {
+			side = PlatformSide((int) desc.dwWidth);
+			desc.dwWidth += (DWORD) (2 * side);
+			across = (float) desc.dwWidth;
+			down = (float) desc.dwHeight;
+			PicturePixels(&desc.dwWidth, &desc.dwHeight);
+			across = (float) desc.dwWidth / across;
+			down = (float) desc.dwHeight / down;
 		}
 		if (!(desc.dwFlags & DDSD_PIXELFORMAT))
 			desc.ddpfPixelFormat = SCREEN_FORMAT;
@@ -128,7 +162,7 @@ public:
 	// Only used to show a picture in the window.
 	virtual HRESULT Blt(RECT*, IDirectDrawSurface7* from, RECT*, DWORD, void*)
 	{
-		renderer->Show(((Surface*) from)->Image());
+		renderer->Show(((Surface*) from)->Image(), PlatformShape());
 		return DD_OK;
 	}
 	virtual HRESULT EnumAttachedSurfaces(LPVOID, LPDDENUMSURFACESCALLBACK7) { return DD_OK; }
@@ -142,7 +176,7 @@ public:
 		shown = back->Image();
 		back->image = Image();
 		image = shown;
-		renderer->Show(image);
+		renderer->Show(image, PlatformShape());
 		return DD_OK;
 	}
 	virtual HRESULT GetAttachedSurface(DDSCAPS2*, IDirectDrawSurface7** surface)
@@ -193,6 +227,12 @@ public:
 		changed = 0;
 		return image;
 	}
+
+	// How far the picture goes on at the left and at the right of the screen that the game knows.
+	int side;
+	// How many pixels of the picture one of the game's is.
+	float across;
+	float down;
 
 private:
 	// Pictures have the format of the screen: blue, green, red and a byte without a meaning.
@@ -337,7 +377,7 @@ struct StateBlock {
 
 class Device : public Object<IDirect3DDevice7> {
 public:
-	Device(IDirectDrawSurface7* surface) : target(surface), texture(NULL)
+	Device(IDirectDrawSurface7* surface) : target(surface), texture(NULL), placed(NULL), placedSize(0)
 	{
 		int i;
 
@@ -359,6 +399,7 @@ public:
 
 		for (i = 0; i < NUM_BLOCKS; i++)
 			free(blocks[i]);
+		free(placed);
 		if (texture)
 			texture->Release();
 		target->Release();
@@ -470,7 +511,7 @@ public:
 	// From the matrices come the planes round what can be seen, with the space inside on the positive side.
 	virtual HRESULT ComputeSphereVisibility(D3DVECTOR* centers, D3DVALUE* radii, DWORD count, DWORD, DWORD* results)
 	{
-		D3DMATRIX m = Projection();
+		D3DMATRIX m = Widen(Projection());
 		float planes[NUM_PLANES][4] = {
 			{m._14 + m._11, m._24 + m._21, m._34 + m._31, m._44 + m._41},
 			{m._14 - m._11, m._24 - m._21, m._34 - m._31, m._44 - m._41},
@@ -600,6 +641,23 @@ private:
 		return Multiply(Multiply(transforms[D3DTRANSFORMSTATE_WORLD], transforms[D3DTRANSFORMSTATE_VIEW]), transforms[D3DTRANSFORMSTATE_PROJECTION]);
 	}
 
+	// Makes room for the sides: the screen that the game knows gets narrower, in the middle of the picture. Project leaves this out, because the game calculates with
+	// places on its own screen.
+	D3DMATRIX Widen(D3DMATRIX m)
+	{
+		int side = ((Surface*) target)->side;
+		float part;
+
+		if (side) {
+			part = (float) viewport.dwWidth / (float) (viewport.dwWidth + (DWORD) (2 * side));
+			m._11 *= part;
+			m._21 *= part;
+			m._31 *= part;
+			m._41 *= part;
+		}
+		return m;
+	}
+
 	// For drawing; Project takes the viewport as it is, and so gives 0.
 	float MaxZ()
 	{
@@ -651,6 +709,30 @@ private:
 		return 1;
 	}
 
+	// Vertices on the screen of the game, where they are in the picture.
+	const void* Place(const RendererVertices& vertices, const Surface* picture)
+	{
+		size_t size = (size_t) (vertices.count * vertices.size);
+		int i;
+
+		if (!picture->side && picture->across == 1.0f && picture->down == 1.0f)
+			return vertices.data;
+		if (size > placedSize) {
+			free(placed);
+			placed = (char*) malloc(size);
+			placedSize = size;
+		}
+		if (size)
+			memcpy(placed, vertices.data, size);
+		for (i = 0; i < vertices.count; i++) {
+			float* place = (float*) (void*) (placed + i * vertices.size);
+
+			place[0] = (place[0] + (float) picture->side) * picture->across;
+			place[1] *= picture->down;
+		}
+		return placed;
+	}
+
 	void Draw(DWORD type, DWORD format, const void* data, DWORD count, const WORD* indices, DWORD numIndices)
 	{
 		RendererVertices vertices = Layout(format, data, count);
@@ -663,7 +745,8 @@ private:
 		state.onScreen = (format & 0xe) == D3DFVF_XYZRHW;
 		if (!state.onScreen) {
 			D3DMATRIX toEye = Multiply(transforms[D3DTRANSFORMSTATE_WORLD], transforms[D3DTRANSFORMSTATE_VIEW]);
-			D3DMATRIX toScreen = Multiply(toEye, transforms[D3DTRANSFORMSTATE_PROJECTION]);
+			D3DMATRIX toScreen = Widen(Multiply(toEye, transforms[D3DTRANSFORMSTATE_PROJECTION]));
+
 
 			memcpy(state.matrix, &toScreen, sizeof(state.matrix));
 			state.distance[0] = toEye._13;
@@ -680,8 +763,10 @@ private:
 				memcpy(state.coordsMatrix, &change, sizeof(state.coordsMatrix));
 			}
 		}
-		else
+		else {
 			state.flat = IsFlat(vertices);
+			vertices.data = Place(vertices, (Surface*) target);
+		}
 		state.minZ = viewport.dvMinZ;
 		state.maxZ = MaxZ();
 		state.texture = texture ? ((Surface*) texture)->Image() : NULL;
@@ -721,6 +806,8 @@ private:
 	D3DMATRIX transforms[NUM_TRANSFORMS];
 	D3DLIGHT7 lights[NUM_LIGHTS];
 	D3DVIEWPORT7 viewport;
+	char* placed;
+	size_t placedSize;
 };
 
 HRESULT VertexBuffer::ProcessVertices(DWORD, DWORD to, DWORD count, IDirect3DVertexBuffer7* from, DWORD first, IDirect3DDevice7* device, DWORD)
@@ -839,7 +926,8 @@ public:
 	virtual HRESULT RestoreAllSurfaces() { return DD_OK; }
 	virtual HRESULT SetCooperativeLevel(HWND, DWORD level)
 	{
-		if (level & DDSCL_FULLSCREEN)
+		fillsScreen = (level & DDSCL_FULLSCREEN) != 0;
+		if (fillsScreen)
 			PlatformFillScreen();
 		return DD_OK;
 	}

@@ -79,8 +79,8 @@ struct Renderer {
 	// The kind is a D3DPT_. Without indices the vertices are used in their order.
 	void (*Draw)(struct RendererImage* target, const struct RendererState* state, int kind, const struct RendererVertices* vertices,
 		const unsigned short* indices, int numIndices);
-	// Shows a picture in the window, as large as it fits.
-	void (*Show)(struct RendererImage* image);
+	// Shows a picture in the window, as large as it fits. The shape is width / height, as its pixels need not be square.
+	void (*Show)(struct RendererImage* image, double shape);
 };
 
 extern const struct Renderer openGLRenderer;
@@ -92,6 +92,6 @@ extern const struct Renderer noRenderer;
 const struct Renderer* StartRenderer(const char** problem);
 
 // Where a picture goes in a window: in the middle, as large as possible.
-void RendererFit(int width, int height, int windowWidth, int windowHeight, int* left, int* top, int* shownWidth, int* shownHeight);
+void RendererFit(int width, int height, double shape, int windowWidth, int windowHeight, int* left, int* top, int* shownWidth, int* shownHeight);
 
 #endif

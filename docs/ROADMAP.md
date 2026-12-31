@@ -10,7 +10,7 @@
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux and 64-bit Windows, see below. The 32-bit Windows program still draws with DirectX 7, which the pictures are compared with |
 | 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | all three work on Linux and 64-bit Windows, see below. The 32-bit Windows program still uses Miles, DirectShow and DirectMusic |
 | 8. First playable release for Linux and Windows | `v0.1.0`: an AppImage and a zip for 64-bit Windows, with support for RecompLauncher. Clang, GCC and Visual C++ compile everything with strict warnings as errors, and the strict sanitizers find nothing in the tests. The game itself has run only in Wine, not on real Windows. Open: a try on real Windows |
-| 9. Widescreen, more than 30 frames per second, other systems | |
+| 9. Widescreen, more than 30 frames per second, other systems | widescreen works, see below |
 
 ## Renderer (step 6)
 
@@ -39,6 +39,23 @@ As in [racers2-pc-sdl](https://github.com/Torisutan/racers2-pc-sdl): no SDL_GPU,
   segments and styles, `Synth.cpp` plays them with the DLS files. Both know only what the files of the game have ([TESTING.md](TESTING.md))
 - [x] The background sounds that play as MIDI: `Sequence.cpp`, with the same synthesizer
 - [x] The same in the 64-bit Windows program
+
+## Widescreen (step 9)
+
+- The game keeps its screen of 4:3 and calculates with it. `src/platform/direct3d` makes the picture wider and moves that screen into its middle; `PlatformSide` says by how
+  much. Only what has to know the sides asks for it: what is in view, sea and sky, the edges where sprites and letters are cut, the bars of the cutscenes, and the display.
+- [x] 16:9 and 21:9 with OpenGL and Vulkan, in full screen on virtual screens, where the shape comes from the screen; 5:4 shows 4:3. All zones at 16:9 without reports of the sanitizers
+- [x] With 4:3 all states are the same as before, in the three tests and all zones, and so is each pixel of the three tests
+- [ ] Tried on a real screen, and zones played through: something may stand at the sides that was never meant to be seen
+- [x] In full screen as many pixels as the screen has. The states are the same with and without it (`/pixels`)
+
+## More than 30 frames per second (step 9)
+
+- The game already shows as many frames as the screen: 60 at 60 Hz and 144 at 144 Hz, measured in the menu and in zones 2, 4 and 7. Most movement is multiplied by the length
+  of the frame (`PER_FRAME`).
+- [x] Loading no longer waits for the screen after each part
+- [ ] Zone 3 waits for 30 frames per second (`GameLoop.c`); zone 4 has the variables for it, but no wait
+- [ ] Find what is not multiplied and so runs too fast: the test mode always has 30 frames per second, and needs other rates to compare with
 
 ## Known obstacles
 

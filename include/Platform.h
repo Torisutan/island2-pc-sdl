@@ -50,16 +50,27 @@ void PlatformRestore();
 // recomplauncher.json has this number: RecompLauncher then shows a message of its own.
 #define PLATFORM_NO_GAME 20
 [[noreturn]] void PlatformFailWith(const char* text, int result);
+// The game always draws a screen of 4:3. In a wider picture the world goes on at both sides of it, by this many of its pixels when it is this wide. 0 with
+// DirectX, and in tests without the option /aspect:<width>:<height>.
+int PlatformSide(int width);
+// How much wider the picture is than that screen: exactly 1 without the sides.
+float PlatformStretch(int width);
 // The HWND in the 32-bit Windows program, for DirectX.
 void* PlatformNativeWindow();
 // From here to PlatformCheckVulkan: not in that program. A window over the whole screen, with the resolution the screen has.
 void PlatformFillScreen();
 void PlatformWindowPixels(int* width, int* height);
+// Width / height of the whole picture as it is shown: 4:3, or wider.
+double PlatformShape();
 // What to draw with: /renderer opengl (which is used without the option), vulkan or none. /opengles is OpenGL too, but always ES.
 enum { PLATFORM_NO_RENDERER, PLATFORM_OPENGL, PLATFORM_OPENGLES, PLATFORM_VULKAN };
 int PlatformRenderer();
 // Whether /size:<width>x<height> asks for one of the sizes of the game.
 int PlatformWantedSize(int* width, int* height);
+// How many pixels /pixels:<width>x<height> asks the picture to have at most, whatever the window has.
+int PlatformWantedPixels(int* width, int* height);
+// What /aspect:<width>:<height> asks for, or 0.
+double PlatformWantedShape();
 // OpenGL, for src/platform/gl. The window has 3.3, or ES 3.0 if there is no 3.3.
 void* PlatformGLFunction(const char* name);
 int PlatformIsGLES();
@@ -104,7 +115,7 @@ int PlatformJoystick(int* axes, unsigned char* buttons);
 // The zone given with /zone:<number>, to start there and not in the main menu; or -1.
 int PlatformStartZone();
 
-// Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan, /recordsound and /size from the command line. The other functions work without it.
+// Reads /test:<script>, /zone:<number>, /renderer, /opengles, /checkvulkan, /recordsound, /size, /pixels and /aspect from the command line. The other functions work without it.
 void StartTestMode(const char* commandLine);
 int IsTestMode();
 void SetTestMode();

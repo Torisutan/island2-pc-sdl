@@ -34,6 +34,6 @@ static void ReadImage(struct RendererImage* image, unsigned char* pixels)
 
 static void Clear(struct RendererImage*, int, unsigned int, int, float) {}
 static void Draw(struct RendererImage*, const struct RendererState*, int, const struct RendererVertices*, const unsigned short*, int) {}
-static void Show(struct RendererImage*) {}
+static void Show(struct RendererImage*, double) {}
 
 const struct Renderer noRenderer = {Start, CreateImage, DeleteImage, WriteImage, ReadImage, Clear, Draw, Show};

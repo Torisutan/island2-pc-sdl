@@ -244,7 +244,8 @@ int FUN_00862550(struct Vector3* a)
 	SCALE(right, 10.0f);
 	SCALE(up, 10.0f);
 	ADD(middle, g_unk0x00979458, dir);
-	SCALE(right, g_unk0x0097015c);
+	// Not in the original: the sea and the sky go on at the sides of a wide picture.
+	SCALE(right, g_unk0x0097015c * PlatformStretch(g_unk0x00976738));
 	SCALE(up, g_unk0x00970160);
 	x = up.x;
 	y = up.y;

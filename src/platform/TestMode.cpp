@@ -49,6 +49,9 @@ static int checkVulkan;
 static int recordSound;
 static int wantedWidth;
 static int wantedHeight;
+static int wantedAcross;
+static int wantedDown;
+static double wantedShape;
 static int testing;
 // The number of zones entered so far, and the frame in this one.
 static int zone;
@@ -171,6 +174,18 @@ int PlatformWantedSize(int* width, int* height)
 	return wantedWidth != 0;
 }
 
+int PlatformWantedPixels(int* width, int* height)
+{
+	*width = wantedAcross;
+	*height = wantedDown;
+	return wantedAcross > 0 && wantedDown > 0;
+}
+
+double PlatformWantedShape()
+{
+	return wantedShape;
+}
+
 int PlatformStartZone()
 {
 	return startZone;
@@ -182,6 +197,8 @@ void StartTestMode(const char* commandLine)
 	char name[256];
 	char line[256];
 	char key[64];
+	int across;
+	int down;
 	FILE* script;
 	struct TestEvent* event;
 
@@ -197,6 +214,10 @@ void StartTestMode(const char* commandLine)
 		renderer = PLATFORM_OPENGLES;
 	if (strstr(commandLine, "/size:") && sscanf(strstr(commandLine, "/size:"), "/size:%dx%d", &wantedWidth, &wantedHeight) != 2)
 		wantedWidth = 0;
+	if (strstr(commandLine, "/pixels:") && sscanf(strstr(commandLine, "/pixels:") + 8, "%dx%d", &wantedAcross, &wantedDown) != 2)
+		wantedAcross = 0;
+	if (strstr(commandLine, "/aspect:") && sscanf(strstr(commandLine, "/aspect:") + 8, "%d:%d", &across, &down) == 2 && across > 0 && down > 0)
+		wantedShape = (double) across / down;
 	if (!option || sscanf(option + 6, "%255s", name) != 1)
 		return;
 	script = fopen(name, "r");

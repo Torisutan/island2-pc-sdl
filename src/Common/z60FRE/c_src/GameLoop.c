@@ -1,3 +1,4 @@
+#include <math.h>
 #include <windows.h>
 
 #include "Platform.h"
@@ -72,6 +73,15 @@ int FUN_007a87eb()
 	return -1;
 }
 
+// Not in the original. The island behind the menu is only as wide as a picture of 4:3 needs, with nothing beside it. In a wide one it is shown larger, so that
+// it fills the width and loses its top and bottom.
+static float MenuAngle()
+{
+	float stretch = PlatformStretch(g_unk0x00976738);
+
+	return stretch > 1.0f ? (float) (2.0 * atan(tan(0.5) / stretch)) : 1.0f;
+}
+
 // Runs the menu and returns the next zone.
 // Unused space: 4 bytes, here count.
 // FUNCTION: ISLAND2 0x007a87f3
@@ -107,6 +117,8 @@ int FUN_007a87f3(int* a)
 	FUN_0041dccf(1);
 	FUN_007a992a();
 	FUN_00414c87();
+	if (PlatformStretch(g_unk0x00976738) > 1.0f)
+		FUN_0040a700(MenuAngle());
 	while (exitCode == 1) {
 		if (!g_unk0x009765d4) {
 		
@@ -121,7 +133,7 @@ int FUN_007a87f3(int* a)
 			zoneState = 2;
 		switch (zoneState) {
 		case 0:
-			FUN_0040a700(1.0f);
+			FUN_0040a700(MenuAngle());
 			FUN_00429ee0(g_unk0x05d50a78);
 			break;
 		case 2:

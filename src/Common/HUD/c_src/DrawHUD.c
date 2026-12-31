@@ -5,6 +5,7 @@
 #include "DrawHUD.h"
 #include "FileLayout.h"
 #include "GSMS_TXT.h"
+#include "Platform.h"
 #include "maths.h"
 #include "SD2d.h"
 #include "SDAnim.h"
@@ -28,6 +29,8 @@
 // A place on a screen of 800 by 600.
 #define SCREEN_X(x) ((int) ((x) * g_unk0x05d3fdd4 / 800.0f))
 #define SCREEN_Y(y) ((int) ((y) * g_unk0x05d4026c / 600.0f))
+// Not in the original: what stands at the left or right edge does so in a wide picture, too.
+#define EDGE_X(x) (SCREEN_X(x) + ((x) < 400 ? -1 : 1) * PlatformSide((int) g_unk0x05d3fdd4))
 
 // GLOBAL: ISLAND2 0x008a825c
 int g_unk0x008a825c = 640;
@@ -229,8 +232,8 @@ void FUN_00445589(int a, struct sUnk00445589* b)
 	struct sUnk00424245 box;
 
 	fill.unk0x00 = b->unk0x04;
-	box.unk0x00 = SCREEN_X(a);
-	box.unk0x08 = SCREEN_X(a + 60);
+	box.unk0x00 = EDGE_X(a);
+	box.unk0x08 = EDGE_X(a + 60);
 	for (i = 0; i < 5; i++) {
 		if (b->unk0x08[i].unk0x00 >= 0) {
 			fill.unk0x04 = b->unk0x08[i].unk0x00;
@@ -261,17 +264,17 @@ void FUN_004456b5()
 	fill.unk0x00 = g_unk0x05d3fde0.unk0x00;
 	if (g_unk0x05d3fde0.unk0x04.unk0x00 >= 0) {
 		fill.unk0x04 = g_unk0x05d3fde0.unk0x04.unk0x00;
-		box.unk0x00 = SCREEN_X(20);
+		box.unk0x00 = EDGE_X(20);
 		box.unk0x04 = SCREEN_Y(20);
-		box.unk0x08 = SCREEN_X(80);
+		box.unk0x08 = EDGE_X(80);
 		box.unk0x0c = SCREEN_Y(80);
 		FUN_00423e67(&box, g_unk0x05d3fde0.unk0x04.unk0x04, &fill);
 	}
 	if (g_unk0x05d3fde0.unk0x28.unk0x00 >= 0) {
 		fill.unk0x04 = g_unk0x05d3fde0.unk0x28.unk0x00;
-		box.unk0x00 = SCREEN_X(716);
+		box.unk0x00 = EDGE_X(716);
 		box.unk0x04 = SCREEN_Y(20);
-		box.unk0x08 = SCREEN_X(776);
+		box.unk0x08 = EDGE_X(776);
 		box.unk0x0c = SCREEN_Y(80);
 		FUN_00423e67(&box, g_unk0x05d3fde0.unk0x28.unk0x04, &fill);
 	}
@@ -280,14 +283,14 @@ void FUN_004456b5()
 			FUN_0044566f(g_unk0x05d3fde0.unk0x0c.unk0x04, g_unk0x05d3fde0.unk0x0c.unk0x00, 20);
 			g_unk0x05d3fde0.unk0x0c.unk0x00 = 0;
 		}
-		FUN_00424bac(g_unk0x05d3fdd8, 0, g_unk0x05d3fde0.unk0x0c.unk0x18, g_unk0x05d3fde0.unk0x0c.unk0x04, SCREEN_X(100), SCREEN_Y(69));
+		FUN_00424bac(g_unk0x05d3fdd8, 0, g_unk0x05d3fde0.unk0x0c.unk0x18, g_unk0x05d3fde0.unk0x0c.unk0x04, EDGE_X(100), SCREEN_Y(69));
 	}
 	if (g_unk0x05d3fde0.unk0x30.unk0x04[0]) {
 		if (g_unk0x05d3fde0.unk0x30.unk0x00) {
 			FUN_0044566f(g_unk0x05d3fde0.unk0x30.unk0x04, g_unk0x05d3fde0.unk0x30.unk0x00, 20);
 			g_unk0x05d3fde0.unk0x30.unk0x00 = 0;
 		}
-		FUN_00424ab7(g_unk0x05d3fdd8, 0, g_unk0x05d3fde0.unk0x30.unk0x18, g_unk0x05d3fde0.unk0x30.unk0x04, SCREEN_X(699), SCREEN_Y(69));
+		FUN_00424ab7(g_unk0x05d3fdd8, 0, g_unk0x05d3fde0.unk0x30.unk0x18, g_unk0x05d3fde0.unk0x30.unk0x04, EDGE_X(699), SCREEN_Y(69));
 	}
 	if (g_unk0x05d3fde0.unk0x4c.unk0x04[0]) {
 		if (g_unk0x05d3fde0.unk0x4c.unk0x00) {
@@ -371,9 +374,9 @@ void FUN_00445b84(int a, int b, int c, struct sUnk00445b84* d)
 		length = 192;
 		top = (int) (508.0f - length * f);
 		fill.unk0x04 = d->unk0x70.unk0x00;
-		box.unk0x00 = SCREEN_X(b);
+		box.unk0x00 = EDGE_X(b);
 		box.unk0x04 = SCREEN_Y(top - 16);
-		box.unk0x08 = SCREEN_X(b + 32);
+		box.unk0x08 = EDGE_X(b + 32);
 		box.unk0x0c = SCREEN_Y(top + 16);
 		FUN_00423e67(&box, d->unk0x70.unk0x04, &fill);
 	}
@@ -384,8 +387,8 @@ void FUN_00445b84(int a, int b, int c, struct sUnk00445b84* d)
 		else if (count < 0)
 			count = 0;
 	}
-	box.unk0x00 = SCREEN_X(a);
-	box.unk0x08 = SCREEN_X(a + 32);
+	box.unk0x00 = EDGE_X(a);
+	box.unk0x08 = EDGE_X(a + 32);
 	for (i = 0; i < count; i++) {
 		if (d->unk0x10[i].unk0x00 >= 0) {
 			fill.unk0x04 = d->unk0x10[i].unk0x00;
@@ -396,9 +399,9 @@ void FUN_00445b84(int a, int b, int c, struct sUnk00445b84* d)
 	}
 	if (d->unk0x08.unk0x00 >= 0) {
 		fill.unk0x04 = d->unk0x08.unk0x00;
-		box.unk0x00 = SCREEN_X(c);
+		box.unk0x00 = EDGE_X(c);
 		box.unk0x04 = SCREEN_Y(516);
-		box.unk0x08 = SCREEN_X(c + 60);
+		box.unk0x08 = EDGE_X(c + 60);
 		box.unk0x0c = SCREEN_Y(576);
 		FUN_00423e67(&box, d->unk0x08.unk0x04, &fill);
 	}
