@@ -2,6 +2,7 @@
 
 #include "Material2.h"
 #include "PCDBG_File.h"
+#include "Platform.h"
 #include "SDMem2.h"
 #include "SDMode.h"
 #include "TextureManager.h"
@@ -209,20 +210,23 @@ inline void FUN_0040f2d0(struct sUnk0040e990* a, int b, float c, float d, float 
 	int right = (int) (x + width);
 	int top = (int) y;
 	int bottom = (int) (y + height);
+	// Not in the original: a wide picture goes on at both sides.
+	int side = PlatformSide(g_unk0x00976738);
+	int end = g_unk0x00976738 + side;
 
-	if (right < 0 || bottom < 0 || left >= g_unk0x00976738 || top >= g_unk0x0097673c)
+	if (right < -side || bottom < 0 || left >= end || top >= g_unk0x0097673c)
 		return;
-	if (left < 0) {
-		u0 = u0 - (u1 - u0) * left / width;
-		left = 0;
+	if (left < -side) {
+		u0 = u0 - (u1 - u0) * (left + side) / width;
+		left = -side;
 	}
 	if (top < 0) {
 		v0 = v0 - (v1 - v0) * top / height;
 		top = 0;
 	}
-	if (right >= g_unk0x00976738) {
-		u1 = u1 + (u1 - u0) * (g_unk0x00976738 - right) / width;
-		right = g_unk0x00976738;
+	if (right >= end) {
+		u1 = u1 + (u1 - u0) * (end - right) / width;
+		right = end;
 	}
 	if (bottom >= g_unk0x0097673c) {
 		v1 = v1 + (v1 - v0) * (g_unk0x0097673c - bottom) / height;

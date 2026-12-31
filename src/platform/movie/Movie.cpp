@@ -160,7 +160,7 @@ static void Play(struct Movie* movie, const struct Renderer* renderer, int canSt
 			leftOut = 0;
 			ToPixels(frame, movie->pixels);
 			renderer->WriteImage(image, movie->pixels);
-			renderer->Show(image);
+			renderer->Show(image, 4.0 / 3.0);
 		} else
 			leftOut++;
 		end = frame->time + (rate > 0.0 ? 1.0 / rate : 0.0);

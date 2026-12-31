@@ -1420,7 +1420,7 @@ static int GetScreenImage()
 	return -1;
 }
 
-static void Show(struct RendererImage* image)
+static void Show(struct RendererImage* image, double shape)
 {
 	static const VkImageSubresourceRange range = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
 	int index = GetScreenImage();
@@ -1446,7 +1446,7 @@ static void Show(struct RendererImage* image)
 	vk.CmdClearColorImage(list->commands, screen.images[index], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &black, 1, &range);
 	Barrier(screen.images[index], range.aspectMask, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
 		VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
-	RendererFit(image->width, image->height, screen.width, screen.height, &left, &top, &width, &height);
+	RendererFit(image->width, image->height, shape, screen.width, screen.height, &left, &top, &width, &height);
 	memset(&blit, 0, sizeof(blit));
 	blit.srcSubresource.aspectMask = blit.dstSubresource.aspectMask = range.aspectMask;
 	blit.srcSubresource.layerCount = blit.dstSubresource.layerCount = 1;

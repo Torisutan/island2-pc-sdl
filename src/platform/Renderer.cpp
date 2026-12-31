@@ -20,17 +20,16 @@ const struct Renderer* StartRenderer(const char** problem)
 	return renderer;
 }
 
-void RendererFit(int width, int height, int windowWidth, int windowHeight, int* left, int* top, int* shownWidth, int* shownHeight)
+void RendererFit(int width, int height, double shape, int windowWidth, int windowHeight, int* left, int* top, int* shownWidth, int* shownHeight)
 {
 	*shownWidth = width;
 	*shownHeight = height;
-	// The game draws for a screen of 4:3, also with 1280 x 1024 pixels.
 	if (windowWidth != width || windowHeight != height) {
 		*shownWidth = windowWidth;
-		*shownHeight = windowWidth * 3 / 4;
+		*shownHeight = (int) (windowWidth / shape + 0.5);
 		if (*shownHeight > windowHeight) {
 			*shownHeight = windowHeight;
-			*shownWidth = windowHeight * 4 / 3;
+			*shownWidth = (int) (windowHeight * shape + 0.5);
 		}
 	}
 	*left = (windowWidth - *shownWidth) / 2;

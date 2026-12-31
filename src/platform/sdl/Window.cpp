@@ -145,12 +145,51 @@ void PlatformWindowPixels(int* width, int* height)
 	SDL_GetWindowSizeInPixels(window, width, height);
 }
 
+// That of the screen, if no option asks for another one. A test must not depend on the screen.
+double PlatformShape()
+{
+	static double shape;
+	const SDL_DisplayMode* mode;
+
+	if (shape != 0.0)
+		return shape;
+	shape = PlatformWantedShape();
+	if (shape == 0.0 && !IsTestMode()) {
+		mode = SDL_GetDesktopDisplayMode(SDL_GetDisplayForWindow(window));
+		if (mode && mode->h > 0)
+			shape = (double) mode->w / mode->h;
+	}
+	// A narrower screen shows all of the game's, with black above and below. Beyond two screens of 16:9 side by side the edges are only smeared.
+	if (shape < 4.0 / 3.0)
+		shape = 4.0 / 3.0;
+	if (shape > 32.0 / 9.0)
+		shape = 32.0 / 9.0;
+	return shape;
+}
+
+int PlatformSide(int width)
+{
+	return (int) (width * (PlatformShape() * 0.75 - 1.0) / 2.0 + 0.5);
+}
+
 void PlatformFillScreen()
 {
 	SDL_SetWindowFullscreen(window, true);
 	SDL_SyncWindow(window);
 }
 #endif
+
+#ifdef ISLAND2_DIRECTX
+int PlatformSide(int)
+{
+	return 0;
+}
+#endif
+
+float PlatformStretch(int width)
+{
+	return width > 0 ? (float) (width + 2 * PlatformSide(width)) / (float) width : 1.0f;
+}
 
 void* PlatformNativeWindow()
 {
@@ -184,7 +223,7 @@ void PlatformWindowTitle(const char* title)
 void PlatformShowInWindow(int width, int height)
 {
 	SDL_SetWindowBordered(window, true);
-	SDL_SetWindowSize(window, width, height);
+	SDL_SetWindowSize(window, width + 2 * PlatformSide(width), height);
 	SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	SDL_SyncWindow(window);
 }

@@ -1,4 +1,5 @@
 // Lies next to ms\Graphics\c_src\Effects.c or ms\Graphics\c_src\ModelIni.cpp. Can hold parts of that, or files without a name.
+#include "Platform.h"
 #include "ModelIni.h"
 #include "unk00404fb0.h"
 #include "unk00868f30.h"
@@ -12,9 +13,10 @@ struct sUnk00868f30 g_unk0x05de1c50;
 // FUNCTION: ISLAND2 0x00868f30
 int FUN_00868f30(struct sUnk00868f30* a, struct sUnk00868f30* b)
 {
-	float left = (float) g_unk0x00976090.x1;
+	int side = PlatformSide(g_unk0x00976090.x2 - g_unk0x00976090.x1);
+	float left = (float) (g_unk0x00976090.x1 - side);
 	float top = (float) g_unk0x00976090.y1;
-	float right = (float) g_unk0x00976090.x2;
+	float right = (float) (g_unk0x00976090.x2 + side);
 	float bottom = (float) g_unk0x00976090.y2;
 	struct sUnk00868f30* from;
 	struct sUnk00868f30* to;

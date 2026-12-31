@@ -72,11 +72,17 @@ int g_unk0x009d77b4;
 // FUNCTION: ISLAND2 0x0042a870
 void FUN_0042a870(int a)
 {
+	static unsigned long shown;
+
 	// The turning picture while loading. Without it a test does not depend on what is loaded, and is faster.
 	if (IsTestMode())
 		return;
+	// Not in the original, which shows it after each part it loads. Each time waits for the screen, and that took most of the time of loading.
+	if (PlatformTicks() - shown < 30)
+		return;
 	FUN_0040a3a0(0);
 	FUN_0040a510();
+	shown = PlatformTicks();
 }
 
 // FUNCTION: ISLAND2 0x0042a890

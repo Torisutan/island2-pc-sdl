@@ -38,8 +38,12 @@
 | `rand` | At most 0x7fff | The same everywhere. That of Linux goes further, so `RAND_MAX` is set to 0x7fff | No |
 | Not DirectX | DirectX 7 | OpenGL 3.3, OpenGL ES 3.0 (`src/platform/gl`) or Vulkan 1.1 (`src/platform/vulkan`), behind the same interface (`src/platform/direct3d`). Light, fog, blending and filters are calculated as DirectX does it in Wine | Hardly: single pixels at edges, and steps of brightness that depend on the graphics card |
 | Not DirectX | `D3DRENDERSTATE_WRAP0`: textures that go round an object the short way | Not there, as in Wine. The game switches it on only for a moment at the start | No |
-| Not DirectX, full screen | The screen changes to the size of the game's picture | It keeps its size, and the picture is made larger, always 4:3 | Yes: a bit softer |
-| Start, not DirectX | | `/renderer opengl` (as without it), `vulkan` or `none`, `/opengles`, `/checkvulkan` for the messages of the validation layer, `/size:<width>x<height>` for one of the four sizes of the game | Only with the options |
+| Not DirectX, full screen | The screen changes to the size of the game's picture | It keeps its size. The game calculates with its own size, but is drawn with as many pixels as the screen shows (`PicturePixels`); in a window, and with `/size`, with its own | Yes: sharper |
+| Not DirectX, on a screen wider than 4:3 | 4:3, stretched by many screens | The world goes on at both sides, in full screen and in a window (`PlatformSide`). `/aspect:4:3` gives the picture of the original, `/aspect:<width>:<height>` any other shape up to 32:9 | Yes |
+| The same | An object is "in view" if it is in the picture of 4:3. Some wait for that, or for the opposite, to move or to vanish | What is at the sides counts as in view, or it would freeze or vanish there before everybody's eyes. So more random numbers are used, and people walk other ways. With 4:3 nothing changes | Hardly |
+| The same | The display stands at the edges of the picture | Also in the wide one; what stands in the middle stays there, menus and texts too. Numbers that a zone draws itself keep their place (the speed in the training of the astronauts) | Yes |
+| The same | The island behind the main menu is only as wide as 4:3 needs | It is shown larger, until it fills the width, and loses its top and bottom | Yes |
+| Start, not DirectX | | `/renderer opengl` (as without it), `vulkan` or `none`, `/opengles`, `/checkvulkan` for the messages of the validation layer, `/size:<width>x<height>` for one of the four sizes of the game (the sides of a wide picture come on top), `/pixels:<width>x<height>` to draw as for a screen of that size | Only with the options |
 | Not DirectX | Miles, for sounds with a place in the world through DirectSound | `src/platform/sound`, with the volumes, the pan and the distances measured from Miles in Wine | Hardly, but see the next two |
 | Not DirectX | Sounds without a place in the world and speech are mixed at 22050 Hz | All at 44100 Hz | Yes: they are clearer |
 | Not DirectX | Asks DirectSound for its filter for headphones ("Full HRTF"), which lets the direction be heard, also behind and above | Only left and right, as DirectSound does it without the filter | With headphones |
@@ -53,6 +57,7 @@
 | Not DirectX | Miles plays the background sounds that are MIDI files | `src/platform/sound/Sequence.cpp` | Not known in full: volume and pan agree where they could be compared ([TESTING.md](TESTING.md)) |
 | Start, not DirectX | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
+| Loading | Shows the turning picture after each part it loads, and waits for the screen each time: about a minute for the island at 60 Hz | Shows it at most every 30 milliseconds (`FUN_0042a870`) | Yes: a few seconds |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | No renderer starts | | A message, and the program ends | Yes |
 | Start | | Writes `crash.log` if the program crashes | No |

@@ -11,6 +11,7 @@
 #include "unk0040e1c0.h"
 #include "unk0040f790.h"
 #include "NewFont.h"
+#include "Platform.h"
 #include "unk0042a870.h"
 #include "unk0042b6c0.h"
 #include "unk00444330.h"
@@ -64,6 +65,10 @@ void FUN_00423e67(struct sUnk00424245* a, int b, struct sUnk0040e260* c)
 	int on;
 	struct sUnk0040aa70 quad[4];
 	float u0, u1, v0, v1;
+	// Not in the original: a wide picture goes on at both sides.
+	int side = PlatformSide(g_unk0x00976738);
+	float left = (float) -side;
+	float right = (float) (g_unk0x00976738 + side);
 
 	on = FUN_00407df0();
 	if (!c || c->unk0x04 == -1) {
@@ -86,25 +91,30 @@ void FUN_00423e67(struct sUnk00424245* a, int b, struct sUnk0040e260* c)
 	sx1 = a->unk0x08;
 	sy0 = a->unk0x04;
 	sy1 = a->unk0x0c;
-	if (sx1 < 0.0f)
+	// What covers the whole width, such as the bars of the cutscenes, also covers the sides.
+	if (sx0 <= 0.0f && sx1 >= g_unk0x00976738) {
+		sx0 += left;
+		sx1 += side;
+	}
+	if (sx1 < left)
 		return;
 	if (sy1 < 0.0f)
 		return;
-	if (sx0 >= g_unk0x00976738)
+	if (sx0 >= right)
 		return;
 	if (sy0 >= g_unk0x0097673c)
 		return;
-	if (sx0 < 0.0f) {
-		u0 -= (u1 - u0) * sx0 / (sx1 - sx0);
-		sx0 = 0.0f;
+	if (sx0 < left) {
+		u0 -= (u1 - u0) * (sx0 - left) / (sx1 - sx0);
+		sx0 = left;
 	}
 	if (sy0 < 0.0f) {
 		v1 -= (v0 - v1) * sy0 / (sy1 - sy0);
 		sy0 = 0.0f;
 	}
-	if (sx1 >= g_unk0x00976738) {
-		u1 += (u1 - u0) * (g_unk0x00976738 - sx1) / (sx1 - sx0);
-		sx1 = g_unk0x00976738;
+	if (sx1 >= right) {
+		u1 += (u1 - u0) * (right - sx1) / (sx1 - sx0);
+		sx1 = right;
 	}
 	if (sy1 >= g_unk0x0097673c) {
 		v0 += (v0 - v1) * (g_unk0x0097673c - sy1) / (sy1 - sy0);

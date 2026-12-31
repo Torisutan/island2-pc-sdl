@@ -32,6 +32,8 @@ source = "\n".join(p.read_text(encoding="latin-1") for d in ("src/platform", "sr
 for args in [profile["start"]["args"]] + [c.get("args", []) for s in profile["settings"] for c in s["choices"]]:
     # "/renderer vulkan" is one option, "/game:" and the folder another.
     for option in [a.split("{")[0] for a in args] if any("{" in a for a in args) else [" ".join(args)]:
+        # What follows a colon is a value.
+        option = re.sub(":.*", ":", option)
         if option and f'"{option}"' not in source and f'"{option[1:]}"' not in source:
             errors.append(f"the game does not know the option {option}")
 header = (top / "include/Platform.h").read_text(encoding="latin-1")

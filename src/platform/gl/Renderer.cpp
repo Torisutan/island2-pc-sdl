@@ -399,7 +399,7 @@ static void Draw(struct RendererImage* target, const struct RendererState* state
 		gl.glDrawArrays(kinds[kind], 0, vertices->count);
 }
 
-static void Show(struct RendererImage* image)
+static void Show(struct RendererImage* image, double shape)
 {
 	static const float black[4] = {0.0f, 0.0f, 0.0f, 1.0f};
 	int width;
@@ -412,7 +412,7 @@ static void Show(struct RendererImage* image)
 
 	PlatformWindowPixels(&width, &height);
 	knownState = 0;
-	RendererFit(image->width, image->height, width, height, &left, &bottom, &shownWidth, &shownHeight);
+	RendererFit(image->width, image->height, shape, width, height, &left, &bottom, &shownWidth, &shownHeight);
 	gl.glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	gl.glClearBufferfv(GL_COLOR, 0, black);
 	gl.glBindFramebuffer(GL_READ_FRAMEBUFFER, image->framebuffer);
