@@ -12,6 +12,14 @@ unsigned long PlatformTicks();
 long long PlatformCounter();
 long long PlatformCounterFrequency();
 int PlatformSeed();
+// The length of a frame, as measured, or as it should be if it is near that. The game calculates 30 frames per second, whatever the screen shows, and a frame that is
+// a little longer or shorter would only make its movements uneven.
+long long PlatformFrameLength(long long measured, long long wanted);
+// Whether showing a frame takes as long as it should, so that nothing else has to wait.
+int PlatformKeepsRate();
+// While the game loads, pictures are shown at once, and none in between.
+void PlatformSetLoading(int loading);
+int PlatformIsLoading();
 void PlatformSleep(int milliseconds);
 // The same without test mode (src/platform/sdl/Time.cpp).
 unsigned long SystemTicks();
@@ -69,6 +77,13 @@ int PlatformRenderer();
 int PlatformWantedSize(int* width, int* height);
 // How many pixels /pixels:<width>x<height> asks the picture to have at most, whatever the window has.
 int PlatformWantedPixels(int* width, int* height);
+// How many pixels the picture has, and how many pictures the screen shows per second.
+void PlatformPicturePixels(int* width, int* height);
+int PlatformRefreshRate();
+// /between:<percent>: the pictures of a test are drawn that far on the way from the frame before; -1 without it.
+int PlatformWantedBetween();
+// Not with /nobetween: then only the 30 pictures per second that the game calculates are shown, as they are.
+int PlatformShowsBetween();
 // What /aspect:<width>:<height> asks for, or 0.
 double PlatformWantedShape();
 // OpenGL, for src/platform/gl. The window has 3.3, or ES 3.0 if there is no 3.3.

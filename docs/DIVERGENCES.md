@@ -57,6 +57,8 @@
 | Not DirectX | Miles plays the background sounds that are MIDI files | `src/platform/sound/Sequence.cpp` | Not known in full: volume and pan agree where they could be compared ([TESTING.md](TESTING.md)) |
 | Start, not DirectX | | `/recordsound` with `/test:<script>` writes `test.wav` | Only with the option |
 | Reads and writes outside of arrays that are "Fixed" in [BUGS.md](BUGS.md) | Get or change what happens to lie there | Do not | Hardly: at most one wrong picture |
+| Not DirectX | Calculates as many frames as the screen shows, at most, and what is not multiplied by the length of a frame runs faster on a fast screen | Always 30 frames per second. The pictures between them are drawn from two frames (`Frames.cpp`); `/nobetween` leaves them out. A picture is up to 1/30 of a second late | Yes: the right speed, and smoother |
+| Not DirectX, zone 3 (`Z03PPH/GameLoop.c`) | Waits until 1/30 of a second is over | The wait is that of all zones | No |
 | Loading | Shows the turning picture after each part it loads, and waits for the screen each time: about a minute for the island at 60 Hz | Shows it at most every 30 milliseconds (`FUN_0042a870`) | Yes: a few seconds |
 | Start | | `/zone:<number>` starts in that zone (the table in `unk00404a40.cpp`) | Only with the option |
 | No renderer starts | | A message, and the program ends | Yes |

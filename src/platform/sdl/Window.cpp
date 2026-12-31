@@ -146,6 +146,13 @@ void PlatformWindowPixels(int* width, int* height)
 }
 
 // That of the screen, if no option asks for another one. A test must not depend on the screen.
+int PlatformRefreshRate()
+{
+	const SDL_DisplayMode* mode = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(window));
+
+	return mode && mode->refresh_rate >= 1.0f ? (int) (mode->refresh_rate + 0.5f) : 60;
+}
+
 double PlatformShape()
 {
 	static double shape;

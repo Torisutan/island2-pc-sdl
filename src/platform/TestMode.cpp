@@ -17,8 +17,10 @@
 // The clock of the test mode: a number that can be divided by 1000 and by the 30 frames per second of the game.
 #define TEST_FREQUENCY 3000000
 #define FRAMES_PER_SECOND 30
+// With /rate:<frames per second> a test has more or fewer frames, and the numbers in its script are still those of 30 frames per second.
+static int rate = FRAMES_PER_SECOND;
 // The clock of a zone starts at this multiple of its number, so that it does not depend on the frames before.
-#define ZONE_FRAMES (1000 * FRAMES_PER_SECOND)
+#define ZONE_TIME (1000LL * TEST_FREQUENCY)
 // The variables of the game, see FUN_00411495.
 #define NUM_VARIABLES 319
 
@@ -52,6 +54,8 @@ static int wantedHeight;
 static int wantedAcross;
 static int wantedDown;
 static double wantedShape;
+static int wantedBetween = -1;
+static int showsBetween = 1;
 static int testing;
 // The number of zones entered so far, and the frame in this one.
 static int zone;
@@ -80,7 +84,7 @@ static long long TestCounter()
 {
 	if (++waits > 1000)
 		extra += TEST_FREQUENCY / 1000;
-	return ((long long) zone * ZONE_FRAMES + frame) * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra;
+	return zone * ZONE_TIME + frame * (long long) (TEST_FREQUENCY / rate) + extra;
 }
 
 // A zone asks for the frequency, and then for the time from which its first frame counts. That is a frame ago: after a load, a first frame that
@@ -99,7 +103,7 @@ long long PlatformCounter()
 		return SystemCounter();
 	if (startsClock) {
 		startsClock = 0;
-		return TestCounter() - TEST_FREQUENCY / 30;
+		return TestCounter() - TEST_FREQUENCY / rate;
 	}
 	return TestCounter();
 }
@@ -107,7 +111,7 @@ long long PlatformCounter()
 // Asking for this does not count as waiting.
 unsigned long TestModeTicks()
 {
-	return (unsigned long) ((((long long) zone * ZONE_FRAMES + frame) * (TEST_FREQUENCY / FRAMES_PER_SECOND) + extra) / (TEST_FREQUENCY / 1000));
+	return (unsigned long) ((zone * ZONE_TIME + frame * (long long) (TEST_FREQUENCY / rate) + extra) / (TEST_FREQUENCY / 1000));
 }
 
 int TestModeRecordsSound()
@@ -181,6 +185,16 @@ int PlatformWantedPixels(int* width, int* height)
 	return wantedAcross > 0 && wantedDown > 0;
 }
 
+int PlatformShowsBetween()
+{
+	return showsBetween;
+}
+
+int PlatformWantedBetween()
+{
+	return wantedBetween;
+}
+
 double PlatformWantedShape()
 {
 	return wantedShape;
@@ -208,6 +222,7 @@ void StartTestMode(const char* commandLine)
 		renderer = PLATFORM_NO_RENDERER;
 	if (strstr(commandLine, "/renderer vulkan"))
 		renderer = PLATFORM_VULKAN;
+	showsBetween = strstr(commandLine, "/nobetween") == NULL;
 	checkVulkan = strstr(commandLine, "/checkvulkan") != NULL;
 	recordSound = strstr(commandLine, "/recordsound") != NULL;
 	if (strstr(commandLine, "/opengles"))
@@ -242,6 +257,17 @@ void StartTestMode(const char* commandLine)
 			Fail("too many lines in", name);
 	}
 	fclose(script);
+	if (strstr(commandLine, "/between:"))
+		wantedBetween = atoi(strstr(commandLine, "/between:") + 9);
+	if (strstr(commandLine, "/rate:"))
+		rate = atoi(strstr(commandLine, "/rate:") + 6);
+	if (rate <= 0 || TEST_FREQUENCY % rate)
+		Fail("cannot divide a second into", strstr(commandLine, "/rate:"));
+	for (int i = 0; i < numEvents; i++) {
+		events[i].frame = events[i].frame * rate / FRAMES_PER_SECOND;
+		if (!strcmp(events[i].what, "key") || !strcmp(events[i].what, "button"))
+			events[i].length = events[i].length * rate / FRAMES_PER_SECOND;
+	}
 	trace = fopen("test.log", "w");
 	if (!trace)
 		exit(2);
@@ -304,7 +330,7 @@ void TestModeStartStream(void* stream, int length)
 		;
 	streams[i].stream = stream;
 	streams[i].zone = zone;
-	streams[i].end = frame + length * FRAMES_PER_SECOND / 1000;
+	streams[i].end = frame + length * rate / 1000;
 	fprintf(trace, "  stream of %d ms\n", length);
 }
 
@@ -467,6 +493,9 @@ int TestModeFrame()
 	}
 	fflush(trace);
 	for (i = 0; i < numEvents; i++) {
+		// A picture in between also needs the frame before.
+		if (wantedBetween >= 0 && events[i].zone == zone && events[i].frame == frame + 1 && !strcmp(events[i].what, "picture"))
+			show = 1;
 		if (events[i].zone != zone || events[i].frame != frame)
 			continue;
 		if (!strcmp(events[i].what, "picture")) {

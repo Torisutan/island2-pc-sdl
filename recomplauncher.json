@@ -43,6 +43,17 @@
       ]
     },
     {
+      "id": "between",
+      "label": "Smooth movement",
+      "help": "The game calculates 30 frames per second. A faster screen gets pictures in between.",
+      "group": "Picture",
+      "in": "args",
+      "choices": [
+        { "label": "On", "args": [] },
+        { "label": "Off, as in the original", "args": ["/nobetween"] }
+      ]
+    },
+    {
       "id": "renderer",
       "label": "Graphics",
       "help": "Both look the same. Try the other one if the picture is wrong.",
