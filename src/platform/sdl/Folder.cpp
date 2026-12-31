@@ -116,22 +116,44 @@ static int UseDataFolder(const char* option, const char* before)
 	return 1;
 }
 
+// A part of our folder in the documents, or NULL.
+static char* InDocuments(const char* part)
+{
+	char* folder = NULL;
+#ifndef ISLAND2_DIRECTX
+	const char* documents = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
+
+	if (IsTestMode())
+		return NULL;
+	if (!documents)
+		documents = SDL_GetUserFolder(SDL_FOLDER_HOME);
+	if (documents && SDL_asprintf(&folder, "%sGames/LEGO Island 2%s", documents, part) < 0)
+		folder = NULL;
+#else
+	(void) part;
+#endif
+	return folder;
+}
+
 // Otherwise it is one in the documents, beside that of racers2-pc-sdl. A test, and the program with DirectX that others are compared with, use the places of the
 // original; so does everybody else if the folder cannot be made.
 static void UseDocuments()
 {
-#ifndef ISLAND2_DIRECTX
-	const char* documents = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
-	char* folder = NULL;
+	char* folder = InDocuments("");
 
-	if (IsTestMode())
-		return;
-	if (!documents)
-		documents = SDL_GetUserFolder(SDL_FOLDER_HOME);
-	if (documents && SDL_asprintf(&folder, "%sGames/LEGO Island 2", documents) >= 0)
+	if (folder)
 		PlatformSetDataFolder(folder);
 	SDL_free(folder);
-#endif
+}
+
+// A package of the system cannot be beside the game. For that the game, or a link to it, can be in the folder Game there.
+static int IsInDocuments()
+{
+	char* folder = InDocuments("/Game");
+	int found = folder && IsGameFolder(folder);
+
+	SDL_free(folder);
+	return found;
 }
 
 void PlatformEnterGameFolder(char* commandLine)
@@ -166,10 +188,10 @@ void PlatformEnterGameFolder(char* commandLine)
 			found = beside && IsGameFolder(beside);
 			SDL_free(beside);
 		}
-		if (!found && !(program && IsGameFolder(program)) && !(before && IsGameFolder(before))) {
+		if (!found && !(program && IsGameFolder(program)) && !(before && IsGameFolder(before)) && !IsInDocuments()) {
 			snprintf(text, sizeof(text),
 				"The files of LEGO Island 2 are missing. Put this program into the folder of the installed game, the one with the folder _data, "
-				"or start it with the option\n/game:<folder>");
+				"put the game or a link to it into Documents/Games/LEGO Island 2/Game, or start the program with the option\n/game:<folder>");
 			PlatformFailWith(text, PLATFORM_NO_GAME);
 		}
 	}

@@ -10,6 +10,8 @@ the code identical with the original; this one is free to change it.
 
 You need your own copy of the game. This repository contains no game data and no executables.
 
+**[Download](https://github.com/Torisutan/island2-pc-sdl/releases/latest)** for Linux and Windows, or [build the package for Arch Linux](#arch-linux). How to start it is under [Playing](#playing).
+
 ![Pepper on LEGO Island](docs/images/island.jpg)
 
 | | |
@@ -31,6 +33,7 @@ All pictures are of the port on Linux with OpenGL, from its tests with the Germa
 
 - `src/`, `include/`: the game's code
 - `src/platform/`: what is new: window, input, files, renderers, sound, music and movies
+- `packaging/`: the files for Arch Linux
 - `cmake/Sources.cmake`: the source files in the order of the original link, which is the order global objects are constructed in
 
 ## Building
@@ -55,6 +58,25 @@ On Windows itself there is the preset `windows-msvc` for Visual C++. The CI buil
 `tools/appimage.sh` makes a package for Linux, meant for every system since Ubuntu 22.04. `tools/windowspackage.sh` makes the zip for Windows. GitHub Actions does both
 for each pull request and keeps the results with the run.
 
+### Arch Linux
+
+`packaging/arch` has two packages. Only one of them can be installed at a time.
+
+| Package | |
+|---|---|
+| `island2-pc-sdl` | the newest release |
+| `island2-pc-sdl-git` | a nightly build: the state of `main` at the moment you build it. It may have faults that a release has not |
+
+```
+git clone https://github.com/Torisutan/island2-pc-sdl.git
+cd island2-pc-sdl/packaging/arch/island2-pc-sdl      # or island2-pc-sdl-git
+makepkg -si
+```
+
+They are not in the AUR. Both put `island2` into `/usr/bin` and into the menu. So that it finds the game, link its folder once, as under [Playing](#playing).
+
+### For comparisons
+
 A 32-bit Windows program with the original's DirectX 7, DirectMusic, DirectShow and Miles is there for comparisons. It needs Clang, LLD and the other LLVM tools, Wine
 with its headers and 32-bit import libraries (on Arch Linux the packages `clang lld llvm cmake ninja wine`), and the `mss32.dll` of the game beside it:
 
@@ -68,7 +90,14 @@ cmake --build --preset windows-x86-clang
 Put `island2` or the AppImage, or on Windows `island2.exe` and `SDL3.dll`, into the folder of the installed game, the one with `_data`, and start it there. If the folder of the
 program has none of the game's files, it looks in the current one.
 
-The program can also be in another folder than the game: `island2 "/game:/home/me/LEGO Island 2"`.
+The program can also be in another folder than the game. Then either put the game, or a link to it, into the folder `Game` in `Documents/Games/LEGO Island 2`,
+
+```
+mkdir -p "$(xdg-user-dir DOCUMENTS)/Games/LEGO Island 2"
+ln -s "/home/me/LEGO Island 2" "$(xdg-user-dir DOCUMENTS)/Games/LEGO Island 2/Game"
+```
+
+or name it each time: `island2 "/game:/home/me/LEGO Island 2"`.
 
 For the movies, copy the folder `Movies` of the disc beside `_data`.
 
@@ -101,10 +130,12 @@ An early version. Finished packages are under [Releases](https://github.com/Tori
 - The game runs on 64-bit Linux and as a 64-bit Windows program, with sound effects, speech, music and movies. On real Windows only its start without the game has been tested; the rest was in Wine.
 - The menu, a new game and the first scenes on the island work, and all 30 zones start. It is tested by programs and pictures more than by playing: nobody has played
   a zone through.
-- In a scripted test the game does the same as the retail program, to the last bit, in the menu and nearly all of a minute on the island.
+- In scripted tests the game does the same as the German retail program (in Wine), to the last bit: for a minute on the island, in the menus, and in the first seconds of each of the 30 zones.
 - The renderers with OpenGL and Vulkan look the same as DirectX 7, but for a few pixels.
 - Only the German edition has been tried. A joystick has not.
-- The game calculates 30 frames per second, as it was made for, and shows as many pictures as the screen can: those in between are drawn from two frames. Other systems come later.
+- The game calculates 30 frames per second, as it was made for, and shows as many pictures as the screen can: those in between are drawn from two frames.
+- On a wide screen the picture is wide, with as many pixels as the screen has. That, too, has only been tried on virtual screens.
+- Other systems come later.
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md).
 

@@ -102,6 +102,8 @@ would change its look for no gain:
 
 `tools/packagetest.sh <file>` looks whether a package is complete and has nothing of the game, and starts its program without the game. The workflow `packages.yml` does
 that for the AppImage and, on Windows, for the zip. A tag such as `v0.1.0` also makes a draft of a release, which only the owners see (`tools/release.sh`).
+The packages for Arch Linux build with `makepkg -f` in their folders in `packaging/arch`; `check()` starts the program without the game.
+[RELEASING.md](RELEASING.md) says what to do for a release.
 
 `tools/launchertest.py` checks `recomplauncher.json` and `.recomp.json` against the schemas of RecompLauncher and recomp.fyi and against the options the game knows.
 `tools/launcherstart.py <unpacked package> <folder of the game>` starts a package as the launcher does; with `WINE=1` that for Windows.
