@@ -2,6 +2,7 @@
 
 #include "Common/Z02LGI/c_hdrs/Music.h"
 #include "compiler.h"
+#include "PCDBG_File.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -121,6 +122,9 @@ void FUN_004535f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, int c)
 // FUNCTION: ISLAND2 0x00453987
 void FUN_00453987(unsigned char a)
 {
+	// Empty in the German program.
+	if (!IsEnglishEdition())
+		return;
 	if (g_unk0x05d4a308 && !a) {
 		FUN_00429ea0();
 		FUN_00429e30("LGIBirds", "none");

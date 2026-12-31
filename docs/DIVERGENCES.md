@@ -33,6 +33,7 @@
 | `unk00402940.c` | Takes the folder of the game from the command line | `/game:<folder>`, or the folder of the AppImage, that of the program or the current one, whichever has the game first. Without the game a message says so | No |
 | Times in saves and in `SDMem2.cpp` | `time_t` and `long` of 4 bytes | `int`, so that a save has the same form everywhere | No |
 | Saves | Hold pointers, which are of no use after loading | Have the same form on all systems (`include/FileLayout.h`). A pointer in a save is not used: the present one stays | No |
+| Brick models in saves (`FUN_0042e8c0`) | Loaded with the whole path in the save, so there are none if the game that saved was in another folder | Looked for in the folder of this game | No |
 | `DrawHUD.c`, 60 entries of saves | Pointers to variables of the program | Written with the addresses of the original | No |
 | `Z04IFC/Map.c`, variable 250 | Holds the address of an actor | Holds its number | No |
 | `rand` | At most 0x7fff | The same everywhere. That of Linux goes further, so `RAND_MAX` is set to 0x7fff | No |

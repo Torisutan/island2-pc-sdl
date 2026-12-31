@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <string.h>
 
 #include "BrickFX_Manager.h"
@@ -12,6 +13,7 @@
 #include "unattributed/opt/c_hdrs/unk0042f8c0.h"
 #include "unattributed/opt/c_hdrs/unk00431ea0.h"
 #include "unk00401a20.h"
+#include "unk00404210.h"
 #include "unk00411490.h"
 
 // The path the original was compiled at, as its asserts have it.
@@ -129,6 +131,20 @@ void FUN_0042e7e0(int a)
 	g_unk0x008a0850 = speed;
 }
 
+// A save holds the whole names of the files, with the folder of the game that wrote it. The original finds no bricks if that is another one.
+static void UseOwnFolder(char (&path)[260])
+{
+	char file[sizeof(path)];
+	const char* name;
+
+	path[sizeof(path) - 1] = 0;
+	name = strrchr(path, '\\');
+	if (!name)
+		return;
+	strcpy(file, name + 1);
+	snprintf(path, sizeof(path), "%s\\brickmorph\\%s", g_unk0x00975d38, file);
+}
+
 // Reads the morphs that FUN_0042e6f0 wrote.
 // FUNCTION: ISLAND2 0x0042e8c0
 void FUN_0042e8c0(void* a, int b)
@@ -166,6 +182,7 @@ void FUN_0042e8c0(void* a, int b)
 			READ(&morph->unk0x1723, p, 1);
 			READ(morph->unk0x680, p, sizeof(morph->unk0x680));
 			for (j = 0; j < morph->unk0x1723; j++) {
+				UseOwnFolder(morph->unk0x680[j]);
 				morph->unk0x16c0[j] = FUN_00432240(morph->unk0x680[j]);
 				morph->unk0x16c0[j]->unk0x08 = &morph->unk0x1704->unk0x0c;
 			}

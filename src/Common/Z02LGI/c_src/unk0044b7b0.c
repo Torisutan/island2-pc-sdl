@@ -21,6 +21,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0045ade0.h"
 #include "Common/Z02LGI/c_hdrs/unk0045c6a0.h"
 #include "GSMS_MI.h"
+#include "PCDBG_File.h"
 #include "SDAnim.h"
 #include "SGBoat.h"
 #include "SGGen.h"
@@ -568,6 +569,9 @@ void FUN_0044da05()
 	g_unk0x05de1e38[9] = 434;
 	g_unk0x05de1e2c[9] = 1;
 	g_unk0x05de1e14 = 10;
+	// Only in the German program.
+	for (i = 0; !IsEnglishEdition() && i < (unsigned int) g_unk0x05de1e14; i++)
+		g_unk0x05de1e50[i] = 0;
 	g_unk0x05de1ea4[0] = 414;
 	g_unk0x05de1ec0[0] = 398;
 	g_unk0x05de1eb4[0] = 1;
