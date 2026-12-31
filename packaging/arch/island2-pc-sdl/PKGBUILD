@@ -12,7 +12,7 @@ makedepends=('cmake' 'ninja')
 optdepends=('vulkan-icd-loader: for /renderer vulkan')
 options=('!lto')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP') # filled in after the release, docs/RELEASING.md
+sha256sums=('c919047df0656571d848904f507a2cc6b54ccd3e30b58c85c017eaf1f2574170')
 
 build() {
 	# The game has to calculate the same to the last bit everywhere, so the compiler gets the flags of the project and not those of makepkg.conf.
