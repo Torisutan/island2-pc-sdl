@@ -10,7 +10,7 @@
 | 6. Renderer: OpenGL 3.3 and ES 3, then Vulkan | OpenGL and Vulkan work on Linux and 64-bit Windows, see below. The 32-bit Windows program still draws with DirectX 7, which the pictures are compared with |
 | 7. Sound (instead of Miles), movies (DirectShow), music (DirectMusic: `.sgt` with `.dls`) | all three work on Linux and 64-bit Windows, see below. The 32-bit Windows program still uses Miles, DirectShow and DirectMusic |
 | 8. First playable release for Linux and Windows | `v0.1.0`: an AppImage and a zip for 64-bit Windows, with support for RecompLauncher. Clang, GCC and Visual C++ compile everything with strict warnings as errors, and the strict sanitizers find nothing in the tests. The game itself has run only in Wine, not on real Windows. Open: a try on real Windows |
-| 9. Widescreen, more than 30 frames per second, other systems | widescreen works, see below |
+| 9. Widescreen, more than 30 frames per second, other systems | widescreen and more pictures per second work, see below |
 
 ## Renderer (step 6)
 
@@ -51,11 +51,15 @@ As in [racers2-pc-sdl](https://github.com/Torisutan/racers2-pc-sdl): no SDL_GPU,
 
 ## More than 30 frames per second (step 9)
 
-- The game already shows as many frames as the screen: 60 at 60 Hz and 144 at 144 Hz, measured in the menu and in zones 2, 4 and 7. Most movement is multiplied by the length
-  of the frame (`PER_FRAME`).
+- The game calculates 30 frames per second, whatever the screen shows. Most movement is multiplied by the length of a frame (`PER_FRAME`), but not all of it: at 60 and 120 frames per second scorpions,
+  sledges and others ran two and four times as fast.
+- `src/platform/direct3d/Frames.cpp` keeps what a frame draws and shows it several times, with the camera, the objects, their vertices, colours and moving textures on their way from the frame before.
+  Where the picture jumps to another place, or something appears, nothing is in between. What the game shows is thereby up to one of its frames later.
+- [x] 30.00 steps per second at 60, 75 and 144 Hz, in zones 2 and 3, with OpenGL and Vulkan; as many pictures as the screen has
+- [x] Zone 3 no longer waits by itself
 - [x] Loading no longer waits for the screen after each part
-- [ ] Zone 3 waits for 30 frames per second (`GameLoop.c`); zone 4 has the variables for it, but no wait
-- [ ] Find what is not multiplied and so runs too fast: the test mode always has 30 frames per second, and needs other rates to compare with
+- [x] All zones: at the beginning of the way each picture is the one before, but for what the game changes in steps: animated textures and sprites
+- [ ] Looked at on a real screen
 
 ## Known obstacles
 

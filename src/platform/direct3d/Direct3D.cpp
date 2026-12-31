@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Frames.h"
 #include "Platform.h"
 #include "Renderer.h"
 
@@ -83,6 +84,15 @@ static DWORD screenWidth = 640;
 static DWORD screenHeight = 480;
 static int fillsScreen;
 
+static int pictureWidth = 640;
+static int pictureHeight = 480;
+
+void PlatformPicturePixels(int* width, int* height)
+{
+	*width = pictureWidth;
+	*height = pictureHeight;
+}
+
 // How many pixels the picture has: in full screen as many as are shown of it, however few the game calculates with. In a window, and with /size, those of the game.
 static void PicturePixels(DWORD* width, DWORD* height)
 {
@@ -140,6 +150,8 @@ public:
 			PicturePixels(&desc.dwWidth, &desc.dwHeight);
 			across = (float) desc.dwWidth / across;
 			down = (float) desc.dwHeight / down;
+			pictureWidth = (int) desc.dwWidth;
+			pictureHeight = (int) desc.dwHeight;
 		}
 		if (!(desc.dwFlags & DDSD_PIXELFORMAT))
 			desc.ddpfPixelFormat = SCREEN_FORMAT;
@@ -150,6 +162,8 @@ public:
 	{
 		if (attached)
 			attached->Release();
+		if (image)
+			FramesImageChanges(renderer, image);
 		renderer->DeleteImage(image);
 		free(pixels);
 	}
@@ -162,7 +176,7 @@ public:
 	// Only used to show a picture in the window.
 	virtual HRESULT Blt(RECT*, IDirectDrawSurface7* from, RECT*, DWORD, void*)
 	{
-		renderer->Show(((Surface*) from)->Image(), PlatformShape());
+		FramesShow(renderer, ((Surface*) from)->Image(), PlatformShape());
 		return DD_OK;
 	}
 	virtual HRESULT EnumAttachedSurfaces(LPVOID, LPDDENUMSURFACESCALLBACK7) { return DD_OK; }
@@ -176,7 +190,7 @@ public:
 		shown = back->Image();
 		back->image = Image();
 		image = shown;
-		renderer->Show(image, PlatformShape());
+		FramesShow(renderer, image, PlatformShape());
 		return DD_OK;
 	}
 	virtual HRESULT GetAttachedSurface(DDSCAPS2*, IDirectDrawSurface7** surface)
@@ -199,6 +213,7 @@ public:
 		if (!pixels)
 			pixels = (unsigned char*) calloc(desc.dwHeight, (size_t) desc.lPitch);
 		if (isTarget) {
+			FramesFinish(renderer);
 			renderer->ReadImage(Image(), pixels);
 			SwapRedAndBlue();
 		}
@@ -268,6 +283,7 @@ private:
 				out[3] = Channel(pixel, alpha);
 			}
 		}
+		FramesImageChanges(renderer, image);
 		renderer->WriteImage(image, converted);
 		free(converted);
 	}
@@ -280,22 +296,6 @@ private:
 	int changed;
 	int readOnly;
 };
-
-static D3DMATRIX Multiply(const D3DMATRIX& a, const D3DMATRIX& b)
-{
-	D3DMATRIX result;
-	const float* left = &a._11;
-	const float* right = &b._11;
-	float* out = &result._11;
-	int i;
-	int j;
-
-	for (i = 0; i < 4; i++) {
-		for (j = 0; j < 4; j++)
-			out[i * 4 + j] = left[i * 4] * right[j] + left[i * 4 + 1] * right[4 + j] + left[i * 4 + 2] * right[8 + j] + left[i * 4 + 3] * right[12 + j];
-	}
-	return result;
-}
 
 // The parts of a vertex, see D3DFVF_.
 static RendererVertices Layout(DWORD format, const void* data, DWORD count)
@@ -433,7 +433,7 @@ public:
 	// The game only clears all of the picture.
 	virtual HRESULT Clear(DWORD, D3DRECT*, DWORD flags, D3DCOLOR color, D3DVALUE z, DWORD)
 	{
-		renderer->Clear(((Surface*) target)->Image(), (flags & D3DCLEAR_TARGET) != 0, color, (flags & D3DCLEAR_ZBUFFER) != 0, z);
+		FramesClear(renderer, ((Surface*) target)->Image(), (flags & D3DCLEAR_TARGET) != 0, color, (flags & D3DCLEAR_ZBUFFER) != 0, z);
 		return D3D_OK;
 	}
 	virtual HRESULT SetTransform(D3DTRANSFORMSTATETYPE state, D3DMATRIX* matrix)
@@ -667,27 +667,6 @@ private:
 	}
 	StateBlock* Block(DWORD number) { return number < NUM_BLOCKS ? blocks[number] : NULL; }
 
-	// Normals turn with the inverse of the transposed matrix.
-	static void NormalMatrix(const D3DMATRIX& m, float* out)
-	{
-		float determinant;
-		int i;
-
-		out[0] = m._22 * m._33 - m._23 * m._32;
-		out[1] = m._23 * m._31 - m._21 * m._33;
-		out[2] = m._21 * m._32 - m._22 * m._31;
-		out[3] = m._32 * m._13 - m._33 * m._12;
-		out[4] = m._33 * m._11 - m._31 * m._13;
-		out[5] = m._31 * m._12 - m._32 * m._11;
-		out[6] = m._12 * m._23 - m._13 * m._22;
-		out[7] = m._13 * m._21 - m._11 * m._23;
-		out[8] = m._11 * m._22 - m._12 * m._21;
-		determinant = m._11 * out[0] + m._12 * out[1] + m._13 * out[2];
-		if (determinant != 0.0f) {
-			for (i = 0; i < 9; i++)
-				out[i] /= determinant;
-		}
-	}
 	static float Float(DWORD bits)
 	{
 		float value;
@@ -737,31 +716,25 @@ private:
 	{
 		RendererVertices vertices = Layout(format, data, count);
 		struct RendererState state;
+		struct FrameMatrices matrices;
 		const DWORD* stage = stageStates[0];
 		int i;
 
 		// The renderer compares states as bytes.
 		memset(&state, 0, sizeof(state));
+		memset(&matrices, 0, sizeof(matrices));
 		state.onScreen = (format & 0xe) == D3DFVF_XYZRHW;
 		if (!state.onScreen) {
-			D3DMATRIX toEye = Multiply(transforms[D3DTRANSFORMSTATE_WORLD], transforms[D3DTRANSFORMSTATE_VIEW]);
-			D3DMATRIX toScreen = Widen(Multiply(toEye, transforms[D3DTRANSFORMSTATE_PROJECTION]));
+			int side = ((Surface*) target)->side;
 
-
-			memcpy(state.matrix, &toScreen, sizeof(state.matrix));
-			state.distance[0] = toEye._13;
-			state.distance[1] = toEye._23;
-			state.distance[2] = toEye._33;
-			state.distance[3] = toEye._43;
+			matrices.world = transforms[D3DTRANSFORMSTATE_WORLD];
+			matrices.view = transforms[D3DTRANSFORMSTATE_VIEW];
+			matrices.projection = transforms[D3DTRANSFORMSTATE_PROJECTION];
+			matrices.part = side ? (float) viewport.dwWidth / (float) (viewport.dwWidth + (DWORD) (2 * side)) : 1.0f;
 			state.coordsFromNormal = stage[D3DTSS_TEXCOORDINDEX] == D3DTSS_TCI_CAMERASPACENORMAL;
-			if (state.coordsFromNormal) {
-				D3DMATRIX change = transforms[0];
-
-				if (stage[D3DTSS_TEXTURETRANSFORMFLAGS] != D3DTTFF_DISABLE)
-					change = transforms[D3DTRANSFORMSTATE_TEXTURE0];
-				NormalMatrix(toEye, state.normalMatrix);
-				memcpy(state.coordsMatrix, &change, sizeof(state.coordsMatrix));
-			}
+			if (state.coordsFromNormal)
+				memcpy(state.coordsMatrix, &transforms[stage[D3DTSS_TEXTURETRANSFORMFLAGS] != D3DTTFF_DISABLE ? D3DTRANSFORMSTATE_TEXTURE0 : 0], sizeof(state.coordsMatrix));
+			SetMatrices(&state, matrices);
 		}
 		else {
 			state.flat = IsFlat(vertices);
@@ -795,7 +768,7 @@ private:
 		state.depthWrite = renderStates[D3DRENDERSTATE_ZWRITEENABLE] != 0;
 		state.depthFunction = (int) renderStates[D3DRENDERSTATE_ZFUNC];
 		state.cull = (int) renderStates[D3DRENDERSTATE_CULLMODE];
-		renderer->Draw(((Surface*) target)->Image(), &state, (int) type, &vertices, indices, (int) numIndices);
+		FramesDraw(renderer, ((Surface*) target)->Image(), state, matrices, (int) type, vertices, indices, (int) numIndices);
 	}
 
 	IDirectDrawSurface7* target;

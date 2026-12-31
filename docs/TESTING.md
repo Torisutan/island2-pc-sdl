@@ -53,6 +53,14 @@ A test has a picture of 4:3, whatever the screen. `ISLAND2_OPTIONS=/aspect:16:9`
 Xvfb tells SDL that its screen has 1280 x 1024 pixels, whatever its size. gamescope has a true one, also for full screen:
 `gamescope --backend headless -W 2560 -H 1080 -- ./island2 /nomutex`, with `SDL_VIDEO_DRIVER=x11`; `gamescopectl screenshot <file>` inside takes a picture.
 
+## Pictures in between
+
+`/between:<percent>` draws the pictures of a test that far on the way from the frame before; the log must not change. With 100 they are the same to the last pixel as without the option. With 0 a picture is
+that of the frame before, but for textures and sprites that change in steps: a good test of whether everything finds its counterpart. State on 2026-12-31 for six frames of each zone: 93 of 158 pictures are
+the same but for at most 300 pixels; the others were looked at in the zones with the largest differences.
+
+`/rate:<frames per second>` lets a test calculate more frames than 30, to find what does not depend on their length. The game itself never does.
+
 ## Linux and the sanitizers
 
 `ISLAND2_BUILD=build/linux-clang` tests another build, and `TEST_OUTPUT=build/tests-linux` keeps its copies of the game apart. The references are the same as

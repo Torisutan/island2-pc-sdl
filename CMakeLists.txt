@@ -30,7 +30,7 @@ else()
     else()
         list(APPEND platform_sources src/platform/linux/CrashLog.cpp src/platform/linux/Runtime.cpp)
     endif()
-    list(APPEND platform_sources src/platform/direct3d/Direct3D.cpp
+    list(APPEND platform_sources src/platform/direct3d/Direct3D.cpp src/platform/direct3d/Frames.cpp
         src/platform/gl/Renderer.cpp src/platform/movie/Movie.cpp src/platform/null/Renderer.cpp
         src/platform/Renderer.cpp src/platform/sound/DirectMusic.cpp src/platform/sound/Miles.cpp src/platform/sound/Performer.cpp
         src/platform/sound/Sequence.cpp src/platform/sound/Synth.cpp src/platform/sound/Voice.cpp src/platform/vulkan/Renderer.cpp)

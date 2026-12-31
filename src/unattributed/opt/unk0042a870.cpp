@@ -80,8 +80,10 @@ void FUN_0042a870(int a)
 	// Not in the original, which shows it after each part it loads. Each time waits for the screen, and that took most of the time of loading.
 	if (PlatformTicks() - shown < 30)
 		return;
+	PlatformSetLoading(1);
 	FUN_0040a3a0(0);
 	FUN_0040a510();
+	PlatformSetLoading(0);
 	shown = PlatformTicks();
 }
 
@@ -177,7 +179,7 @@ void FUN_0042aa40(int a)
 
 	if (g_unk0x008a4810) {
 		g_unk0x009d7720.QuadPart = PlatformCounter();
-		g_unk0x009d7728 = g_unk0x009d7720.QuadPart - g_unk0x009d28d8.QuadPart;
+		g_unk0x009d7728 = PlatformFrameLength(g_unk0x009d7720.QuadPart - g_unk0x009d28d8.QuadPart, g_unk0x009d28d0);
 		if (g_unk0x009d7728 < g_unk0x009d28d0) {
 			if (g_unk0x009d7728 < g_unk0x009d28d0 - 10000)
 				FUN_0042a910(-1, a);

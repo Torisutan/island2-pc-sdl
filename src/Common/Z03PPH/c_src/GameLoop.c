@@ -156,7 +156,8 @@ int FUN_005b71fa(int* a)
 		do {
 			now = PlatformCounter();
 			interval = now - prevCount;
-		} while (interval < limit);
+			// A second wait beside that of the platform would move against it.
+		} while (interval < limit && !PlatformKeepsRate());
 		prevCount = now;
 		if (g_unk0x009ccafc - prevFrame >= 30) {
 			fps1 = (double) freq / (double) (now - last);

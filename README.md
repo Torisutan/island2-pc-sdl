@@ -70,6 +70,7 @@ For the movies, copy the folder `Movies` of the disc beside `_data`.
 | `/renderer vulkan` | draws with Vulkan 1.1 and not OpenGL 3.3 |
 | `/opengles` | draws with OpenGL ES 3.0 |
 | `/aspect:4:3` | the picture of the original. Without it the picture is as wide as the screen; `/aspect:21:9` and the like give any other shape |
+| `/nobetween` | shows only the 30 pictures per second that the game calculates |
 | `/nomovies` | leaves the movies out and starts in a window |
 
 Saved games, settings, photos and logs are in `Documents/Games/LEGO Island 2`, so nothing is written into the folder of the game. `/data:<folder>` puts all of them into
@@ -94,7 +95,7 @@ An early version. Finished packages are under [Releases](https://github.com/Tori
 - In a scripted test the game does the same as the retail program, to the last bit, in the menu and nearly all of a minute on the island.
 - The renderers with OpenGL and Vulkan look the same as DirectX 7, but for a few pixels.
 - Only the German edition has been tried. A joystick has not.
-- It runs at the rate of the screen, but not everything was checked above 30 pictures per second: something may run too fast. Other systems come later.
+- The game calculates 30 frames per second, as it was made for, and shows as many pictures as the screen can: those in between are drawn from two frames. Other systems come later.
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md).
 
