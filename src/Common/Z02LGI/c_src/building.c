@@ -648,7 +648,7 @@ int FUN_004cfbe0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	if (!(a->unk0x60 & 1))
 		return 1;
 	wave = sin(pThis->unk0x60);
-	turn = wave * 0.025f;
+	turn = (float) (sin(pThis->unk0x60) * 0.025f);
 	a->unk0x54 = turn + pThis->unk0x54;
 	FUN_004221e4(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54, pThis->unk0x14.x, pThis->unk0x14.y, pThis->unk0x14.z);
 	stretch = (float) fabs(wave) * 0.125f;

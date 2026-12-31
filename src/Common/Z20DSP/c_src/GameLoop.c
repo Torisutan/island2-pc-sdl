@@ -257,7 +257,6 @@ void FUN_0066d716()
 			struct Matrix4 rotMat;
 			float yawStep;
 			float floorY;
-			float ang;
 			struct Matrix4 trackMat;
 
 			pCamera->unk0x0c.x = pWorld->x;
@@ -272,8 +271,7 @@ void FUN_0066d716()
 			trackFront.x = trackMat.m[2][0];
 			trackFront.y = trackMat.m[2][1];
 			trackFront.z = trackMat.m[2][2];
-			ang = (float) atan2(trackFront.x, trackFront.z);
-			yawStep = ang - g_unk0x05d4dd50;
+			yawStep = (float) (atan2(trackFront.x, trackFront.z) - g_unk0x05d4dd50);
 			if (yawStep < -PI)
 				yawStep += PI * 2;
 			else if (yawStep > PI)

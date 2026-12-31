@@ -26,6 +26,7 @@ The source gives the original's bytes with Visual C++ 6, but another result with
 | The other files compiled with `/O2` (`src/unattributed/opt`, `Collision.c`) | The same | Open: looked at where the comparison shows a difference |
 | About 40 files with `(float) sin(x) * y` and the like | Goes on with the result of `sin`, `cos`, `atan2`, `acos` and `pow` before it is rounded to a float, in spite of the cast | Fixed where the machine code shows it |
 | `FUN_0041df8b` (`unk0041df20.c`) | Rounds the product of an integer and a float once, not the integer before | Fixed |
+| `atan2` and `sin` in `scorpion.c`, `SGwalk.c`, `building.c`, `SpeedStr.c`, `Z20DSP/GameLoop.c` | The source rounded the result before the next step, the original does not | Fixed: zones 11 and 13 are the same as in the retail program |
 | Calculations with `double` | Rounds each step to 24 bits, because Direct3D sets the FPU so | Fixed with casts |
 | Texts in quotes | Lets the program write into them: `FUN_00414d00` does, and opening the list of the keys crashed | Fixed: `-fwritable-strings` |
 | `FUN_0086a900` (`unk0086a6b0.cpp`) | Has a pointer behind the array `kinds`, see [BUGS.md](BUGS.md) | Fixed |

@@ -166,8 +166,7 @@ void FUN_006721f3(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 	point.y = mat.y;
 	point.x = mat.x;
 	point.z = mat.z;
-	rotY = (float) atan2(dir.x, dir.z);
-	rotY += PI * 0.75f;
+	rotY = (float) (atan2(dir.x, dir.z) + PI * 0.75f);
 	target = &point;
 	b->unk0xac = rotY;
 	b->unk0xa8 = a->unk0x50;
