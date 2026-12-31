@@ -79,12 +79,17 @@ int IsTestMode()
 	return testing;
 }
 
+// The retail program shows more pictures before its first zone. They must not count, as some zones set themselves up by the clock before they start.
+#ifndef EXTRA_FIRST_FRAMES
+#define EXTRA_FIRST_FRAMES 0
+#endif
+
 // Counts frames, not time. A loop that waits for the time to pass inside a frame gets a step forward after a while.
 static long long TestCounter()
 {
 	if (++waits > 1000)
 		extra += TEST_FREQUENCY / 1000;
-	return zone * ZONE_TIME + frame * (long long) (TEST_FREQUENCY / rate) + extra;
+	return zone * ZONE_TIME + (zone || frame < EXTRA_FIRST_FRAMES ? frame : frame - EXTRA_FIRST_FRAMES) * (long long) (TEST_FREQUENCY / rate) + extra;
 }
 
 // A zone asks for the frequency, and then for the time from which its first frame counts. That is a frame ago: after a load, a first frame that

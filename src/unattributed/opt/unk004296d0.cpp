@@ -2,6 +2,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "PCDBG_File.h"
 #include "Collision.h"
 #include "DirectMusic.h"
 #include "Material2.h"
@@ -325,9 +326,13 @@ void FUN_00429e20(int a)
 	g_unk0x009d0d50.FUN_00858b2c(a);
 }
 
+// The German program counts the calls of FUN_00429e70 since the file was loaded, and starts it with the seventh.
+static int midiCalls;
+
 // FUNCTION: ISLAND2 0x00429e30
 void FUN_00429e30(const char* a, const char* b)
 {
+	midiCalls = 0;
 	if (!strncmp(b, "none", 4))
 		g_unk0x009d0d50.FUN_00859b76(a);
 	else
@@ -337,6 +342,10 @@ void FUN_00429e30(const char* a, const char* b)
 // FUNCTION: ISLAND2 0x00429e70
 void FUN_00429e70()
 {
+	if (!IsEnglishEdition() && midiCalls <= 5) {
+		midiCalls++;
+		return;
+	}
 	g_unk0x009d0d50.FUN_00859c66();
 }
 

@@ -25,6 +25,7 @@ The source gives the original's bytes with Visual C++ 6, but another result with
 | `0x8833e0`, `0x883cc0` (`unk008825b0.cpp`), `0x884240` (`SplineBase.cpp`) | The same | Fixed |
 | The other files compiled with `/O2` (`src/unattributed/opt`, `Collision.c`) | The same | Open: looked at where the comparison shows a difference |
 | About 40 files with `(float) sin(x) * y` and the like | Goes on with the result of `sin`, `cos`, `atan2`, `acos` and `pow` before it is rounded to a float, in spite of the cast | Fixed where the machine code shows it |
+| `FUN_0041df8b` (`unk0041df20.c`) | Rounds the product of an integer and a float once, not the integer before | Fixed |
 | Calculations with `double` | Rounds each step to 24 bits, because Direct3D sets the FPU so | Fixed with casts |
 | Texts in quotes | Lets the program write into them: `FUN_00414d00` does, and opening the list of the keys crashed | Fixed: `-fwritable-strings` |
 | `FUN_0086a900` (`unk0086a6b0.cpp`) | Has a pointer behind the array `kinds`, see [BUGS.md](BUGS.md) | Fixed |
@@ -55,6 +56,8 @@ The decompiled program is another one than that of the German edition, against w
 | `FUN_0041a64e` (`0x41c12e`, `unk00418c80.c`) | Hangs one model on a figure | Also a second one, as `FUN_00419854` does in both | The same. Read from the machine code, not seen in the game |
 | `FUN_0044da05` (`0x463a35`, `Z02LGI/unk0044b7b0.c`) | | Clears `g_unk0x05de1e50`, the places that the helicopter passes over | The same. Read from the machine code, not seen in the game |
 | `FUN_00453987` (`0x4699a4`, `Z02LGI/Music.c`) | Switches the sounds of the birds and the gulls | Empty | The same |
+| `FUN_00429e70` (`0x43d760`, `unk004296d0.cpp`) | Starts the MIDI file at once | Starts it with the seventh call after it was loaded, 0.2 seconds later | The same |
+| `FUN_004438d0` (`0x457080`, a command of the cutscenes) | Follows a figure even if there is no way for it | Ends then | As the German program, see [BUGS.md](BUGS.md) |
 | `FUN_0040aa70` (`0x40adbe`, `TextureManager.cpp`) | Writes the text for loading itself, centred, 40 pixels above the edge | Uses `FUN_00421cc4`, 100 above the edge, and then writes all waiting texts | The same |
 | `FUN_004061e0` (`0x406260`) | | Frees four objects more when the mode of the screen changes | As in the decompiled program; the renderer is to be replaced |
 | `FUN_0041cbef`, `FUN_0041cec4`, `FUN_0085999e` | Folder `English` | Folder `Data` | The one that is there |
@@ -63,8 +66,10 @@ The decompiled program is another one than that of the German edition, against w
 All texts in the source were compared with those in the German program: apart from the ones above and the paths of the movies they are the same.
 
 The sizes of the functions of both programs were compared: 3939 of 4620 are the same in the same order, so they are most likely the same functions. A
-change that keeps the size does not show. These have another size and are still to be read (addresses of the decompiled program):
+change that keeps the size does not show. The others were read or paired by their sizes, up to 2026-12-31. Differences without a line above:
 
-- Pictures and window: `0x405640`, `0x408120`, `0x4083d0` (finds the movies), `0x4085f0`, `0x4087b0`, the rest of `0x40a930`
-- Sound: `0x429e30` to `0x42a230`, `0x85abb6`, `0x85b470`
-- In another order in the German program, so not compared yet: `SGGen`, `skate.c`, `0x4431f0` to `0x444410`, most of `unk0042b6c0.cpp` and the splines
+- `0x405640`: the German program ends if there is no mode of 640x480 with 16 bits. `0x408120`: it frees three buffers more. `0x4083d0`: it looks for the
+  movies on all drives. `0x4087b0`: it does not make its window a second time. The port has its own renderer, window and search for the movies.
+- `0x85abb6`: takes the sound from DirectMusic instead of freeing all of it, only at the end.
+- `0x871db4` (`SGwalk.c`) is 19 bytes longer, but has the same calls, constants and comparisons.
+- `0x414ccb`, `0x41a928`, `0x51e218`, `0x42a230` and `0x40a930`: the same, apart from texts for debugging and checks of the disc.

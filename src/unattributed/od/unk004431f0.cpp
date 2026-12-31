@@ -231,6 +231,9 @@ int FUN_004438d0(struct sUnk0043e267* a)
 
 	if (!a->unk0x18) {
 		a->unk0x24Follow.unk0x04 = FUN_004431f0(a->unk0x14);
+		// The decompiled program goes on without a way. The German one ends here.
+		if (!a->unk0x24Follow.unk0x04)
+			return 2;
 		if (a->unk0x24Follow.unk0x00)
 			FUN_004473e9(a->unk0x24Follow.unk0x04, a->unk0x24Follow.unk0x00);
 		else {

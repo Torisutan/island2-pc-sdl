@@ -164,3 +164,7 @@ with the same 550 lines of log. The retail program loads both too, and all objec
 State on 2026-12-30 for saves: each program loaded a save that the other one had made on the island. In the 371 frames after it all variables, random numbers
 and positions are the same. For 21 frames the flag 0x4000 of two objects (`BML1`, `BML3`)
 differed, because the brick models were looked for in the folder of the other program. Since 2026-12-31 everything is the same.
+
+State on 2026-12-31 for the zones: each of the 30 was started on its own in both programs, with the keys of `tools/zones.txt`, up to frame 380 or the next
+zone. The random numbers are the same in all of them, and so are the variables, except that zone 4 keeps an address of the original in number 250. In 23 zones
+all objects are the same in all frames. In the zones 2, 7, 11, 12, 13 and 16 one or two objects differ in the last digit in some frames, in zone 30 in a -0.

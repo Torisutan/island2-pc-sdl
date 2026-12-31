@@ -58,7 +58,8 @@ int FUN_0041df8b()
 {
 	DWORD time = PlatformTicks();
 
-	return (time - g_unk0x009ccc40) * 0.06f;
+	// The original rounds only the product, which matters for large numbers.
+	return (int) (float) ((double) (time - g_unk0x009ccc40) * 0.06f);
 }
 
 // FUNCTION: ISLAND2 0x0041dfbf
