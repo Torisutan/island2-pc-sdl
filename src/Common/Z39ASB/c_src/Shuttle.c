@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Restored.h"
 #include "Common/Z39ASB/c_hdrs/Init.h"
 #include "Common/Z39ASB/c_hdrs/Shuttle.h"
 #include "Common/Z39ASB/c_hdrs/unk006e2140.h"
@@ -78,6 +79,8 @@ void FUN_006e29fa(int a)
 	g_unk0x05d4e4b0 = a;
 }
 
+static const char* const bob[] = {"OGSGAB12"};
+
 // Unused space: 4 bytes, here k.
 // FUNCTION: ISLAND2 0x006e2ac8
 unsigned char FUN_006e2ac8(struct sUnk00401b8e* a, struct sUnk006e2e3d* b)
@@ -121,6 +124,8 @@ unsigned char FUN_006e2ac8(struct sUnk00401b8e* a, struct sUnk006e2e3d* b)
 								FUN_0041dd01(sample, -1);
 								break;
 							}
+							if (!b->unk0x290)
+								RestoredTalk(g_unk0x05d4e494, bob, 1);
 							hit = 1;
 							crashes = b->unk0x290;
 							n = (int) FUN_004209ae(FUN_0041df61()) & 1;

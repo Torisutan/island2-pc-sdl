@@ -1,8 +1,12 @@
 // No assert names this file.
+#include "Restored.h"
 #include "PCDBG_File.h"
 #include "SoundClass.h"
 #include "unk0041dcc0.h"
 #include "unk004296d0.h"
+
+// For FUN_0041ddd0: nobody stops the speech, it is at its end. The original always gives 0.
+#define SPEECH_OVER 1
 
 class cUnk85b523* g_unk0x009ccc30;
 class cUnk85b523* g_unk0x009ccc34;
@@ -51,6 +55,9 @@ int FUN_0041dcf7(const char* a, const char* b, const char* c)
 // FUNCTION: ISLAND2 0x0041dd01
 int FUN_0041dd01(int a, int b)
 {
+	// Speech of the original comes before that of Restored.h.
+	if (RestoredSpeaks())
+		FUN_0041ddd0(0);
 	if (!g_unk0x009ccc30 && !g_unk0x009ccc34) {
 		g_unk0x009ccc30 = FUN_0042a230(a);
 		if (b != -1)
@@ -72,8 +79,9 @@ void FUN_0041dd4e()
 	else if (g_unk0x009ccc30 || g_unk0x009ccc34) {
 		g_unk0x009ccc38 = FUN_0042a2d0(g_unk0x009ccc30, g_unk0x009ccc34);
 		if (!g_unk0x009ccc38)
-			FUN_0041ddd0(0);
+			FUN_0041ddd0(SPEECH_OVER);
 	}
+	RestoredStep();
 	g_unk0x009d0d50.FUN_00859306();
 }
 
@@ -93,6 +101,8 @@ int FUN_0041dd9c()
 // FUNCTION: ISLAND2 0x0041ddd0
 void FUN_0041ddd0(int a)
 {
+	if (a != SPEECH_OVER)
+		RestoredStop();
 	if (g_unk0x009ccc30) {
 		FUN_0042a270(g_unk0x009ccc30);
 		g_unk0x009ccc30 = 0;

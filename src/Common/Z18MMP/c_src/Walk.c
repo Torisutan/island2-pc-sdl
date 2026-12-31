@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "Restored.h"
 #include "Collision.h"
 #include "Common/Z18MMP/c_hdrs/GameLoop.h"
 #include "Common/Z18MMP/c_hdrs/unk00654a00.h"
@@ -32,6 +33,9 @@ int g_unk0x05d4dc9c;
 int g_unk0x05d4dca0;
 int g_unk0x05d4dca4;
 struct sUnk0041af55 g_unk0x008f61b8 = {FUN_00654f70, FUN_006580e2, FUN_006582b3, FUN_006580fc, FUN_0065815d, FUN_00658138};
+
+// They have said that the rock is dangerous.
+static int warned;
 
 // Evidence: the 0.0 that is added to z is in the code.
 // FUNCTION: ISLAND2 0x00654f70
@@ -124,8 +128,16 @@ int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (vPos.x > 4.0f)
 			vPos.x = 4.0f;
 	}
-	if (!pThis->unk0x28 && FUN_00411495(254) & 0x4000)
+	if (!pThis->unk0x28 && FUN_00411495(254) & 0x4000) {
+		static const char* const danger[] = {"ADSGMM04", "ADSGMM05"};
+
+		if (!warned)
+			RestoredTalk(g_unk0x05d4db18, danger, 2);
+		warned = 1;
 		pThis->unk0x28 = 10;
+	}
+	else if (!(FUN_00411495(254) & 0x4000))
+		warned = 0;
 	if (pThis->unk0x28 != 5 && pThis->unk0x28 != 6 && FUN_00411495(255) & 0x2000 && !(FUN_00411495(253) & 0x2000)) {
 		pThis->unk0x28 = 5;
 		FUN_0041153b(255, 0x4000);
@@ -639,8 +651,11 @@ int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x1c.y = 0.0f;
 			pThis->unk0x1c.z = 0.0f;
 			FUN_004232a3(a->unk0x08, 85, 0.0f);
+			static const char* const queen[] = {"ADSGMM15"};
+
 			FUN_00421c4d(g_unk0x05d4db18, "ADSGMM14", &soundId);
 			FUN_0041dd01(soundId, -1);
+			RestoredTalk(g_unk0x05d4db18, queen, 1);
 		}
 		if ((float) fabs(vPos.x + pThis->unk0x1c.x) >= (float) fabs(4.4)) {
 			pThis->unk0x28 = 11;

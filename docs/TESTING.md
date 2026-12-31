@@ -26,10 +26,16 @@ A script has lines `<zone>.<frame> <command>`. Zones are counted as they are ent
 | `dump` | writes all objects to the log |
 | `random` | writes who asks for random numbers in this frame; frame 0 begins with the loading of the zone |
 | `scene` | writes the commands of the cutscene that plays |
+| `set <variable>,<value>` | sets a variable of the game |
+| `place <x>,<y>,<z>` | puts the player there |
+| `story <step>` | goes to a step of the story, 0 to 71, as the list of levels in the menu does; the game then changes to its zone. 68 is the end of the story |
 | `quit` | ends the program |
 
 `test.log` gets a line for each frame: a hash of the game's variables, the number of objects, a hash of their names, positions and flags, the
 position of the player, and the state of the random numbers.
+
+A test shows the game without the restored content ([RESTORED.md](RESTORED.md)), as the references are from the original. `/restored` turns it on; `test.log` then also has the lines that
+are said and the messages that are shown.
 
 ## All zones
 
@@ -121,7 +127,7 @@ write what it would play.
 The rules in `src/platform/sound/Performer.cpp` and `Synth.cpp` are measured. A program of our own played all pieces of the game in Wine with Microsoft's
 DirectMusic (from the DirectX of the disc) and wrote down each event with its time, and the sound of the synthesizer. The same pieces were then played by ours:
 
-- Of 39 pieces 36 have the same notes at the same times for two minutes; [DIVERGENCES.md](DIVERGENCES.md) names the others. `Z02LGIB` has no file.
+- Of 39 pieces 36 have the same notes at the same times for two minutes; [DIVERGENCES.md](DIVERGENCES.md) names the others. `Z02LGIB` had no file, see [RESTORED.md](RESTORED.md).
 - With the same events the sound differs from Microsoft's by -30 to -47 dB for whole pieces, and about -50 dB for single notes.
 - For the MIDI files the `mss32.dll` of the game played into a sound card that only records. The recordings have gaps, so only the loudness and the pan
   of some parts could be compared. At the start of the seagulls, the fishing, the T. rex and the asteroids both agree within 0.2 dB; the castle could

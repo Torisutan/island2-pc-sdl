@@ -110,6 +110,9 @@ For the movies, copy the folder `Movies` of the disc beside `_data`.
 | `/aspect:4:3` | the picture of the original. Without it the picture is as wide as the screen; `/aspect:21:9` and the like give any other shape |
 | `/nobetween` | shows only the 30 pictures per second that the game calculates |
 | `/nomovies` | leaves the movies out and starts in a window |
+| `/norestored` | leaves out the content that the makers had left out, see [below](#restored-content) |
+| `/harder` | adds the obstacles that the makers had hidden: four more stingrays while diving, one more pterodactyl at the parachute training |
+| `/levels` | adds the list of levels of the makers to the main menu, as `Debug`. Nothing can be saved then |
 
 Saved games, settings, photos and logs are in `Documents/Games/LEGO Island 2`, so nothing is written into the folder of the game. `/data:<folder>` puts all of them into
 another folder. The environment variable `RECOMPLAUNCHER_DATA` does the same; the option comes first.
@@ -120,6 +123,20 @@ The original keeps its saved games in `_data`. To go on with one, copy `Save00.l
 `tools/launcherstart.py` starts an unpacked package the way the launcher does.
 
 If the game crashes, `crash.log` in the folder `logs` in there says where. Please add it to the issue.
+
+### Restored content
+
+The files of the game have texts, speech, music and objects that the retail game never uses. This program uses some of them, from your own copy of the game:
+
+- The room of the developers. Once the story is finished, the portal on the rock in the sea of LEGO Island opens; the retail game wants a cheat for that.
+- A second piece of music on LEGO Island, in turn with the first one, and an own sound for each trick with the skateboard.
+- The ages of the people in the information centre.
+- Speech: comments on pizzas thrown at the Brickster-Bots, the Brickster's jokes and taunts in the last fight, the radio before the asteroids, more of the mummy queen, and single
+  lines while flying the biplane, fishing, whacking snakes and landing on Ogel.
+- Messages in the biplane, the snake game and while fishing.
+- A dolphin at Adventurers' Island.
+
+`/norestored` turns all of it off. What was found and not used, because it would need new content or a guess about the story, is in [docs/RESTORED.md](docs/RESTORED.md).
 
 Differences from the retail game are listed in [docs/DIVERGENCES.md](docs/DIVERGENCES.md).
 

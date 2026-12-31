@@ -240,10 +240,13 @@ void FUN_004153f4(struct sUnk0086ce26* a, int b, char* c, int d, int e, int f)
 	char buffer[16] = "";
 	int index;
 
+	// With the ages, see AddAges.
+	if (!strcmp(c + strlen(c) - 2, "01"))
+		n = 1;
 	for (index = 0; index < 10; index++) {
 		if (!str) {
 			n++;
-			strcpy(buffer, c + 1);
+			strcpy(buffer, strcmp(c, "!IFCINF01") ? c + 1 : "IFCINFO01");
 			sprintf(&buffer[strlen(buffer) - 2], "%02d", n);
 			str = FUN_00421888(a->unk0x70, buffer);
 			if (!strcmp(str, "!end"))

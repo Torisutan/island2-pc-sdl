@@ -137,6 +137,9 @@ int FUN_00412de7(int a)
 
 	if (FUN_00441102())
 		return 0;
+	// Whoever starts the levels from the list has a story that does not fit together. -2 is no save of the player.
+	if (PlatformShowsLevels() && a != -2)
+		return 0;
 	memset(g_unk0x0097a3c8, 0, SAVE_SIZE);
 	pos = &g_unk0x0097a3c8[4];
 	offset = 4;

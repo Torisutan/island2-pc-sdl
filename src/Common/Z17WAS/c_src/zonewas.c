@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Restored.h"
 #include "Common/Z17WAS/c_hdrs/pepwas.h"
 #include "Common/Z17WAS/c_hdrs/unk007c4fb0.h"
 #include "Common/Z17WAS/c_hdrs/zonewas.h"
@@ -143,6 +144,9 @@ int FUN_007c54e0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 						pThis->unk0x60->unk0x60 = 0;
 						pThis->unk0x10c = -1;
 						if (!pThis->unk0xd0[k]) {
+							static const char* const lines[] = {"ADSGWS05"};
+
+							RestoredSay(g_unk0x05d50b98, lines, 1);
 							pThis->unk0x11c -= 300;
 							if (pThis->unk0x11c < 0)
 								pThis->unk0x11c = 0;
@@ -278,12 +282,14 @@ int FUN_007c54e0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					pThis->unk0x130 = 8;
 					if (pThis->unk0x11c > 10000)
 						pThis->unk0x11c = 10000;
+					RestoredMessage(g_unk0x05d50b98, g_unk0x05d50b94, "WAS3", 360, 20);
 					FUN_0042a1a0(g_unk0x05d50be4);
 					pThis->unk0xd0[index] = 2;
 					pThis->unk0x60->unk0x60 = 0;
 				}
 			}
 			else if (g_unk0x0093c600 == 12 || g_unk0x0093c600 == 11 || g_unk0x0093c600 == 3 || g_unk0x0093c600 == 4) {
+				RestoredMessage(g_unk0x05d50b98, g_unk0x05d50b94, "WAS1", 360, 20);
 				pThis->unk0x11c += 70;
 				if (pThis->unk0x11c > 10000)
 					pThis->unk0x11c = 10000;
@@ -295,6 +301,8 @@ int FUN_007c54e0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_004232a3(pThis->unk0x14[index]->unk0x08, 1, 0.0f);
 			}
 		}
+		else if (index != -1)
+			RestoredMessage(g_unk0x05d50b98, g_unk0x05d50b94, "WAS2", 360, 20);
 	}
 	else if (rate < 2.0f)
 		pThis->unk0x138 = 0;

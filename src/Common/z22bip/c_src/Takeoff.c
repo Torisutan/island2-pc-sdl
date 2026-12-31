@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Restored.h"
 #include "Common/z22bip/c_hdrs/csplane.h"
 #include "Common/z22bip/c_hdrs/Init.h"
 #include "Common/z22bip/c_hdrs/Takeoff.h"
@@ -166,6 +167,7 @@ int FUN_007209a4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pActor->unk0x4c = pThis->unk0xc8;
 				FUN_0042a1a0(g_unk0x05d50520);
 				FUN_004114b7(250, 2);
+				RestoredMessage(g_unk0x05d50378, g_unk0x05d50470, "BIP2", 200, 45);
 			}
 		}
 	}

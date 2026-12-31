@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Restored.h"
 #include "Collision.h"
 #include "Common/z22bip/c_hdrs/csplane.h"
 #include "Common/z22bip/c_hdrs/Init.h"
@@ -553,6 +554,9 @@ void FUN_0071e91f(struct sUnk0071e94c* a)
 	i = FUN_00882450();
 }
 
+// The warning of little fuel was given.
+static int warned;
+
 // Unproven: the unused locals, and the parentheses around unk0x34, which the loads show, probably from a macro.
 // FUNCTION: ISLAND2 0x0071e94c
 int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -680,6 +684,7 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x1c = 0.0f;
 		pThis->unk0x20 = 0.0f;
 		FUN_004114b7(250, 16);
+		RestoredMessage(g_unk0x05d50378, g_unk0x05d50470, "BIP1", 200, 60);
 	}
 	FUN_0071d7b7(pThis, a);
 	FUN_0071e22a(pThis);
@@ -720,6 +725,15 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	if (pThis->unk0x60 > 400.0f)
 		pThis->unk0x60 = 400.0f;
 	pThis->unk0x70 -= pThis->unk0x60;
+	if (g_unk0x05d50790 < 30.0f && g_unk0x05d50790 >= 15.0f && !warned) {
+		static const char* const lines[] = {"ADSGBI08"};
+
+		RestoredMessage(g_unk0x05d50378, g_unk0x05d50470, "BIP15", 200, 90);
+		RestoredSay(g_unk0x05d50378, lines, 1);
+		warned = 1;
+	}
+	if (g_unk0x05d50790 >= 30.0f)
+		warned = 0;
 	if (g_unk0x05d50790 < 15.0f && !g_unk0x05d5061c) {
 		FUN_00421c4d(g_unk0x05d50378, "ADSGBI09", &sound);
 		FUN_0041dd01(sound, -1);
@@ -799,6 +813,7 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			struct Vector3 to;
 
 			FUN_0042a1a0(g_unk0x05d50560);
+			RestoredMessage(g_unk0x05d50378, g_unk0x05d50470, "BIP8", 200, 60);
 			FUN_00421c4d(g_unk0x05d50378, "ADSGBI13", &sound);
 			FUN_0041dd01(sound, -1);
 			pThis->unk0x88 = 0;

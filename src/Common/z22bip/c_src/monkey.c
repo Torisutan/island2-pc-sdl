@@ -1,6 +1,8 @@
 #include <math.h>
 #include <string.h>
 
+#include "Restored.h"
+#include "Common/z22bip/c_hdrs/Init.h"
 #include "Common/z22bip/c_hdrs/monkey.h"
 #include "Common/z22bip/c_hdrs/unk0071cfe0.h"
 #include "Common/z22bip/c_hdrs/Walk.h"
@@ -78,7 +80,10 @@ void FUN_00723950(struct sUnk00723dc3* a)
 					pActor = FUN_0086d629(pBip->unk0x5c);
 					other = (struct sUnk0071e94c*) pActor->unk0x10;
 					if (!other->unk0x80) {
+						static const char* const lines[] = {"ADSGBI11"};
+
 						FUN_0042a1a0(g_unk0x05d5052c);
+						RestoredSay(g_unk0x05d50378, lines, 1);
 						other->unk0x80 = 1;
 						other->unk0x84 = 0.0f;
 						other->unk0x74 -= 100;

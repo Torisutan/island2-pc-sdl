@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "Restored.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Collision.h"
@@ -174,6 +175,8 @@ void FUN_006525ec(struct Matrix4* a)
 	FUN_0042a0d0(&g_unk0x009ccb18.unk0x00, &g_unk0x009ccb18.unk0x3c, &g_unk0x009ccb18.unk0x30);
 }
 
+static const char* const curse[] = {"ADSGMM16", "ADSGMM17"};
+
 // Runs the zone and returns the next one.
 // Unproven: the goto. A loop without a condition that ends in continue and break gives the same code.
 // FUNCTION: ISLAND2 0x00652648
@@ -311,6 +314,7 @@ restart:
 						FUN_00421c4d(g_unk0x05d4db18, "ADSGMM10", &soundId);
 						FUN_0041dd01(soundId, -1);
 					}
+					RestoredTalk(g_unk0x05d4db18, curse, 2);
 				}
 				else {
 					FUN_00421c4d(g_unk0x05d4db18, "ADSGMM11", &soundId);

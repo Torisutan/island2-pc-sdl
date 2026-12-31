@@ -15,7 +15,7 @@ include(cmake/Sources.cmake)
 include(cmake/SDL3.cmake)
 include(cmake/Strict.cmake)
 
-set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Folder.cpp src/platform/sdl/Input.cpp
+set(platform_sources src/platform/FileLayout.cpp src/platform/Random.cpp src/platform/Restored.cpp src/platform/TestMode.cpp src/platform/sdl/File.cpp src/platform/sdl/Folder.cpp src/platform/sdl/Input.cpp
     src/platform/sdl/Time.cpp src/platform/sdl/Window.cpp)
 if(directx)
     list(APPEND platform_sources src/platform/windows/CrashLog.cpp src/platform/windows/Messages.cpp src/platform/windows/Runtime.cpp

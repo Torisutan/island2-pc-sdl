@@ -1,6 +1,7 @@
 #include <string.h>
 #include <math.h>
 
+#include "Platform.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00420990.h"
@@ -14,6 +15,8 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z38PAR\\c_src\\Bird.c"
 
 struct sUnk0041af55 g_unk0x00901ab0 = {FUN_006d7940, FUN_006d7e54, FUN_006d7fb2, FUN_006d7e67, FUN_006d7eb0, FUN_006d7e92};
+
+static float fourth;
 
 // Unused space: 4 bytes, here angle.
 // FUNCTION: ISLAND2 0x006d7940
@@ -77,6 +80,19 @@ int FUN_006d7940(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	FUN_00421f40(&g_unk0x00975e44[11].unk0x0c, 0.0f, pThis->unk0x18, 0.0f);
 	COPY_VECTOR(g_unk0x00975e44[11].unk0x0c, newPos);
 	FUN_0042336a(g_unk0x00975e44[11].unk0x08, 2.0f);
+	if (PlatformIsHarder()) {
+		// The original hides the fourth one. Its way is like those of the others, below them.
+		COPY_POSITION(oldPos, &g_unk0x00975e44[12]);
+		newPos.x = (float) (sin(fourth * 2.0f) * 55.0) + 35.784f;
+		newPos.y = 924.517f;
+		newPos.z = (float) (cos(fourth) * 55.0) + 29.474f;
+		fourth += PER_FRAME(0.012f);
+		dir.x = newPos.x - oldPos.x;
+		dir.z = newPos.z - oldPos.z;
+		FUN_00421f40(&g_unk0x00975e44[12].unk0x0c, 0.0f, (float) atan2(dir.x, dir.z), 0.0f);
+		COPY_VECTOR(g_unk0x00975e44[12].unk0x0c, newPos);
+		FUN_0042336a(g_unk0x00975e44[12].unk0x08, 2.0f);
+	}
 	return 1;
 }
 
@@ -137,6 +153,11 @@ struct sUnk0041abfe* FUN_006d7ed8(struct sUnk00401b8e* a, void* b, struct sUnk00
 	FUN_004232a3(g_unk0x00975e44[9].unk0x08, 1, 0.0f);
 	FUN_004232a3(g_unk0x00975e44[10].unk0x08, 1, 4.0f);
 	FUN_004232a3(g_unk0x00975e44[11].unk0x08, 1, 8.0f);
+	if (PlatformIsHarder()) {
+		fourth = 3.0f;
+		g_unk0x00975e44[12].unk0x60 |= 2;
+		FUN_004232a3(g_unk0x00975e44[12].unk0x08, 1, 5.0f);
+	}
 	return &pThis->unk0x00;
 }
 

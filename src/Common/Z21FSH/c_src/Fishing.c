@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Platform.h"
+#include "Restored.h"
 #include "Common/Z21FSH/c_hdrs/Bertha.h"
 #include "Common/Z21FSH/c_hdrs/FSwitch.h"
 #include "Common/Z21FSH/c_hdrs/Fishing.h"
@@ -285,6 +287,10 @@ void FUN_0080c8a1(struct Matrix4* a)
 	cam->unk0x00.y += (pos.y - cam->unk0x00.y) * speed;
 }
 
+static int throws;
+static const char* const waiting[] = {"ADSGFI05"};
+static const char* const again[] = {"ADSGFI06"};
+
 // Fishes: it walks to the place, throws the hook, waits for a bite and brings the fish in.
 // Unused space: 16 bytes, here start and unused.
 // FUNCTION: ISLAND2 0x0080c95b
@@ -432,6 +438,8 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					FUN_004232a3(g_unk0x00975e44[6].unk0x08, 67, 0.0f);
 				}
 				else {
+					if (throws++ % 5 == 1)
+						RestoredSay(g_unk0x05d50fd8, waiting, 1);
 					FUN_0080a3f9("FSH3", 5, 5, 2, 300, 440);
 					pThis->unk0x94 = 3;
 					COPY_ROW(dir, a->unk0x0c, 2);
@@ -608,12 +616,14 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x98 = 2;
 			if (pThis->unk0x30 < 10.0f) {
 				pThis->unk0xe8->unk0x84 = 0;
+				RestoredTalk(g_unk0x05d50fd8, again, 1);
 				FUN_0080a3f9("FSH7", 5, 10, 2, 300, 440);
 				FUN_0042a0b0(g_unk0x05d515d0);
 				FUN_0042a1a0(g_unk0x05d515cc);
 			}
 			else {
 				pThis->unk0xe8->unk0x84 = 0;
+				RestoredTalk(g_unk0x05d50fd8, again, 1);
 				FUN_0080a3f9("FSH6", 5, 10, 2, 300, 440);
 				FUN_0042a0b0(g_unk0x05d515d0);
 				FUN_0042a1a0(g_unk0x05d5157c);
@@ -658,6 +668,8 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0xa0 += 78.0f * pThis->unk0xe8->unk0x9c;
 		sprintf(str, "%2.0flbs = %2.0fpts", pThis->unk0xe8->unk0x9c, pThis->unk0xe8->unk0x9c * 78.0f);
 		FUN_0080a3f9(str, 5, 10, 2, 300, 440);
+		if (PlatformRestores())
+			FUN_0080a3f9("FSH5", 5, 10, 2, 300, 400);
 		if (pThis->unk0xe8->unk0xbc) {
 			pThis->unk0x84 = 13;
 			FUN_004232a3(g_unk0x00975e44[6].unk0x08, 127, 0.0f);

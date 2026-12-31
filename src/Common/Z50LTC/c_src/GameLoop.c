@@ -120,8 +120,9 @@ int FUN_0081d2c1()
 	unsigned char won = 0;
 	struct Matrix4 camMatrix;
 
-	FUN_004114b7(89, 27);
-	FUN_004114b7(5, 27);
+	// In the original this zone gives the number of Ogel Island, so a game saved here would go on there.
+	FUN_004114b7(89, PlatformRestores() ? 34 : 27);
+	FUN_004114b7(5, PlatformRestores() ? 34 : 27);
 	while (exitCode == 1) {
 		if (!g_unk0x009765d4) {
 			PlatformWaitEvent();

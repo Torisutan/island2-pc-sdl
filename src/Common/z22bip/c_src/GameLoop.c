@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "Restored.h"
 #include "Platform.h"
 #include "unk00404210.h"
 #include "Common/z22bip/c_hdrs/GameLoop.h"
@@ -93,6 +94,7 @@ int FUN_0071b58e(int* a)
 	int exitState = UNSET_INT;
 	int stage;
 	int highScore;
+	static const char* const followHim[] = {"ADSGBI14"};
 
 	fadeTime = 0.0f;
 	won = 0;
@@ -112,6 +114,7 @@ restart:
 	exitCode = 1;
 	FUN_00421c4d(g_unk0x05d50378, "ADSGBI15", &soundId);
 	FUN_0041dd01(soundId, -1);
+	RestoredTalk(g_unk0x05d50378, followHim, 1);
 	g_unk0x05d507ac = 0;
 	for (k = 0; k < 50; k++)
 		FUN_0072086e();
@@ -159,6 +162,8 @@ restart:
 			sprintf(buffer, "%5d", g_unk0x05d507a8->unk0x74);
 			FUN_00421cc4(0, g_unk0x05d50470, buffer, 1, 0, 320, 50, 30);
 			if (g_unk0x05d507ac == 1) {
+				if (PlatformRestores())
+					FUN_00421cc4(g_unk0x05d50378, g_unk0x05d50470, "BIP10", 1, 0, 320, 100, 30);
 				FUN_00421cc4(g_unk0x05d50378, g_unk0x05d50470, "ADSGBI06", 1, 0, 320, 140, 30);
 				FUN_00421cc4(g_unk0x05d50378, g_unk0x05d50470, "ADSGBI07", 1, 0, 320, 300, 30);
 			}

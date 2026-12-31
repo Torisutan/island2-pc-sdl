@@ -1,6 +1,8 @@
 #include <math.h>
 #include <string.h>
 
+#include "Platform.h"
+#include "Restored.h"
 #include "Collision.h"
 #include "GSMS_MI.h"
 #include "maths.h"
@@ -72,6 +74,8 @@ int FUN_006fdbb0(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 	return 0;
 }
 
+
+static int ouch;
 
 // Moves the jumper, counts the score and follows with the camera.
 // Evidence: the double comparison of hitText. The code tests twice, here and in two other functions; the game loops write out TRUE as well.
@@ -540,7 +544,9 @@ int FUN_006fdce7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					if (curAnim != 7)
 						pThis->unk0x40 = curAnim;
 					pThis->unk0x38 = 8;
-					FUN_00421c4d(g_unk0x05d4fd5c, "OGSGPO11", &phrase);
+					// Only every other time the first one, which the original never says.
+					ouch = PlatformRestores() && !ouch;
+					FUN_00421c4d(g_unk0x05d4fd5c, ouch ? "OGSGPO10" : "OGSGPO11", &phrase);
 					FUN_0041dd01(phrase, -1);
 					FUN_004232a3(g_unk0x00975e44[6].unk0x08, 7, 0.0f);
 				}

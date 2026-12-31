@@ -22,7 +22,7 @@ Found while porting. "Kept" means that the port still has the bug.
 | `FUN_008588a1` (`SoundClass.cpp`) | Uses a MIDI driver that could not be opened | Fixed |
 | `FUN_00859a68`, `FUN_00859b76` (`SoundClass.cpp`) | Ask for the size of a file called `midiList[i].midiName`: the name in the source stands in quotes | Kept: Miles does not need the size |
 | `FUN_00859cda` (`SoundClass.cpp`) | Frees the MIDI file, but keeps the pointers and would free them again if no other file is loaded before | Fixed |
-| `g_unk0x0096ed68` (`unk00959030.c`), `Z02LGIB` | Asks for `Lego Town Bridge.sgt`, but the file is called `Town Bridge.sgt`: there is no music at the bridge | Kept |
+| `g_unk0x0096ed68` (`unk00959030.c`), `Z02LGIB` | Asks for `Lego Town Bridge.sgt`, but the file is called `Town Bridge.sgt`. Nothing plays the piece either. By its instruments it is the bridge between two parts of the music of the town, not music for a place | The piece is played in turn with the first one; as in the original with `/norestored` |
 | `WakaSnake1.sgt` | The part that is repeated has no notes: the music plays once, then it is silent | Kept with the files of the game |
 | German program only, `0x42ff8e` | The first speech after the start waits for six frames, but the cutscene takes that for its end: the mouth does not move during the first line | Kept with the files of that edition |
 | `FUN_004438d0` (`CSM`) | Without a free way it writes in front of the array of the ways | Fixed, as in the German program |

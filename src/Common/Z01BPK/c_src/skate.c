@@ -10,6 +10,7 @@
 #include "Manager.h"
 #include "Material2.h"
 #include "maths.h"
+#include "Platform.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -210,6 +211,8 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 {
 	int figureAnim;
 	int move;
+	// On the island all tricks sound the same in the original.
+	int ownSounds = g_unk0x05d50e6c || PlatformRestores();
 	struct Vector3 position;
 
 	move = 0;
@@ -272,7 +275,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 105;
 			figureAnim = 9;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50de0);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -281,7 +284,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 103;
 			figureAnim = 10;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50e24, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -289,7 +292,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < -30 && a->unk0x18 > 30) {
 			move = 104;
 			a->unk0x28 = 8.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50e34);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -297,7 +300,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < 30 && a->unk0x10 > -30 && a->unk0x18 > 30) {
 			move = 109;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50df8);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -306,7 +309,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 94;
 			figureAnim = 6;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50e78, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -315,7 +318,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 92;
 			figureAnim = 7;
 			a->unk0x28 = 8.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50e08);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -324,7 +327,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 96;
 			figureAnim = 8;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50df0);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -332,7 +335,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < 30 && a->unk0x10 > -30 && a->unk0x18 < -30) {
 			move = 82;
 			figureAnim = 5;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50dd8, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -343,7 +346,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < -30 && a->unk0x18 < -30) {
 			move = 102;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50e18);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -351,7 +354,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < -30 && a->unk0x18 < 30 && a->unk0x18 > -30) {
 			move = 10;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50dd8, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -359,7 +362,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < 30 && a->unk0x10 > -30 && a->unk0x18 > 30) {
 			move = 17;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50dd8, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -367,7 +370,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 > 30 && a->unk0x18 < 30 && a->unk0x18 > -30) {
 			move = 15;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50dd8, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -375,7 +378,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 > 30 && a->unk0x18 < -30) {
 			move = 84;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50e00, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -386,7 +389,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 16;
 			figureAnim = 11;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50e60, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -394,7 +397,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < -30 && a->unk0x18 < 30 && a->unk0x18 > -30) {
 			move = 106;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50e10);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -402,7 +405,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 < -30 && a->unk0x18 > 30) {
 			move = 100;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50dd4);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -411,7 +414,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 108;
 			figureAnim = 14;
 			a->unk0x28 = 8.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50ddc);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -419,7 +422,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		if (a->unk0x10 > 30 && a->unk0x18 < 30 && a->unk0x18 > -30) {
 			move = 101;
 			a->unk0x28 = 2.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50de8);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -428,7 +431,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 25;
 			figureAnim = 12;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_00429ff0(g_unk0x05d50e60, &position.x);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);
@@ -437,7 +440,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 			move = 107;
 			figureAnim = 13;
 			a->unk0x28 = 4.0f;
-			if (g_unk0x05d50e6c)
+			if (ownSounds)
 				FUN_0042a1a0(g_unk0x05d50e80);
 			else
 				FUN_0042a1a0(g_unk0x05d49ebc);

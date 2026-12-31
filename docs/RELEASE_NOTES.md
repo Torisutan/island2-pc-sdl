@@ -21,31 +21,12 @@ Windows may warn about a program it does not know, because the files are not sig
 
 ## New in this version
 
-- On a wide screen the picture is wide, and in full screen it has as many pixels as the screen. `/aspect:4:3` gives the picture of the original
-- Movement is smooth: the game calculates 30 frames per second as before, and a faster screen gets pictures in between. `/nobetween` turns that off
-- Saved games of the original keep their brick models
-- More of the game is exactly as in the original: angles are rounded in the same places, and the functions that differ in the German edition are as they are there
-- The game is also found in `Documents/Games/LEGO Island 2/Game`, and there are packages for Arch Linux, one of them a nightly build
-- An unknown `/size:` no longer crashes the game
+Content that was in the files of the game all the time, but that the retail game never uses:
 
-## What works
+- The room of the developers can be reached: once the story is finished, the portal on the rock in the sea of LEGO Island opens
+- A second piece of music on LEGO Island, and an own sound for each trick with the skateboard
+- 42 recorded lines and 9 messages in the mini-games, the ages in the information centre, and a dolphin
 
-- The menu, a new game, the first scenes on the island, saving and loading, sound, speech, music and movies
-- All 30 zones start, and run for half a minute in the tests
-- In scripted tests the game does the same as the original program, to the last bit, for a minute on the island, in the menus, and in the first seconds of each zone. This was compared with the
-  German edition in Wine
+`/norestored` leaves all of that out. Two more options: `/harder` adds the obstacles that the makers had hidden, `/levels` adds their list of levels to the main menu; nothing can be saved with it.
 
-## What is hardly tested
-
-- **This is an early version that is tested by programs. Nobody has played a zone through with it yet**, so expect faults later in the game
-- The Windows program with the game has only run in Wine. On real Windows only its start has been tested
-- Only the German edition has been tried
-- Widescreen and the pictures in between have only been tried on virtual screens
-- Joysticks have not been tried
-
-What is different from the original is in [docs/DIVERGENCES.md](https://github.com/Torisutan/island2-pc-sdl/blob/main/docs/DIVERGENCES.md).
-
-## If something goes wrong
-
-Please open an [issue](https://github.com/Torisutan/island2-pc-sdl/issues) and add `crash.log` from `Documents/Games/LEGO Island 2/logs`, if there is one. The files with `symbols` in
-their names are for reading it and not needed to play.
+The sounds and the speech were checked by programs, not by ear. If a line does not fit where it is said, please open an issue.

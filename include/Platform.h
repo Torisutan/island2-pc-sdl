@@ -84,6 +84,12 @@ int PlatformRefreshRate();
 int PlatformWantedBetween();
 // Not with /nobetween: then only the 30 pictures per second that the game calculates are shown, as they are.
 int PlatformShowsBetween();
+// Whether the game shows and plays what its makers left in its files and the original never uses. Not with /norestored, and in a test only with /restored.
+int PlatformRestores();
+// Whether there are also the obstacles that the makers have hidden, which makes some games harder.
+int PlatformIsHarder();
+// Whether the main menu has the list of the levels of the makers. Nothing is saved then.
+int PlatformShowsLevels();
 // What /aspect:<width>:<height> asks for, or 0.
 double PlatformWantedShape();
 // OpenGL, for src/platform/gl. The window has 3.3, or ES 3.0 if there is no 3.3.
@@ -140,6 +146,8 @@ void TestModeKeys(unsigned char* keys);
 void TestModeMouse(int* move, unsigned char* buttons);
 // Speech, for which the story waits, lasts as many frames as its length says (in milliseconds). The status is one of Miles: 4 plays, 2 is at the end.
 void TestModeStartStream(void* stream, int length);
+// Writes a line into the log of a test.
+void TestModeNote(const char* what, const char* name);
 int TestModeStreamStatus(void* stream);
 // The clock of the test for the sounds, in milliseconds. Unlike with PlatformTicks, it makes no difference how often they ask.
 unsigned long TestModeTicks();

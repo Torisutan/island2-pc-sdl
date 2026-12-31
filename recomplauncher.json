@@ -54,6 +54,29 @@
       ]
     },
     {
+      "id": "restored",
+      "label": "Restored content",
+      "help": "Speech, music, messages and a room that are in the files of the game, but that the original never uses.",
+      "group": "Game",
+      "in": "args",
+      "choices": [
+        { "label": "On", "args": [] },
+        { "label": "Off, as in the original", "args": ["/norestored"] }
+      ]
+    },
+    {
+      "id": "harder",
+      "label": "More obstacles",
+      "help": "The makers had hidden some stingrays and a pterodactyl. With them two games are harder.",
+      "group": "Game",
+      "advanced": true,
+      "in": "args",
+      "choices": [
+        { "label": "Off, as in the original", "args": [] },
+        { "label": "On", "args": ["/harder"] }
+      ]
+    },
+    {
       "id": "renderer",
       "label": "Graphics",
       "help": "Both look the same. Try the other one if the picture is wrong.",

@@ -8,7 +8,9 @@
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Load.h"
+#include "maths.h"
 #include "PCDBG_File.h"
+#include "unk00421f40.h"
 #include "SD2d.h"
 #include "SDAnim.h"
 #include "SDError.h"
@@ -71,6 +73,19 @@ void FUN_006004d1(struct Matrix4* a)
 	FUN_0042af70(g_unk0x00975e44, g_unk0x00975e40, &g_unk0x009ccb18);
 }
 
+// The dolphin that the original hides. It swims round the place where it lies.
+static void SwimDolphin()
+{
+	static float angle;
+	struct sUnk00401b8e* dolphin = &g_unk0x00975e44[62];
+
+	angle += PER_FRAME(0.012f);
+	if (angle > 2 * PI)
+		angle -= 2 * PI;
+	FUN_004221e4(&dolphin->unk0x0c, 0.0f, angle + PI / 2, 0.0f, -687.222f + (float) (sin(angle) * 20.0), (float) (sin(angle * 5.0f) * 1.6) - 1.4f, -33.846f + (float) (cos(angle) * 20.0));
+	FUN_0042336a(dolphin->unk0x08, 1.0f);
+}
+
 // Runs the zone and returns the next one.
 // FUNCTION: ISLAND2 0x00600520
 int FUN_00600520()
@@ -119,6 +134,8 @@ int FUN_00600520()
 		case 2:
 		case 6:
 			FUN_0041af55(g_unk0x00975e44, g_unk0x00975e40);
+			if (PlatformRestores())
+				SwimDolphin();
 			break;
 		}
 		FUN_008849ac();
