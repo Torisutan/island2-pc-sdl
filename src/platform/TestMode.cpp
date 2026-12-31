@@ -234,6 +234,13 @@ void StartTestMode(const char* commandLine)
 		renderer = PLATFORM_OPENGLES;
 	if (strstr(commandLine, "/size:") && sscanf(strstr(commandLine, "/size:"), "/size:%dx%d", &wantedWidth, &wantedHeight) != 2)
 		wantedWidth = 0;
+	// The game has no others, and without a size it has nothing to start with.
+	if (wantedWidth && !(wantedWidth == 640 && wantedHeight == 480) && !(wantedWidth == 800 && wantedHeight == 600) &&
+		!(wantedWidth == 1024 && wantedHeight == 768) && !(wantedWidth == 1280 && wantedHeight == 1024)) {
+		fprintf(stderr, "/size: %dx%d is none of 640x480, 800x600, 1024x768 and 1280x1024 and is ignored. /pixels: sets the pixels of the picture.\n",
+			wantedWidth, wantedHeight);
+		wantedWidth = 0;
+	}
 	if (strstr(commandLine, "/pixels:") && sscanf(strstr(commandLine, "/pixels:") + 8, "%dx%d", &wantedAcross, &wantedDown) != 2)
 		wantedAcross = 0;
 	if (strstr(commandLine, "/aspect:") && sscanf(strstr(commandLine, "/aspect:") + 8, "%d:%d", &across, &down) == 2 && across > 0 && down > 0)
