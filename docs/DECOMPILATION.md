@@ -22,8 +22,8 @@ The source gives the original's bytes with Visual C++ 6, but another result with
 | Where | What the original's compiler does | State |
 |---|---|---|
 | `FUN_004277b0` (`Collision.c`) | Changes the order of sums | Fixed: written in the order of the machine code |
-| `0x8833e0`, `0x883cc0` (`unk008825b0.cpp`), `0x884240` (`SplineBase.cpp`) | The same | Fixed |
-| The other files compiled with `/O2` (`src/unattributed/opt`, `Collision.c`) | The same | Open: looked at where the comparison shows a difference |
+| `0x8833e0`, `0x883cc0` (`unk008825b0.cpp`), `0x883f70`, `0x884240` (`SplineBase.cpp`) | The same | Fixed |
+| The other files compiled with `/O2` (`src/unattributed/opt`, `Collision.c`) | The same | No difference is left in the comparison (all zones and the island); what it does not reach has not been looked at |
 | About 40 files with `(float) sin(x) * y` and the like | Goes on with the result of `sin`, `cos`, `atan2`, `acos` and `pow` before it is rounded to a float, in spite of the cast | Fixed where the machine code shows it |
 | `FUN_0041df8b` (`unk0041df20.c`) | Rounds the product of an integer and a float once, not the integer before | Fixed |
 | `atan2` and `sin` in `scorpion.c`, `SGwalk.c`, `building.c`, `SpeedStr.c`, `Z20DSP/GameLoop.c` | The source rounded the result before the next step, the original does not | Fixed: zones 11 and 13 are the same as in the retail program |

@@ -73,13 +73,14 @@ else()
 endif()
 island2_strict(island2 OWN ${platform_sources} DECOMPILED ${ISLAND2_SOURCES})
 
+set(original_math ${CMAKE_CURRENT_SOURCE_DIR}/include/original_math.h)
 if(NOT directx)
     # compat: what the game takes from the headers of Windows. Frame pointers: for TestModeRandom.
     target_include_directories(island2 BEFORE PRIVATE src/platform/compat)
     target_include_directories(island2 SYSTEM PRIVATE third_party third_party/khronos)
     set(visualc ${CMAKE_CURRENT_SOURCE_DIR}/src/platform/compat/visualc.h)
     if(MSVC)
-        target_compile_options(island2 PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/FI${visualc}>)
+        target_compile_options(island2 PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/FI${visualc}> $<$<COMPILE_LANGUAGE:CXX>:/FI${original_math}>)
         # The only file with the real headers of Windows.
         add_library(windows64 OBJECT src/platform/windows64/CrashLog.cpp)
         island2_strict(windows64 OWN src/platform/windows64/CrashLog.cpp)
@@ -89,7 +90,7 @@ if(NOT directx)
         add_custom_command(TARGET island2 POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SDL3_LIBRARY_FILE} $<TARGET_FILE_DIR:island2> VERBATIM)
         return()
     endif()
-    target_compile_options(island2 PRIVATE "SHELL:-include ${visualc}" -fno-omit-frame-pointer)
+    target_compile_options(island2 PRIVATE "SHELL:-include ${visualc}" "SHELL:-include ${original_math}" -fno-omit-frame-pointer)
     target_link_options(island2 PRIVATE -Wl,--wrap=malloc -Wl,--wrap=realloc -Wl,--wrap=rand -Wl,--wrap=srand)
     if(WIN32)
         # The only file with the real headers of Windows.
@@ -122,6 +123,7 @@ if(NOT directx)
 endif()
 
 target_compile_definitions(island2 PRIVATE ISLAND2_DIRECTX)
+target_compile_options(island2 PRIVATE "SHELL:-include ${original_math}")
 # The Miles Sound System is a file of the game; only what is needed to link against it is made here.
 set(mss32 ${CMAKE_CURRENT_BINARY_DIR}/libmss32.a)
 add_custom_command(OUTPUT ${mss32} COMMAND llvm-dlltool -m i386 -d ${CMAKE_CURRENT_SOURCE_DIR}/cmake/mss32.def -l ${mss32}
