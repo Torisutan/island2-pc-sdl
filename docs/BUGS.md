@@ -12,7 +12,9 @@ Found while porting. "Kept" means that the port still has the bug.
 | `Z21FSH/unk0081b930.c`, `dist` | Not set in one branch | Kept, with the value of the original |
 | `FUN_00601bb8` (`Z14OSD/unk006011e0.c`) | Does not set whether the seagulls keep their height | Kept, with the value of the original |
 | More files that include `unset.h` | Read local variables that were never set | Kept, with the value of the original |
-| `trex.c:389`, `zonebrp.c:201` | Read values behind a pointer that may not be set | Open |
+| `FUN_006a7e4e` (`trex.c`) | Looks for something in the way of the dinosaur after the finish from a place that was not set, so it depended on the compiler | Kept, with the value of the original: far off the track, nothing is ever in the way |
+| `FUN_007d3ee4` (`zonebrp.c`) | Reads a height that was not set and writes it back; no caller uses it | Kept, with the value of the original |
+| `/size:` with a size the game does not have | Crash at the start, because no size was left | Fixed: ignored, with a message |
 | `cUnk85a160::FUN_0085aefb` (`DirectMusic.cpp`) | Uses a collection of instruments without a test whether it was loaded | Fixed |
 | `Z22BIP/csplane.c`, `sprintf(text, "%6.3f", from)` | Passes a whole vector for one number. The text is not used | Fixed: its first number |
 | `CSM/Convert.c` | `sscanf` with `%i` writes four bytes into variables of one and two | Fixed: reads numbers of the right size (`%hi`, `%hhi`) |

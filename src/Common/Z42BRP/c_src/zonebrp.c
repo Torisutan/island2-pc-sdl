@@ -13,6 +13,7 @@
 #include "unk00421f40.h"
 #include "unk004296d0.h"
 #include "unk0042a870.h"
+#include "unset.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\zonebrp.c"
@@ -26,7 +27,7 @@ int FUN_007d3380(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct sUnk007d3380* pThis = (struct sUnk007d3380*) b;
 	int n;
 	float height;
-	struct Vector3 where;
+	struct Vector3 where = UNSET_VECTOR;
 	struct Vector3 vec;
 	struct Vector3 to;
 	float angle;
@@ -158,7 +159,7 @@ int FUN_007d3380(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 void FUN_007d3c15(struct sUnk007d3380* a)
 {
 	int i;
-	struct Vector3 newPos;
+	struct Vector3 newPos = UNSET_VECTOR;
 
 	a->unk0xbc->unk0x0c.y = a->unk0xc0 + 18.75f;
 	a->unk0xc4->unk0x0c.y = a->unk0xc8;

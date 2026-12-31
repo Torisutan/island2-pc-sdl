@@ -642,8 +642,8 @@ int FUN_006a7e4e(struct sUnk00401b8e* a, struct sUnk006a847b* b)
 {
 	float ratio;
 	float intensity;
-	struct Vector3 here;
-	int anim;
+	struct Vector3 here = UNSET_VECTOR;
+	int anim = UNSET_INT;
 
 	if (!g_unk0x05d4e070) {
 		b->unk0x6c += PER_FRAME(b->unk0x18);

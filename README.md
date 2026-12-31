@@ -18,7 +18,16 @@ You need your own copy of the game. This repository contains no game data and no
 | ![The flight in the biplane](docs/images/plane.jpg) | ![The ride on a dinosaur](docs/images/dinosaurs.jpg) |
 | ![The asteroids](docs/images/asteroids.jpg) | ![The main menu](docs/images/menu.jpg) |
 
-Pictures of the port on Linux with OpenGL, from its tests with the German edition. The game in them belongs to its owners.
+The same frames in the picture of the original (640 x 480, 4:3) and in that of the port on a wide screen (1920 x 1080, here made smaller):
+
+| As the original | Wide |
+|---|---|
+| <img src="docs/images/before-island.jpg" alt="The island in 4:3" height="270"> | <img src="docs/images/wide-island.jpg" alt="The island in 16:9" height="270"> |
+| <img src="docs/images/before-snakes.jpg" alt="The ride past the snakes in 4:3" height="270"> | <img src="docs/images/wide-snakes.jpg" alt="The ride past the snakes in 16:9" height="270"> |
+| <img src="docs/images/before-plane.jpg" alt="The flight in the biplane in 4:3" height="270"> | <img src="docs/images/wide-plane.jpg" alt="The flight in the biplane in 16:9" height="270"> |
+| <img src="docs/images/before-castle.jpg" alt="The catapult in 4:3" height="270"> | <img src="docs/images/wide-castle.jpg" alt="The catapult in 16:9" height="270"> |
+
+All pictures are of the port on Linux with OpenGL, from its tests with the German edition. The game in them belongs to its owners.
 
 - `src/`, `include/`: the game's code
 - `src/platform/`: what is new: window, input, files, renderers, sound, music and movies
